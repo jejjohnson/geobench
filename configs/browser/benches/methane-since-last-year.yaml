@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: which pads are new, and which are gone?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-since-last-year
+problem: parameters-and-trends
+dataset: methane-nine-autumns
+name: "New since last year"
+report: ftm-site-map
+drawn_by: draw_since_last_year
+hidden: "The year in which each of 99 places changed, by eye"
+seen: "Three Sentinel-2 pictures in each autumn from 2018 to 2026"
+rival: straight-line
+verdict: >-
+  Comparing two yearly lists is right in 36 % of its new pads and finds 77 %. The same place with the same line on its score is no better, 35 and 74 %. With a line of 0.10 it has 83 and 97 %, a jump of the score 92 and 92 %, a jump of the brightness 92 and 95 % (all three chosen on the same places), and a model with two states, which saw no labels, 86 and 95 %. Only three pads were cleared, and the model finds none of them.
+# The figures of the page, by the name of their file: the stage `draw_since_last_year` writes them for this page.
+figures:
+  film: "Four places in nine years"
+  changes: "How many came, and how many went"
+  judged: "Which way is right about the year?"
+  chance: "Two states, and the chance of each"
+  place: "Where the new pads are"
+next: >-
+  A register of wells with the dates of drilling and plugging.

@@ -1,0 +1,98 @@
+# The settings of reports/ftm-site-map, a section for each script (geobench.tutorials.settings reads them).
+
+read_dates:
+  # Sentinel-2 over the ground of the Delaware field that the networks of chapter 22 never learned from
+  field: delaware
+  net: field_0  # the network of chapter 22 that reads every picture. It learned from the one of 11 September 2026
+  folder: 13/S/FR  # of the archive in `fetch_fields` of ftm-infrastructure; a scene's year and month follow
+  scenes:  # by year. Those of 2018 to 2021 are the archive's copies with today's processing (05.00)
+    "2018": [S2B_13SFR_20180913_2_L2A, S2B_13SFR_20180923_1_L2A, S2A_13SFR_20180928_1_L2A]
+    "2019": [S2A_13SFR_20190903_1_L2A, S2B_13SFR_20191018_1_L2A, S2A_13SFR_20191023_1_L2A]
+    "2020": [S2A_13SFR_20200907_1_L2A, S2B_13SFR_20200922_1_L2A, S2A_13SFR_20201007_1_L2A]
+    "2021": [S2B_13SFR_20210907_1_L2A, S2A_13SFR_20210912_1_L2A, S2A_13SFR_20210922_1_L2A]
+    "2022": [S2A_13SFR_20220917_0_L2A, S2A_13SFR_20220927_0_L2A, S2B_13SFR_20221012_0_L2A]
+    "2023": [S2A_13SFR_20230902_0_L2A, S2A_13SFR_20230922_0_L2A, S2A_13SFR_20231012_0_L2A]
+    "2024": [S2B_13SFR_20240911_0_L2A, S2A_13SFR_20240926_0_L2A, S2B_13SFR_20241001_0_L2A]
+    "2025": [S2C_13SFR_20250911_0_L2A, S2C_13SFR_20250921_0_L2A, S2B_13SFR_20250926_0_L2A]
+    "2026": [S2A_13SFR_20260908_0_L2A, S2B_13SFR_20260911_0_L2A, S2B_13SFR_20261001_0_L2A]
+  more: [S2C_13SFR_20260817_0_L2A, S2A_13SFR_20260819_0_L2A, S2B_13SFR_20260901_0_L2A, S2A_13SFR_20260928_0_L2A, S2B_13SFR_20261011_0_L2A]  # five more of 2026, some with a few clouds
+  shade: {low: 0.03, high: 0.6}  # the reflectance that is black and white in the saved pictures, whose steps are even in its logarithm
+
+merging:
+  moved: 1  # pixels: a place we looked at must still be this close to one on the lists
+  line: 0.29  # a find needs this score: the line of chapter 22's network, chosen on its practice ground
+  near: 50  # m: finds of two pictures whose middles are closer are one site (chosen in `fit_one_site`)
+
+fit_one_site:
+  year: "2026+"  # eight pictures
+  radii: [10, 20, 30, 40, 50, 60, 80, 100, 120, 150, 200, 300, 400, 600, 1000]  # m, tried for `near` of merging
+  edges: 5  # m: the width of a bar in the figure of distances
+  farthest: 400  # m, its end
+  cell: 0.001  # degrees: names made of rounded coordinates
+  before: "2025"  # the year whose list must be joined to that of `after`, three pictures each
+  after: "2026"
+  most: 0.95  # the share of pairs for the distance that holds nearly all
+  lowest: 0.05  # the lowest score that a list keeps, to draw its whole curve
+  sure: [0.0001, 0.9999]  # the mean of the hill maps is kept inside these
+  plume_folder: ../../data/raw/permian_looks  # the plumes of 2024 (chapter 17)
+  plumes: [plume_download_1.csv, plume_download_2.csv]
+
+lists:
+  year: "2026+"
+  lowest: 0.05  # as in `fit_one_site`
+  line: 0.269  # the merged list's line, the best on the practice ground (`fit_one_site` finds it)
+  near: 50  # m: two lists' boxes that do not overlap are still one place if their middles are so close
+
+fit_how_complete:
+  seed: 23
+  tile: 20  # pixels: tiles of 200 m, for the formula of base rates
+  square: 500  # pixels: squares of 5 km, sorted from few sites to many
+  groups: 3
+  draws: 2000  # of the places that we looked at, drawn again for the ranges
+  range: [0.05, 0.95]
+  searched: 100  # pixels, their side
+  regions: [delaware, midland, denver]  # where experts drew pads
+  covered: 0.3  # a list has an expert's pad if its boxes cover this much of it
+  bins: 10  # from a chance of 0 to 1, for the finds of the test ground
+  eye_bins: 3
+  steps: 25  # of Newton's method, for the curve that corrects the scores
+  sure: [0.0001, 0.9999]  # scores are kept inside these before their logit
+
+history:
+  line: 0.29  # a place is a candidate once a picture of any year had a find there with this score
+  near: 50  # m, as in `merging`
+  around: 2  # pixels: a site is looked up so far around its middle
+  floor: 0.01  # the network's hills are kept this far from 0 and 1
+  begin: {mean: [0.25, 0.75], sd: [1.0, 1.0], first: 0.5, up: 0.05, down: 0.02}  # where that learning starts; the means as quantiles of all scores
+  turns: 60  # steps of Baum and Welch's learning
+
+fit_since:
+  seed: 33
+  sure: 0.5  # the model calls a pad new, or gone, in a year when the chance is higher
+  votes: 2  # a yearly list has a site that this many of its three pictures have
+  jumps: [0.5, 1, 1.5, 2, 2.5, 3, 3.5]  # rises of the score (in logits) from one year to the next that are tried as a rule
+  lines: [0.05, 0.1, 0.2, 0.29, 0.4]  # lines on the score itself, for two lists and for the same place
+  ring: 6  # pixels around a box, its surroundings for the contrast
+  steps: [0.1, 0.2, 0.3, 0.4, 0.5, 0.7]  # rises or falls of the contrast (in ln of reflectance) that are tried
+  draws: 2000
+  range: [0.05, 0.95]
+
+list_sites:
+  near: 50  # m: a place of the list has the history of a candidate this close
+
+draw_one_site:
+  side: 100  # pixels of the picture
+  spot: [750, 3500]  # its first row and column
+  radius: [5, 400]  # m, the ends of the slider
+
+draw_how_complete:
+  half: 20  # pixels from the middle of an example to its edge
+  prior: 0.001  # the plan's example: one tile in 1,000 holds a site
+  found: 0.95
+  wrong: 0.02  # of the empty tiles, called a site
+  tiles: 1000000
+  hidden: {sites: 1000, easy: 0.95, hard: 0.3, share: 0.2}  # where the sliders of the made-up lists begin
+
+draw_since_last_year:
+  half: 20
+  shown: [4, 41, 35, 61]  # of `looked/years.json`: two new pads and two that were cleared

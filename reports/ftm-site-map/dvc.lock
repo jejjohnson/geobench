@@ -1,0 +1,5515 @@
+schema: '2.0'
+stages:
+  read_dates:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      read_dates.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/nets
+      hash: md5
+      md5: e141fbd4f5762586799151c3510670fc.dir
+      size: 19387608
+      nfiles: 36
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: dates
+      hash: md5
+      md5: ec891cec9571eb6380f83ca0741b588b.dir
+      size: 52054829
+      nfiles: 32
+    - path: years.npz
+      hash: md5
+      md5: 66255b68d6983f82bf70191bf4d675be
+      size: 117310250
+  fit_since:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      fit_since.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: dates
+      hash: md5
+      md5: ec891cec9571eb6380f83ca0741b588b.dir
+      size: 52054829
+      nfiles: 32
+    - path: fit_since.py
+      hash: md5
+      md5: 5f5e7a3aaa0132e8c5f730ab72ea801a
+      size: 7597
+    - path: history.py
+      hash: md5
+      md5: 1eba9683ab08c5378525b8aa94fb1b3a
+      size: 3915
+    - path: looked/years.json
+      hash: md5
+      md5: 357219e3b28b20ee13561ccdbe0248df
+      size: 9745
+    - path: merging.py
+      hash: md5
+      md5: 83e8be7a8667b93a8ef539c5543a7fdc
+      size: 4781
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    - path: years.npz
+      hash: md5
+      md5: 66255b68d6983f82bf70191bf4d675be
+      size: 117310250
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        fit_since:
+          seed: 33
+          sure: 0.5
+          votes: 2
+          jumps:
+          - 0.5
+          - 1
+          - 1.5
+          - 2
+          - 2.5
+          - 3
+          - 3.5
+          lines:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.29
+          - 0.4
+          ring: 6
+          steps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          draws: 2000
+          range:
+          - 0.05
+          - 0.95
+        history:
+          line: 0.29
+          near: 50
+          around: 2
+          floor: 0.01
+          begin:
+            mean:
+            - 0.25
+            - 0.75
+            sd:
+            - 1.0
+            - 1.0
+            first: 0.5
+            up: 0.05
+            down: 0.02
+          turns: 60
+        merging:
+          moved: 1
+          line: 0.29
+          near: 50
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: fits/since.json
+      hash: md5
+      md5: 1166f9b28d220e6d9c1d5cc6ca776102
+      size: 9309
+    - path: fits/since.npz
+      hash: md5
+      md5: a8d5c5ba01bb8e2eac42ca9dcd741ff8
+      size: 324725
+  draw_since_last_year:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      draw_since_last_year.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/drawing.py
+      hash: md5
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: ../ftm-infrastructure/sites.js
+      hash: md5
+      md5: 9c769a266fb8084ef6e096425cdf44b9
+      size: 2612
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_since_last_year.py
+      hash: md5
+      md5: b0ad2d90b224d29258afcfdea2894429
+      size: 2877
+    - path: figuring.py
+      hash: md5
+      md5: e6ea941e0e55a75457409cd342702d7c
+      size: 1911
+    - path: fit_since.py
+      hash: md5
+      md5: 5f5e7a3aaa0132e8c5f730ab72ea801a
+      size: 7597
+    - path: fits/since.json
+      hash: md5
+      md5: 1166f9b28d220e6d9c1d5cc6ca776102
+      size: 9309
+    - path: fits/since.npz
+      hash: md5
+      md5: a8d5c5ba01bb8e2eac42ca9dcd741ff8
+      size: 324725
+    - path: history.py
+      hash: md5
+      md5: 1eba9683ab08c5378525b8aa94fb1b3a
+      size: 3915
+    - path: looked/years.json
+      hash: md5
+      md5: 357219e3b28b20ee13561ccdbe0248df
+      size: 9745
+    - path: merging.py
+      hash: md5
+      md5: 83e8be7a8667b93a8ef539c5543a7fdc
+      size: 4781
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: since_last_year.js
+      hash: md5
+      md5: 0b6536d8c9335dc5e1f699fa574cd6df
+      size: 11233
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    - path: years.npz
+      hash: md5
+      md5: 66255b68d6983f82bf70191bf4d675be
+      size: 117310250
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        draw_since_last_year:
+          half: 20
+          shown:
+          - 4
+          - 41
+          - 35
+          - 61
+        fit_since:
+          seed: 33
+          sure: 0.5
+          votes: 2
+          jumps:
+          - 0.5
+          - 1
+          - 1.5
+          - 2
+          - 2.5
+          - 3
+          - 3.5
+          lines:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.29
+          - 0.4
+          ring: 6
+          steps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          draws: 2000
+          range:
+          - 0.05
+          - 0.95
+        history:
+          line: 0.29
+          near: 50
+          around: 2
+          floor: 0.01
+          begin:
+            mean:
+            - 0.25
+            - 0.75
+            sd:
+            - 1.0
+            - 1.0
+            first: 0.5
+            up: 0.05
+            down: 0.02
+          turns: 60
+        merging:
+          moved: 1
+          line: 0.29
+          near: 50
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: ../../docs/apps/browser/data/methane-since-last-year
+      hash: md5
+      md5: d782d9efe0ff303bcc833b71a92ab6d2.dir
+      size: 644838
+      nfiles: 6
+    - path: html/since_last_year
+      hash: md5
+      md5: d782d9efe0ff303bcc833b71a92ab6d2.dir
+      size: 644838
+      nfiles: 6
+  fit_how_complete:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      fit_how_complete.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/experts.json
+      hash: md5
+      md5: 6f9969d8379ac85d1256689137666002
+      size: 533712
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/fields/denver.json
+      hash: md5
+      md5: b0870cbef3a9fda7ebd9aadd5675b516
+      size: 646141
+    - path: ../ftm-infrastructure/fields/denver.npz
+      hash: md5
+      md5: 373977531ae2e35292346e4aad4cac11
+      size: 28565695
+    - path: ../ftm-infrastructure/fields/midland.json
+      hash: md5
+      md5: 5136a7bc4fef62fd5a680bbe9c2e6064
+      size: 409539
+    - path: ../ftm-infrastructure/fields/midland.npz
+      hash: md5
+      md5: c4fbb86630f9e23db6c9dd78158b5e96
+      size: 29162445
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/fit_where.py
+      hash: md5
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: dates
+      hash: md5
+      md5: ec891cec9571eb6380f83ca0741b588b.dir
+      size: 52054829
+      nfiles: 32
+    - path: fit_how_complete.py
+      hash: md5
+      md5: 9ff132f6b6b9d3ab0504ad4a22ead2ca
+      size: 12051
+    - path: lists.py
+      hash: md5
+      md5: 54ea14a9741d3cbe722f03844dadb9fc
+      size: 2927
+    - path: looked/lists.json
+      hash: md5
+      md5: bc8ab7d4c737d2003ac36cdcef531561
+      size: 7327
+    - path: looked/squares.json
+      hash: md5
+      md5: f251bc36760985433f7d6c35dd7f7d2e
+      size: 833
+    - path: merging.py
+      hash: md5
+      md5: 83e8be7a8667b93a8ef539c5543a7fdc
+      size: 4781
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        fit_where:
+          nets:
+          - field_0
+          - field_1
+          - field_2
+          points: 120
+          sides:
+          - 50
+          - 75
+          - 100
+          - 150
+          overlaps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          full: 0.5
+          bright:
+            wide:
+            - 15
+            - 25
+            - 41
+            - 61
+            line:
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 1.2
+            - 1.5
+            least: 10
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        fit_how_complete:
+          seed: 23
+          tile: 20
+          square: 500
+          groups: 3
+          draws: 2000
+          range:
+          - 0.05
+          - 0.95
+          searched: 100
+          regions:
+          - delaware
+          - midland
+          - denver
+          covered: 0.3
+          bins: 10
+          eye_bins: 3
+          steps: 25
+          sure:
+          - 0.0001
+          - 0.9999
+        lists:
+          year: 2026+
+          lowest: 0.05
+          line: 0.269
+          near: 50
+        merging:
+          moved: 1
+          line: 0.29
+          near: 50
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: fits/how_complete.json
+      hash: md5
+      md5: bf14c74c1f5fed9156b45a8a181e84db
+      size: 5168
+  list_sites:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      list_sites.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/experts.json
+      hash: md5
+      md5: 6f9969d8379ac85d1256689137666002
+      size: 533712
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/fit_where.py
+      hash: md5
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: dates
+      hash: md5
+      md5: ec891cec9571eb6380f83ca0741b588b.dir
+      size: 52054829
+      nfiles: 32
+    - path: fit_how_complete.py
+      hash: md5
+      md5: 9ff132f6b6b9d3ab0504ad4a22ead2ca
+      size: 12051
+    - path: fit_since.py
+      hash: md5
+      md5: 5f5e7a3aaa0132e8c5f730ab72ea801a
+      size: 7597
+    - path: fits/how_complete.json
+      hash: md5
+      md5: bf14c74c1f5fed9156b45a8a181e84db
+      size: 5168
+    - path: fits/since.npz
+      hash: md5
+      md5: a8d5c5ba01bb8e2eac42ca9dcd741ff8
+      size: 324725
+    - path: history.py
+      hash: md5
+      md5: 1eba9683ab08c5378525b8aa94fb1b3a
+      size: 3915
+    - path: list_sites.py
+      hash: md5
+      md5: 95fba40457d0467327c93394298ccdc4
+      size: 3147
+    - path: lists.py
+      hash: md5
+      md5: 54ea14a9741d3cbe722f03844dadb9fc
+      size: 2927
+    - path: merging.py
+      hash: md5
+      md5: 83e8be7a8667b93a8ef539c5543a7fdc
+      size: 4781
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        fit_where:
+          nets:
+          - field_0
+          - field_1
+          - field_2
+          points: 120
+          sides:
+          - 50
+          - 75
+          - 100
+          - 150
+          overlaps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          full: 0.5
+          bright:
+            wide:
+            - 15
+            - 25
+            - 41
+            - 61
+            line:
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 1.2
+            - 1.5
+            least: 10
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        fit_how_complete:
+          seed: 23
+          tile: 20
+          square: 500
+          groups: 3
+          draws: 2000
+          range:
+          - 0.05
+          - 0.95
+          searched: 100
+          regions:
+          - delaware
+          - midland
+          - denver
+          covered: 0.3
+          bins: 10
+          eye_bins: 3
+          steps: 25
+          sure:
+          - 0.0001
+          - 0.9999
+        fit_since:
+          seed: 33
+          sure: 0.5
+          votes: 2
+          jumps:
+          - 0.5
+          - 1
+          - 1.5
+          - 2
+          - 2.5
+          - 3
+          - 3.5
+          lines:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.29
+          - 0.4
+          ring: 6
+          steps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          draws: 2000
+          range:
+          - 0.05
+          - 0.95
+        history:
+          line: 0.29
+          near: 50
+          around: 2
+          floor: 0.01
+          begin:
+            mean:
+            - 0.25
+            - 0.75
+            sd:
+            - 1.0
+            - 1.0
+            first: 0.5
+            up: 0.05
+            down: 0.02
+          turns: 60
+        list_sites:
+          near: 50
+        lists:
+          year: 2026+
+          lowest: 0.05
+          line: 0.269
+          near: 50
+        merging:
+          moved: 1
+          line: 0.29
+          near: 50
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: sites.csv
+      hash: md5
+      md5: a62dd1fb3b2d8a0aa32544f343a3bf6a
+      size: 67679
+  fit_one_site:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      fit_one_site.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/fit_where.py
+      hash: md5
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: dates
+      hash: md5
+      md5: ec891cec9571eb6380f83ca0741b588b.dir
+      size: 52054829
+      nfiles: 32
+    - path: fit_one_site.py
+      hash: md5
+      md5: d1c3f6557def175bc3628f8d472928ea
+      size: 7920
+    - path: merging.py
+      hash: md5
+      md5: 83e8be7a8667b93a8ef539c5543a7fdc
+      size: 4781
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        fit_where:
+          nets:
+          - field_0
+          - field_1
+          - field_2
+          points: 120
+          sides:
+          - 50
+          - 75
+          - 100
+          - 150
+          overlaps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          full: 0.5
+          bright:
+            wide:
+            - 15
+            - 25
+            - 41
+            - 61
+            line:
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 1.2
+            - 1.5
+            least: 10
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        fit_one_site:
+          year: 2026+
+          radii:
+          - 10
+          - 20
+          - 30
+          - 40
+          - 50
+          - 60
+          - 80
+          - 100
+          - 120
+          - 150
+          - 200
+          - 300
+          - 400
+          - 600
+          - 1000
+          edges: 5
+          farthest: 400
+          cell: 0.001
+          before: '2025'
+          after: '2026'
+          most: 0.95
+          lowest: 0.05
+          sure:
+          - 0.0001
+          - 0.9999
+          plume_folder: ../../data/raw/permian_looks
+          plumes:
+          - plume_download_1.csv
+          - plume_download_2.csv
+        merging:
+          moved: 1
+          line: 0.29
+          near: 50
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: fits/one_site.json
+      hash: md5
+      md5: 8e3558d1e4686a1c0666a312fc6c8fea
+      size: 6837
+  draw_one_site:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      draw_one_site.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/drawing.py
+      hash: md5
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/fit_where.py
+      hash: md5
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: ../ftm-infrastructure/sites.js
+      hash: md5
+      md5: 9c769a266fb8084ef6e096425cdf44b9
+      size: 2612
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: dates
+      hash: md5
+      md5: ec891cec9571eb6380f83ca0741b588b.dir
+      size: 52054829
+      nfiles: 32
+    - path: draw_one_site.py
+      hash: md5
+      md5: 55d4081d314ad616d1241e9a900386b2
+      size: 2126
+    - path: figuring.py
+      hash: md5
+      md5: e6ea941e0e55a75457409cd342702d7c
+      size: 1911
+    - path: fit_one_site.py
+      hash: md5
+      md5: d1c3f6557def175bc3628f8d472928ea
+      size: 7920
+    - path: fits/one_site.json
+      hash: md5
+      md5: 8e3558d1e4686a1c0666a312fc6c8fea
+      size: 6837
+    - path: merging.py
+      hash: md5
+      md5: 83e8be7a8667b93a8ef539c5543a7fdc
+      size: 4781
+    - path: one_site.js
+      hash: md5
+      md5: c333215e1abe591b69daff33f0a89a8e
+      size: 9505
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    - path: years.npz
+      hash: md5
+      md5: 66255b68d6983f82bf70191bf4d675be
+      size: 117310250
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        fit_where:
+          nets:
+          - field_0
+          - field_1
+          - field_2
+          points: 120
+          sides:
+          - 50
+          - 75
+          - 100
+          - 150
+          overlaps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          full: 0.5
+          bright:
+            wide:
+            - 15
+            - 25
+            - 41
+            - 61
+            line:
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 1.2
+            - 1.5
+            least: 10
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        draw_one_site:
+          side: 100
+          spot:
+          - 750
+          - 3500
+          radius:
+          - 5
+          - 400
+        fit_one_site:
+          year: 2026+
+          radii:
+          - 10
+          - 20
+          - 30
+          - 40
+          - 50
+          - 60
+          - 80
+          - 100
+          - 120
+          - 150
+          - 200
+          - 300
+          - 400
+          - 600
+          - 1000
+          edges: 5
+          farthest: 400
+          cell: 0.001
+          before: '2025'
+          after: '2026'
+          most: 0.95
+          lowest: 0.05
+          sure:
+          - 0.0001
+          - 0.9999
+          plume_folder: ../../data/raw/permian_looks
+          plumes:
+          - plume_download_1.csv
+          - plume_download_2.csv
+        merging:
+          moved: 1
+          line: 0.29
+          near: 50
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-site
+      hash: md5
+      md5: 58ee258c2c077869a90572a04606ca55.dir
+      size: 320430
+      nfiles: 7
+    - path: html/one_site
+      hash: md5
+      md5: 58ee258c2c077869a90572a04606ca55.dir
+      size: 320430
+      nfiles: 7
+  draw_how_complete:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
+      draw_how_complete.py
+    deps:
+    - path: ../../src/geobench/core/download.py
+      hash: md5
+      md5: 333aca59484fd7e65e3bf00ad4d8f56c
+      size: 1195
+    - path: ../../src/geobench/kb/backends/numpy/clustering.py
+      hash: md5
+      md5: 10682600dc05883de0f640931afba745
+      size: 5787
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-infrastructure/archives.py
+      hash: md5
+      md5: b25e2e9032c43690309d865a16f04bad
+      size: 4670
+    - path: ../ftm-infrastructure/drawing.py
+      hash: md5
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
+    - path: ../ftm-infrastructure/experts.json
+      hash: md5
+      md5: 6f9969d8379ac85d1256689137666002
+      size: 533712
+    - path: ../ftm-infrastructure/fields.py
+      hash: md5
+      md5: cb96ce899eec1cc36d46e5fa5f9a5576
+      size: 4085
+    - path: ../ftm-infrastructure/fields/delaware.json
+      hash: md5
+      md5: ddca106aff5d38d610e9505b5990090e
+      size: 4786727
+    - path: ../ftm-infrastructure/fields/delaware.npz
+      hash: md5
+      md5: b793b830cfa18e1ad6ce5575732526d3
+      size: 110998941
+    - path: ../ftm-infrastructure/finder.py
+      hash: md5
+      md5: edebf5887a428f50e558a40209bd6475
+      size: 10144
+    - path: ../ftm-infrastructure/fit_nets.py
+      hash: md5
+      md5: f4ffd0c4465105ef2aecd854c63b0d09
+      size: 2219
+    - path: ../ftm-infrastructure/fit_where.py
+      hash: md5
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
+    - path: ../ftm-infrastructure/read_fields.py
+      hash: md5
+      md5: a661bf107c12169c035d23eb479b4f3b
+      size: 2332
+    - path: ../ftm-infrastructure/scores.py
+      hash: md5
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
+    - path: ../ftm-infrastructure/sites.js
+      hash: md5
+      md5: 9c769a266fb8084ef6e096425cdf44b9
+      size: 2612
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: dates
+      hash: md5
+      md5: ec891cec9571eb6380f83ca0741b588b.dir
+      size: 52054829
+      nfiles: 32
+    - path: draw_how_complete.py
+      hash: md5
+      md5: 70005841b7d10ca9e6da3210ff59d032
+      size: 2342
+    - path: figuring.py
+      hash: md5
+      md5: e6ea941e0e55a75457409cd342702d7c
+      size: 1911
+    - path: fit_how_complete.py
+      hash: md5
+      md5: 9ff132f6b6b9d3ab0504ad4a22ead2ca
+      size: 12051
+    - path: fit_one_site.py
+      hash: md5
+      md5: d1c3f6557def175bc3628f8d472928ea
+      size: 7920
+    - path: fits/how_complete.json
+      hash: md5
+      md5: bf14c74c1f5fed9156b45a8a181e84db
+      size: 5168
+    - path: how_complete.js
+      hash: md5
+      md5: d5182219d13738102c6a12527dcacffb
+      size: 12117
+    - path: lists.py
+      hash: md5
+      md5: 54ea14a9741d3cbe722f03844dadb9fc
+      size: 2927
+    - path: looked/lists.json
+      hash: md5
+      md5: bc8ab7d4c737d2003ac36cdcef531561
+      size: 7327
+    - path: merging.py
+      hash: md5
+      md5: 83e8be7a8667b93a8ef539c5543a7fdc
+      size: 4781
+    - path: pyproject.toml
+      hash: md5
+      md5: bf3deb91f75693620b64154df1121dbf
+      size: 509
+    - path: read_dates.py
+      hash: md5
+      md5: 912db94d2e4d6034584eebe181e22d37
+      size: 2941
+    - path: uv.lock
+      hash: md5
+      md5: 1ffa5f4e5e6028b3b557a2b7c2cbb2ed
+      size: 117752
+    - path: years.npz
+      hash: md5
+      md5: 66255b68d6983f82bf70191bf4d675be
+      size: 117310250
+    params:
+      ../../configs/reports/ftm-infrastructure.yaml:
+        fetch_fields:
+          scenes: 
+            https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs
+          overture: https://overturemaps-us-west-2.s3.amazonaws.com
+          release: 2026-12-16.0
+          bands:
+          - B02
+          - B03
+          - B04
+          - B08
+          - B11
+          - B12
+          fields:
+            delaware:
+              scene: 13/S/FR/2026/9/S2B_13SFR_20260911_0_L2A
+              epsg: 32613
+              corner:
+              - 622000
+              - 3592000
+              side: 40
+              where: Permian, Delaware Basin
+            midland:
+              scene: 13/S/GR/2026/10/S2B_13SGR_20261001_0_L2A
+              epsg: 32613
+              corner:
+              - 706000
+              - 3600000
+              side: 20
+              where: Permian, Midland Basin
+            denver:
+              scene: 13/T/EE/2026/8/S2C_13TEE_20260820_0_L2A
+              epsg: 32613
+              corner:
+              - 514000
+              - 4458000
+              side: 20
+              where: Colorado
+            bakken:
+              scene: 13/U/FP/2026/9/S2C_13UFP_20260902_0_L2A
+              epsg: 32613
+              corner:
+              - 652000
+              - 5328000
+              side: 20
+              where: North Dakota
+            barnett:
+              scene: 14/S/PB/2026/9/S2B_14SPB_20260915_0_L2A
+              epsg: 32614
+              corner:
+              - 640000
+              - 3666000
+              side: 20
+              where: North Texas
+            neuquen:
+              scene: 19/H/ET/2026/2/S2C_19HET_20260215_0_L2A
+              epsg: 32719
+              corner:
+              - 500000
+              - 5724000
+              side: 20
+              where: Argentina
+            surgut:
+              scene: 43/V/DJ/2026/6/S2B_43VDJ_20260615_0_L2A
+              epsg: 32643
+              corner:
+              - 412000
+              - 6846000
+              side: 20
+              where: Siberia
+            rumaila:
+              scene: 38/R/QU/2026/9/S2B_38RQU_20260911_0_L2A
+              epsg: 32638
+              corner:
+              - 716000
+              - 3360000
+              side: 20
+              where: Iraq
+            hassi:
+              scene: 31/S/GR/2026/8/S2C_31SGR_20260808_0_L2A
+              epsg: 32631
+              corner:
+              - 782000
+              - 3522000
+              side: 20
+              where: Algeria
+          kinds:
+          - - land_use
+            - industrial
+            - industrial
+          - - land_use
+            - landfill
+            - landfill
+          - - land_use
+            - quarry
+            - quarry
+          - - infrastructure
+            - storage_tank
+            - tank
+        fields:
+          unit: 10.0
+          tags:
+          - oil
+          - gas
+          - natural_gas
+          - wellsite
+          - well_cluster
+          - fracking
+          - gas_plant
+          untagged:
+          - midland
+          - neuquen
+          - hassi
+          - rumaila
+          - surgut
+          hectares:
+          - 0.1
+          - 20.0
+          light:
+            dark: 50
+            scale: 10000.0
+          radar:
+            middle:
+            - 40.3
+            - 33.3
+            spread: 2.0
+          look:
+            middle:
+            - -2.6
+            - -2.2
+            - -1.85
+            - -1.4
+            - -1.15
+            - -1.3
+            spread: 0.45
+        finder:
+          tile: 128
+          dim: 16
+          heads: 2
+          levels:
+          - 1
+          - 2
+          - 4
+          groups: 8
+          hill: 1.5
+          rare: 0.02
+          side: 2.0
+          clip:
+          - -15.0
+          - 5.0
+          few: 0.002
+          parts:
+            hills: 1.0
+            box: 0.3
+            pad: 1.0
+            tanks: 20.0
+          focal:
+            sure: 2.0
+            near: 4.0
+          batch: 8
+          steps: 900
+          rate: 0.002
+          warm: 100
+          steepest: 1.0
+          gain: 0.25
+          blank: 32
+          peak: 3
+          overlap: 0.3
+          worth: 0.05
+          most: 20000
+          block: 500
+          test:
+          - - 0
+            - 5
+          - - 0
+            - 6
+          - - 0
+            - 7
+          - - 1
+            - 5
+          - - 1
+            - 6
+          - - 1
+            - 7
+          - - 2
+            - 5
+          - - 2
+            - 6
+          - - 2
+            - 7
+          - - 3
+            - 5
+          - - 3
+            - 6
+          - - 3
+            - 7
+          - - 4
+            - 5
+          - - 4
+            - 6
+          - - 4
+            - 7
+          - - 5
+            - 5
+          - - 5
+            - 6
+          - - 5
+            - 7
+          practice:
+          - - 6
+            - 5
+          - - 6
+            - 6
+          - - 6
+            - 7
+          - - 7
+            - 5
+          - - 7
+            - 6
+          - - 7
+            - 7
+        fit_nets:
+          nets:
+            field_0:
+              fields:
+              - delaware
+              seed: 0
+            field_1:
+              fields:
+              - delaware
+              seed: 1
+            field_2:
+              fields:
+              - delaware
+              seed: 2
+            moved_30:
+              fields:
+              - delaware
+              seed: 0
+              moved: 30
+            moved_60:
+              fields:
+              - delaware
+              seed: 0
+              moved: 60
+            moved_120:
+              fields:
+              - delaware
+              seed: 0
+              moved: 120
+            lost_50:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.5
+            lost_75:
+              fields:
+              - delaware
+              seed: 0
+              lost: 0.75
+            radar_0:
+              fields:
+              - delaware
+              seed: 0
+              radar: true
+            radar_1:
+              fields:
+              - delaware
+              seed: 1
+              radar: true
+            us:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+            us_long:
+              fields:
+              - delaware
+              - midland
+              - denver
+              - bakken
+              - barnett
+              seed: 0
+              steps: 1800
+            neuquen_1:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                neuquen:
+                - - 2
+                  - 0
+            neuquen_4:
+              fields:
+              - neuquen
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            neuquen_alone:
+              fields:
+              - neuquen
+              seed: 0
+              steps: 600
+              blocks:
+                neuquen:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_1:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 200
+              blocks:
+                surgut:
+                - - 1
+                  - 0
+            surgut_4:
+              fields:
+              - surgut
+              seed: 0
+              start: us
+              steps: 300
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+            surgut_alone:
+              fields:
+              - surgut
+              seed: 0
+              steps: 600
+              blocks:
+                surgut:
+                - - 0
+                  - 0
+                - - 1
+                  - 0
+                - - 2
+                  - 0
+                - - 3
+                  - 0
+        fit_where:
+          nets:
+          - field_0
+          - field_1
+          - field_2
+          points: 120
+          sides:
+          - 50
+          - 75
+          - 100
+          - 150
+          overlaps:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          full: 0.5
+          bright:
+            wide:
+            - 15
+            - 25
+            - 41
+            - 61
+            line:
+            - 0.3
+            - 0.5
+            - 0.7
+            - 0.9
+            - 1.2
+            - 1.5
+            least: 10
+        read_fields:
+          columns:
+          - 1
+          - 3
+          reads:
+            field_0:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_1:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            field_2:
+            - delaware
+            - midland
+            - denver
+            - bakken
+            - barnett
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            moved_30:
+            - delaware
+            moved_60:
+            - delaware
+            moved_120:
+            - delaware
+            lost_50:
+            - delaware
+            lost_75:
+            - delaware
+            radar_0:
+            - delaware
+            radar_1:
+            - delaware
+            us:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            us_long:
+            - delaware
+            - neuquen
+            - surgut
+            - rumaila
+            - hassi
+            neuquen_1:
+            - neuquen
+            neuquen_4:
+            - neuquen
+            neuquen_alone:
+            - neuquen
+            surgut_1:
+            - surgut
+            surgut_4:
+            - surgut
+            surgut_alone:
+            - surgut
+        scores:
+          overlap: 0.3
+      ../../configs/reports/ftm-site-map.yaml:
+        draw_how_complete:
+          half: 20
+          prior: 0.001
+          found: 0.95
+          wrong: 0.02
+          tiles: 1000000
+          hidden:
+            sites: 1000
+            easy: 0.95
+            hard: 0.3
+            share: 0.2
+        fit_how_complete:
+          seed: 23
+          tile: 20
+          square: 500
+          groups: 3
+          draws: 2000
+          range:
+          - 0.05
+          - 0.95
+          searched: 100
+          regions:
+          - delaware
+          - midland
+          - denver
+          covered: 0.3
+          bins: 10
+          eye_bins: 3
+          steps: 25
+          sure:
+          - 0.0001
+          - 0.9999
+        fit_one_site:
+          year: 2026+
+          radii:
+          - 10
+          - 20
+          - 30
+          - 40
+          - 50
+          - 60
+          - 80
+          - 100
+          - 120
+          - 150
+          - 200
+          - 300
+          - 400
+          - 600
+          - 1000
+          edges: 5
+          farthest: 400
+          cell: 0.001
+          before: '2025'
+          after: '2026'
+          most: 0.95
+          lowest: 0.05
+          sure:
+          - 0.0001
+          - 0.9999
+          plume_folder: ../../data/raw/permian_looks
+          plumes:
+          - plume_download_1.csv
+          - plume_download_2.csv
+        lists:
+          year: 2026+
+          lowest: 0.05
+          line: 0.269
+          near: 50
+        merging:
+          moved: 1
+          line: 0.29
+          near: 50
+        read_dates:
+          field: delaware
+          net: field_0
+          folder: 13/S/FR
+          scenes:
+            '2018':
+            - S2B_13SFR_20180913_2_L2A
+            - S2B_13SFR_20180923_1_L2A
+            - S2A_13SFR_20180928_1_L2A
+            '2019':
+            - S2A_13SFR_20190903_1_L2A
+            - S2B_13SFR_20191018_1_L2A
+            - S2A_13SFR_20191023_1_L2A
+            '2020':
+            - S2A_13SFR_20200907_1_L2A
+            - S2B_13SFR_20200922_1_L2A
+            - S2A_13SFR_20201007_1_L2A
+            '2021':
+            - S2B_13SFR_20210907_1_L2A
+            - S2A_13SFR_20210912_1_L2A
+            - S2A_13SFR_20210922_1_L2A
+            '2022':
+            - S2A_13SFR_20220917_0_L2A
+            - S2A_13SFR_20220927_0_L2A
+            - S2B_13SFR_20221012_0_L2A
+            '2023':
+            - S2A_13SFR_20230902_0_L2A
+            - S2A_13SFR_20230922_0_L2A
+            - S2A_13SFR_20231012_0_L2A
+            '2024':
+            - S2B_13SFR_20240911_0_L2A
+            - S2A_13SFR_20240926_0_L2A
+            - S2B_13SFR_20241001_0_L2A
+            '2025':
+            - S2C_13SFR_20250911_0_L2A
+            - S2C_13SFR_20250921_0_L2A
+            - S2B_13SFR_20250926_0_L2A
+            '2026':
+            - S2A_13SFR_20260908_0_L2A
+            - S2B_13SFR_20260911_0_L2A
+            - S2B_13SFR_20261001_0_L2A
+          more:
+          - S2C_13SFR_20260817_0_L2A
+          - S2A_13SFR_20260819_0_L2A
+          - S2B_13SFR_20260901_0_L2A
+          - S2A_13SFR_20260928_0_L2A
+          - S2B_13SFR_20261011_0_L2A
+          shade:
+            low: 0.03
+            high: 0.6
+    outs:
+    - path: ../../docs/apps/browser/data/methane-how-complete
+      hash: md5
+      md5: 209340e73661345c0ac8ee9bd80a1827.dir
+      size: 385874
+      nfiles: 7
+    - path: html/how_complete
+      hash: md5
+      md5: 209340e73661345c0ac8ee9bd80a1827.dir
+      size: 385874
+      nfiles: 7

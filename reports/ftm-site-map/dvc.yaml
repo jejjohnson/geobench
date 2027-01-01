@@ -1,0 +1,384 @@
+# The data and the figures of chapter 23 of the methane series: `pixi run dvc repro reports/ftm-site-map/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`) and borrows modules and data of `ftm-infrastructure`.
+# `read_dates` takes half an hour on four cores, the rest a minute or two. `dvc pull` brings all of it.
+stages:
+  read_dates:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python read_dates.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/nets
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - pyproject.toml
+      - read_dates.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - read_dates
+    outs:
+      - dates
+      - years.npz
+  fit_one_site:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python fit_one_site.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/fit_where.py
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - dates
+      - fit_one_site.py
+      - merging.py
+      - pyproject.toml
+      - read_dates.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - fit_where
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - fit_one_site
+          - merging
+          - read_dates
+    outs:
+      - fits/one_site.json
+  fit_how_complete:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python fit_how_complete.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/experts.json
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/fields/denver.json
+      - ../ftm-infrastructure/fields/denver.npz
+      - ../ftm-infrastructure/fields/midland.json
+      - ../ftm-infrastructure/fields/midland.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/fit_where.py
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - dates
+      - fit_how_complete.py
+      - lists.py
+      - looked/lists.json
+      - looked/squares.json
+      - merging.py
+      - pyproject.toml
+      - read_dates.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - fit_where
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - fit_how_complete
+          - lists
+          - merging
+          - read_dates
+    outs:
+      - fits/how_complete.json
+  fit_since:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python fit_since.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - dates
+      - fit_since.py
+      - history.py
+      - looked/years.json
+      - merging.py
+      - pyproject.toml
+      - read_dates.py
+      - uv.lock
+      - years.npz
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - fit_since
+          - history
+          - merging
+          - read_dates
+    outs:
+      - fits/since.json
+      - fits/since.npz
+  list_sites:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python list_sites.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/experts.json
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/fit_where.py
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - dates
+      - fit_how_complete.py
+      - fit_since.py
+      - fits/how_complete.json
+      - fits/since.npz
+      - history.py
+      - list_sites.py
+      - lists.py
+      - merging.py
+      - pyproject.toml
+      - read_dates.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - fit_where
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - fit_how_complete
+          - fit_since
+          - history
+          - list_sites
+          - lists
+          - merging
+          - read_dates
+    outs:
+      - sites.csv
+  draw_one_site:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python draw_one_site.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/drawing.py
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/fit_where.py
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - ../ftm-infrastructure/sites.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - dates
+      - draw_one_site.py
+      - figuring.py
+      - fit_one_site.py
+      - fits/one_site.json
+      - merging.py
+      - one_site.js
+      - pyproject.toml
+      - read_dates.py
+      - uv.lock
+      - years.npz
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - fit_where
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - draw_one_site
+          - fit_one_site
+          - merging
+          - read_dates
+    outs:
+      - html/one_site
+      - ../../docs/apps/browser/data/methane-one-site
+  draw_how_complete:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python draw_how_complete.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/drawing.py
+      - ../ftm-infrastructure/experts.json
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/fit_where.py
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - ../ftm-infrastructure/sites.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - dates
+      - draw_how_complete.py
+      - figuring.py
+      - fit_how_complete.py
+      - fit_one_site.py
+      - fits/how_complete.json
+      - how_complete.js
+      - lists.py
+      - looked/lists.json
+      - merging.py
+      - pyproject.toml
+      - read_dates.py
+      - uv.lock
+      - years.npz
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - fit_where
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - draw_how_complete
+          - fit_how_complete
+          - fit_one_site
+          - lists
+          - merging
+          - read_dates
+    outs:
+      - html/how_complete
+      - ../../docs/apps/browser/data/methane-how-complete
+  draw_since_last_year:
+    cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python draw_since_last_year.py
+    deps:
+      - ../../src/geobench/core/download.py
+      - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-infrastructure/archives.py
+      - ../ftm-infrastructure/drawing.py
+      - ../ftm-infrastructure/fields.py
+      - ../ftm-infrastructure/fields/delaware.json
+      - ../ftm-infrastructure/fields/delaware.npz
+      - ../ftm-infrastructure/finder.py
+      - ../ftm-infrastructure/fit_nets.py
+      - ../ftm-infrastructure/read_fields.py
+      - ../ftm-infrastructure/scores.py
+      - ../ftm-infrastructure/sites.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_since_last_year.py
+      - figuring.py
+      - fit_since.py
+      - fits/since.json
+      - fits/since.npz
+      - history.py
+      - looked/years.json
+      - merging.py
+      - pyproject.toml
+      - read_dates.py
+      - since_last_year.js
+      - uv.lock
+      - years.npz
+    params:
+      - ../../configs/reports/ftm-infrastructure.yaml:
+          - fetch_fields
+          - fields
+          - finder
+          - fit_nets
+          - read_fields
+          - scores
+      - ../../configs/reports/ftm-site-map.yaml:
+          - draw_since_last_year
+          - fit_since
+          - history
+          - merging
+          - read_dates
+    outs:
+      - html/since_last_year
+      - ../../docs/apps/browser/data/methane-since-last-year

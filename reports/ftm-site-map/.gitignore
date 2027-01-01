@@ -1,0 +1,8 @@
+/html
+/.venv
+__pycache__/
+!/uv.lock
+/dates
+/years.npz
+/sites.csv
+/looked
