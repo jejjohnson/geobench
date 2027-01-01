@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-nine-autumns
+name: One oil field in nine autumns, with three lists of its well pads
+what: "The finds of a network in 32 pictures, a middle picture for each year, and the pads of the open map and of a published network"
+# No file in configs/records/: the report keeps its cuts of the scenes.
+records: []
+unit: "a score from 0 to 1, and boxes in pixels of 10 m"
+carrier: GeoMapSeries
+place: "Delaware Basin in New Mexico, 40 by 15 km"
+years: "September and October of 2018 to 2026, three pictures a year, and five more of 2026"
+size: "32 pictures of 6 million pixels; 1,083 places in `sites.csv`"
+source: "Copernicus Sentinel-2 (L2A); OpenStreetMap through Overture Maps, release 2026-12-16.0"
+reference: {text: "Ramachandran and others 2024, whose network made the third list", url: "https://doi.org/10.1038/s41467-024-50334-9"}
+get: {text: "Sentinel-2 on AWS by Element 84", url: "https://registry.opendata.aws/sentinel-2-l2a-cogs/"}
+used: []
+trap: >-
+  The pictures of 2018 to 2021 are also in the archive with an older processing, whose brightness is another. Use one processing for all years.

@@ -1,0 +1,23 @@
+# A page of a tutorial report. It asks: when are two finds the same site, and are eight pictures better than one?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-site
+problem: parameters-and-trends
+dataset: methane-nine-autumns
+name: "One site seen many times"
+report: ftm-site-map
+drawn_by: draw_one_site
+hidden: "The pads of the open map on 450 km²"
+seen: "The finds of a network in eight Sentinel-2 pictures, 17 August to 11 October 2026"
+rival: straight-line
+verdict: >-
+  6,239 finds make about 925 sites with any radius from 30 to 100 m, and 3 of 606 pads are split at 50 m. At 300 m chains of finds put 377 pads in shared sites, and strongest-first 68. The merged list has an average precision of 76.7 %, single pictures 74.2 to 75.8 %.
+# The figures of the page, by the name of their file: the stage `draw_one_site` writes them for this page.
+figures:
+  days: "Eight pictures of the same ground"
+  radius: "Which finds are one site?"
+  apart: "How far apart two finds lie"
+  mistakes: "Too small a radius, and too large"
+  worth: "What eight pictures add to one"
+  votes: "Seen in how many pictures?"
+next: >-
+  Pictures of another satellite, whose mistakes may be others.

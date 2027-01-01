@@ -1,0 +1,23 @@
+# A page of a tutorial report. It asks: how many pads does nobody have, and does a score mean what it says?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-how-complete
+problem: parameters-and-trends
+dataset: methane-nine-autumns
+name: "How complete is it?"
+report: ftm-site-map
+drawn_by: draw_how_complete
+hidden: "Which of 132 listed places and 48 random squares show a pad by eye, and pads that experts drew"
+seen: "The open map, our finds and a published list of the same ground"
+rival: straight-line
+verdict: >-
+  Two lists at a time say 701 to 802 pads, and about 764 are already on one of the three; 48 random squares add about 28 (8 to 73). A score corrected on the practice ground has a mean squared error of 0.067 against 0.086 as it is and 0.169 for the same chance for all, but it means the map: of the weakest third of our finds it says 34 %, and by eye 90 % are pads (72 to 92 % with the unclear ones).
+# The figures of the page, by the name of their file: the stage `draw_how_complete` writes them for this page.
+figures:
+  rates: "What a find is worth when sites are rare"
+  lists: "Three lists of one piece of ground"
+  captured: "How many pads are there?"
+  hidden: "Why two lists count too few"
+  drawn: "Pads that experts drew, and nobody listed"
+  calibration: "Does 0.8 mean eight in ten?"
+next: >-
+  Aerial photos of the unclear places, and permits as a list of another kind.
