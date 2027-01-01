@@ -63,6 +63,7 @@ if __name__ == "__main__":
                 k: {q: few(v[q]) for q in ("mine", "theirs")} for k, v in sets.items()
             },
             table=f["all"]["mine"]["table"],
+            twice={k: thin(v, 3) for k, v in f["twice"].items()},
             alarms={k: thin(v, 4) for k, v in f["alarms"].items()},
             found=settings("fit_kinds")["found"],
         ),

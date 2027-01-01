@@ -2987,8 +2987,8 @@ stages:
       size: 2219
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: fit_worse.py
       hash: md5
       md5: 3b9c8a6fa9024ad4a9a15a61ef2e7291
@@ -3948,8 +3948,8 @@ stages:
       size: 10144
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: maps
       hash: md5
       md5: 17425a078b12ce99ec6c9152b978a613.dir
@@ -4268,8 +4268,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: maps
       hash: md5
       md5: 17425a078b12ce99ec6c9152b978a613.dir
@@ -4637,8 +4637,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: lights.npz
       hash: md5
       md5: c472b5e56e8b6c7e95ff977213fa63da
@@ -5430,8 +5430,8 @@ stages:
       size: 2219
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: fits/where.json
       hash: md5
       md5: 43e04d29628fe112842addafb862a67c
@@ -6706,8 +6706,8 @@ stages:
       size: 15234
     - path: draw_tile.py
       hash: md5
-      md5: edacdbaf22a3a760a83feacfbec18efe
-      size: 2325
+      md5: 789f6fa628ad26fbbef8afe9cbe7d6e6
+      size: 2391
     - path: drawing.py
       hash: md5
       md5: 5ec62f3ff702b02ea307151e752c4fa9
@@ -6743,8 +6743,8 @@ stages:
       size: 2612
     - path: tile.js
       hash: md5
-      md5: de7649081893f819d813675546e66ad0
-      size: 8764
+      md5: 1a5afa955bbeb20046f5f2bf8f443966
+      size: 8990
     - path: tiles.npz
       hash: md5
       md5: f0ad7f1d1b79fc5566f4c28554932786
@@ -6962,13 +6962,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-tile
       hash: md5
-      md5: 892c2890a4a5b5ae287acf4ea0473f71.dir
-      size: 887208
+      md5: 121f9992acad4e1d147cb98f7bc2aaf9.dir
+      size: 889147
       nfiles: 7
     - path: html/tile
       hash: md5
-      md5: 892c2890a4a5b5ae287acf4ea0473f71.dir
-      size: 887208
+      md5: 121f9992acad4e1d147cb98f7bc2aaf9.dir
+      size: 889147
       nfiles: 7
   draw_where:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_where.py
@@ -7051,8 +7051,8 @@ stages:
       size: 10144
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: fits/where.json
       hash: md5
       md5: 43e04d29628fe112842addafb862a67c
@@ -7475,8 +7475,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: fits/count.json
       hash: md5
       md5: 4efd6c7d41db19a2619b5d70c0cd1d88
@@ -7937,8 +7937,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: fits/beyond.json
       hash: md5
       md5: 4a0a3c2249aefc36d38ef85966c64b0d
@@ -8507,8 +8507,8 @@ stages:
       size: 10144
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: fits/country.json
       hash: md5
       md5: 3a4c0c2cfbbc979cbfd737f8a7f9a90d
@@ -8897,8 +8897,8 @@ stages:
       size: 2219
     - path: fit_where.py
       hash: md5
-      md5: 8cf299618dfaf366fe768e3387a9d184
-      size: 5568
+      md5: 7e542b0bf180974a8bce8074f7d5399b
+      size: 5626
     - path: fits/where.json
       hash: md5
       md5: 43e04d29628fe112842addafb862a67c

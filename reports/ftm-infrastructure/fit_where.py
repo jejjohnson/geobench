@@ -62,6 +62,7 @@ def judged(field, boxes, scores, line=None):
     hit = matched(b, pads["test"]) >= 0
     precision, recall, mean = curve(hit, len(pads["test"]))
     keep = np.unique(np.linspace(0, len(hit) - 1, CONFIG["points"]).astype(int))
+    keep = keep[: len(hit)]  # none, if nothing was found
     return dict(
         line=line,
         mean=mean,
