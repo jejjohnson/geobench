@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does the long axis of a plume agree with the wind of a weather model.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-wind
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Does the plume follow the wind"
+report: ftm-vetting
+drawn_by: draw_wind
+hidden: "The direction of the plume, which the weather model never saw"
+seen: "The outlines, and the wind at each source"
+rival: straight-line
+verdict: >-
+  19 of 25 published plumes point within 30 degrees of the wind. Without a source there is only the long axis. In Syria it is within 30 degrees for 8 of 9 published outlines, 19 of the 37 pieces that the filter finds of them and 8 of 29 false finds. In Siberia it is 6 of 7, 14 of 26 and 12 of 29, in Pakistan 3 of 4, 7 of 17 and 2 of 10.
+# The figures of the page, by the name of their file: the stage `draw_wind` writes them for this page.
+figures:
+  cone: "A cone from the source along the wind"
+  compass: "Where the plumes point, against the wind"
+  axis: "The long axis of plumes and of false finds"
+  clouds: "Two clouds without a source"
+next: >-
+  Winds from a second model.

@@ -13580,8 +13580,8 @@ stages:
       size: 6184
     - path: fit_neighbours.py
       hash: md5
-      md5: 51ddf8ea25e24e51a93eee829ead1134
-      size: 8017
+      md5: 20c1e6caab3c3c683edea625ee95ed1f
+      size: 8029
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -14008,6 +14008,7 @@ stages:
             - 3
             - 4
             - 5
+            layouts: 2
           grid:
           - -3.0
           - 5.0

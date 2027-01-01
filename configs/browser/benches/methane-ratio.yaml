@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does a ratio of light have methane's shape, or only its size.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-ratio
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "The absorption-shape test"
+report: ftm-vetting
+drawn_by: draw_ratio
+hidden: "Which candidates are leaks that were put in"
+seen: "The light of a candidate and of similar ground beside it"
+rival: straight-line
+verdict: >-
+  None of 90 false finds has a misfit under 0.3, and 184 of 533 finds of leaks do. With a curve of degree 2 in place of 7 a leak beats a false find in 85 to 87 % of the pairs, in place of 90 to 91 %.
+# The figures of the page, by the name of their file: the stage `draw_ratio` writes them for this page.
+figures:
+  test: "One ratio, its smooth curve and its gas"
+  dip: "How much gas fits best"
+  kinds: "The misfit of every candidate"
+  pairs: "Pairs that look alike, and pairs by lot"
+next: >-
+  Fit the materials that look like methane along with it.

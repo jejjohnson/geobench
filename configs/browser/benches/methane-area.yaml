@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which number puts the scenes with plumes on top of a list.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-area
+problem: parameters-and-trends
+dataset: methane-twenty-grounds
+name: "A score for a scene that asks for size"
+report: ftm-vetting
+drawn_by: draw_area
+hidden: "Which of 16 scenes got a leak"
+seen: "The filter's map of each scene"
+rival: straight-line
+verdict: >-
+  A scene with one leak of 1,190 kg/h ranks above a clean one in 80 % of the pairs with the strongest pixel, and in 93 % with a connected piece of 20 pixels. Leaks of 186 kg/h hardly change a rank.
+# The figures of the page, by the name of their file: the stage `draw_area` writes them for this page.
+figures:
+  slide: "The largest piece above a rising line"
+  ranking: "How often a scene with a leak ranks higher"
+  scenes: "Twenty-three scenes by their score"
+next: >-
+  The same area in square metres for two instruments.
