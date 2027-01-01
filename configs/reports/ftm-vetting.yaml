@@ -88,8 +88,8 @@ fit_shape:  # 18.5
   layouts: 2
   rates: [4, 6, 8]  # of the twelve leaks: 344, 636 and 1,179 kg/h
   gates:
-    the defaults: {}
-    any size: {min_area_px: 0}
+    the first defaults: {min_area_px: 50, min_fiber_to_major_ratio: 1.0, max_fiber_to_major_ratio: 10.0, min_fiber_width: 1.0}  # of PlumeShapeFilter
+    any size: {min_area_px: 0, min_fiber_to_major_ratio: 1.0, max_fiber_to_major_ratio: 10.0, min_fiber_width: 1.0}
     the paper's: {min_area_px: 0, min_fiber_to_major_ratio: 0.0, max_fiber_to_major_ratio: 1.25, min_fiber_width: 0.0}
     tighter: {min_area_px: 0, min_fiber_to_major_ratio: 0.6, max_fiber_to_major_ratio: 1.5, min_fiber_width: 2.0, max_fiber_width: 12.0}
   alike: [5, 25]  # pixels: finds of about the same size
