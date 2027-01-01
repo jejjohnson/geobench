@@ -155,3 +155,7 @@
 /methane-optimal-estimation
 /methane-flat-prior
 /methane-together
+/methane-implant
+/methane-unet
+/methane-labels
+/methane-fair

@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does a network find smaller leaks than the best simple detector at the same number of false finds.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-fair
+problem: parameters-and-trends
+dataset: methane-city-landfill
+name: "A matched filter and a network under the same rules"
+report: ftm-learned-detectors
+drawn_by: draw_fair
+hidden: "The size of the leaks that are put into the clean ground of a city, a desert and fields"
+seen: "The light with the leaks in it"
+rival: straight-line
+verdict: >-
+  At ten false finds the network finds half of the leaks of 190 kg/h in the city, a filter for a t law 352; in the desert it is 205 against 183, on fields 308 against 385. At three false finds the t law is ahead on all three grounds. Three trainings give 190, 211 and 220 in the city, and one that sees only the filter's map 325.
+# The figures of the page, by the name of their file: the stage `draw_fair` writes them for this page.
+figures:
+  race: "Four detectors, the same leaks"
+  promise: "How many false finds you allow"
+  who: "Who finds which leak"
+  under: "By the ground under the leak"
+  fooled: "Three trainings of the same network"
+next: >-
+  More than one scene for each kind of ground.

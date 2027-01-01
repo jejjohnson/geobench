@@ -1,0 +1,154 @@
+# The settings of reports/ftm-learned-detectors, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_grounds:
+  # Tanager-1, Planet's open data (CC BY 4.0). Only some rows and the channels of the window are read, from files of 500 MB
+  host: https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+  window: [2110.0, 2390.0]  # nm: methane's strong window, as in chapters 12 and 13
+  steps: 20  # of the saved numbers in the noise of a dark pixel
+  noise: 0.01  # mW m-2 nm-1 sr-1
+  # `rows` run along the flight, from and to, and every column of the detector is read
+  scenes:
+    # deserts
+    goldfield: {id: "20240925_185509_74_4001", kind: desert, where: "Nevada", rows: [200, 360]}
+    sonora_1: {id: "20250501_185910_74_4001", kind: desert, where: "Arizona", rows: [200, 360]}
+    sonora_2: {id: "20250729_185850_46_4001", kind: desert, where: "Mexico", rows: [200, 360]}
+    nubia: {id: "20250509_090323_87_4001", kind: desert, where: "Sudan", rows: [200, 360]}
+    ferlo: {id: "20250516_121248_87_4001", kind: desert, where: "Senegal", rows: [200, 360]}
+    kalahari: {id: "20250829_093133_42_4001", kind: desert, where: "South Africa", rows: [200, 360]}
+    air: {id: "20250928_111052_93_4001", kind: desert, where: "Niger", rows: [200, 360]}
+    egypt: {id: "20250606_090504_75_4001", kind: desert, where: "Egypt", rows: [170, 330]}
+    # cities
+    saigon: {id: "20250407_035509_25_4001", kind: city, where: "Ho Chi Minh City", rows: [0, 160]}
+    portland: {id: "20250423_193451_57_4001", kind: city, where: "Portland", rows: [200, 360]}
+    nagoya: {id: "20250503_020525_16_4001", kind: city, where: "Nagoya", rows: [100, 260]}
+    oakland: {id: "20250514_193937_64_4001", kind: city, where: "Oakland", rows: [330, 490]}
+    jacksonville: {id: "20250516_164837_16_4001", kind: city, where: "Jacksonville", rows: [200, 360]}
+    rochester: {id: "20250704_165208_78_4001", kind: city, where: "Rochester", rows: [180, 340]}
+    thessaloniki: {id: "20250712_100036_58_4001", kind: city, where: "Thessaloniki", rows: [20, 180]}
+    detroit: {id: "20250914_171527_18_4001", kind: city, where: "Detroit", rows: [200, 360]}
+    # scenes with published plumes
+    sindh: {id: "20250114_062056_92_4001", kind: plumes, where: "Pakistan", rows: [230, 600]}
+    yamal: {id: "20250226_065447_19_4001", kind: plumes, where: "Siberia", rows: [430, 747], trust_clouds: false}  # it takes the snow for clouds
+    santos_1: {id: "20250423_134021_00_4001", kind: plumes, where: "off Brazil", rows: [440, 640]}
+    santos_2: {id: "20250423_134026_31_4001", kind: plumes, where: "off Brazil", rows: [0, 400]}
+  beside: desert  # the scene of chapter 12 whose published masks are read too
+
+grounds:
+  darkest: 0.05  # mW m-2 nm-1 sr-1: a pixel with a darker channel isn't used
+  least: 30  # good pixels that a detector column needs for a zero of its own
+
+puffs:  # a leak as puffs in a wind that wanders
+  every: 4.0  # s between two puffs
+  # Two kinds of gusts: how long they last (s) and how strong they are, as a share of the wind
+  slow: {lasts: [60.0, 400.0], strong: [0.05, 0.45]}
+  fast: {lasts: [5.0, 30.0], strong: [0.0, 0.25]}
+  wide: [0.3, 2.5]  # times the spread of the smooth plume of chapter 12
+  # The plume of chapter 12: its spread is near * way / sqrt(1 + bend * way), in m
+  spread: {near: 0.08, bend: 1.0e-4}
+  longer: {reach: 1.5, slowest: 0.6}  # puffs leave so early that one in a wind of `slowest` times the mean has gone `reach` times as far as the box
+  uneven: [0.0, 0.8]  # the spread of the logarithm of a puff's gas
+
+net:
+  tile: 64  # pixels, the side of what the network sees at once
+  dim: 16
+  levels: [1, 2, 4]  # times `dim` channels, at each halving of the picture
+  groups: 8
+  heads: 2
+  strange: [-3.0, 6.0]  # what the network gets to see of ln(strangeness), at most
+  loud: 30.0  # noises, at most
+  calm: 3.0  # noises that the network sees as 1
+  bright: 4.0  # standard deviations of the brightness, at most
+  # Training
+  batch: 16
+  steps: 1500
+  rate: 2.0e-3
+  warm: 100  # steps until the full rate
+  steepest: 1.0
+  near: 0.5  # the share of the tiles of real scenes with a plume in the middle
+  dice: 1.0  # the weight of the overlap beside the cross-entropy
+  # Simulated leaks: `each` in one copy of a scene, `copies` of it
+  leaks: {each: 10, copies: 20, rates: [50.0, 3000.0], wind: [1.5, 8.0], reach: 80, seen: 0.2}  # seen: noises that a pixel of the plume needs
+
+trials:  # how every detector is asked: the rule of chapter 13 (hunt), with leaks of other shapes too
+  reach: 60  # pixels, the side of the box of a ragged leak
+  seed: 161
+  redraws: 0  # the seed of the redraws of the leaks
+
+fit_nets:  # a network each. Everything that isn't said is as in `usual`
+  usual: {kinds: [desert], most: 8, shape: ragged, seen: 0.2, forget: 0.0, noise_only: false, real: 0.0, uses: [0, 1, 2], seed: 1}
+  nets:
+    desert: {}
+    desert_b: {seed: 2}
+    desert_c: {seed: 3}
+    desert_one: {most: 1}  # scenes of ground
+    desert_three: {most: 3}
+    desert_score: {uses: [0]}  # sees the filter's map alone
+    desert_smooth: {shape: smooth}
+    noise: {noise_only: true}
+    city: {kinds: [city]}
+    city_b: {kinds: [city], seed: 2}
+    city_c: {kinds: [city], seed: 3}
+    city_score: {kinds: [city], uses: [0]}
+    both: {kinds: [desert, city]}
+    city_strict: {kinds: [city], seen: 1.0}  # only pixels with more gas than a noise are called plume
+    city_forget: {kinds: [city], forget: 0.5}  # half of the leaks aren't in the mask
+    real: {kinds: [city], real: 1.0}
+    mixed: {kinds: [city], real: 0.5}
+    mostly: {kinds: [city], real: 0.1}
+
+published:  # which of the published plumes are shapes for an implant
+  near: 4  # pixels between a mask and its source, at most
+  least: 60  # pixels
+  most: 80  # pixels, the longer side
+  blur: 0.7  # pixels, against the noise of the map
+
+fit_implant:  # 16.1
+  shapes: [desert, sindh, yamal, santos_1, santos_2]  # the scenes whose published plumes lend their shape
+  line: 10  # false finds, where one number is given
+  # The leak that the first figure puts in: the pixel of its source, and the kg/h to choose from
+  shown: {at: [130, 430], rates: [100, 200, 300, 500, 1000, 3000], seed: 5, box: [70, 90]}
+  quiz: {real: [B, G, J], side: 48, seed: 12}  # published plumes, each beside an implanted one of the same gas per metre
+  gap: 1.0e-4  # of the light, between our way to put the gas in and radtrax.slab.inject_plume, at most
+  layouts: 16  # of 24 leaks
+  counts: [6, 12, 24, 48, 96, 192, 384]  # leaks of a size
+  repeats: 400
+  redraws: 0  # the seed of these
+  quick: 4  # layouts, for the gas that is put onto the map
+  falses: [3, 10, 30]
+  # A source of the published plumes counts as found with a find so near, in pixels
+  near: 4
+
+fit_trials:  # every detector of the chapter on the same leaks. `layouts` of 24 leaks of each size
+  shapes: [desert]  # the scenes whose published plumes lend their shape. Some networks learn from the other four
+  weight: 30  # degrees of freedom of the t law, the best of chapter 13
+  blur: 0.7  # pixels, of the t law's map: the simplest use of a plume's shape
+  falses: [3, 10, 30]
+  rates: 11  # of the twelve sizes of chapter 13, from the smallest on
+  lines: {net: [-10.0, 10.0, 41], filter: [0.2, 6.0, 59]}  # where false finds are counted: logits, and scores
+  runs:
+    desert_ragged: {scene: desert, shape: ragged, layouts: 3, nets: [desert, desert_b, desert_c, desert_score, desert_one, desert_three, desert_smooth, city, both, noise]}
+    desert_published: {scene: desert, shape: published, layouts: 2, nets: [desert, desert_b, desert_c, desert_smooth]}
+    city_ragged: {scene: city, shape: ragged, layouts: 4, nets: [city, city_b, city_c, city_score, desert, both, noise, city_strict, city_forget, real, mixed, mostly]}
+    city_published: {scene: city, shape: published, layouts: 2, nets: [city, city_b, city_c, city_strict, city_forget, mostly, mixed, real]}
+    city_smooth: {scene: city, shape: smooth, layouts: 4, nets: [city]}
+    farmland_ragged: {scene: farmland, shape: ragged, layouts: 2, nets: [desert, city, both, noise]}
+
+fit_unet:  # 16.2
+  tiles: {seed: 8, count: 5, scenes: [nubia, kalahari, egypt], share: [0.02, 0.15]}  # training tiles that are shown, by the share of plume in them
+  piece: {rows: [90, 310], columns: [200, 520]}  # of the desert
+  sure: {copies: 8, each: 20, marked: 0.1, margin: 3, seed: 162, bins: 10}  # leaks as in training, as many for each km2, in the test scene; pixels around what the network marks without them
+  listed: 8  # finds outside the published masks
+  near: 4  # pixels from a published source
+
+fit_labels:  # 16.3
+  same: {scene: city, rate: 1000, leak: 7, side: 56, seen: 0.2, nets: [city, city_strict, city_forget, real, mixed]}  # one leak, seen by networks that learned from different masks
+  # The filter's map around the published outlines: pixels from the outline, and a line in noises for finds further off than `clear`
+  rim: {scenes: [sindh, yamal, santos_1, santos_2], from: -4, to: 16, least: 20, clear: 10, line: 2.6}
+
+fit_fair:  # 16.4
+  # A network against its strongest rival on the same leaks
+  pairs: {desert_ragged: [t law, desert], desert_published: [t law, desert], city_ragged: [t law, city], city_published: [t law, city], city_smooth: [t law, city], farmland_ragged: [t law, both]}
+  falses: ["3", "10", "30", "turned 10"]
+  at: "10"
+  tries: 400
+  seed: 164

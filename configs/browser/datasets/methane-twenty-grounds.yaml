@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-twenty-grounds
+name: Twenty pieces of ground to train a plume detector on
+what: "The light of eight deserts, eight cities and four places with published plumes, from 2,110 to 2,390 nm"
+# No file in configs/records/: the report keeps its cuts of the scenes.
+records: []
+unit: "mW per m², nm and steradian"
+carrier: a picture
+place: "Deserts in Nevada, Arizona, Mexico, Sudan, Senegal, South Africa, Niger and Egypt; Ho Chi Minh City, Portland, Nagoya, Oakland, Jacksonville, Rochester, Thessaloniki and Detroit; plumes in Pakistan, Siberia and off Brazil"
+years: "September 2024 to September 2025"
+size: "2,335,129 pixels, 56 or 57 channels"
+source: "Planet, Tanager-1"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Planet Tanager Open Data", url: "https://gee-community-catalog.org/projects/tanager/"}
+used: []
+trap: >-
+  The published outlines do not stop at the same gas everywhere. In Pakistan the gas goes on for about ten pixels outside them, in Siberia it ends at the line.
