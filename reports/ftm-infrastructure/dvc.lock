@@ -2987,8 +2987,8 @@ stages:
       size: 2219
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: fit_worse.py
       hash: md5
       md5: 3b9c8a6fa9024ad4a9a15a61ef2e7291
@@ -3948,8 +3948,8 @@ stages:
       size: 10144
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: maps
       hash: md5
       md5: 17425a078b12ce99ec6c9152b978a613.dir
@@ -4268,8 +4268,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: maps
       hash: md5
       md5: 17425a078b12ce99ec6c9152b978a613.dir
@@ -4637,8 +4637,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: lights.npz
       hash: md5
       md5: c472b5e56e8b6c7e95ff977213fa63da
@@ -5430,8 +5430,8 @@ stages:
       size: 2219
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: fits/where.json
       hash: md5
       md5: 43e04d29628fe112842addafb862a67c
@@ -7051,8 +7051,8 @@ stages:
       size: 10144
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: fits/where.json
       hash: md5
       md5: 43e04d29628fe112842addafb862a67c
@@ -7475,8 +7475,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: fits/count.json
       hash: md5
       md5: 4efd6c7d41db19a2619b5d70c0cd1d88
@@ -7937,8 +7937,8 @@ stages:
       size: 8020
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: fits/beyond.json
       hash: md5
       md5: 4a0a3c2249aefc36d38ef85966c64b0d
@@ -8507,8 +8507,8 @@ stages:
       size: 10144
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: fits/country.json
       hash: md5
       md5: 3a4c0c2cfbbc979cbfd737f8a7f9a90d
@@ -8897,8 +8897,8 @@ stages:
       size: 2219
     - path: fit_where.py
       hash: md5
-      md5: 82f5224dc5574a80f4e406069509150e
-      size: 5553
+      md5: 8cf299618dfaf366fe768e3387a9d184
+      size: 5568
     - path: fits/where.json
       hash: md5
       md5: 43e04d29628fe112842addafb862a67c

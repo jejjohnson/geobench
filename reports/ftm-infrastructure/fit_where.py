@@ -46,7 +46,7 @@ def bright(field, place, wide, line, least):
             boxes.append([r.start + top, c.start + left, r.stop + top, c.stop + left])
             scores.append(over[r, c][here].mean())
     order = np.argsort(-np.array(scores))
-    return np.array(boxes, float)[order], np.array(scores)[order]
+    return np.array(boxes, float).reshape(-1, 4)[order], np.array(scores)[order]
 
 
 def judged(field, boxes, scores, line=None):
