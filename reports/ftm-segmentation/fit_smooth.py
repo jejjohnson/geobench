@@ -28,7 +28,7 @@ def cut():
 
 if __name__ == "__main__":
     world, c = World("desert"), CONFIG
-    white = np.random.default_rng(0).normal(size=world.shape)
+    white = np.random.default_rng(c["seed"]).normal(size=world.shape)
     out = dict(ways={}, rates=None)
     for way, amounts in AMOUNTS.items():
         rows = []

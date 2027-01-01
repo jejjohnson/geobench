@@ -8213,8 +8213,8 @@ stages:
       size: 3691
     - path: fit_smooth.py
       hash: md5
-      md5: 448a4540e2a673af21dc7e1b7aeae25a
-      size: 3138
+      md5: 2f864bb82eef339d7cb8ec7ebc5f6cbe
+      size: 3146
     - path: pyproject.toml
       hash: md5
       md5: 3c2271166e5e08cabb06a86c6a754382
@@ -8531,6 +8531,7 @@ stages:
             - 600
       ../../configs/reports/ftm-segmentation.yaml:
         fit_smooth:
+          seed: 0
           widths:
           - 0.0
           - 0.4
@@ -13547,8 +13548,8 @@ stages:
       size: 3691
     - path: fit_neighbours.py
       hash: md5
-      md5: f9df9baf30573f026e3b11cd9f9cc17e
-      size: 7869
+      md5: 4996a4f56685cdeec3ca6ff77f8721e2
+      size: 7894
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -13895,6 +13896,7 @@ stages:
             weak: 1.0
             sweeps: 200
             burn: 50
+            every: 25
             seed: 13
             sizes:
             - 2

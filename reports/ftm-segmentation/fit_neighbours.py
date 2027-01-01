@@ -145,12 +145,12 @@ if __name__ == "__main__":
         box = box_of(names == leak, SHOWN["side"])
         beta, price = best["beta"], best["price"]
         v = gain(maps)[box] - price
-        draws = list(samples(v, beta, 200, rng, best_mask(v, beta)))[50:]
+        draws = list(samples(v, beta, g["sweeps"], rng, best_mask(v, beta)))[g["burn"] :]
         out["shown"][k] = dict(
             map=np.where(world.clean, maps[0], 0)[box].round(2).tolist(),
             truth=((gas > RULE["seen"]) & world.clean & (names == leak))[box].astype(int).tolist(),
             chance=np.mean(draws, 0).round(3).tolist(),
-            draws=[m.astype(int).tolist() for m in draws[::25]],
+            draws=[m.astype(int).tolist() for m in draws[:: g["every"]]],
             masks={f"{b:g}": best_mask(gain(maps)[box] - shift, b).astype(int).tolist()
                    for b, shift in ((r["beta"], best["price"]) for r in out["rows"])},
         )  # fmt: skip
