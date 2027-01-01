@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which rule keeps the most leaks at the same number of false finds.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-decide
+problem: parameters-and-trends
+dataset: methane-city-landfill
+name: "A cut, a p-value or a likelihood ratio"
+report: ftm-vetting
+drawn_by: draw_decide
+hidden: "Which candidates are leaks that were put in"
+seen: "The ratio spectrum of every candidate and of 100 copies of its outline"
+rival: straight-line
+verdict: >-
+  If one false find in ten may pass, the likelihood ratio keeps 19 % of the leaks in the city, the misfit 77 % and the ratio of the two misfits 78 %. In the desert the three are level, 72 to 75 %. Without the false finds of one spot, the likelihood ratio keeps 57 % in the city.
+# The figures of the page, by the name of their file: the stage `draw_decide` writes them for this page.
+figures:
+  fixed: "The same rule in three scenes"
+  alike: "Channels that err together"
+  race: "Leaks kept against false finds passed"
+  moved: "A cut from one scene, used in another"
+next: >-
+  More scenes, so that the false finds are not only 90.

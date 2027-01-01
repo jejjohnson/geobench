@@ -1,0 +1,25 @@
+// ---- tutorial 18.4: the scene null
+const D = DATA, LEVEL = 0.05;
+function copies(box, alt) {
+  const W = Object.keys(D.shown), tools = make("div", box, "tools"), host = make("div", box); let hit = null;
+  pick(tools, W, 0, (k) => { host.replaceChildren(); hit = null; const d = D.shown[W[k]], [R, C] = D.shapes[d.scene], good = (c) => c[2] <= d.misfit, low = make("div", host); let f, g;
+    const map = plot(host, alt, (w) => { const H = (w * R) / C; f = { X: (c) => (c / C) * w, Y: (r) => (r / R) * H }; return [H, `<rect width="${w}" height="${H}" fill="var(--panel)"/>` + d.copies.map((c, i) => dot(f.X(c[1]), f.Y(c[0]), good(c) ? "f2" : "f4", i === hit ? 7 : 3.4)).join("") + dot(f.X(d.at[1]), f.Y(d.at[0]), "f1", 7)]; });
+    const bins = range(0, 23, 1).map((b) => d.copies.filter((c) => Math.min(Math.floor(c[2] / 0.05), 23) === b).length), hist = plot(host, `${alt}: how the misfits are spread`, (w) => { const H = 170, top = Math.max(...bins); g = frame(w, H, [0, 1.2], [0, top * 1.1], { yticks: [], left: 8, xticks: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, v]), x: "misfit", y: "copies" }); return [H, g.s + bins.map((n, b) => `<rect x="${g.X(b * 0.05) + 1}" width="${g.X(0.05) - g.X(0) - 2}" y="${g.Y(n)}" height="${g.Y(0) - g.Y(n)}" fill="var(--${(b + 0.5) * 0.05 <= d.misfit ? "f2" : "f4"})"/>`).join("") + upright(g, H, g.X(d.misfit), "f1", 'stroke-width="3"')]; });
+    key(host, [["f1", "the candidate", "dot"], ["f2", "copies that do as well", "dot"], ["f4", "the others", "dot"]]); const out = quiet(host), tell = () => say(out, `${W[k][0].toUpperCase() + W[k].slice(1)}, ${d.pixels} pixels, has a misfit of `, [num(d.misfit, 2)], `. Of ${d.copies.length} copies, ${d.copies.filter(good).length} do as well: p = `, [num(d.p, 3)], ".", hit == null ? "" : ` This copy has ${num(d.copies[hit][2], 2)}.`); const on = (e) => { const [x, y] = at(map.svg, e); hit = nearest(d.copies.map((c) => Math.hypot(f.X(c[1]) - x, f.Y(c[0]) - y)), 0); map.redraw(); tell(); }; map.svg.style.touchAction = "pan-y"; map.svg.addEventListener("pointermove", on); map.svg.addEventListener("pointerdown", on); map.redraw(); hist.redraw(); tell(); low.remove(); });
+}
+const falses = (s, j) => D.table[s].filter((r) => r[0] === "false").map((r) => r[j]);
+function honest(box, alt) {
+  const tools = make("div", box, "tools"), host = make("div", box), xs = range(0, 1, 0.05); let s = "city"; const share = (v, x) => v.filter((p) => p <= x + 1e-9).length / v.length;
+  const go = curves(host, alt, { x: xs, first: 1, ticks: [0, 0.25, 0.5, 0.75, 1].map((v) => [v, v]), xlab: "p-value, at most", ylab: "share of the false finds", y: [0, 1.02], rows: shareRows, lines: () => [{ y: xs, colour: "muted", dash: true, width: 1.5 }, { y: xs.map((x) => share(falses(s, 3), x)), colour: "f4" }, { y: xs.map((x) => share(falses(s, 4), x)), colour: "f1" }], keys: [["muted", "an honest p-value"], ["f4", "copies in random places"], ["f1", "places the filter nearly chose"]], tell: (i) => [`p of at most ${num(xs[i], 2)}: `, [pc(share(falses(s, 3), xs[i]), 0)], " of the false finds by the copies, ", [pc(share(falses(s, 4), xs[i]), 0)], ` by the places that the filter nearly chose. It should be ${pc(xs[i], 0)}.`] });
+  pick(tools, SCENES.map((x) => x[1]), 1, (k) => { s = SCENES[k][0]; go(); });
+}
+function passes(box, alt) {
+  const tools = make("div", box, "tools"), host = make("div", box); let s = "city"; const R = [...new Set(D.table.desert.filter((r) => r[0] === "leak").map((r) => r[1]))].sort((a, b) => b - a), G = () => [["published or known gas", (r) => r[0] === "known"], ...R.map((v) => [`our leaks of ${about(v)} kg/h`, (r) => r[0] === "leak" && r[1] === v]), ["false finds", (r) => r[0] === "false"]].filter(([, q]) => D.table[s].some(q));
+  const go = bars(host, alt, { rows: () => G().map(([w, q]) => { const v = D.table[s].filter(q), n = (j) => v.filter((r) => r[j] <= LEVEL).length; return { words: w, all: v.length, n: [n(3), n(4)], bars: [[n(3) / v.length, "f4"], [n(4) / v.length, "f1"]] }; }), xlab: "share with p of at most 5 %", keys: [["f4", "copies in random places", "dot"], ["f1", "places the filter nearly chose", "dot"]], tell: (r) => [`${r.words[0].toUpperCase() + r.words.slice(1)}: `, [`${r.n[0]} of ${r.all}`], " pass with the copies, ", [`${r.n[1]}`], " with the places that the filter nearly chose."] });
+  pick(tools, SCENES.map((x) => x[1]), 1, (k) => { s = SCENES[k][0]; go(); });
+}
+function fewer(box, alt) {
+  const N = D.fewer, all = SCENES.flatMap(([s]) => D.table[s]), best = all.filter((r) => r[3] <= 0.02), shareOf = (j) => best.filter((r) => r[5][j] <= LEVEL).length / best.length;
+  bars(box, alt, { rows: () => N.map((n, j) => ({ words: `${n} copies: the smallest possible p is ${num(1 / (+n + 1), 3)}`, n, v: shareOf(j), bars: [[shareOf(j), "f1"]] })), xlab: "share of the clear candidates that still pass 5 %", tell: (r) => [`Take the ${best.length} candidates with p of at most 0.02 from all 100 copies. With only ${r.n}, `, [pc(r.v, 0)], " of them still reach 5 %."] });
+}
+const FIGURES = { copies, honest, passes, fewer };

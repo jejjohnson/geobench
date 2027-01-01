@@ -1,0 +1,178 @@
+# The settings of reports/ftm-vetting, a section for each script (geobench.tutorials.settings reads them).
+
+candidates:
+  colours: [420.0, 2450.0]  # nm: outside them the sensor sees little light
+  water: [[1340.0, 1450.0], [1780.0, 1980.0]]  # nm, where the air's water takes nearly all the light
+  methane: [[1640.0, 1690.0], [2100.0, 2440.0]]  # nm, kept out of the pairing: where EMIT's vetting says that methane absorbs
+  together: 3  # neighbouring channels that the pairing sees as one
+  grid: [20.0, 20000.0, 300]  # ppm m, of the table of transmittances: from, to, how many
+  # The test: EMIT's settings but for the degree (18.3 asks what it should be), the calm pixels and the box
+  test: {degree: 7, k: 40, keep: 0.5, calm: 60.0, box: 60}  # calm: ppm m, at most, for a pixel of the background
+  falses: 30  # false finds in the clean ground of a scene, for the line that makes candidates
+  near: 5  # pixels from a published source
+  mine: 0.5  # of a find's pixels have to lie in a leak of ours
+  landfill: {blur: 2.0, above: 0.7, grow: 3}  # pixels, noises, pixels: what counts as the plume of the city
+
+fetch_wind:  # not a stage
+  host: https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+  scenes: {desert: "20241004_081921_28_4001", sindh: "20250114_062056_92_4001", yamal: "20250226_065447_19_4001"}
+
+fit_fools:  # 18.1
+  # Places of false finds (row, column) that we looked up by eye: the words are our reading of their light
+  shown:
+    city: {dark water: [286, 249], bright roof: [6, 56]}
+    farmland: {solar park: [271, 263], canal: [44, 90], tired detector pixel: [141, 116]}
+    desert: {crushed stone: [224, 195], oil pad: [114, 221], a published plume: [189, 226]}
+  around: 12  # pixels to each side of a flare
+  flares: {desert: [[273, 504], [58, 451]], city: [[23, 290]], farmland: []}  # rows and columns
+  ring: [3, 8]  # pixels around a candidate: the ground next to it
+  half: [20, 24]  # rows and columns of the piece that is shown, to each side
+  rgb: [650.0, 560.0, 470.0]  # nm
+  white: 0.99
+  gamma: 0.6
+  tails: [0.05, 0.95]  # the darkest and the brightest pixels of a scene
+  touch: 5  # pixels of a find
+  library: [city, ground, plants]
+  black: 0.003  # a spectrum with a darker band is left out
+  strong: 2.0  # noises
+
+fit_zoo:  # every candidate of a scene with its test, alone and with leaks put in
+  rates: [2, 4, 6, 8]  # which of the twelve leaks of chapter 13: 186, 344, 636 and 1,179 kg/h
+  shape: ragged
+  layouts: 2  # of 24 leaks, the first ones of chapter 16
+  degrees: [2, 4, 7, 10]  # of the smooth curve
+  copies: 100
+  seed: 184
+  check: 10  # one false find in so many is asked with plumax's own function too
+
+fit_seeds:  # 18.2
+  shown: B  # the published plume of the first figure
+  piece: [44, 64]  # rows and columns around it
+  leak: 6  # which of the twelve leaks of chapter 13: 636 kg/h
+  layout: 1  # so many layouts are drawn, and the last one is used
+  # How many of a candidate's strongest pixels are seeds, and by how many pixels they grow
+  seeds: [5, 10, 20, 40, 80, 160]
+  grow: [0, 1, 2]
+  calm: [20.0, 60.0, 150.0, 300.0, 1000.0, 100000.0]  # ppm m, at most, for the background
+  boxes: [8, 15, 30, 60, 120]  # pixels around the seeds
+  copies: 30  # of plume B's outline in clean ground
+  rim: 3  # pixels around a found leak, where its gas goes on
+  seed: 182
+
+fit_ratio:  # 18.3
+  scenes: [desert, city, farmland]
+  degrees: [2, 4, 7, 10]
+  every: 3  # rows of the table, for the curve of the misfit against the gas
+  # Candidates that are shown in full
+  shown:
+    plume D: {scene: desert, at: [189, 230]}
+    a faint cloud: {scene: desert, at: [179, 478], pixels: 30}
+    dark water: {scene: city, at: [286, 249]}
+    solar park: {scene: farmland, at: [271, 263]}
+    crushed stone: {scene: desert, at: [224, 195]}
+  # What the pairs are good for: copies of some candidates in clean ground
+  least: 10  # pixels of a candidate
+  masks: 12  # of a scene
+  each: 10  # copies of each
+  seed: 183
+
+masks:
+  plumes: [desert, sindh, yamal, santos_1, santos_2]  # scenes with published plumes
+  falses: 30  # false finds in the clean ground
+  least: 20  # pixels of a published outline
+  near: 4  # pixels from a published source
+
+fit_shape:  # 18.5
+  scenes: [desert, city, farmland, sindh, yamal, santos_1, santos_2, egypt, nubia, sonora_1, oakland, detroit, nagoya]
+  leaks: [desert, city, farmland]  # get ragged leaks
+  layouts: 2
+  rates: [4, 6, 8]  # of the twelve leaks: 344, 636 and 1,179 kg/h
+  gates:
+    the defaults: {}
+    any size: {min_area_px: 0}
+    the paper's: {min_area_px: 0, min_fiber_to_major_ratio: 0.0, max_fiber_to_major_ratio: 1.25, min_fiber_width: 0.0}
+    tighter: {min_area_px: 0, min_fiber_to_major_ratio: 0.6, max_fiber_to_major_ratio: 1.5, min_fiber_width: 2.0, max_fiber_width: 12.0}
+  alike: [5, 25]  # pixels: finds of about the same size
+  most: 60
+  side: 60  # pixels, the longest side of a shape that is shown
+  pictures: 6
+
+fit_wind:  # 18.6
+  scenes: [desert, sindh, yamal]  # off Brazil the published wind turns by 20 to 60 degrees: no use here
+  halves: [10, 20, 30, 45, 60, 90]  # degrees to each side of the wind
+  reach: 1500.0  # m from the source: where the direction is measured
+  close: 60.0  # m, nearer pixels have no direction
+  clouds: [[177, 379], [179, 478]]  # row and column of the two clouds that only chapter 16's network marks
+  shown: [D, B, J]
+  piece: [70, 90]
+
+fit_area:  # 18.7
+  scenes: [goldfield, sonora_1, sonora_2, nubia, ferlo, kalahari, air, egypt, saigon, portland, nagoya, oakland, jacksonville, rochester, thessaloniki, detroit]  # without published plumes: each gets one leak at a time
+  more: [desert, city, farmland, sindh, yamal, santos_1, santos_2]
+  sizes: [1, 3, 5, 10, 20, 40, 80, 160]  # pixels of one connected piece
+  rates: [2, 4, 6, 8]  # of the twelve leaks
+  leaks: 24  # of each size in each scene
+  layouts: 2
+  seed: 187
+  at_once: 2  # scenes
+  slide:  # the largest piece above a line that goes up
+    scene: desert
+    lines: [0.5, 30.0, 0.25]  # noises
+    half: 24  # pixels to each side
+    places: {plume D: [193, 237], plume C: [198, 286], crushed stone: [224, 196], empty ground: [60, 60]}
+
+fit_forest:  # 18.8
+  learn: [goldfield, sonora_1, sonora_2, nubia, ferlo, kalahari, air, egypt, saigon, portland, nagoya, oakland, jacksonville, rochester, thessaloniki, detroit]
+  test: [desert, city, farmland, sindh, yamal, santos_1, santos_2]
+  line: 2.0  # noises: a low line, which makes many candidates
+  rates: [2, 4, 6, 8]  # of the twelve leaks
+  layouts: 2  # of 24 leaks in each scene
+  ring: 3  # pixels
+  features: {degree: 3, eps: 3.0, min_samples: 3, perc_threshold: 50.0}  # of PlumeQNDFeatures: its defaults are for plumes of thousands of pixels
+  dropped: [label, area, contrast]
+  seed: 188
+  at_once: 2  # scenes
+
+fit_null:  # 18.4
+  shown:
+    desert: {plume A: [115, 405], plume C: [184, 300], the larger cloud: [177, 379], crushed stone: [224, 196]}
+    city: {dark water: [286, 249], bright roof: [7, 56]}
+    farmland: {solar park: [271, 263]}
+  copies: 300
+  # Finds of a lower line, as a share of the line of the candidates, and how many of them at most
+  nearly: 0.8
+  most: 200
+  fewer: [10, 20, 50, 100]  # copies
+  seed: 184
+
+fit_decide:  # 18.9
+  scenes: [desert, city, farmland]
+  degree: 4  # of the smooth curve, next to the covariance
+  rounds: 3
+  cut: 0.3  # EMIT's
+  level: 0.05
+  passes: [0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]  # shares of the false finds
+  at: 0.1
+  # Places with several of the loudest false finds (rows, columns): the race is run again without them
+  apart: {city: [[265, 295], [50, 75]], farmland: [[0, 400], [114, 119]]}
+
+fit_whole:  # 18.10
+  piece: [150, 300, 180, 330]  # rows and columns that the operator gets
+  asked: 6  # candidates
+  copies: 20
+  seed: 190
+  cut: 0.3
+  level: 0.05
+  half: 45.0  # degrees between a candidate's long axis and the wind
+  thin: 2  # every other pixel of the map that is shown
+
+fit_trees:  # 18.8
+  trees: 400
+  leaf: 5  # candidates at least in a leaf of a tree
+  at: 0.1  # share of the false finds that may pass
+  plain: [pixels, top, mean, strange, bright, step, halo, stretch]  # features that anybody can compute by hand
+  single: [pixels, top, strange]
+  others: [1, 2, 3]  # seeds of more forests
+  least: 5  # false finds in a scene that is left out
+  shuffles: 10
+  seed: 188
