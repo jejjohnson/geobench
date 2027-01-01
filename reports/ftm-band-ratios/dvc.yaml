@@ -1,0 +1,146 @@
+# The fits and figures of chapter 11 of the methane series: `pixi run dvc repro reports/ftm-band-ratios/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), takes about a minute at most, and borrows the air of chapter 9 from its report.
+# `fetch_passes.py` isn't a stage: it reads Sentinel-2's archive for five minutes and writes `data/`, which `data.dvc` holds.
+stages:
+  fit_two_bands:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light uv run --locked python fit_two_bands.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - data
+      - fetch_passes.py
+      - fit_two_bands.py
+      - gas.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - fit_two_bands
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+    outs:
+      - fits/two_bands.json
+      - fits/two_bands.npz
+  fit_reference_day:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light uv run --locked python fit_reference_day.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - data
+      - fetch_passes.py
+      - fit_reference_day.py
+      - fit_two_bands.py
+      - gas.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - fit_reference_day
+          - fit_two_bands
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+    outs:
+      - fits/reference_day.json
+      - fits/reference_day.npz
+  draw_two_bands:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light uv run --locked python draw_two_bands.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_two_bands.py
+      - fetch_passes.py
+      - figures.py
+      - fits/two_bands.json
+      - fits/two_bands.npz
+      - gas.py
+      - maps.js
+      - pyproject.toml
+      - two_bands.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - draw_two_bands
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+    outs:
+      - ../../docs/apps/browser/data/methane-two-bands
+      - html/two_bands
+  draw_reference_day:
+    cmd: env PYTHONPATH=../../src:../ftm-full-light uv run --locked python draw_reference_day.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_reference_day.py
+      - fetch_passes.py
+      - figures.py
+      - fit_reference_day.py
+      - fit_two_bands.py
+      - fits/reference_day.json
+      - fits/reference_day.npz
+      - gas.py
+      - maps.js
+      - pyproject.toml
+      - reference_day.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - draw_reference_day
+          - fetch_passes
+          - fit_reference_day
+          - fit_two_bands
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+    outs:
+      - ../../docs/apps/browser/data/methane-reference-day
+      - html/reference_day
