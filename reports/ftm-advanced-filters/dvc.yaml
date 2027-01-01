@@ -6,6 +6,7 @@ stages:
   fit_clusters:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_clusters.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-full-light/air.py
@@ -35,6 +36,7 @@ stages:
   fit_how_many_clusters:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_how_many_clusters.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
@@ -65,6 +67,7 @@ stages:
   fit_local_windows:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_local_windows.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
@@ -97,6 +100,7 @@ stages:
   fit_two_passes:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_two_passes.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-full-light/air.py
@@ -124,6 +128,7 @@ stages:
   fit_sparse:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_sparse.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-full-light/air.py
@@ -151,6 +156,7 @@ stages:
   fit_heavy_tails:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_heavy_tails.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-full-light/air.py
@@ -181,6 +187,7 @@ stages:
   fit_several_gases:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_several_gases.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-full-light/air.py
@@ -208,6 +215,7 @@ stages:
   fit_many_scenes:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_many_scenes.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-full-light/air.py

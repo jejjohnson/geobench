@@ -7,9 +7,9 @@ from pathlib import Path
 
 import jax
 import numpy as np
-from scipy.ndimage import label
 from scipy.stats import median_abs_deviation
 
+from geobench.tutorials.groups import touching_groups
 from geobench.tutorials.settings import read_settings
 from geobench.worlds.referees.gaussian_plume import gaussian_plume_column
 
@@ -24,7 +24,6 @@ from target import Fingerprint  # noqa: E402
 
 jax.config.update("jax_enable_x64", True)
 CONFIG = read_settings(__file__)
-TOUCH = np.ones((3, 3))  # pixels that share a corner touch
 
 
 class Scene:
@@ -133,15 +132,17 @@ def robust(values):
 
 def finds(map_, line, clean=True, least=CONFIG["touch"]):
     """Where a map has groups of enough touching pixels above a line, and how many."""
-    names, count = label((map_ > line) & clean, TOUCH)
-    keep = np.bincount(names.ravel(), minlength=count + 1) >= least
-    keep[0] = False
-    return keep[names], int(keep.sum())
+    names, count = touching_groups((map_ > line) & clean, least)
+    return names > 0, count
 
 
 def line_for(map_, clean, false):
-    """The lowest line that leaves at most so many false finds in clean ground."""
-    low, high = 0.01, 50.0
+    """The line that leaves at most so many false finds in clean ground, and so does
+    every line above it. It comes down from above, because a low line joins finds into
+    one and so counts few again."""
+    low = high = 50.0
+    while low > 0.01 and finds(map_, low, clean)[1] <= false:
+        low, high = low / 1.02, low
     for _ in range(30):
         middle = (low + high) / 2
         if finds(map_, middle, clean)[1] > false:

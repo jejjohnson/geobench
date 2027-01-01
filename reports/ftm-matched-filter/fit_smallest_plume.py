@@ -3,25 +3,21 @@ leak must be before it is found, with plumes put into the real desert."""
 
 import numpy as np
 from ground import Desert, learn, save, score, without_levels
-from scipy.ndimage import binary_dilation, label
+from scipy.ndimage import binary_dilation
 from scipy.optimize import curve_fit
 from scipy.stats import median_abs_deviation, norm
 
+from geobench.tutorials.groups import TOUCH, touching_groups
 from geobench.tutorials.settings import read_settings
 from geobench.worlds.referees.gaussian_plume import gaussian_plume_column
 
 
 CONFIG = read_settings(__file__)
-TOUCH = np.ones((3, 3))  # pixels that share a corner touch
 
 
 def finds(scores, line, least):
     """The groups of at least so many touching pixels above a line, numbered."""
-    names, count = label(scores > line, TOUCH)
-    sizes = np.bincount(names.ravel(), minlength=count + 1)
-    keep = sizes >= least
-    keep[0] = False
-    return np.where(keep[names], names, 0), int(keep.sum())
+    return touching_groups(scores > line, least)
 
 
 def seen(rate, start, width):

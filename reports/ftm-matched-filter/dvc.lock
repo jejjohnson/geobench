@@ -925,6 +925,10 @@ stages:
   fit_smallest_plume:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_smallest_plume.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -948,8 +952,8 @@ stages:
       nfiles: 13
     - path: fit_smallest_plume.py
       hash: md5
-      md5: dcff39a8f89f2fc36749e768f098a47f
-      size: 7998
+      md5: 8113129eaf01f692d878be266966d94e
+      size: 7828
     - path: ground.py
       hash: md5
       md5: 588e78ed8a3d712604e31a9f7481a133

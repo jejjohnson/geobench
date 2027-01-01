@@ -74,6 +74,7 @@ stages:
   fit_smallest_plume:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_smallest_plume.py
     deps:
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
       - ../ftm-full-light/air.py

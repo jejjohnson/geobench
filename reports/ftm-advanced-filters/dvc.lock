@@ -3,6 +3,10 @@ stages:
   fit_several_gases:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_several_gases.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -47,8 +51,8 @@ stages:
       size: 6958
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -205,6 +209,10 @@ stages:
   fit_local_windows:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_local_windows.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -257,8 +265,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: nearby.py
       hash: md5
       md5: 229535f8c64e822de9a945f9f70f334a
@@ -468,11 +476,15 @@ stages:
     outs:
     - path: fits/local_windows.json
       hash: md5
-      md5: 1e177d7e4d04614e8c5ecca21fb123e1
-      size: 4948668
+      md5: 63fff9491bc3d438c4092f9d0a3c2ffe
+      size: 4948672
   fit_many_scenes:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_many_scenes.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -522,8 +534,8 @@ stages:
       size: 6774
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -782,6 +794,10 @@ stages:
   fit_sparse:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_sparse.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -826,8 +842,8 @@ stages:
       size: 5523
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -973,11 +989,15 @@ stages:
     outs:
     - path: fits/sparse.json
       hash: md5
-      md5: 43f8d6a8e91a16099bae72ec4f0383e5
-      size: 1545104
+      md5: 0609b2384b1547df035b49eb1d9b8a5e
+      size: 1545106
   fit_clusters:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_clusters.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -1026,8 +1046,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -1211,12 +1231,16 @@ stages:
     outs:
     - path: fits/clusters.json
       hash: md5
-      md5: 9ee95e6bead9ddf364c9cdc2e60339e3
+      md5: 363288962e336ac90bd4a5fe1cb936e5
       size: 2968291
   fit_how_many_clusters:
     cmd: env PYTHONPATH=../../src uv run --locked python 
       fit_how_many_clusters.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -1269,8 +1293,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -1454,11 +1478,15 @@ stages:
     outs:
     - path: fits/how_many_clusters.json
       hash: md5
-      md5: e2e1a9fc218bd5a85fd63167c98ca1e6
-      size: 14584
+      md5: 3ea6229d22fe31060d9dc76bc4656464
+      size: 14586
   fit_heavy_tails:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_heavy_tails.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -1507,8 +1535,8 @@ stages:
       size: 4870
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -1712,11 +1740,15 @@ stages:
     outs:
     - path: fits/heavy_tails.json
       hash: md5
-      md5: c4c5697c8378a00bc49fbe05d7d72579
-      size: 162167
+      md5: 0de50f309edeef8d0db707d85931f3ea
+      size: 162160
   fit_two_passes:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_two_passes.py
     deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -1761,8 +1793,8 @@ stages:
       size: 7574
     - path: hunt.py
       hash: md5
-      md5: b9836694665878a6d92d1764c1b42acd
-      size: 9993
+      md5: 121734ae4cdc3b93248207882486cf1f
+      size: 10083
     - path: pyproject.toml
       hash: md5
       md5: 86b1b8c1d84e6d02b08387ac2e8bc6ab
@@ -1976,8 +2008,8 @@ stages:
       size: 2236
     - path: fits/how_many_clusters.json
       hash: md5
-      md5: e2e1a9fc218bd5a85fd63167c98ca1e6
-      size: 14584
+      md5: 3ea6229d22fe31060d9dc76bc4656464
+      size: 14586
     - path: how_many_clusters.js
       hash: md5
       md5: 8825c2442ebf38fb7ff33d68cbda142c
@@ -2062,7 +2094,7 @@ stages:
       size: 2236
     - path: fits/clusters.json
       hash: md5
-      md5: 9ee95e6bead9ddf364c9cdc2e60339e3
+      md5: 363288962e336ac90bd4a5fe1cb936e5
       size: 2968291
     - path: kit.js
       hash: md5
@@ -2140,8 +2172,8 @@ stages:
       size: 2236
     - path: fits/sparse.json
       hash: md5
-      md5: 43f8d6a8e91a16099bae72ec4f0383e5
-      size: 1545104
+      md5: 0609b2384b1547df035b49eb1d9b8a5e
+      size: 1545106
     - path: kit.js
       hash: md5
       md5: eb9ee7948be0058e1d98badaf8c3ac36
@@ -2161,13 +2193,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-sparse
       hash: md5
-      md5: 3ba252f15e0589ca7322cbcc7ffc2d3b.dir
-      size: 1487360
+      md5: e52ee1581e21ad2da229ae53845e25b1.dir
+      size: 1487380
       nfiles: 5
     - path: html/sparse
       hash: md5
-      md5: 3ba252f15e0589ca7322cbcc7ffc2d3b.dir
-      size: 1487360
+      md5: e52ee1581e21ad2da229ae53845e25b1.dir
+      size: 1487380
       nfiles: 5
   draw_heavy_tails:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_heavy_tails.py
@@ -2222,8 +2254,8 @@ stages:
       size: 2236
     - path: fits/heavy_tails.json
       hash: md5
-      md5: c4c5697c8378a00bc49fbe05d7d72579
-      size: 162167
+      md5: 0de50f309edeef8d0db707d85931f3ea
+      size: 162160
     - path: heavy_tails.js
       hash: md5
       md5: e61d8ffadfb11738443fc0073626ff9f
@@ -2243,13 +2275,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-heavy-tails
       hash: md5
-      md5: 2eee336be782cd9982f181d50b997add.dir
-      size: 271552
+      md5: 6e7b076fd40a8a637a3969e318c439a9.dir
+      size: 271548
       nfiles: 4
     - path: html/heavy_tails
       hash: md5
-      md5: 2eee336be782cd9982f181d50b997add.dir
-      size: 271552
+      md5: 6e7b076fd40a8a637a3969e318c439a9.dir
+      size: 271548
       nfiles: 4
   draw_many_scenes:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_many_scenes.py
@@ -2468,8 +2500,8 @@ stages:
       size: 2236
     - path: fits/local_windows.json
       hash: md5
-      md5: 1e177d7e4d04614e8c5ecca21fb123e1
-      size: 4948668
+      md5: 63fff9491bc3d438c4092f9d0a3c2ffe
+      size: 4948672
     - path: kit.js
       hash: md5
       md5: eb9ee7948be0058e1d98badaf8c3ac36

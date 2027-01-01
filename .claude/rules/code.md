@@ -42,6 +42,7 @@ paths:
 | `src/geobench/tutorials/peaks.py` | `peak_grid` and `peak_level`: the posterior of the peaks over a line on a grid, and how far over it a rare one goes |
 | `src/geobench/tutorials/storage.py` | `read_stored`: a file of the project's storage, for a record that is not public |
 | `src/geobench/tutorials/graphs.py` | Graphs of neighbours: `distances`, `graph`, `pieces` |
+| `src/geobench/tutorials/groups.py` | `touching_groups`: the groups of touching pixels in a mask, without the small ones |
 | `src/geobench/tutorials/globe.py` | Places as points in space (`on_globe`) and on flat maps in km (`equal_area_map`, `local_map`) |
 | `src/geobench/tutorials/pages.py` | `write_page`: a page's module and an HTML file for each figure, in the report and in the browser of the docs |
 | `src/geobench/tutorials/runs.py` | `run_jobs` (fits side by side, one thread each), `median_seconds`, `effective_draws`, `rms` |
