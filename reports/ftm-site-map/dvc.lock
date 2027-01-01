@@ -1939,6 +1939,10 @@ stages:
       hash: md5
       md5: 10682600dc05883de0f640931afba745
       size: 5787
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -2006,8 +2010,8 @@ stages:
       nfiles: 32
     - path: fit_how_complete.py
       hash: md5
-      md5: 01893a902f3c2928b37408823ff37a12
-      size: 12158
+      md5: d92298e59048d2a812813b25df550c19
+      size: 12030
     - path: lists.py
       hash: md5
       md5: a7913027a4a1140f09d84d3f434f8b5e
@@ -2534,6 +2538,7 @@ stages:
           covered: 0.3
           bins: 10
           eye_bins: 3
+          steps: 25
           sure:
           - 0.0001
           - 0.9999
@@ -2599,7 +2604,7 @@ stages:
     outs:
     - path: fits/how_complete.json
       hash: md5
-      md5: 375d30849374758468d1e15413d517c1
+      md5: bf14c74c1f5fed9156b45a8a181e84db
       size: 5168
   list_sites:
     cmd: env PYTHONPATH=../../src:../ftm-infrastructure uv run --locked python 
@@ -2613,6 +2618,10 @@ stages:
       hash: md5
       md5: 10682600dc05883de0f640931afba745
       size: 5787
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -2664,15 +2673,15 @@ stages:
       nfiles: 32
     - path: fit_how_complete.py
       hash: md5
-      md5: 01893a902f3c2928b37408823ff37a12
-      size: 12158
+      md5: d92298e59048d2a812813b25df550c19
+      size: 12030
     - path: fit_since.py
       hash: md5
       md5: 5f5e7a3aaa0132e8c5f730ab72ea801a
       size: 7597
     - path: fits/how_complete.json
       hash: md5
-      md5: 375d30849374758468d1e15413d517c1
+      md5: bf14c74c1f5fed9156b45a8a181e84db
       size: 5168
     - path: fits/since.npz
       hash: md5
@@ -3204,6 +3213,7 @@ stages:
           covered: 0.3
           bins: 10
           eye_bins: 3
+          steps: 25
           sure:
           - 0.0001
           - 0.9999
@@ -4727,6 +4737,10 @@ stages:
       hash: md5
       md5: 10682600dc05883de0f640931afba745
       size: 5787
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/digits.py
       hash: md5
       md5: 5fe6a56fc03f676de6cf6b61b9747479
@@ -4842,15 +4856,15 @@ stages:
       size: 1911
     - path: fit_how_complete.py
       hash: md5
-      md5: 01893a902f3c2928b37408823ff37a12
-      size: 12158
+      md5: d92298e59048d2a812813b25df550c19
+      size: 12030
     - path: fit_one_site.py
       hash: md5
       md5: 0361665a05faac996b0f967aa0c79bde
       size: 7956
     - path: fits/how_complete.json
       hash: md5
-      md5: 375d30849374758468d1e15413d517c1
+      md5: bf14c74c1f5fed9156b45a8a181e84db
       size: 5168
     - path: how_complete.js
       hash: md5
@@ -5393,6 +5407,7 @@ stages:
           covered: 0.3
           bins: 10
           eye_bins: 3
+          steps: 25
           sure:
           - 0.0001
           - 0.9999

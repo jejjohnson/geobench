@@ -55,6 +55,7 @@ fit_how_complete:
   covered: 0.3  # a list has an expert's pad if its boxes cover this much of it
   bins: 10  # from a chance of 0 to 1, for the finds of the test ground
   eye_bins: 3
+  steps: 25  # of Newton's method, for the curve that corrects the scores
   sure: [0.0001, 0.9999]  # scores are kept inside these before their logit
 
 history:

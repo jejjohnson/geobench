@@ -10,11 +10,11 @@ from fit_where import part
 from lists import CONFIG as LISTS, NAMES, experts, looked, paired, three, together
 from merging import HERE, METRE, row_of, scenes_of, sites
 from read_dates import CONFIG as DATES
-from scipy.optimize import minimize
 from scipy.special import expit, logit
 from scipy.stats import chi2
 from scores import inside, matched
 
+from geobench.kb.backends.numpy.statistics import logistic_regression
 from geobench.tutorials.settings import read_settings
 
 
@@ -216,12 +216,6 @@ def covered(pads, boxes):
     )
 
 
-def fitted(x, hit):
-    """a + b x, whose logistic is the chance of a hit: the most likely a and b."""
-    loss = lambda q: np.logaddexp(0, -(2 * hit - 1) * (q[0] + q[1] * x)).mean()
-    return minimize(loss, [0.0, 1.0]).x
-
-
 def chance_of(scores, law):
     """The corrected score: the chance that a find is on the map."""
     return expit(law[0] + law[1] * logit(np.clip(scores, *CONFIG["sure"])))
@@ -237,7 +231,8 @@ def calibrated(pads, boxes, scores):
         keep = inside(boxes, *ground) & (scores >= LISTS["lowest"])
         x[p] = scores[keep]
         hit[p] = matched(boxes[keep], pads[inside(pads, *ground)]) >= 0
-    law = fitted(logit(np.clip(x["practice"], *c["sure"])), hit["practice"])
+    odds = np.exp(logit(np.clip(x["practice"], *c["sure"])))
+    law = logistic_regression(hit["practice"].astype(float), odds, c["steps"])
     ways = dict(
         raw=x["test"],
         constant=np.full(len(x["test"]), hit["practice"].mean()),

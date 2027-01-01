@@ -75,6 +75,7 @@ stages:
     deps:
       - ../../src/geobench/core/download.py
       - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-infrastructure/archives.py
       - ../ftm-infrastructure/experts.json
@@ -159,6 +160,7 @@ stages:
     deps:
       - ../../src/geobench/core/download.py
       - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-infrastructure/archives.py
       - ../ftm-infrastructure/experts.json
@@ -263,6 +265,7 @@ stages:
     deps:
       - ../../src/geobench/core/download.py
       - ../../src/geobench/kb/backends/numpy/clustering.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
