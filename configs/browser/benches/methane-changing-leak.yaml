@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: can a few pictures tell when a well let go of more, and how much?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-changing-leak
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "A leak that changes"
+report: ftm-one-model
+drawn_by: draw_changing_leak
+hidden: "The rate of a gas well every five minutes, in 64 worlds of eddies"
+seen: "A picture of 3 x 8 km every 15, 30 or 60 minutes, and the wind"
+rival: straight-line
+verdict: >-
+  With a picture every 15 minutes the gas of a burst is known to 0.83 to 1.09 times the truth, and a single rate is off by 760 kg/h. If only the camera is allowed to err, 80 % bars hold the truth in 14 %. Errors that come in clumps and bars 2.4 times as long hold 80 %.
+# The figures of the page, by the name of their file: the stage `draw_changing_leak` writes them for this page.
+figures:
+  tape: "When did this gas leave?"
+  calm: "A leak with a burst, from a few pictures"
+  film: "Torn gas beside the grid model"
+  torn: "The same leak in torn gas"
+  bars: "Do the bars hold the truth?"
+  wrong: "A wrong wind, and gas that was there before"
+next: >-
+  Winds that change during the window, from a weather model.

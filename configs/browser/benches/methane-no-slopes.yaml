@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: can a crowd of model runs replace the slopes of a fit, and keep an honest bar?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-no-slopes
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "No slopes? Ask a crowd"
+report: ftm-one-model
+drawn_by: draw_no_slopes
+hidden: "The size of 200 simulated leaks"
+seen: "The picture of each, the true wind at 10 m, and a simulator without slopes"
+rival: straight-line
+verdict: >-
+  Fifty guesses in 16 steps typically end 4 % off the fit with slopes. With a simulator of torn gas in the box, and three numbers a picture, 80 % bars hold the truth in 81 %, where the smooth fit holds 35 %. Given every cell of the picture, the same crowd holds 0 %.
+# The figures of the page, by the name of their file: the stage `draw_no_slopes` writes them for this page.
+figures:
+  slope: "A slope out of a crowd"
+  crowd: "Fifty guesses walk to the answer"
+  members: "How many guesses does it need?"
+  station: "Smooth guesses or torn guesses"
+  numbers: "How many numbers can a crowd listen to?"
+next: >-
+  A large-eddy simulation in the box.
