@@ -15,6 +15,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -63,8 +67,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -313,21 +317,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.desert: {}
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -435,6 +496,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -483,8 +548,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -733,22 +798,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.desert_b:
-          seed: 2
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -856,6 +977,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -904,8 +1029,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -1154,22 +1279,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.desert_c:
-          seed: 3
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -1277,6 +1458,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -1325,8 +1510,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -1575,22 +1760,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.desert_one:
-          most: 1
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -1699,6 +1940,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -1747,8 +1992,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -1997,22 +2242,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.desert_three:
-          most: 3
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -2121,6 +2422,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -2169,8 +2474,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -2419,23 +2724,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.desert_score:
-          uses:
-          - 0
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -2544,6 +2904,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -2592,8 +2956,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -2842,22 +3206,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.desert_smooth:
-          shape: smooth
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -2965,6 +3385,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -3013,8 +3437,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -3263,22 +3687,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.noise:
-          noise_only: true
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -3386,6 +3866,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -3434,8 +3918,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -3684,23 +4168,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.city:
-          kinds:
-          - city
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -3808,6 +4347,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -3856,8 +4399,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -4106,24 +4649,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.city_b:
-          kinds:
-          - city
-          seed: 2
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -4231,6 +4828,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -4279,8 +4880,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -4529,24 +5130,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.city_c:
-          kinds:
-          - city
-          seed: 3
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -4654,6 +5309,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -4702,8 +5361,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -4952,25 +5611,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.city_score:
-          kinds:
-          - city
-          uses:
-          - 0
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -5078,6 +5790,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -5126,8 +5842,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -5376,24 +6092,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.both:
-          kinds:
-          - desert
-          - city
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -5501,6 +6271,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -5549,8 +6323,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -5799,24 +6573,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.city_strict:
-          kinds:
-          - city
-          seen: 1.0
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -5924,6 +6752,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -5972,8 +6804,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -6222,24 +7054,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.city_forget:
-          kinds:
-          - city
-          forget: 0.5
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -6347,6 +7233,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -6395,8 +7285,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -6645,24 +7535,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.real:
-          kinds:
-          - city
-          real: 1.0
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -6770,6 +7714,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -6818,8 +7766,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -7068,24 +8016,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.mixed:
-          kinds:
-          - city
-          real: 0.5
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -7193,6 +8195,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -7241,8 +8247,8 @@ stages:
       size: 7383
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
@@ -7491,24 +8497,78 @@ stages:
             rows:
             - 0
             - 400
-        fit_nets.nets.mostly:
-          kinds:
-          - city
-          real: 0.1
-        fit_nets.usual:
-          kinds:
-          - desert
-          most: 8
-          shape: ragged
-          seen: 0.2
-          forget: 0.0
-          noise_only: false
-          real: 0.0
-          uses:
-          - 0
-          - 1
-          - 2
-          seed: 1
+        fit_nets:
+          usual:
+            kinds:
+            - desert
+            most: 8
+            shape: ragged
+            seen: 0.2
+            forget: 0.0
+            noise_only: false
+            real: 0.0
+            uses:
+            - 0
+            - 1
+            - 2
+            seed: 1
+          nets:
+            desert: {}
+            desert_b:
+              seed: 2
+            desert_c:
+              seed: 3
+            desert_one:
+              most: 1
+            desert_three:
+              most: 3
+            desert_score:
+              uses:
+              - 0
+            desert_smooth:
+              shape: smooth
+            noise:
+              noise_only: true
+            city:
+              kinds:
+              - city
+            city_b:
+              kinds:
+              - city
+              seed: 2
+            city_c:
+              kinds:
+              - city
+              seed: 3
+            city_score:
+              kinds:
+              - city
+              uses:
+              - 0
+            both:
+              kinds:
+              - desert
+              - city
+            city_strict:
+              kinds:
+              - city
+              seen: 1.0
+            city_forget:
+              kinds:
+              - city
+              forget: 0.5
+            real:
+              kinds:
+              - city
+              real: 1.0
+            mixed:
+              kinds:
+              - city
+              real: 0.5
+            mostly:
+              kinds:
+              - city
+              real: 0.1
         grounds:
           darkest: 0.05
           least: 30
@@ -7616,6 +8676,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -7669,16 +8733,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -8051,6 +9115,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -8152,16 +9220,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -8478,39 +9546,95 @@ stages:
               kinds:
               - city
               real: 0.1
-        fit_trials.blur: 0.7
-        fit_trials.falses:
-        - 3
-        - 10
-        - 30
-        fit_trials.lines:
-          net:
-          - -10.0
-          - 10.0
-          - 41
-          filter:
-          - 0.2
-          - 6.0
-          - 59
-        fit_trials.rates: 11
-        fit_trials.runs.desert_ragged:
-          scene: desert
-          shape: ragged
-          layouts: 3
-          nets:
+        fit_trials:
+          shapes:
           - desert
-          - desert_b
-          - desert_c
-          - desert_score
-          - desert_one
-          - desert_three
-          - desert_smooth
-          - city
-          - both
-          - noise
-        fit_trials.shapes:
-        - desert
-        fit_trials.weight: 30
+          weight: 30
+          blur: 0.7
+          falses:
+          - 3
+          - 10
+          - 30
+          rates: 11
+          lines:
+            net:
+            - -10.0
+            - 10.0
+            - 41
+            filter:
+            - 0.2
+            - 6.0
+            - 59
+          runs:
+            desert_ragged:
+              scene: desert
+              shape: ragged
+              layouts: 3
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_score
+              - desert_one
+              - desert_three
+              - desert_smooth
+              - city
+              - both
+              - noise
+            desert_published:
+              scene: desert
+              shape: published
+              layouts: 2
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_smooth
+            city_ragged:
+              scene: city
+              shape: ragged
+              layouts: 4
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_score
+              - desert
+              - both
+              - noise
+              - city_strict
+              - city_forget
+              - real
+              - mixed
+              - mostly
+            city_published:
+              scene: city
+              shape: published
+              layouts: 2
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_strict
+              - city_forget
+              - mostly
+              - mixed
+              - real
+            city_smooth:
+              scene: city
+              shape: smooth
+              layouts: 4
+              nets:
+              - city
+            farmland_ragged:
+              scene: farmland
+              shape: ragged
+              layouts: 2
+              nets:
+              - desert
+              - city
+              - both
+              - noise
         grounds:
           darkest: 0.05
           least: 30
@@ -8624,6 +9748,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -8701,16 +9829,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -9027,33 +10155,95 @@ stages:
               kinds:
               - city
               real: 0.1
-        fit_trials.blur: 0.7
-        fit_trials.falses:
-        - 3
-        - 10
-        - 30
-        fit_trials.lines:
-          net:
-          - -10.0
-          - 10.0
-          - 41
-          filter:
-          - 0.2
-          - 6.0
-          - 59
-        fit_trials.rates: 11
-        fit_trials.runs.desert_published:
-          scene: desert
-          shape: published
-          layouts: 2
-          nets:
+        fit_trials:
+          shapes:
           - desert
-          - desert_b
-          - desert_c
-          - desert_smooth
-        fit_trials.shapes:
-        - desert
-        fit_trials.weight: 30
+          weight: 30
+          blur: 0.7
+          falses:
+          - 3
+          - 10
+          - 30
+          rates: 11
+          lines:
+            net:
+            - -10.0
+            - 10.0
+            - 41
+            filter:
+            - 0.2
+            - 6.0
+            - 59
+          runs:
+            desert_ragged:
+              scene: desert
+              shape: ragged
+              layouts: 3
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_score
+              - desert_one
+              - desert_three
+              - desert_smooth
+              - city
+              - both
+              - noise
+            desert_published:
+              scene: desert
+              shape: published
+              layouts: 2
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_smooth
+            city_ragged:
+              scene: city
+              shape: ragged
+              layouts: 4
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_score
+              - desert
+              - both
+              - noise
+              - city_strict
+              - city_forget
+              - real
+              - mixed
+              - mostly
+            city_published:
+              scene: city
+              shape: published
+              layouts: 2
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_strict
+              - city_forget
+              - mostly
+              - mixed
+              - real
+            city_smooth:
+              scene: city
+              shape: smooth
+              layouts: 4
+              nets:
+              - city
+            farmland_ragged:
+              scene: farmland
+              shape: ragged
+              layouts: 2
+              nets:
+              - desert
+              - city
+              - both
+              - noise
         grounds:
           darkest: 0.05
           least: 30
@@ -9167,6 +10357,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -9276,16 +10470,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -9602,41 +10796,95 @@ stages:
               kinds:
               - city
               real: 0.1
-        fit_trials.blur: 0.7
-        fit_trials.falses:
-        - 3
-        - 10
-        - 30
-        fit_trials.lines:
-          net:
-          - -10.0
-          - 10.0
-          - 41
-          filter:
-          - 0.2
-          - 6.0
-          - 59
-        fit_trials.rates: 11
-        fit_trials.runs.city_ragged:
-          scene: city
-          shape: ragged
-          layouts: 4
-          nets:
-          - city
-          - city_b
-          - city_c
-          - city_score
+        fit_trials:
+          shapes:
           - desert
-          - both
-          - noise
-          - city_strict
-          - city_forget
-          - real
-          - mixed
-          - mostly
-        fit_trials.shapes:
-        - desert
-        fit_trials.weight: 30
+          weight: 30
+          blur: 0.7
+          falses:
+          - 3
+          - 10
+          - 30
+          rates: 11
+          lines:
+            net:
+            - -10.0
+            - 10.0
+            - 41
+            filter:
+            - 0.2
+            - 6.0
+            - 59
+          runs:
+            desert_ragged:
+              scene: desert
+              shape: ragged
+              layouts: 3
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_score
+              - desert_one
+              - desert_three
+              - desert_smooth
+              - city
+              - both
+              - noise
+            desert_published:
+              scene: desert
+              shape: published
+              layouts: 2
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_smooth
+            city_ragged:
+              scene: city
+              shape: ragged
+              layouts: 4
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_score
+              - desert
+              - both
+              - noise
+              - city_strict
+              - city_forget
+              - real
+              - mixed
+              - mostly
+            city_published:
+              scene: city
+              shape: published
+              layouts: 2
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_strict
+              - city_forget
+              - mostly
+              - mixed
+              - real
+            city_smooth:
+              scene: city
+              shape: smooth
+              layouts: 4
+              nets:
+              - city
+            farmland_ragged:
+              scene: farmland
+              shape: ragged
+              layouts: 2
+              nets:
+              - desert
+              - city
+              - both
+              - noise
         grounds:
           darkest: 0.05
           least: 30
@@ -9750,6 +10998,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -9843,16 +11095,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -10169,37 +11421,95 @@ stages:
               kinds:
               - city
               real: 0.1
-        fit_trials.blur: 0.7
-        fit_trials.falses:
-        - 3
-        - 10
-        - 30
-        fit_trials.lines:
-          net:
-          - -10.0
-          - 10.0
-          - 41
-          filter:
-          - 0.2
-          - 6.0
-          - 59
-        fit_trials.rates: 11
-        fit_trials.runs.city_published:
-          scene: city
-          shape: published
-          layouts: 2
-          nets:
-          - city
-          - city_b
-          - city_c
-          - city_strict
-          - city_forget
-          - mostly
-          - mixed
-          - real
-        fit_trials.shapes:
-        - desert
-        fit_trials.weight: 30
+        fit_trials:
+          shapes:
+          - desert
+          weight: 30
+          blur: 0.7
+          falses:
+          - 3
+          - 10
+          - 30
+          rates: 11
+          lines:
+            net:
+            - -10.0
+            - 10.0
+            - 41
+            filter:
+            - 0.2
+            - 6.0
+            - 59
+          runs:
+            desert_ragged:
+              scene: desert
+              shape: ragged
+              layouts: 3
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_score
+              - desert_one
+              - desert_three
+              - desert_smooth
+              - city
+              - both
+              - noise
+            desert_published:
+              scene: desert
+              shape: published
+              layouts: 2
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_smooth
+            city_ragged:
+              scene: city
+              shape: ragged
+              layouts: 4
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_score
+              - desert
+              - both
+              - noise
+              - city_strict
+              - city_forget
+              - real
+              - mixed
+              - mostly
+            city_published:
+              scene: city
+              shape: published
+              layouts: 2
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_strict
+              - city_forget
+              - mostly
+              - mixed
+              - real
+            city_smooth:
+              scene: city
+              shape: smooth
+              layouts: 4
+              nets:
+              - city
+            farmland_ragged:
+              scene: farmland
+              shape: ragged
+              layouts: 2
+              nets:
+              - desert
+              - city
+              - both
+              - noise
         grounds:
           darkest: 0.05
           least: 30
@@ -10313,6 +11623,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -10378,16 +11692,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -10704,30 +12018,95 @@ stages:
               kinds:
               - city
               real: 0.1
-        fit_trials.blur: 0.7
-        fit_trials.falses:
-        - 3
-        - 10
-        - 30
-        fit_trials.lines:
-          net:
-          - -10.0
-          - 10.0
-          - 41
-          filter:
-          - 0.2
-          - 6.0
-          - 59
-        fit_trials.rates: 11
-        fit_trials.runs.city_smooth:
-          scene: city
-          shape: smooth
-          layouts: 4
-          nets:
-          - city
-        fit_trials.shapes:
-        - desert
-        fit_trials.weight: 30
+        fit_trials:
+          shapes:
+          - desert
+          weight: 30
+          blur: 0.7
+          falses:
+          - 3
+          - 10
+          - 30
+          rates: 11
+          lines:
+            net:
+            - -10.0
+            - 10.0
+            - 41
+            filter:
+            - 0.2
+            - 6.0
+            - 59
+          runs:
+            desert_ragged:
+              scene: desert
+              shape: ragged
+              layouts: 3
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_score
+              - desert_one
+              - desert_three
+              - desert_smooth
+              - city
+              - both
+              - noise
+            desert_published:
+              scene: desert
+              shape: published
+              layouts: 2
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_smooth
+            city_ragged:
+              scene: city
+              shape: ragged
+              layouts: 4
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_score
+              - desert
+              - both
+              - noise
+              - city_strict
+              - city_forget
+              - real
+              - mixed
+              - mostly
+            city_published:
+              scene: city
+              shape: published
+              layouts: 2
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_strict
+              - city_forget
+              - mostly
+              - mixed
+              - real
+            city_smooth:
+              scene: city
+              shape: smooth
+              layouts: 4
+              nets:
+              - city
+            farmland_ragged:
+              scene: farmland
+              shape: ragged
+              layouts: 2
+              nets:
+              - desert
+              - city
+              - both
+              - noise
         grounds:
           darkest: 0.05
           least: 30
@@ -10841,6 +12220,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -10918,16 +12301,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -11244,33 +12627,95 @@ stages:
               kinds:
               - city
               real: 0.1
-        fit_trials.blur: 0.7
-        fit_trials.falses:
-        - 3
-        - 10
-        - 30
-        fit_trials.lines:
-          net:
-          - -10.0
-          - 10.0
-          - 41
-          filter:
-          - 0.2
-          - 6.0
-          - 59
-        fit_trials.rates: 11
-        fit_trials.runs.farmland_ragged:
-          scene: farmland
-          shape: ragged
-          layouts: 2
-          nets:
+        fit_trials:
+          shapes:
           - desert
-          - city
-          - both
-          - noise
-        fit_trials.shapes:
-        - desert
-        fit_trials.weight: 30
+          weight: 30
+          blur: 0.7
+          falses:
+          - 3
+          - 10
+          - 30
+          rates: 11
+          lines:
+            net:
+            - -10.0
+            - 10.0
+            - 41
+            filter:
+            - 0.2
+            - 6.0
+            - 59
+          runs:
+            desert_ragged:
+              scene: desert
+              shape: ragged
+              layouts: 3
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_score
+              - desert_one
+              - desert_three
+              - desert_smooth
+              - city
+              - both
+              - noise
+            desert_published:
+              scene: desert
+              shape: published
+              layouts: 2
+              nets:
+              - desert
+              - desert_b
+              - desert_c
+              - desert_smooth
+            city_ragged:
+              scene: city
+              shape: ragged
+              layouts: 4
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_score
+              - desert
+              - both
+              - noise
+              - city_strict
+              - city_forget
+              - real
+              - mixed
+              - mostly
+            city_published:
+              scene: city
+              shape: published
+              layouts: 2
+              nets:
+              - city
+              - city_b
+              - city_c
+              - city_strict
+              - city_forget
+              - mostly
+              - mixed
+              - real
+            city_smooth:
+              scene: city
+              shape: smooth
+              layouts: 4
+              nets:
+              - city
+            farmland_ragged:
+              scene: farmland
+              shape: ragged
+              layouts: 2
+              nets:
+              - desert
+              - city
+              - both
+              - noise
         grounds:
           darkest: 0.05
           least: 30
@@ -11383,6 +12828,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -11460,16 +12909,16 @@ stages:
       size: 2844
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -12014,6 +13463,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -12091,16 +13544,16 @@ stages:
       size: 1051140
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -12548,6 +14001,10 @@ stages:
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633
       size: 3275
+    - path: ../../src/geobench/worlds/referees/puff_plume.py
+      hash: md5
+      md5: 817186fb6012598cab027a24305c61a2
+      size: 4294
     - path: ../ftm-advanced-filters/hunt.py
       hash: md5
       md5: 38b557345302b6bd6392f8a37c673032
@@ -12616,16 +14073,16 @@ stages:
       size: 3116
     - path: puffs.py
       hash: md5
-      md5: c01fa4c0a850e75502d3244f57693d7f
-      size: 2294
+      md5: ab522c1e7fd2cc7da380237d81176dc7
+      size: 592
     - path: pyproject.toml
       hash: md5
       md5: f303c7c1dddebb91ee7591c87847d793
       size: 3079
     - path: trials.py
       hash: md5
-      md5: fa114ddb0b8184e4e8b4ee9ab3a2e6da
-      size: 5244
+      md5: eeb71a082f71c9ed8713c7d4f539496d
+      size: 5364
     - path: uv.lock
       hash: md5
       md5: 1a1059414e41e2d7b217d8323ee02f8f
@@ -13310,6 +14767,10 @@ stages:
       hash: md5
       md5: 3051fafa74bb22be545db55cdd2f4178
       size: 178627
+    - path: fits/trials_city_smooth.json
+      hash: md5
+      md5: fd4795e6215bebc856a27ca60df26d44
+      size: 56039
     - path: fits/trials_desert_published.json
       hash: md5
       md5: 61bed26ef6965f24fe3321f90ba5b832

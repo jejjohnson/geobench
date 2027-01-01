@@ -13,6 +13,8 @@ The fits and figures of chapter 16 of the methane series in plumax (`docs/methan
 
 As in `reports/ftm-advanced-filters`: leaks of each size are put into the light of clean ground in a wind of 3 m/s, every zero and every filter is learned again with the leaks in it, and a find is five touching pixels above a line. Each detector gets the line that leaves three, ten or thirty false finds in the clean ground. Its number is the leak that it finds half of the time, with the range of 8 of 10 redraws of the leaks. New here: leaks as puffs in a wandering wind (`ragged`) and with the shapes of published plumes (15 on page 16.1; on the other pages the seven Syrian ones, since some networks learn from the rest), and a second count of false finds on the filter's map upside down, where nothing is gas.
 
+Leaks of one layout mostly stay two pixels apart, but not always: in each of the trials with ragged or published shapes at most one pair of leaks touches, and a find can then count for both. Without that pair the numbers change by 8 % at most, and mostly by less than 3 %.
+
 The networks never see a test scene. The t law has 30 degrees of freedom, which chapter 13 chose on leaks in the same city. The network's size, its rate and the amount of gas that counts as plume were tried by hand on two of the training scenes, held out for that. These tries are not recorded here.
 
 ## What it says
@@ -37,7 +39,7 @@ Leak found half of the time, kg/h, at ten false finds:
 |---|---|
 | `fetch_grounds.py` | Reads pieces of 20 scenes from Planet's open data into `ground/`. Not a stage: `ground.dvc` holds what it wrote |
 | `grounds.py` | A scene of `ground/` (`Ground`), and the three pictures that a network sees (`look`) |
-| `puffs.py`, `published.py` | Ragged leaks, and the shapes of published plumes |
+| `puffs.py`, `published.py` | Ragged leaks (`geobench.worlds.referees.puff_plume` with this report's settings), and the shapes of published plumes |
 | `net.py` | The U-Net (`geonnax.unet.UNet`), its tiles, its loss, its training, and how it reads a scene |
 | `trials.py` | The judge of chapter 13 with other shapes, which keeps the answer for each leak |
 | `nets/<name>.eqx` | The weights of a trained network |

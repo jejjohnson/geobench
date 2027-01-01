@@ -29,6 +29,7 @@ stages:
         - ../../src/geobench/tutorials/groups.py
         - ../../src/geobench/tutorials/settings.py
         - ../../src/geobench/worlds/referees/gaussian_plume.py
+        - ../../src/geobench/worlds/referees/puff_plume.py
         - ../ftm-advanced-filters/hunt.py
         - ../ftm-full-light/air.py
         - ../ftm-full-light/continuum.py
@@ -46,8 +47,7 @@ stages:
       params:
         - ../../configs/reports/ftm-learned-detectors.yaml:
             - fetch_grounds.scenes
-            - fit_nets.nets.${item}
-            - fit_nets.usual
+            - fit_nets
             - grounds
             - net
             - puffs
@@ -67,6 +67,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -106,6 +107,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -138,13 +140,7 @@ stages:
       - ../../configs/reports/ftm-learned-detectors.yaml:
           - fetch_grounds.scenes
           - fit_nets
-          - fit_trials.blur
-          - fit_trials.falses
-          - fit_trials.lines
-          - fit_trials.rates
-          - fit_trials.runs.desert_ragged
-          - fit_trials.shapes
-          - fit_trials.weight
+          - fit_trials
           - grounds
           - net
           - published
@@ -165,6 +161,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -191,13 +188,7 @@ stages:
       - ../../configs/reports/ftm-learned-detectors.yaml:
           - fetch_grounds.scenes
           - fit_nets
-          - fit_trials.blur
-          - fit_trials.falses
-          - fit_trials.lines
-          - fit_trials.rates
-          - fit_trials.runs.desert_published
-          - fit_trials.shapes
-          - fit_trials.weight
+          - fit_trials
           - grounds
           - net
           - published
@@ -218,6 +209,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -252,13 +244,7 @@ stages:
       - ../../configs/reports/ftm-learned-detectors.yaml:
           - fetch_grounds.scenes
           - fit_nets
-          - fit_trials.blur
-          - fit_trials.falses
-          - fit_trials.lines
-          - fit_trials.rates
-          - fit_trials.runs.city_ragged
-          - fit_trials.shapes
-          - fit_trials.weight
+          - fit_trials
           - grounds
           - net
           - published
@@ -279,6 +265,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -309,13 +296,7 @@ stages:
       - ../../configs/reports/ftm-learned-detectors.yaml:
           - fetch_grounds.scenes
           - fit_nets
-          - fit_trials.blur
-          - fit_trials.falses
-          - fit_trials.lines
-          - fit_trials.rates
-          - fit_trials.runs.city_published
-          - fit_trials.shapes
-          - fit_trials.weight
+          - fit_trials
           - grounds
           - net
           - published
@@ -336,6 +317,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -359,13 +341,7 @@ stages:
       - ../../configs/reports/ftm-learned-detectors.yaml:
           - fetch_grounds.scenes
           - fit_nets
-          - fit_trials.blur
-          - fit_trials.falses
-          - fit_trials.lines
-          - fit_trials.rates
-          - fit_trials.runs.city_smooth
-          - fit_trials.shapes
-          - fit_trials.weight
+          - fit_trials
           - grounds
           - net
           - published
@@ -386,6 +362,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -412,13 +389,7 @@ stages:
       - ../../configs/reports/ftm-learned-detectors.yaml:
           - fetch_grounds.scenes
           - fit_nets
-          - fit_trials.blur
-          - fit_trials.falses
-          - fit_trials.lines
-          - fit_trials.rates
-          - fit_trials.runs.farmland_ragged
-          - fit_trials.shapes
-          - fit_trials.weight
+          - fit_trials
           - grounds
           - net
           - published
@@ -439,6 +410,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -487,6 +459,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -533,6 +506,7 @@ stages:
       - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
       - ../ftm-advanced-filters/hunt.py
       - ../ftm-full-light/air.py
       - ../ftm-full-light/continuum.py
@@ -667,6 +641,7 @@ stages:
       - fits/fair.json
       - fits/trials_city_published.json
       - fits/trials_city_ragged.json
+      - fits/trials_city_smooth.json
       - fits/trials_desert_published.json
       - fits/trials_desert_ragged.json
       - fits/trials_farmland_ragged.json
