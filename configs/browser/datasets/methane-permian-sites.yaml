@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-permian-sites
+name: Oil and gas sites of the Permian Basin on an open map
+what: "The places and sizes of pads and plants on the open map, with the storage tanks that stand on them, and how many of each kind had a published plume"
+# No file in configs/records/: the report keeps the cut of the map.
+records: []
+unit: m²
+carrier: Table
+place: "Permian Basin, Texas and New Mexico, and a square of 10 by 10 km at 32.0° N"
+years: "The map of 16 December 2026, and plumes of 2024"
+size: "15,204 sites in the basin, 182 of them in the square"
+source: "© OpenStreetMap contributors, Overture Maps Foundation, release 2026-12-16.0"
+reference: {text: "Overture Maps, base theme: infrastructure and land use", url: "https://docs.overturemaps.org/guides/base/"}
+get: {text: "How to get the map's data", url: "https://docs.overturemaps.org/getting-data/"}
+used: []
+trap: >-
+  The map is drawn by volunteers from aerial photos of different years. A site that isn't on it may well be there: of ten places with plumes and no site, four show a pad or a plant.

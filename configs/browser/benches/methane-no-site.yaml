@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: where to search if no site explains the gas?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-no-site
+problem: parameters-and-trends
+dataset: methane-permian-sites
+name: "A plume with no site"
+report: ftm-attribution
+drawn_by: draw_nobody
+hidden: "The place of a leak that is on no map"
+seen: "One to eight torn plumes of it, with an error of the wind that is new each time"
+rival: straight-line
+verdict: >-
+  One plume leaves 0.8 km² to search for half of the places, two leave 0.16 km². On the whole square a find of chapter 22's detector is the missing site in 6 % of the cases, and after one plume in 88 %. Of ten real places without a site, four show a pad or a plant.
+# The figures of the page, by the name of their file: the stage `draw_nobody` writes them for this page.
+figures:
+  line: "When to send the detector back"
+  again: "The next plume narrows it down"
+  shrink: "How much ground is left"
+  search: "What a find is worth"
+  real: "Ten real places without a site"
+next: >-
+  A real detector of pads on real places, and a map of pipelines.

@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: can a network take the place of the particles?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-footprint-emulator
+problem: parameters-and-trends
+dataset: methane-permian-sites
+name: "A footprint while you wait"
+report: ftm-attribution
+drawn_by: draw_emulator
+hidden: "Footprints of winds that were not trained on, from many more particles"
+seen: "Up to 640 runs of the particles for winds that turn"
+rival: straight-line
+verdict: >-
+  After 640 runs a network is off by 7 % for winds it has not seen, a spline through every run by 12 %, and a spline that may miss its runs a little by 8 %. One run of the kind they learn from is off by 13 %, since its particles are few. The right site comes out as often with each of them (94 %). For a turn of the wind outside the runs, the network is off by 52 % and the smoothed spline by 39 %.
+# The figures of the page, by the name of their file: the stage `draw_emulator` writes them for this page.
+figures:
+  live: "A footprint while you wait"
+  maps: "A wind that nobody has run before"
+  runs: "How many runs to learn from?"
+  sites: "Does the right site come out?"
+  time: "When it pays"
+  far: "Outside of what it has seen"
+next: >-
+  Winds from a weather model, which have more than three numbers.
