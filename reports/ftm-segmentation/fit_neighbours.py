@@ -4,6 +4,7 @@ import itertools
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
+from fit_level_sets import overlap, touched
 from fit_shown import CONFIG as SHOWN
 from fit_shown import box_of
 from neighbours import best_mask, reward, samples, worth
@@ -126,7 +127,7 @@ if __name__ == "__main__":
                 reads = (draws[:, box] * maps[0][box]).sum(1)
                 size = draws[:, box].sum(1)
                 t = (truth & mine).sum()
-                iou = lambda m: float((m & truth & mine).sum() / max(((m | truth) & mine).sum(), 1))
+                iou = lambda m: overlap(touched(m, truth & mine), truth & mine)
                 spans.setdefault(k, []).append((true, float(maps[0][mine & top].sum()), *np.quantile(reads, [0.05, 0.5, 0.95]), t, *np.quantile(size, [0.05, 0.5, 0.95]), iou(top), iou(p > 0.5)))
         out["honest"][beta] = dict(edges=edges.tolist(), count=tally[0].tolist(), true=tally[1].tolist())
         print("honest", beta, np.round(tally[1] / np.maximum(tally[0], 1), 2))

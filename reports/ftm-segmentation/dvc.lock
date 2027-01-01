@@ -13546,14 +13546,22 @@ stages:
       hash: md5
       md5: 4a60f4a7469facd66224fb835cefadb2
       size: 3691
+    - path: fit_level_sets.py
+      hash: md5
+      md5: f89bb0662069a14e2773f7fd181e9bd0
+      size: 6180
     - path: fit_neighbours.py
       hash: md5
-      md5: 7a470e5dd4ee359ff5656656618fa4a6
-      size: 7990
+      md5: 3f2bff8481437b7ecd3393c6f33bd843
+      size: 8013
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
       size: 1714
+    - path: fit_two_thresholds.py
+      hash: md5
+      md5: 43677e367d110a2adf670813f2f59d7a
+      size: 3443
     - path: neighbours.py
       hash: md5
       md5: fda480af36cb51c20b4260be32a10574
@@ -13562,6 +13570,10 @@ stages:
       hash: md5
       md5: 3c2271166e5e08cabb06a86c6a754382
       size: 3720
+    - path: smoothers.py
+      hash: md5
+      md5: 1d67c80853c496b0bb057fc8f16c383b
+      size: 649
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -13869,6 +13881,63 @@ stages:
             - 420
             - 600
       ../../configs/reports/ftm-segmentation.yaml:
+        fit_level_sets:
+          width: 1.25
+          lines:
+          - 0.6
+          - 1.7
+          sides:
+          - 16
+          - 24
+          - 32
+          - 48
+          - 64
+          margin: 8
+          lengths:
+          - 0.0
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.4
+          rates:
+          - 2
+          - 3
+          - 4
+          - 5
+          steps: 150
+          leaks: 12
+          flat:
+            weights:
+            - 0.4
+            - 0.5
+            - 0.75
+            - 1.0
+            - 1.5
+            - 2.0
+            lows:
+            - 0.2
+            - 0.3
+            - 0.4
+            - 0.5
+            - 0.6
+            - 0.8
+          front:
+            layout: 2
+            rate: 4
+            leaks:
+            - 3
+            - 5
+            - 9
+            radius: 3
+            keep:
+            - 0
+            - 5
+            - 10
+            - 20
+            - 40
+            - 80
+            - 150
         fit_neighbours:
           prices:
           - 0.0
@@ -13932,6 +14001,39 @@ stages:
             columns:
             - 170
             - 430
+        fit_two_thresholds:
+          width: 1.25
+          lows:
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          - 0.9
+          - 1.0
+          - 1.1
+          - 1.2
+          - 1.3
+          - 1.4
+          seeds: 1
+          flood:
+            lines:
+            - -0.5
+            - 1.5
+            - 81
+            sizes:
+            - 40
+            - 80
+            - 160
+            - 320
+            tries: 20
+            seed: 5
+          piece:
+            layout: 3
+            rate: 3
+            side: 70
         worlds:
           rates:
           - 100.0
@@ -13951,8 +14053,8 @@ stages:
     outs:
     - path: fits/neighbours.json
       hash: md5
-      md5: 9303e2b239aa8915fe51e4d13a906c71
-      size: 1126994
+      md5: b953cfa3907022af024accfdc5eea6c3
+      size: 1127206
   fit_ensemble:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_ensemble.py
     deps:
@@ -16324,8 +16426,8 @@ stages:
       size: 580790
     - path: fits/neighbours.json
       hash: md5
-      md5: 9303e2b239aa8915fe51e4d13a906c71
-      size: 1126994
+      md5: b953cfa3907022af024accfdc5eea6c3
+      size: 1127206
     - path: masks.js
       hash: md5
       md5: b9ed149413ed874a44cf8dcaaad449ee

@@ -800,10 +800,13 @@ stages:
       - ../ftm-matched-filter/ground.py
       - ../ftm-matched-filter/scene.py
       - ../ftm-matched-filter/target.py
+      - fit_level_sets.py
       - fit_neighbours.py
       - fit_shown.py
+      - fit_two_thresholds.py
       - neighbours.py
       - pyproject.toml
+      - smoothers.py
       - uv.lock
       - worlds.py
       - worlds/desert.npz
@@ -821,8 +824,10 @@ stages:
       - ../../configs/reports/ftm-matched-filter.yaml:
           - ground
       - ../../configs/reports/ftm-segmentation.yaml:
+          - fit_level_sets
           - fit_neighbours
           - fit_shown
+          - fit_two_thresholds
           - worlds
     outs:
       - fits/neighbours.json
