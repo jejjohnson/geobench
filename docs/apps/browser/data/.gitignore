@@ -125,6 +125,10 @@
 /methane-sun-to-sensor
 /methane-slab-or-layers
 /methane-haze
+/methane-matched-filter
+/methane-target
+/methane-covariance
+/methane-smallest-plume
 /methane-slopes
 /gulf-stream-noise
 /gulf-stream-visits

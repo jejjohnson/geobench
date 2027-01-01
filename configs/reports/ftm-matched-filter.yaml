@@ -1,0 +1,99 @@
+# The settings of reports/ftm-matched-filter, a section for each script (geobench.tutorials.settings reads them).
+
+cut_scenes:
+  # Tanager-1, Planet's open data (CC BY 4.0): radiance at the satellite, 426 channels from 376 to 2,499 nm, pixels of 30 to 40 m
+  host: https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+  # The pieces that chapters 11 to 16 share. `rows` run along the flight and `columns` across it, a column for each element of the detector
+  scenes:
+    desert:  # Syria, north of the Euphrates near Deir ez-Zor, with oil wells and twelve published plumes
+      id: "20241004_081921_28_4001"
+      sha256: d48891e9d5aa5a47131aab6c78d6a4fca28c07d5cf74291a5ab6a40e3706750e
+      rows: [0, 320]
+      columns: [0, 607]
+      plumes: 3601e6218a0b126778976e5f748d52b3641cf7ae1d2a023711da371b5fc78c70  # the sha256 of the plumes that Carbon Mapper found in this scene, which Planet publishes with it
+    city:  # Buenos Aires, with the landfill Norte III and its plume
+      id: "20250313_143031_92_4001"
+      sha256: 9acb682beba18efe7c586c88fe614da86f2acdb7d3dce02932ac696ca14923a3
+      rows: [60, 380]
+      columns: [100, 500]
+      plumes: false
+    farmland:  # Flevoland in the Netherlands
+      id: "20250426_111955_00_4001"
+      sha256: 69639b1221f88c46d1ce0a2ceeb39d3f97c25d1579d40bcd2a7484346cb58651
+      rows: [100, 400]
+      columns: [300, 600]
+      plumes: false
+    farmland_later:  # the same fields a week later
+      id: "20250503_112042_00_4001"
+      sha256: 476f321c8c611ac217ba06928572fc6f5c19b20169d7b8c7e5d1c25e425f62c6
+      rows: [111, 411]  # so that a pixel is where it was, to within one
+      columns: [306, 606]
+      plumes: false
+  steps: 20  # of the saved numbers in one noise
+  bins: 20  # of brightness, for the noise
+
+ground:
+  scene: desert
+  window: [2110.0, 2390.0]  # nm: methane's strong window. Tanager-1 has 56 channels in it
+  # The plumes, so that they can be left out of the ground: what stands out in a blurred map of the filter and holds a published source
+  plumes: {near: 5, blur: 2.0, above: 0.8, grow: 3, passes: 2}  # pixels around a source, pixels, noises of the map, pixels; done twice, since the first filter has learned the plumes
+  crop: {rows: [228, 308], columns: [420, 600]}  # the piece that is shown, with the plumes H, I, J and K
+
+fit_matched_filter:
+  shown: {plume: H, near: 12}  # the plume whose richest pixel is shown, looked for so many pixels around its source
+  calm: 0.2  # the share of the channels, those with the least methane, that say how bright a pixel is
+  around: 40  # clean pixels nearest in brightness, to compare it with
+  known: [250.0, 500.0, 1000.0, 2000.0]  # ppm m, put into clean pixels
+  into: 5000  # pixels
+  dots: 900  # clean pixels in the figure of two channels
+  plume_dots: 8.0  # noises: pixels of a plume in the same figure
+  seed: 121
+
+fit_target:
+  water: [0.5, 1.0, 2.0]  # times the standard atmosphere (1.4 cm)
+  suns: [0.0, 20.0, 40.0, 50.0, 60.0, 70.0]  # degrees
+  around: [3, 15]  # pixels from a source, from and to: the clean ground near it, for its brightness
+  shifts: [-1.0, -0.5, 0.5, 1.0]  # nm: channels that sit elsewhere than we think
+  widths: [0.8, 1.2]  # times the width of the channels
+  trace: 1.0e-3  # times the methane of the air: a model that forgets it
+  height: 0.8  # times the pressure at the sea: a place at 1,900 m
+  amounts: [100.0, 100000.0, 25]  # ppm m, put into clean pixels: from, to, how many
+  into: 400  # pixels
+  bright: {amount: 1000.0, into: 20000, bins: 12}  # ppm m, pixels, groups of brightness
+  steps: [3000.0, 10000.0, 30000.0]  # ppm m: targets made for a strong plume
+  # The fingerprint that the satellite saw: pixels above so many noises, over clean pixels of their column that are like them below `calm` nm.
+  # `degree` is of the smooth part that the ground may have
+  seen: {above: 7.0, calm: 2215.0, twins: 15, degree: 3, tries: 400}
+  ring: [6, 14]  # pixels around the rich ones, from and to: clean ground next to the plumes
+  box: [12, 20, 6, 30]  # pixels north, south, west and east of a source, for the mass of its plume
+  line: 3.0  # noises: the pixels that count for the mass
+  seed: 122
+
+fit_covariance:
+  pixels: [30, 60, 80, 120, 200, 320, 500, 1000, 2000, 5000, 20000]  # that the covariance is learned from
+  repeats: 24
+  ranks: [1, 2, 3, 4, 6, 8, 10, 14, 20, 30, 40]
+  rank: 10
+  pulls: [1.0e-7, 1.0, 29]  # the share of the simple shape: from, to, how many
+  maps: 120  # pixels behind the maps
+  slow: [80, 120, 320, 1000]  # numbers of pixels that the sweeps are run for
+  block: 20  # rows that stay together when a column is split in two
+  seed: 123
+
+fit_smallest_plume:
+  lines: [2.0, 3.0, 4.0, 5.0, 6.0]  # noises, of the table
+  rules: [[3.0, 1], [4.0, 1], [5.0, 1], [2.0, 5], [2.5, 5], [3.0, 5]]  # a line in noises, and how many pixels that touch have to be above it
+  rule: [3.0, 5]
+  leaks: [20.0, 3000.0, 22]  # kg/h: from, to, how many
+  winds: [1.5, 3.0, 6.0]  # m/s
+  wind: 3.0
+  into: 120  # clean places
+  reach: [40, 21]  # pixels along the wind and across, of a plume that is put in
+  own: 0.02  # times its richest pixel: the pixels that belong to a plume that is put in
+  gas: [1.0, 1.0e+5, 400]  # ppm m, of the table from the gas to the reading: from, to, how many
+  curve: {start: [200.0, 0.5], low: [1.0, 0.01], high: [1.0e+5, 5.0]}  # of the S-curve's fit: kg/h, and its width
+  strange: 2.0  # of the leftover: what share of the clean pixels has more
+  hit: 3  # pixels around a published source where a find still counts as its plume
+  ring: [2, 8]  # pixels around a find, from and to: the ground it is compared with
+  show: {rows: [10, 70], columns: [470, 590]}  # a clean piece, for the figure where you put a leak in
+  seed: 124

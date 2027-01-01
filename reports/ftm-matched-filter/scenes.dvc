@@ -1,0 +1,6 @@
+outs:
+- md5: 74436e8cc0c519e68ba0499a4dc1e620.dir
+  size: 291487644
+  nfiles: 4
+  hash: md5
+  path: scenes
