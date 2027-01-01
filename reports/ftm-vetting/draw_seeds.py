@@ -56,8 +56,8 @@ if __name__ == "__main__":
             ground=photo(view["light"]),
             outline=bits(view["outline"]),
             taken=bits(view["taken"]),
-            pool=bits(view["pool"]),
-            inpool=view["count"],
+            pools={n: bits(p) for n, p in view["pools"].items()},
+            inpool=view["counts"],
             seeds={k: bits(v) for k, v in view["seeds"].items()},
             one={
                 k: thin(v) for k, v in f["one"].items() if k.startswith("seeds") and v

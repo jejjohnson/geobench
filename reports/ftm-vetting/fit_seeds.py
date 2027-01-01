@@ -37,24 +37,24 @@ def choices():
 
 
 def view(seen, mask, taken, middle):
-    """The piece of the map around a plume, with its seeds and its pool."""
+    """The piece of the map around a plume, with the seeds and the pool of every choice."""
     high, wide = CONFIG["piece"]
     r, c = int(middle[0] - high // 2), int(middle[1] - wide // 2)
     box = slice(r, r + high), slice(c, c + wide)
     seeds = {
-        f"{k} {g}": seen.seeds(mask, k, g)[box].astype(int).tolist()
+        f"{k} {g}": seen.seeds(mask, k, g)
         for k in CONFIG["seeds"]
         for g in CONFIG["grow"]
     }
-    pool = seen.pool(seen.seeds(mask), taken)
+    pools = {name: seen.pool(chosen, taken) for name, chosen in seeds.items()}
     return dict(
         map=seen.reading[box].round(1).tolist(),
         light=seen.wide.scene.ln[box].mean(-1).round(3).tolist(),
         outline=mask[box].astype(int).tolist(),
         taken=(taken & ~mask)[box].astype(int).tolist(),
-        seeds=seeds,
-        pool=pool[box].astype(int).tolist(),
-        count=int(pool.sum()),
+        seeds={name: s[box].astype(int).tolist() for name, s in seeds.items()},
+        pools={name: p[box].astype(int).tolist() for name, p in pools.items()},
+        counts={name: int(p.sum()) for name, p in pools.items()},
     )
 
 

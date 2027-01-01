@@ -80,8 +80,8 @@ stages:
       size: 10345
     - path: fit_seeds.py
       hash: md5
-      md5: 8899e2abe6682167307188522a9a0140
-      size: 4456
+      md5: ca6b55d2bdd097f70af432bc2ef71efa
+      size: 4608
     - path: pyproject.toml
       hash: md5
       md5: 5db6f0d18c3e66b092c8dfb45cc5f18b
@@ -459,8 +459,8 @@ stages:
     outs:
     - path: fits/seeds.json
       hash: md5
-      md5: 555e61bfcf702cfa033178c0068dee83
-      size: 341671
+      md5: 7518e4c8fed289fd2d5a387925a4087b
+      size: 487213
   fit_fools@surfaces:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_fools.py surfaces
     deps:
@@ -3545,24 +3545,24 @@ stages:
       size: 15234
     - path: draw_seeds.py
       hash: md5
-      md5: d3ad156d61885d68cec28e34cfa4b9db
-      size: 2690
+      md5: 5e3b49af1fac3c906fe7a10f3cd73e0a
+      size: 2720
     - path: drawing.py
       hash: md5
       md5: a9e415aec5aebbbcdc393fc3e7a0914a
       size: 1287
     - path: fits/seeds.json
       hash: md5
-      md5: 555e61bfcf702cfa033178c0068dee83
-      size: 341671
+      md5: 7518e4c8fed289fd2d5a387925a4087b
+      size: 487213
     - path: pyproject.toml
       hash: md5
       md5: 5db6f0d18c3e66b092c8dfb45cc5f18b
       size: 3183
     - path: seeds.js
       hash: md5
-      md5: 3210db8a2d6df93fbc8119e593af4f9b
-      size: 2715
+      md5: ea92848229f03491e5933c3ec947b186
+      size: 2730
     - path: uv.lock
       hash: md5
       md5: 36b9d58572554e1fa35cb9e1d7ce88b3
@@ -3574,13 +3574,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-seeds
       hash: md5
-      md5: 6cd5cb86270a337869c1c157a0acca50.dir
-      size: 420078
+      md5: c7f85f8ba74b39ecd703f09aacec81b9.dir
+      size: 613198
       nfiles: 4
     - path: html/seeds
       hash: md5
-      md5: 6cd5cb86270a337869c1c157a0acca50.dir
-      size: 420078
+      md5: c7f85f8ba74b39ecd703f09aacec81b9.dir
+      size: 613198
       nfiles: 4
   draw_shape:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_shape.py

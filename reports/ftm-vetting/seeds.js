@@ -2,9 +2,9 @@
 const D = DATA, GROWN = ["not grown", "grown by 1 pixel", "grown by 2"];
 function choose_(box, alt) {
   const tools = make("div", box, "tools"), more = make("div", box, "tools"), host = make("div", box), { rows, columns } = D.map, M = opened(D.map); let k = 3, g = 1, hit = null; const on = (s, i) => s[i] === "1", now = () => `${D.counts[k]} ${D.grown[g]}`;
-  const go = tiles(host, alt, rows, columns, (i) => [["f1", clamp(M[i] / 2500, 0, 0.85)], ["f4", on(D.pool, i) ? 0.55 : 0], ["rule", on(D.taken, i) ? 0.9 : 0], ["ink", on(D.seeds[now()], i) ? 0.85 : 0]], (i) => on(D.outline, i), (i) => { hit = i; tell(); });
+  const go = tiles(host, alt, rows, columns, (i) => [["f1", clamp(M[i] / 2500, 0, 0.85)], ["f4", on(D.pools[now()], i) ? 0.55 : 0], ["rule", on(D.taken, i) ? 0.9 : 0], ["ink", on(D.seeds[now()], i) ? 0.85 : 0]], (i) => on(D.outline, i), (i) => { hit = i; tell(); });
   key(box, [["ink", "seeds", "dot"], ["f4", "pool", "dot"], ["f1", "gas on the filter's map", "dot"], ["rule", "other candidates, kept out", "dot"]]); const out = quiet(box);
-  const tell = () => { const s = [...D.seeds[now()]].filter((c) => c === "1").length, o = D.one[`seeds ${now()}`]; say(out, `${s} seeds of ${D.pixels} pixels, ${D.inpool} pixels in the whole pool. The test reads `, [`${about(o[0])} ppm m`], ` from them.`, hit == null ? "" : ` This pixel reads ${about(M[hit])}.`); };
+  const tell = () => { const s = [...D.seeds[now()]].filter((c) => c === "1").length, o = D.one[`seeds ${now()}`]; say(out, `${s} seeds of ${D.pixels} pixels, ${D.inpool[now()]} pixels in the whole pool. The test reads `, [`${about(o[0])} ppm m`], ` from them.`, hit == null ? "" : ` This pixel reads ${about(M[hit])}.`); };
   pick(tools, D.counts.map((c) => `${c}`), 3, (j) => { k = j; go(); tell(); }); pick(more, GROWN, 1, (j) => { g = j; go(); tell(); });
 }
 function bias(box, alt) {
