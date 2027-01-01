@@ -101,8 +101,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: 83918ece8bf04226aca97972cfc2df23
-      size: 4304
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -347,6 +347,9 @@ stages:
           draws: 400
         weather:
           near: 10
+          mast:
+            step: 5
+            sun: 12
           clocks:
             oklahoma: -6
             permian: -7
@@ -404,8 +407,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: 83918ece8bf04226aca97972cfc2df23
-      size: 4304
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -623,6 +626,9 @@ stages:
             - 50.0
         weather:
           near: 10
+          mast:
+            step: 5
+            sun: 12
           clocks:
             oklahoma: -6
             permian: -7
@@ -724,8 +730,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: 83918ece8bf04226aca97972cfc2df23
-      size: 4304
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
     - path: wind_profile.js
       hash: md5
       md5: ffeffabe605dce6bbce5254d3d210433
@@ -985,6 +991,9 @@ stages:
             - 50.0
         weather:
           near: 10
+          mast:
+            step: 5
+            sun: 12
           clocks:
             oklahoma: -6
             permian: -7
@@ -1092,8 +1101,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: 83918ece8bf04226aca97972cfc2df23
-      size: 4304
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
     - path: which_wind.js
       hash: md5
       md5: 558a592c84ffe8f3393e2c81f7e44126
@@ -1342,6 +1351,9 @@ stages:
           draws: 400
         weather:
           near: 10
+          mast:
+            step: 5
+            sun: 12
           clocks:
             oklahoma: -6
             permian: -7
@@ -1401,8 +1413,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: 83918ece8bf04226aca97972cfc2df23
-      size: 4304
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -1607,6 +1619,9 @@ stages:
           - 10
         weather:
           near: 10
+          mast:
+            step: 5
+            sun: 12
           clocks:
             oklahoma: -6
             permian: -7
@@ -1712,8 +1727,8 @@ stages:
       size: 107436
     - path: weather.py
       hash: md5
-      md5: 83918ece8bf04226aca97972cfc2df23
-      size: 4304
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
     params:
       ../../configs/reports/ftm-near-ground.yaml:
         fetch_weather:
@@ -1918,6 +1933,9 @@ stages:
           - 10
         weather:
           near: 10
+          mast:
+            step: 5
+            sun: 12
           clocks:
             oklahoma: -6
             permian: -7

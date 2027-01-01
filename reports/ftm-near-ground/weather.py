@@ -73,10 +73,11 @@ def mast(place, when):
     """The five minutes of a mast that `when` lies in, and the sun of the hour before."""
     held = read(f"mast_{place}")
     # a mean carries the time at which it ends
-    k = np.searchsorted(held["when"], when)
-    good = k < len(held["when"])
-    k = np.minimum(k, len(held["when"]) - 1)
-    sun = np.convolve(held["sun"], np.ones(12) / 12)[: len(held["sun"])]
+    k = np.minimum(np.searchsorted(held["when"], when), len(held["when"]) - 1)
+    wait = held["when"][k] - when
+    good = (wait >= 0 * MINUTE) & (wait < CONFIG["mast"]["step"] * MINUTE)
+    many = CONFIG["mast"]["sun"]
+    sun = np.convolve(held["sun"], np.ones(many) / many)[: len(held["sun"])]
     return {
         n: np.where(good, v[k].astype(float), np.nan)
         for n, v in dict(wind=held["wind"], sun=sun).items()

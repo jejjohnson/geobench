@@ -36,6 +36,7 @@ fetch_weather:  # the year of weather that every page uses, from open archives
 
 weather:  # what every page reads the same way
   near: 10  # minutes: a report of an airport counts for an hour if it is no further from it
+  mast: {step: 5, sun: 12}  # minutes of each mean of a mast, and how many of them make the sunlight of an hour
   clocks: {oklahoma: -6, permian: -7}  # hours from UTC by the Sun, without summer time
   top: 10.0  # m, where airports and models have their wind
   low: 1.5  # m, where the masts have it
