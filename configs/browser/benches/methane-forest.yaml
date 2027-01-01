@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: can a random forest that learned from made-up leaks sort candidates in new scenes.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-forest
+problem: parameters-and-trends
+dataset: methane-twenty-grounds
+name: "A classifier for false plumes"
+report: ftm-vetting
+drawn_by: draw_forest
+hidden: "Which candidates are plumes, in seven scenes that were not learned from"
+seen: "21 numbers of each candidate"
+rival: straight-line
+verdict: >-
+  In the city it ranks a leak above a false find in 94 % of the pairs, the number of pixels in 74 %, and a straight line on the same numbers in 95 %. Over seven scenes the forest has 93 % and the line 91 %. For published plumes the forest is between 53 and 98 %.
+# The figures of the page, by the name of their file: the stage `draw_forest` writes them for this page.
+figures:
+  against: "The forest against single numbers"
+  sample: "What the forest says about each candidate"
+  matters: "What the forest looks at"
+  optimism: "The same forest, asked in four ways"
+next: >-
+  Training leaks on wells and tanks, where real ones are.

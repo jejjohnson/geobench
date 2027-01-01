@@ -1,0 +1,16 @@
+// ---- tutorial 18.10: vet a whole scene
+const D = DATA, YES = (r) => [r.misfit < 0.3, r.p <= 0.05, r.chosen <= 0.05, r.off <= 45], TESTS = ["misfit under 0.3", "p of random places", "p of places the filter nearly chose", "within 45° of the wind"];
+function scene_(box, alt) {
+  const tools = make("div", box, "tools"), host = make("div", box), M = opened(D.map), { rows, columns } = D.map, t = D.thin; let i = 0, order = "misfit"; const list = make("div", box), out = quiet(box), R = D.rows; out.style.minHeight = "7em";
+  const colour = (r) => (r.kind === "known" ? "f3" : "f2"), go = tiles(host, alt, rows, columns, (k) => gasOf(M[k], 12), null, (k) => { const y = Math.floor(k / columns) * t, x = (k % columns) * t; i = nearest(R.map((r) => Math.hypot(r.at[0] - y, r.at[1] - x)), 0); show(); }, (g, k) => R.forEach((r, j) => { g.beginPath(); g.strokeStyle = ink(colour(r)); g.lineWidth = j === i ? 9 : 4; g.arc((r.at[1] / t) * k, (r.at[0] / t) * k, j === i ? 52 : 26, 0, 7); g.stroke(); }));
+  list.before(key(box, [["f3", "touches published gas", "dot"], ["f2", "touches none", "dot"]])); const sorted = () => R.map((_, j) => j).sort((a, b) => R[a][order] - R[b][order]);
+  const show = () => { go(); const r = R[i], y = YES(r); out.replaceChildren(); const head = make("p", out, "line"); say(head, `Candidate ${sorted().indexOf(i) + 1} of ${R.length}: ${r.pixels} pixels, ${num(r.top, 1)} noises at the top, `, [r.name ? `published plume ${r.name}` : r.kind === "known" ? "part of a published plume" : "nothing published here"], "."); [`misfit ${num(r.misfit, 2)}`, `p ${num(r.p, 2)}`, `p ${num(r.chosen, 2)}`, `${num(r.off, 0)}° from the wind`].forEach((w, j) => { const q = make("div", out, "line"); q.style.color = y[j] ? "var(--ink)" : "var(--muted)"; q.textContent = `${y[j] ? "✓" : "✗"} ${TESTS[j]}: ${w}`; }); };
+  const move = (d) => { const s = sorted(); i = s[clamp(s.indexOf(i) + d, 0, R.length - 1)]; show(); }; button(tools, "better fit", () => move(-1)); button(tools, "worse fit", () => move(1)); i = sorted()[0]; show();
+}
+function counts(box, alt) {
+  bars(box, alt, { rows: () => Object.entries(D.counts).map(([w, c]) => ({ words: w.replace("p of chosen places", "p of places the filter nearly chose"), c, bars: [[c.known[0] / c.known[1], "f3"], [c.false[0] / c.false[1], "f2"]] })), keys: [["f3", "pieces of published plumes", "dot"], ["f2", "the others", "dot"]], xlab: "share that passes", tell: (r) => [`${r.words[0].toUpperCase() + r.words.slice(1)}: `, [`${r.c.known[0]} of ${r.c.known[1]}`], " pieces of published plumes pass, and ", [`${r.c.false[0]} of ${r.c.false[1]}`], " of the others."] });
+}
+function same(box, alt) {
+  const O = D.operator; bars(box, alt, { rows: () => O.d_norm.map((v, i) => ({ words: `row ${num(O.at[i][0], 0)}, column ${num(O.at[i][1], 0)} of the piece`, i, bars: [[Math.min(v, 1.05), "f1"], [Math.min(O.ours[i], 1.05), "f4"]] })), keys: [["f1", "PlumeVetting", "dot"], ["f4", "our own steps", "dot"]], ticks: [0, 0.3, 0.5, 1].map((v) => [v, v]), xlab: "misfit", tell: ({ i }) => ["The operator says ", [num(O.d_norm[i], 3)], ", our own steps say ", [num(O.ours[i], 3)], `. Its p-value from ${O.copies} copies is ${num(O.p[i], 2)}.`] });
+}
+const FIGURES = { scene: scene_, counts, same };

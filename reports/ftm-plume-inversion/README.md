@@ -31,7 +31,7 @@ The plume of the fits is a chain of smooth puffs, straight or bent. It never saw
 
 ```bash
 pixi run data-pull --recursive reports/ftm-plume-inversion reports/ftm-mass-balance reports/ftm-advanced-filters
-pixi run dvc repro reports/ftm-plume-inversion/dvc.yaml   # about an hour on four cores, most of it sampling, pairs and networks
+pixi run dvc repro reports/ftm-plume-inversion/dvc.yaml   # about an hour and a half on four cores, most of it sampling, pairs and networks
 cp reports/ftm-plume-inversion/html/*/*.mjs ../plumax/docs/methane/figures/   # plumax holds a copy of each module
 ```
 

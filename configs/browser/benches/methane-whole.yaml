@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which candidates of a desert survive all the tests.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-whole
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "Vet every candidate of a scene"
+report: ftm-vetting
+drawn_by: draw_whole
+hidden: "Which of 67 candidates touch a published plume"
+seen: "The light, the filter's map and the wind"
+rival: straight-line
+verdict: >-
+  The spectral p-value against places that the filter nearly chose, and the wind within 45 degrees, keep 12 of 37 pieces of published plumes and none of the 30 others. Eight of the ten published plumes that the filter finds are among the 12.
+# The figures of the page, by the name of their file: the stage `draw_whole` writes them for this page.
+figures:
+  scene: "Every candidate of the desert, and its tests"
+  counts: "What each test keeps"
+  same: "One call against our own steps"
+next: >-
+  The same table for a city, where the line at 45 degrees was not looked at.

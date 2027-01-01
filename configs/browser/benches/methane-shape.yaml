@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does a gate on length and width tell plumes from false finds.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-shape
+problem: parameters-and-trends
+dataset: methane-twenty-grounds
+name: "Does the outline look like a plume"
+report: ftm-vetting
+drawn_by: draw_shape
+hidden: "Which outlines are plumes"
+seen: "The outlines alone"
+rival: straight-line
+verdict: >-
+  With plumax's default numbers 11 of 24 published outlines pass, 18 of 485 finds of leaks and 3 of 365 false finds. The number of pixels ranks a leak above a false find in 75 % of the pairs. At the same number of pixels, the long axis over the short one still does in 67 %.
+# The figures of the page, by the name of their file: the stage `draw_shape` writes them for this page.
+figures:
+  shapes: "Plumes, false finds and their skeletons"
+  numbers: "Size and stretch of every candidate"
+  gate: "What a gate on the shape lets through"
+  chances: "Which number tells a plume from a false find"
+next: >-
+  Outlines from a network in place of a line on the filter's map.
