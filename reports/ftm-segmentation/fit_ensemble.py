@@ -69,7 +69,7 @@ if __name__ == "__main__":
             size = [int(m.sum()) for m in mine]
             under = float(maps[0][own & truth].sum())  # what the map reads under the true mask
             leaks.append((k, float(gas[own].sum()), *np.quantile(reads, [0, 0.5, 1]), np.std(size) / max(np.mean(size), 1),
-                          (on & own & truth).sum() / max(((on | truth) & own).sum(), 1), under))  # fmt: skip
+                          (on & own & truth).sum() / max((on | (own & truth)).sum(), 1), under))  # fmt: skip
         layout, leak = SHOWN["leaks"]["split"]
         if i == layout and k in (1, 2, 3):
             box = box_of(names == leak, SHOWN["side"])

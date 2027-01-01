@@ -9,7 +9,6 @@ from scores import overlaps, rates, report
 from smoothers import smooth
 from worlds import CONFIG as RULE
 from worlds import RATES, World, compare, line_for, pieces, save, summary
-from xrops.metrics import mask_iou_matrix
 
 from geobench.tutorials.settings import read_settings
 
@@ -67,10 +66,6 @@ if __name__ == "__main__":
             leaks[n].setdefault(k, []).append(compare(mask, maps, gas, names, old[n]))
             if i == 0 and k in (2, 3, 4):
                 shown.setdefault(k, dict(truth=real.tolist()))[n] = drawn.tolist()
-        if i == 0 and k == 3:  # ours is the library's
-            some = np.arange(1, real.max() + 1)[:, None, None] == real
-            other = np.arange(1, drawn.max() + 1)[:, None, None] == drawn
-            assert np.allclose(mask_iou_matrix(other, some).T, overlaps(real, drawn))
     out = dict(rows={}, shifts=[], shown=shown)
     out["perfect"] = [float(np.median(np.concatenate(perfect[k]))) for k in range(len(RATES))]
     every = np.all([np.stack([np.concatenate(leaks[n][k]) for k in range(len(RATES))])[..., 0] > 0 for n in ways], 0)

@@ -2,15 +2,15 @@
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+from xrops.metrics import mask_iou_matrix
 
 
 def overlaps(truth, drawn):
     """The overlap (IoU) of each true plume with each drawn piece, (plumes, pieces). Both
     are maps of numbers from 1, with 0 for the rest."""
-    t, d = truth.max() + 1, drawn.max() + 1
-    both = np.bincount(truth.ravel() * d + drawn.ravel(), None, t * d).reshape(t, d)
-    either = both.sum(1, keepdims=True) + both.sum(0, keepdims=True) - both
-    return (both / np.maximum(either, 1))[1:, 1:]
+    some = (truth > 0) | (drawn > 0)  # the other pixels are in no mask
+    masks = lambda names: np.arange(1, names.max() + 1)[:, None, None] == names[some]
+    return mask_iou_matrix(masks(truth), masks(drawn))
 
 
 def pairs(table, least):

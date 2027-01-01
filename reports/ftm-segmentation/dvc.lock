@@ -9528,8 +9528,8 @@ stages:
       size: 3691
     - path: fit_pieces.py
       hash: md5
-      md5: c5f3eb461007fca16402791e22320d98
-      size: 5716
+      md5: 9ed2a421460ba491a2dc1d7a19e7379b
+      size: 5721
     - path: fit_two_thresholds.py
       hash: md5
       md5: e4e9b9ca8fafc8c5cb0ab53b03da3411
@@ -9933,8 +9933,8 @@ stages:
     outs:
     - path: fits/pieces.json
       hash: md5
-      md5: 474cdb495b10f58d300b568ba3d815af
-      size: 42128
+      md5: a3fa494381b0cd29b43cd56c06cea574
+      size: 42109
   fit_morphology:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_morphology.py
     deps:
@@ -13033,8 +13033,8 @@ stages:
       size: 3691
     - path: fit_score_masks.py
       hash: md5
-      md5: 36c7a9c9aeec21630f1a412fafaa233c
-      size: 6923
+      md5: 92cd0ebc737c84d0e8a2d7b514f3bd17
+      size: 6595
     - path: fit_two_thresholds.py
       hash: md5
       md5: e4e9b9ca8fafc8c5cb0ab53b03da3411
@@ -13053,7 +13053,7 @@ stages:
       size: 3720
     - path: scores.py
       hash: md5
-      md5: 9161c24f0c3fceba513c222a546a4822
+      md5: 8c45512edb7ddc7fa4e8d56348d43a43
       size: 1648
     - path: smoothers.py
       hash: md5
@@ -13994,7 +13994,7 @@ stages:
       size: 3691
     - path: fit_ensemble.py
       hash: md5
-      md5: 744d2243869a35cfb358de02c83e888d
+      md5: 99a7c728e34f9d4daeca23e74f2474b6
       size: 6727
     - path: fit_network_masks.py
       hash: md5
@@ -14544,8 +14544,8 @@ stages:
     outs:
     - path: fits/ensemble.json
       hash: md5
-      md5: 23c7e0edf27b93728f24719ddc97d801
-      size: 2607245
+      md5: 18793f6758b4d32b6aaef876d87362ab
+      size: 2607243
   fit_excursion:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_excursion.py
     deps:
@@ -15415,8 +15415,8 @@ stages:
       size: 2559
     - path: fits/pieces.json
       hash: md5
-      md5: 474cdb495b10f58d300b568ba3d815af
-      size: 42128
+      md5: a3fa494381b0cd29b43cd56c06cea574
+      size: 42109
     - path: fits/shown.json
       hash: md5
       md5: ff53bde0cf87795e422900b1927c20e9
@@ -15458,13 +15458,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-pieces
       hash: md5
-      md5: e0815ce7aa274a85d5fdfa241e5b5e14.dir
-      size: 1421199
+      md5: c187bb399e8e3e373fde91026c488334.dir
+      size: 1421204
       nfiles: 5
     - path: html/pieces
       hash: md5
-      md5: e0815ce7aa274a85d5fdfa241e5b5e14.dir
-      size: 1421199
+      md5: c187bb399e8e3e373fde91026c488334.dir
+      size: 1421204
       nfiles: 5
   draw_morphology:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_morphology.py
@@ -16415,8 +16415,8 @@ stages:
       size: 5207
     - path: fits/ensemble.json
       hash: md5
-      md5: 23c7e0edf27b93728f24719ddc97d801
-      size: 2607245
+      md5: 18793f6758b4d32b6aaef876d87362ab
+      size: 2607243
     - path: masks.js
       hash: md5
       md5: b9ed149413ed874a44cf8dcaaad449ee

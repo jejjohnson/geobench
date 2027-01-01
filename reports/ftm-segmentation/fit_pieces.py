@@ -49,7 +49,7 @@ if __name__ == "__main__":
                 rows = []
                 for _, k, maps, gas, names in world.leaks("test"):
                     parts = smallest(map_(maps) > line, least, joint)
-                    rows.append((k, compare(parts > 0, maps, gas, names, smallest(empty > line, least, joint), least=1)))
+                    rows.append((k, compare(parts > 0, maps, gas, names, smallest(empty > line, least, joint), labels=parts)))
                 table = np.stack([np.concatenate([r for q, r in rows if q == k]) for k in range(7)])
                 s = summary(table)
                 out["areas"].append(dict(source=source, joint=joint, least=least, line=float(line), **s))
