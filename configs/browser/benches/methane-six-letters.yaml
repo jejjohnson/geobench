@@ -1,0 +1,24 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: do two ways to the stability class agree, and does ERA5 know the mixing height?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-six-letters
+problem: parameters-and-trends
+dataset: methane-year-of-weather
+name: "Six letters and a lid"
+report: ftm-near-ground
+drawn_by: draw_six_letters
+hidden: "Balloons, and the ratio of two measured winds"
+seen: "Wind, sunlight, clouds, and ERA5's heat flux and mixing height"
+rival: straight-line
+verdict: >-
+  The two ways give the same letter in 47 % of 8,639 hours, and one within a step in 86 %. ERA5's mixing height is within a factor of two of the balloons in 86 % of the cases before sunset and 66 % at sunrise.
+# The figures of the page, by the name of their file: the stage `draw_six_letters` writes them for this page.
+figures:
+  smell: "Six letters, one leak"
+  hours: "The letter of each hour"
+  table: "Two ways to the letter"
+  felt: "Does the letter know the wind?"
+  balloon: "Where the mixing stops"
+  heights: "ERA5's mixing height against the balloons"
+  lid: "How far the plume gets before the lid matters"
+next: >-
+  Balloons around noon, when the satellites pass.
