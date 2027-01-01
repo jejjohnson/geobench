@@ -1,0 +1,25 @@
+# A page of a tutorial report that ranks nothing on a hidden part of real data. It asks: how far is the wind of a weather model from the real one, and does an error bar for it hold?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-which-wind
+problem: parameters-and-trends
+dataset: methane-year-of-weather
+name: "Which wind?"
+report: ftm-near-ground
+drawn_by: draw_which_wind
+hidden: "The wind at ten airports and eight masts"
+seen: "The winds of ERA5 and of HRRR at the same hours"
+rival: straight-line
+verdict: >-
+  ERA5 is off by 36 % of the mean wind at the airports and HRRR by 26 %, but HRRR reads those airports. At eight masts its lead in correlation is half as large. An error of 30 % for every wind makes an 80 % bar hold 49 and 57 % on calm days, and an unknown arrow, whose two parts each scatter by 1.0 to 1.4 m/s in calm air, makes it hold 78 and 79 %.
+# The figures of the page, by the name of their file: the stage `draw_which_wind` writes them for this page.
+figures:
+  map: "One hour, ten airports, two models"
+  "off": "The model's wind against the airport's"
+  follow: "A judge that the model has read"
+  gap: "A wind from some minutes earlier"
+  bar: "Does the bar hold?"
+  leak: "What the wind does to a leak"
+  helps: "What helps, and what doesn't"
+  many: "Many days at one place"
+next: >-
+  A mast at 10 m that no model reads, next to a leak of known size.

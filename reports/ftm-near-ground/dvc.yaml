@@ -1,0 +1,177 @@
+# The fits and figures of chapter 2 of the methane series: `pixi run dvc repro reports/ftm-near-ground/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about a minute and a half.
+stages:
+  fit_profile:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_profile.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/airport_stillwater.npz
+      - data/balloons.npz
+      - data/era5.npz
+      - data/mast_stillwater_mast.npz
+      - data/mast_stillwater_other.npz
+      - fit_profile.py
+      - pyproject.toml
+      - uv.lock
+      - weather.py
+    params:
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_profile
+          - weather
+    outs:
+      - fits/profile.json
+  fit_letters:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_letters.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/airport_stillwater.npz
+      - data/balloons.npz
+      - data/era5.npz
+      - data/mast_stillwater_mast.npz
+      - fit_letters.py
+      - pyproject.toml
+      - uv.lock
+      - weather.py
+    params:
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_letters
+          - weather
+    outs:
+      - fits/letters.json
+  fit_winds:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_winds.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/airport_artesia.npz
+      - data/airport_carlsbad.npz
+      - data/airport_fort_stockton.npz
+      - data/airport_gaines.npz
+      - data/airport_hobbs.npz
+      - data/airport_midland.npz
+      - data/airport_odessa.npz
+      - data/airport_pecos.npz
+      - data/airport_roswell.npz
+      - data/airport_wink.npz
+      - data/era5.npz
+      - data/hrrr.npz
+      - data/mast_bronte.npz
+      - data/mast_goodwell.npz
+      - data/mast_las_cruces.npz
+      - data/mast_monahans.npz
+      - data/mast_muleshoe.npz
+      - data/mast_socorro.npz
+      - data/mast_stillwater_mast.npz
+      - data/mast_stillwater_other.npz
+      - fit_winds.py
+      - pyproject.toml
+      - uv.lock
+      - weather.py
+    params:
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_winds
+          - weather
+    outs:
+      - fits/winds.json
+  draw_wind_profile:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_wind_profile.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.js
+      - draw_wind_profile.py
+      - drawing.py
+      - fit_profile.py
+      - fits/profile.json
+      - pyproject.toml
+      - uv.lock
+      - weather.py
+      - wind_profile.js
+    params:
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - draw_wind_profile
+          - fetch_weather
+          - fit_profile
+          - weather
+    outs:
+      - html/wind_profile
+      - ../../docs/apps/browser/data/methane-wind-profile
+  draw_six_letters:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_six_letters.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.js
+      - draw_six_letters.py
+      - drawing.py
+      - fit_letters.py
+      - fits/letters.json
+      - pyproject.toml
+      - six_letters.js
+      - uv.lock
+      - weather.py
+    params:
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_letters
+          - weather
+    outs:
+      - html/six_letters
+      - ../../docs/apps/browser/data/methane-six-letters
+  draw_which_wind:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_which_wind.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.js
+      - draw_which_wind.py
+      - drawing.py
+      - fit_winds.py
+      - fits/winds.json
+      - pyproject.toml
+      - uv.lock
+      - weather.py
+      - which_wind.js
+    params:
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_winds
+          - weather
+    outs:
+      - html/which_wind
+      - ../../docs/apps/browser/data/methane-which-wind
