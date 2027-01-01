@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: can a light model and a library of surfaces copy a real city?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-simulated-ground
+problem: one-quantity-from-another
+dataset: methane-buenos-aires
+name: "A city, computed from measured surfaces"
+report: ftm-background
+drawn_by: draw_simulated_ground
+hidden: "The 36 bands that feel methane"
+seen: "The bands that don't, the Sun, and 2,671 measured surfaces"
+rival: straight-line
+verdict: >-
+  The copy is off by 7.1 % in the bands of methane, by 3.6 % with the camera's errors learned over Dutch fields, and by 2.7 % with the city's own. With those, noise and leftovers added, a judge still tells it from the real city 97 times in 100.
+# The figures of the page, by the name of their file: the stage `draw_simulated_ground` writes them for this page.
+figures:
+  build: "One pixel of Buenos Aires, built from its parts"
+  pictures: "The city and its copies"
+  judge: "Can a judge tell the copy from the city?"
+  camera: "What the copy misses, band by band"
+  wrong: "The wrong Sun and the wrong water"
+next: >-
+  A library with surfaces from South America.

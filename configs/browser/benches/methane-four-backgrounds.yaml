@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: what would this pixel look like without the plume over it?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-four-backgrounds
+problem: one-quantity-from-another
+dataset: methane-dutch-fields
+name: "Fields under a leak, without the leak"
+report: ftm-background
+drawn_by: draw_four_backgrounds
+hidden: "The same fields before we put a leak of 3,000 kg an hour into the picture"
+seen: "The picture with the leak in it, and the pixels outside of it"
+rival: straight-line
+verdict: >-
+  A regression on the bands that feel no methane is off by 1.7 % and finds 99 % of the plume. An autoencoder is off by 1.3 % and finds 39 %, because it draws the plume too.
+# The figures of the page, by the name of their file: the stage `draw_four_backgrounds` writes them for this page.
+figures:
+  hidden: "A plume that the eye can't see"
+  spectrum: "One pixel, and four guesses of its light without the gas"
+  maps: "The gas that each background gives back"
+  scores: "How far off, how much false gas, and how much of the plume"
+  places: "The same leak in forty places"
+next: >-
+  The same four over a town, where pixels have fewer lookalikes.
