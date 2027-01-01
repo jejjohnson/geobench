@@ -15,6 +15,10 @@ fit_shown:  # what the pages show: three leaks at every size (the layout of the 
   side: 80  # pixels
   field: {layout: 3, rates: [0, 2, 3, 5], rows: [0, 180], columns: [170, 430]}
 
+smoothers:  # total variation, until a round changes less than `eps`
+  eps: 1.0e-5
+  steps: 300  # at most
+
 fit_smooth:  # 17.1
   seed: 0  # of the white noise
   widths: [0.0, 0.4, 0.5, 0.6, 0.7, 0.85, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0]  # pixels, of the Gaussian
@@ -159,7 +163,7 @@ fit_neighbours:  # 17.12
   low: [-0.5, 0.0, 0.5, 1.0]  # the price of a plume pixel, in nats, before pieces are chosen by their evidence
   gas: [1.5, 1.2]  # noises, the mean and the spread of a plume's pixel, near those of the practice leaks
   ising: {side: 64, betas: [0.0, 1.6, 17], sweeps: 400, seed: 12}
-  gibbs: {weak: 1.0, sweeps: 200, burn: 50, every: 25, seed: 13, sizes: [2, 3, 4, 5], layouts: 2}  # layouts: how many of the test layouts, every: the step between the masks that are shown
+  gibbs: {weak: 1.0, sweeps: 200, burn: 50, every: 25, seed: 13, sizes: [2, 3, 4, 5], layouts: 2, groups: 10}  # groups: of probabilities, layouts: how many of the test layouts, every: the step between the masks that are shown
   grid: [-3.0, 5.0, 0.05]  # the price of a plume pixel, in nats: from, to and the step, to look for the promise
 
 fit_ensemble:  # 17.13
@@ -176,6 +180,7 @@ fit_excursion:  # 17.14
   side: 96  # pixels, of the square around a leak
   clean: 0.97  # the share of a square that has to be clean ground
   empty: 60  # squares without a leak, for the noise
+  rings: 12  # of wavenumbers, over which the power of the noise is averaged
   layouts: 3  # of the test leaks
   spreads: [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0, 1.4]  # noises, of the field
   lengths: [1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0]  # pixels, over which it stays alike

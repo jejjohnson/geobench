@@ -37,7 +37,7 @@ if __name__ == "__main__":
         r, q = (rng.integers(0, n - c["side"] + 1) for n in world.shape)
         box = slice(r, r + c["side"]), slice(q, q + c["side"])
         if world.clean[box].mean() > c["clean"]:
-            powers.append(binned(empty[box]))
+            powers.append(binned(empty[box], c["rings"]))
     noise = np.mean(powers, 0)
     print("noise of long and short waves", noise[0, 0].round(2), noise[c["side"] // 2, c["side"] // 2].round(2))
 

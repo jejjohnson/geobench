@@ -337,6 +337,7 @@ stages:
           - ground
       - ../../configs/reports/ftm-segmentation.yaml:
           - fit_smooth
+          - smoothers
           - worlds
     outs:
       - fits/smooth.json
@@ -377,6 +378,7 @@ stages:
           - ground
       - ../../configs/reports/ftm-segmentation.yaml:
           - fit_one_threshold
+          - smoothers
           - worlds
     outs:
       - fits/one_threshold.json
@@ -417,6 +419,7 @@ stages:
           - ground
       - ../../configs/reports/ftm-segmentation.yaml:
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/two_thresholds.json
@@ -459,6 +462,7 @@ stages:
       - ../../configs/reports/ftm-segmentation.yaml:
           - fit_pieces
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/pieces.json
@@ -502,6 +506,7 @@ stages:
       - ../../configs/reports/ftm-segmentation.yaml:
           - fit_morphology
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/morphology.json
@@ -547,6 +552,7 @@ stages:
           - fields
           - fit_touching
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/touching.json
@@ -589,6 +595,7 @@ stages:
       - ../../configs/reports/ftm-segmentation.yaml:
           - fit_level_sets
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/level_sets.json
@@ -631,6 +638,7 @@ stages:
       - ../../configs/reports/ftm-segmentation.yaml:
           - fields
           - fit_wind_cone
+          - smoothers
           - worlds
     outs:
       - fits/wind_cone.json
@@ -681,6 +689,7 @@ stages:
           - fit_network_masks
           - fit_shown
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/network_masks.json
@@ -734,6 +743,7 @@ stages:
           - fit_one_each
           - fit_touching
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/one_each.json
@@ -781,6 +791,7 @@ stages:
       - ../../configs/reports/ftm-segmentation.yaml:
           - fit_score_masks
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/score_masks.json
@@ -828,6 +839,7 @@ stages:
           - fit_neighbours
           - fit_shown
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/neighbours.json
@@ -885,6 +897,7 @@ stages:
           - fit_network_masks
           - fit_shown
           - fit_two_thresholds
+          - smoothers
           - worlds
     outs:
       - fits/ensemble.json

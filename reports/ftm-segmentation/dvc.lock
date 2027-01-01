@@ -8221,8 +8221,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -8579,6 +8579,9 @@ stages:
             tall: 6.0
             rows: 21
             seed: 3
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -8666,8 +8669,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -9021,6 +9024,9 @@ stages:
             - 0.5
             count: 400000
             seed: 4
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -9108,8 +9114,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -9450,6 +9456,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -9541,8 +9550,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -9923,6 +9932,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -10019,8 +10031,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -10380,6 +10392,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -10480,8 +10495,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -10868,6 +10883,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -10959,8 +10977,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -11363,6 +11381,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -11459,8 +11480,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -11834,6 +11855,9 @@ stages:
             - 8
             reach: 55
           seed: 178
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -11949,8 +11973,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -12395,6 +12419,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -12515,8 +12542,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -12988,6 +13015,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -13095,8 +13125,8 @@ stages:
       size: 1648
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -13510,6 +13540,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -13593,8 +13626,8 @@ stages:
       size: 6184
     - path: fit_neighbours.py
       hash: md5
-      md5: 20c1e6caab3c3c683edea625ee95ed1f
-      size: 8029
+      md5: 6c00b814bea520b829f52d63365ec8aa
+      size: 8083
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -13613,8 +13646,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -14022,6 +14055,7 @@ stages:
             - 4
             - 5
             layouts: 2
+            groups: 10
           grid:
           - -3.0
           - 5.0
@@ -14084,6 +14118,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -14223,8 +14260,8 @@ stages:
       size: 3720
     - path: smoothers.py
       hash: md5
-      md5: 1d67c80853c496b0bb057fc8f16c383b
-      size: 649
+      md5: d7131e2325cdbe01a3ccc74f43a9a6d9
+      size: 759
     - path: uv.lock
       hash: md5
       md5: 592482c7c23ac043ab51e0cf6a5c5011
@@ -14706,6 +14743,9 @@ stages:
             layout: 3
             rate: 3
             side: 70
+        smoothers:
+          eps: 1e-05
+          steps: 300
         worlds:
           rates:
           - 100.0
@@ -14785,12 +14825,12 @@ stages:
       size: 3691
     - path: excursion.py
       hash: md5
-      md5: dbeb9f08e88cc953e46b2efa1e9d38d9
-      size: 2686
+      md5: ad069a06a68ad123b1a4c70e875e34f7
+      size: 2684
     - path: fit_excursion.py
       hash: md5
-      md5: 7a004f638b8f5fcf47de5ea5a9306d41
-      size: 6015
+      md5: 37e24dd682872216a31370d8b86ba635
+      size: 6027
     - path: fit_shown.py
       hash: md5
       md5: cfc32bec23f5f331f203736214d312d4
@@ -15110,6 +15150,7 @@ stages:
           side: 96
           clean: 0.97
           empty: 60
+          rings: 12
           layouts: 3
           spreads:
           - 0.1

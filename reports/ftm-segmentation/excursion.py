@@ -17,9 +17,9 @@ def matern(shape, sd, ell):
     return sd**2 * power / power.mean()
 
 
-def binned(map_, groups=12):
-    """The variance of each wave of a map, averaged over rings of the same wavenumber,
-    for the noise."""
+def binned(map_, groups):
+    """The variance of each wave of a map, averaged over `groups` rings of
+    wavenumbers, for the noise."""
     power = np.abs(np.fft.fft2(map_)) ** 2 / map_.size
     k = waves(map_.shape)
     ring = np.minimum((k / k.max() * groups).astype(int), groups - 1)

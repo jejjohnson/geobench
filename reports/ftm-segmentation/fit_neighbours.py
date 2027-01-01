@@ -105,9 +105,9 @@ if __name__ == "__main__":
 
     # 3. samples: is the chance of a pixel honest, and what does the gas do?
     g, rng = c["gibbs"], np.random.default_rng(c["gibbs"]["seed"])
-    edges, out["honest"], out["spans"] = np.linspace(0, 1, 11), {}, {}
+    edges, out["honest"], out["spans"] = np.linspace(0, 1, g["groups"] + 1), {}, {}
     for beta, price in [(r["beta"], r["price"]) for r in out["rows"] if r["beta"] == g["weak"]] + [(best["beta"], best["price"])]:
-        tally, spans = np.zeros((2, 10)), {}
+        tally, spans = np.zeros((2, g["groups"])), {}
         for layout, k, maps, gas, names in world.leaks("test", g["sizes"]):
             if layout >= g["layouts"]:
                 continue
@@ -115,8 +115,8 @@ if __name__ == "__main__":
             top = best_mask(v, beta)
             draws = np.stack(list(samples(v, beta, g["sweeps"], rng, top))[g["burn"] :])
             p = draws.mean(0)
-            at = np.clip(np.digitize(p[world.clean], edges) - 1, 0, 9)
-            tally += [np.bincount(at, None, 10), np.bincount(at, truth[world.clean], 10)]
+            at = np.clip(np.digitize(p[world.clean], edges) - 1, 0, g["groups"] - 1)
+            tally += [np.bincount(at, None, g["groups"]), np.bincount(at, truth[world.clean], g["groups"])]
             found = pieces(top)
             for leak in range(1, names.max() + 1):
                 mine = (names == leak) & world.clean
