@@ -144,3 +144,6 @@
 /methane-learned-ground
 /methane-pretrain
 /methane-background-error
+/methane-optimal-estimation
+/methane-flat-prior
+/methane-together
