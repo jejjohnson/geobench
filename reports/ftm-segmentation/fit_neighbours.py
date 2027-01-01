@@ -109,7 +109,7 @@ if __name__ == "__main__":
     for beta, price in [(r["beta"], r["price"]) for r in out["rows"] if r["beta"] == g["weak"]] + [(best["beta"], best["price"])]:
         tally, spans = np.zeros((2, 10)), {}
         for layout, k, maps, gas, names in world.leaks("test", g["sizes"]):
-            if layout > 1:
+            if layout >= g["layouts"]:
                 continue
             v, truth = gain(maps) - price, (gas > RULE["seen"]) & world.clean
             top = best_mask(v, beta)

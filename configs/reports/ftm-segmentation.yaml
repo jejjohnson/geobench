@@ -158,7 +158,7 @@ fit_neighbours:  # 17.12
   low: [-0.5, 0.0, 0.5, 1.0]  # the price of a plume pixel, in nats, before pieces are chosen by their evidence
   gas: [1.5, 1.2]  # noises, the mean and the spread of a plume's pixel, near those of the practice leaks
   ising: {side: 64, betas: [0.0, 1.6, 17], sweeps: 400, seed: 12}
-  gibbs: {weak: 1.0, sweeps: 200, burn: 50, every: 25, seed: 13, sizes: [2, 3, 4, 5]}  # every: the step between the masks that are shown
+  gibbs: {weak: 1.0, sweeps: 200, burn: 50, every: 25, seed: 13, sizes: [2, 3, 4, 5], layouts: 2}  # layouts: how many of the test layouts, every: the step between the masks that are shown
   grid: [-3.0, 5.0, 0.05]  # the price of a plume pixel, in nats: from, to and the step, to look for the promise
 
 fit_ensemble:  # 17.13
