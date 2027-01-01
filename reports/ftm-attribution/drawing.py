@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from air import CELL as AIR_CELL
 from field import CELLS, NOISE, SIDE
 
 from geobench.tutorials.figures import pack
@@ -46,6 +47,7 @@ def field():
             values=pack(np.sqrt(values), scale=scale),
             scale=float(scale),
             speeds=speeds.tolist(),
+            cell=2 * AIR_CELL,  # m, of the footprint and not of the picture
             along=along // 2,
             aside=aside // 4,
         ),
