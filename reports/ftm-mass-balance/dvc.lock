@@ -268,8 +268,8 @@ stages:
       size: 1505
     - path: ../../src/geobench/worlds/referees/eddy_plume.py
       hash: md5
-      md5: a07992d5cef2656ef38f40ee708d279f
-      size: 7855
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
     - path: balance.py
       hash: md5
       md5: 8468ede58e7066d82ca2b173d4a7b6ad
@@ -984,8 +984,8 @@ stages:
       size: 1505
     - path: ../../src/geobench/worlds/referees/eddy_plume.py
       hash: md5
-      md5: a07992d5cef2656ef38f40ee708d279f
-      size: 7855
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
     - path: ../../src/geobench/worlds/referees/gaussian_plume.py
       hash: md5
       md5: 893fa3311f28a3a2b1ab921ac0f53633

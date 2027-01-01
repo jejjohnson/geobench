@@ -80,7 +80,8 @@ class Eddies:
         # n from 1 to the largest, as many in each octave
         n = np.floor(np.exp(rng.uniform(0, np.log(rule["smallest"] + 1), count)))
         up = n * np.pi / depth
-        along = up * np.exp(rng.uniform(*np.log(rule["flat"]), count))
+        least, most = np.log(rule["flat"])
+        along = up * np.exp(rng.uniform(least, most, count))
         size = np.hypot(up, along)
         high = size ** (-1 / 3)
         # the mean square of w over the layer is Σ a² / 4
