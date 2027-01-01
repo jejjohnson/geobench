@@ -237,16 +237,16 @@ stages:
       size: 2949
     - path: fit_four.py
       hash: md5
-      md5: 17fdcbd241d3689de686ea6dc21094dc
-      size: 5856
+      md5: a1b73ba8769841f2aaac5608fbf2dc19
+      size: 6764
     - path: fits/light_farmland.npz
       hash: md5
       md5: 1446d9882897f10a48fd9cb55d8771cf
       size: 75480
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -257,8 +257,8 @@ stages:
       size: 3324
     - path: surfaces.py
       hash: md5
-      md5: 382d0e8470827273eee1bff181f857df
-      size: 2696
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
     - path: uv.lock
       hash: md5
       md5: a3eadea1e7742a6e3b16c6c936939d1d
@@ -321,6 +321,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -373,6 +374,11 @@ stages:
           water:
             start: 1.0
             spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
           trust: 0.03
       ../../configs/reports/ftm-full-light.yaml:
         air:
@@ -468,12 +474,12 @@ stages:
     outs:
     - path: fits/four.json
       hash: md5
-      md5: 8d44283d2ee8af41d1eb66ae285823e5
-      size: 18128
+      md5: 469f04a312c06f08ddc9b0d58e94ed6d
+      size: 18097
     - path: fits/four.npz
       hash: md5
-      md5: cd9af0e19c9b2b6e293f3bfe4e97ff41
-      size: 141519959
+      md5: 5479b2e38e105305ee1dd192a8c905d5
+      size: 141528407
   fit_bands:
     cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
       --locked python fit_bands.py
@@ -509,20 +515,20 @@ stages:
       size: 52234678
     - path: fit_bands.py
       hash: md5
-      md5: 656dccce7f0e4bd42c2b380c33569f79
-      size: 6044
+      md5: 374c93f84e6b873fae0112eeb3778552
+      size: 5803
     - path: fits/light_farmland.npz
       hash: md5
       md5: 1446d9882897f10a48fd9cb55d8771cf
       size: 75480
     - path: gp.py
       hash: md5
-      md5: fcb04ed68b8b3d06c3475b195338007a
-      size: 2974
+      md5: 2510d0bb2ddc814aabf18e15aecfb424
+      size: 3018
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -560,6 +566,9 @@ stages:
             steps: 100
             rate: 0.05
             seed: 142
+            start:
+              reach: 3.0
+              variance: 0.3
           dirty:
             shares:
             - 0.0
@@ -610,6 +619,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -796,8 +806,8 @@ stages:
       nfiles: 1
     - path: fit_simulate.py
       hash: md5
-      md5: e66655ecea49310ec8be7c5206b43533
-      size: 7497
+      md5: 9f75cba626328ac632837de40edc2c5c
+      size: 7311
     - path: fits/light_city.npz
       hash: md5
       md5: ea60b4fb338e450e69135581a866f782
@@ -808,8 +818,8 @@ stages:
       size: 75480
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -820,8 +830,8 @@ stages:
       size: 3324
     - path: surfaces.py
       hash: md5
-      md5: 382d0e8470827273eee1bff181f857df
-      size: 2696
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
     - path: uv.lock
       hash: md5
       md5: a3eadea1e7742a6e3b16c6c936939d1d
@@ -838,6 +848,8 @@ stages:
             leaves: 63
             patterns: 20
             even: 0.001
+            seed: 0
+            rows: 20
           tries:
             the Sun 10° higher:
               sun: -10.0
@@ -888,6 +900,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -940,6 +953,11 @@ stages:
           water:
             start: 1.0
             spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
           trust: 0.03
       ../../configs/reports/ftm-full-light.yaml:
         air:
@@ -1080,16 +1098,16 @@ stages:
       size: 2949
     - path: fit_learn.py
       hash: md5
-      md5: dd797c3ffef4812a239d767e90a68631
-      size: 5474
+      md5: f60d567940ada58001ac95c5cef47ded
+      size: 5678
     - path: fits/light_farmland.npz
       hash: md5
       md5: 1446d9882897f10a48fd9cb55d8771cf
       size: 75480
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -1180,6 +1198,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -1316,12 +1335,12 @@ stages:
     outs:
     - path: fits/learn.json
       hash: md5
-      md5: faeaeac0ac1440a11bc3465f82ecc89d
-      size: 4520
+      md5: a9af066623a2b4c8de2d79cdaf7689f6
+      size: 4596
     - path: fits/learn.npz
       hash: md5
-      md5: acb8a0fa85c88b41dc62883a2365fa4b
-      size: 2687751
+      md5: fafaff64206ef7b558e21e7cb05c99b8
+      size: 2689903
   fit_pretrain:
     cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
       --locked python fit_pretrain.py
@@ -1366,8 +1385,8 @@ stages:
       nfiles: 1
     - path: fit_pretrain.py
       hash: md5
-      md5: 6f4102447de2de26714c7272ccf2933a
-      size: 6368
+      md5: b898aa580ad13db5c197d230ad6360be
+      size: 6493
     - path: fits/light_city.npz
       hash: md5
       md5: ea60b4fb338e450e69135581a866f782
@@ -1378,8 +1397,8 @@ stages:
       size: 75480
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -1390,8 +1409,8 @@ stages:
       size: 3324
     - path: surfaces.py
       hash: md5
-      md5: 382d0e8470827273eee1bff181f857df
-      size: 2696
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
     - path: uv.lock
       hash: md5
       md5: a3eadea1e7742a6e3b16c6c936939d1d
@@ -1432,6 +1451,10 @@ stages:
           rate:
             long: 0.001
             short: 0.0003
+          long_from: 1000
+          draws:
+            test: 1
+            made: 145
           seeds:
           - 0
           - 1
@@ -1480,6 +1503,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -1532,6 +1556,11 @@ stages:
           water:
             start: 1.0
             spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
           trust: 0.03
       ../../configs/reports/ftm-full-light.yaml:
         air:
@@ -1627,8 +1656,8 @@ stages:
     outs:
     - path: fits/pretrain.json
       hash: md5
-      md5: dce90f6e5f0bd51a8fa96ebe901fd48b
-      size: 15447
+      md5: 0871955aa26b52d2995bff9dc256048c
+      size: 18488
   fit_error:
     cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
       --locked python fit_error.py
@@ -1668,8 +1697,8 @@ stages:
       size: 51670600
     - path: fit_error.py
       hash: md5
-      md5: 9886d6c6da06993137b6cbe86d28b5c6
-      size: 5243
+      md5: 32820b4956a4d63d433ce922024accd5
+      size: 5158
     - path: fits/bands.npz
       hash: md5
       md5: 36fc048805eb5ad829adc7f2eebecae6
@@ -1684,8 +1713,8 @@ stages:
       size: 75423
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -1708,6 +1737,7 @@ stages:
             rate: 3000.0
             wind: 3.0
           least: 500.0
+          full: 0.95
           places:
             count: 400
             seed: 146
@@ -1753,6 +1783,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -1889,12 +1920,12 @@ stages:
     outs:
     - path: fits/error.json
       hash: md5
-      md5: 01b245e214db1bc171052cab7411a52f
-      size: 76711
+      md5: 12cbb8becb53eff2673ec3408c69048b
+      size: 76753
     - path: fits/error.npz
       hash: md5
-      md5: 7b0f0869c329b7949676daea07ef43a2
-      size: 2044574
+      md5: 1a83b1f41375ff6952d117442d3e0db6
+      size: 2044575
   draw_four_backgrounds:
     cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
       --locked python draw_four_backgrounds.py
@@ -1961,12 +1992,12 @@ stages:
       size: 1797
     - path: fits/four.json
       hash: md5
-      md5: 8d44283d2ee8af41d1eb66ae285823e5
-      size: 18128
+      md5: 469f04a312c06f08ddc9b0d58e94ed6d
+      size: 18097
     - path: fits/four.npz
       hash: md5
-      md5: cd9af0e19c9b2b6e293f3bfe4e97ff41
-      size: 141519959
+      md5: 5479b2e38e105305ee1dd192a8c905d5
+      size: 141528407
     - path: four_backgrounds.js
       hash: md5
       md5: d927f86123cf59a548306b36b00eb0dd
@@ -2141,13 +2172,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-four-backgrounds
       hash: md5
-      md5: 668549f43f12ccb5429fe66f042a936d.dir
-      size: 2641013
+      md5: 66f61c6c33d7787d6a04b38c81337b3f.dir
+      size: 2641031
       nfiles: 6
     - path: html/four_backgrounds
       hash: md5
-      md5: 668549f43f12ccb5429fe66f042a936d.dir
-      size: 2641013
+      md5: 66f61c6c33d7787d6a04b38c81337b3f.dir
+      size: 2641031
       nfiles: 6
   draw_other_bands:
     cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
@@ -2244,8 +2275,8 @@ stages:
       size: 3058
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -2295,6 +2326,9 @@ stages:
             steps: 100
             rate: 0.05
             seed: 142
+            start:
+              reach: 3.0
+              variance: 0.3
           dirty:
             shares:
             - 0.0
@@ -2345,6 +2379,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -2774,28 +2809,28 @@ stages:
       size: 15234
     - path: draw_learned_ground.py
       hash: md5
-      md5: 464a3d3150fa21d2618f292a1e55030b
-      size: 1151
+      md5: 2f7ddb36010ef3ec4ecec3f30869159c
+      size: 1147
     - path: figures.py
       hash: md5
       md5: d5bb469622cf1ca05103678d32a0813c
       size: 1797
     - path: fits/learn.json
       hash: md5
-      md5: faeaeac0ac1440a11bc3465f82ecc89d
-      size: 4520
+      md5: a9af066623a2b4c8de2d79cdaf7689f6
+      size: 4596
     - path: fits/learn.npz
       hash: md5
-      md5: acb8a0fa85c88b41dc62883a2365fa4b
-      size: 2687751
+      md5: fafaff64206ef7b558e21e7cb05c99b8
+      size: 2689903
     - path: ground.js
       hash: md5
       md5: 7b4c1eb917ead8991a6bf1f5a830d234
       size: 3058
     - path: learned_ground.js
       hash: md5
-      md5: 3cb3eb1fb5ca9040970c40179561bbfc
-      size: 5727
+      md5: 3025a8bd6924d4dec7f220b44173e848
+      size: 5759
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
@@ -2929,13 +2964,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-learned-ground
       hash: md5
-      md5: 8cf2b675e18462728e16daed2eeb291e.dir
-      size: 3719506
+      md5: fef26a9171a976b2df3cc3eecd558967.dir
+      size: 3719889
       nfiles: 5
     - path: html/learned_ground
       hash: md5
-      md5: 8cf2b675e18462728e16daed2eeb291e.dir
-      size: 3719506
+      md5: fef26a9171a976b2df3cc3eecd558967.dir
+      size: 3719889
       nfiles: 5
   draw_pretrain:
     cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
@@ -3025,32 +3060,32 @@ stages:
       size: 75450
     - path: fits/pretrain.json
       hash: md5
-      md5: dce90f6e5f0bd51a8fa96ebe901fd48b
-      size: 15447
+      md5: 0871955aa26b52d2995bff9dc256048c
+      size: 18488
     - path: ground.js
       hash: md5
       md5: 7b4c1eb917ead8991a6bf1f5a830d234
       size: 3058
     - path: ground.py
       hash: md5
-      md5: 36b6c3fe4789904dafd5e7432a217d83
-      size: 8020
+      md5: dae744f103437583ae81f651f13b10ff
+      size: 8532
     - path: light.py
       hash: md5
       md5: faa2bb6dbd96f5a9c56ac1a196eafc1a
       size: 4553
     - path: pretrain.js
       hash: md5
-      md5: f2f5593f168edb5cdb64148d52cc8100
-      size: 5213
+      md5: d8cf92b2d68fd0321e490467c4f7b6eb
+      size: 5335
     - path: pyproject.toml
       hash: md5
       md5: 6578a1f7ab1e01c436f51e8d66e566ab
       size: 3324
     - path: surfaces.py
       hash: md5
-      md5: 382d0e8470827273eee1bff181f857df
-      size: 2696
+      md5: 50dc976f5596c67a1aacaae2cd865393
+      size: 2713
     - path: uv.lock
       hash: md5
       md5: a3eadea1e7742a6e3b16c6c936939d1d
@@ -3097,6 +3132,10 @@ stages:
           rate:
             long: 0.001
             short: 0.0003
+          long_from: 1000
+          draws:
+            test: 1
+            made: 145
           seeds:
           - 0
           - 1
@@ -3145,6 +3184,7 @@ stages:
               - 262
           block: 20
           folds: 5
+          enough: 0.9
           lean: 5
           eye:
           - 640.0
@@ -3197,6 +3237,11 @@ stages:
           water:
             start: 1.0
             spread: 0.5
+            step: 0.05
+            range:
+            - 0.05
+            - 3.9
+          black: 0.003
           trust: 0.03
       ../../configs/reports/ftm-full-light.yaml:
         air:
@@ -3292,13 +3337,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-pretrain
       hash: md5
-      md5: e0599bda15cbfc9a325685a69c28839b.dir
-      size: 160305
+      md5: 27fd314426d56b98ca80fbfe45b59655.dir
+      size: 168693
       nfiles: 4
     - path: html/pretrain
       hash: md5
-      md5: e0599bda15cbfc9a325685a69c28839b.dir
-      size: 160305
+      md5: 27fd314426d56b98ca80fbfe45b59655.dir
+      size: 168693
       nfiles: 4
   draw_error_into_gas:
     cmd: env PYTHONPATH=../../src:../ftm-full-light:../ftm-matched-filter uv run
@@ -3370,12 +3415,12 @@ stages:
       size: 1797
     - path: fits/error.json
       hash: md5
-      md5: 01b245e214db1bc171052cab7411a52f
-      size: 76711
+      md5: 12cbb8becb53eff2673ec3408c69048b
+      size: 76753
     - path: fits/error.npz
       hash: md5
-      md5: 7b0f0869c329b7949676daea07ef43a2
-      size: 2044574
+      md5: 1a83b1f41375ff6952d117442d3e0db6
+      size: 2044575
     - path: ground.js
       hash: md5
       md5: 7b4c1eb917ead8991a6bf1f5a830d234
@@ -3513,11 +3558,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-background-error
       hash: md5
-      md5: ee97d133e41fcca73af7b22c8c2ca5c8.dir
-      size: 1686786
+      md5: fa84501b9c99b4bf4f75c1f7ea34acc6.dir
+      size: 1686660
       nfiles: 6
     - path: html/error_into_gas
       hash: md5
-      md5: ee97d133e41fcca73af7b22c8c2ca5c8.dir
-      size: 1686786
+      md5: fa84501b9c99b4bf4f75c1f7ea34acc6.dir
+      size: 1686660
       nfiles: 6

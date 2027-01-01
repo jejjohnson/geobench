@@ -10,7 +10,7 @@ hidden: "33,224 pixels in squares of 600 m, and plumes put over them"
 seen: "50,242 other pixels"
 rival: straight-line
 verdict: >-
-  An autoencoder with 8 numbers leaves 34 % of a plume. A flow that knows the ground finds 25 % of the plumes of 1,500 ppm m with one false alarm in 1,000 pixels, the matched filter 2 %.
+  An autoencoder with 8 numbers leaves 34 % of a plume. A flow that knows the ground finds 28 % of the plumes of 1,500 ppm m with one false alarm in 1,000 pixels, the matched filter 2 %.
 # The figures of the page, by the name of their file: the stage `draw_learned_ground` writes them for this page.
 figures:
   doors: "How narrow should the door be?"
