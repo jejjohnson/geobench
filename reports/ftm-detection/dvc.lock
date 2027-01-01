@@ -21,8 +21,8 @@ stages:
       size: 45754
     - path: fit_curves.py
       hash: md5
-      md5: fc4bbbe50a36f40fbe1cfab50bf1de76
-      size: 6469
+      md5: e26492728797b90d29b6a0547db23dfe
+      size: 6577
     - path: pyproject.toml
       hash: md5
       md5: 06ff9170e2b7ef91b2f7673bc772d5e5
@@ -108,8 +108,8 @@ stages:
     outs:
     - path: fits/curves.json
       hash: md5
-      md5: 3f2ef0743f782a15a1f524b9f96a755d
-      size: 271859
+      md5: 6f0375211b8e8596cdeace0ba5da3e60
+      size: 271858
   draw_detection_curve:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_detection_curve.py
     deps:
@@ -179,8 +179,8 @@ stages:
       size: 1436
     - path: fits/curves.json
       hash: md5
-      md5: 3f2ef0743f782a15a1f524b9f96a755d
-      size: 271859
+      md5: 6f0375211b8e8596cdeace0ba5da3e60
+      size: 271858
     - path: odds.js
       hash: md5
       md5: 9c05a4656aa078b3c2b3510c2097d576
@@ -256,13 +256,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-detection-curve
       hash: md5
-      md5: 031989ee2254d41bbdc0f0b245e20115.dir
-      size: 357879
+      md5: ab280c2e4ef9b6c758cac55d15c7e080.dir
+      size: 357885
       nfiles: 6
     - path: html/detection_curve
       hash: md5
-      md5: 031989ee2254d41bbdc0f0b245e20115.dir
-      size: 357879
+      md5: ab280c2e4ef9b6c758cac55d15c7e080.dir
+      size: 357885
       nfiles: 6
   make_hidden:
     cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
@@ -643,8 +643,8 @@ stages:
       size: 9983
     - path: fit_curves.py
       hash: md5
-      md5: fc4bbbe50a36f40fbe1cfab50bf1de76
-      size: 6469
+      md5: e26492728797b90d29b6a0547db23dfe
+      size: 6577
     - path: fit_metered.py
       hash: md5
       md5: 76dc6eb398488ad073c34c083dcfc7e8
@@ -1493,8 +1493,8 @@ stages:
       size: 9983
     - path: fit_curves.py
       hash: md5
-      md5: fc4bbbe50a36f40fbe1cfab50bf1de76
-      size: 6469
+      md5: e26492728797b90d29b6a0547db23dfe
+      size: 6577
     - path: implants/grounds.csv
       hash: md5
       md5: 81bb8ba43294f8fbbbaf230fb76d1c21
@@ -1660,8 +1660,8 @@ stages:
       size: 9983
     - path: fit_curves.py
       hash: md5
-      md5: fc4bbbe50a36f40fbe1cfab50bf1de76
-      size: 6469
+      md5: e26492728797b90d29b6a0547db23dfe
+      size: 6577
     - path: fit_least.py
       hash: md5
       md5: f6844e90c53e26504ec773d94060b209
@@ -1676,8 +1676,8 @@ stages:
       size: 35362
     - path: fits/curves.json
       hash: md5
-      md5: 3f2ef0743f782a15a1f524b9f96a755d
-      size: 271859
+      md5: 6f0375211b8e8596cdeace0ba5da3e60
+      size: 271858
     - path: fits/metered.json
       hash: md5
       md5: 7cec38903fd709d2b3f32688bdc609d5

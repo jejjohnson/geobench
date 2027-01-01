@@ -59,6 +59,11 @@ def plain_chance(rate, seen, new):
     return expit(np.exp(log_slope) * (new - half))
 
 
+def same_chance(rate, seen, new):
+    """The share that was seen, whatever the rate."""
+    return np.full(np.shape(new), seen.mean())
+
+
 def line(rate, seen):
     """The hard limit with the fewest mistakes, and how many it makes."""
     tries = np.r_[0, np.sort(rate)]
@@ -159,7 +164,7 @@ if __name__ == "__main__":
             ),
             largest_missed=float(rate[~seen].max()),
             smallest_seen=float(rate[seen].min()),
-            constant=float(log_score(np.full(len(seen), seen.mean()), seen).mean()),
+            constant=left_out(rate, seen, same_chance),
         )
     (HERE / "fits").mkdir(exist_ok=True)
     (HERE / "fits/curves.json").write_text(json.dumps(out, allow_nan=False))
