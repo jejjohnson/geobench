@@ -3355,9 +3355,16 @@ stages:
           - 6
           - 8
           gates:
-            the defaults: {}
+            the first defaults:
+              min_area_px: 50
+              min_fiber_to_major_ratio: 1.0
+              max_fiber_to_major_ratio: 10.0
+              min_fiber_width: 1.0
             any size:
               min_area_px: 0
+              min_fiber_to_major_ratio: 1.0
+              max_fiber_to_major_ratio: 10.0
+              min_fiber_width: 1.0
             the paper's:
               min_area_px: 0
               min_fiber_to_major_ratio: 0.0
@@ -3388,8 +3395,8 @@ stages:
     outs:
     - path: fits/shape.json
       hash: md5
-      md5: 997df6e239e61d85c4f036f57c89c02c
-      size: 319535
+      md5: bbdc9266a803101384df3125866a679e
+      size: 319541
   draw_fools:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_fools.py
     deps:
@@ -3643,8 +3650,8 @@ stages:
       size: 1287
     - path: fits/shape.json
       hash: md5
-      md5: 997df6e239e61d85c4f036f57c89c02c
-      size: 319535
+      md5: bbdc9266a803101384df3125866a679e
+      size: 319541
     - path: pyproject.toml
       hash: md5
       md5: 5db6f0d18c3e66b092c8dfb45cc5f18b
@@ -3664,13 +3671,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-shape
       hash: md5
-      md5: b1607ab5c5dc9be0ccfba8b2cee0444c.dir
-      size: 394462
+      md5: c10354cb777fbaec5b1733c8f2c63911.dir
+      size: 394492
       nfiles: 5
     - path: html/shape
       hash: md5
-      md5: b1607ab5c5dc9be0ccfba8b2cee0444c.dir
-      size: 394462
+      md5: c10354cb777fbaec5b1733c8f2c63911.dir
+      size: 394492
       nfiles: 5
   draw_wind:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_wind.py
@@ -4709,9 +4716,16 @@ stages:
           - 6
           - 8
           gates:
-            the defaults: {}
+            the first defaults:
+              min_area_px: 50
+              min_fiber_to_major_ratio: 1.0
+              max_fiber_to_major_ratio: 10.0
+              min_fiber_width: 1.0
             any size:
               min_area_px: 0
+              min_fiber_to_major_ratio: 1.0
+              max_fiber_to_major_ratio: 10.0
+              min_fiber_width: 1.0
             the paper's:
               min_area_px: 0
               min_fiber_to_major_ratio: 0.0
@@ -5695,9 +5709,16 @@ stages:
           - 6
           - 8
           gates:
-            the defaults: {}
+            the first defaults:
+              min_area_px: 50
+              min_fiber_to_major_ratio: 1.0
+              max_fiber_to_major_ratio: 10.0
+              min_fiber_width: 1.0
             any size:
               min_area_px: 0
+              min_fiber_to_major_ratio: 1.0
+              max_fiber_to_major_ratio: 10.0
+              min_fiber_width: 1.0
             the paper's:
               min_area_px: 0
               min_fiber_to_major_ratio: 0.0
@@ -5752,8 +5773,8 @@ stages:
     outs:
     - path: fits/forest.json
       hash: md5
-      md5: 6757e45c111f0690a4e9d290caf62d69
-      size: 138313
+      md5: 1c0e76d11cb96c4e02bb308548559923
+      size: 138314
   fit_area:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_area.py
     deps:
@@ -7474,8 +7495,8 @@ stages:
       size: 1287
     - path: fits/forest.json
       hash: md5
-      md5: 6757e45c111f0690a4e9d290caf62d69
-      size: 138313
+      md5: 1c0e76d11cb96c4e02bb308548559923
+      size: 138314
     - path: forest.js
       hash: md5
       md5: 8a89f3c4a08e53e45c351d4bdcc6f13e
