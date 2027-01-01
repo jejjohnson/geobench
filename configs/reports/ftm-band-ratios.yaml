@@ -33,7 +33,6 @@ fit_two_bands:
   closed: ["20190901", "20190909", "20190916", "20190919", "20190924", "20190926", "20190929", "20191001", "20191004", "20191006"]
   rates: [1000.0, 2000.0, 5000.0, 10000.0, 20000.0, 50000.0]  # kg/h
   wind: 3.0  # m/s
-  shown: 10000.0  # kg/h
   tries: {count: 60, seed: 111, margin: 60}  # a pair of days, a place and a direction each; pixels to the edge
   floor: 1000.0  # ppm m: pixels with more than this belong to the leak
   season: {references: {S2A: "20191004", S2B: "20191006"}, from: "20191001", half: 28, clean: 0.012, every: 2}  # pixels; the noise of a clear day; every second one is shown
@@ -51,8 +50,12 @@ fit_reference_day:
   others: [0.05, 0.1, 0.2]  # the change in the bands that methane can't touch
   flare: "20190926"  # a small flame burned 1.1 km east of the source on that day
   last_weeks: "20200727"  # and at the source itself in August
+  beside: 3  # pixels on each side of the source, to look for a flame
+  every: 3  # of the days of the leak, every third one is paired with all the others
+  dots: 5  # every fifth pair of desert days is kept as a dot
+  curve: [100.0, 1000000.0, 41]  # ppm m: from, to and how many
   averages: {counts: [1, 2, 3, 5, 9], draws: 12, seed: 112}
-  ghosts: {until: "20200131", bound: 5000.0, shown: ["20191004", "20191105", "20191130"], many: 10, crop: 40}  # ppm m: the plume of 20 November; pixels
+  ghosts: {until: "20200131", bound: 5000.0, smooth: 3, shown: ["20191004", "20191105", "20191130"], many: 10, crop: 40}  # ppm m: the plume of 20 November; pixels
   fields: {from: "0603", to: "0827", crop: 40}  # the days and pixels of the map
 
 draw_two_bands:

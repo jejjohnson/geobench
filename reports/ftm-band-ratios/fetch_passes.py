@@ -7,13 +7,13 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.request import urlopen
 
 import numpy as np
 import rasterio
 from rasterio.warp import transform
 from rasterio.windows import Window
 
+from geobench.core.download import download
 from geobench.tutorials.settings import read_settings
 
 
@@ -22,7 +22,7 @@ CONFIG = read_settings(__file__)
 
 
 def get(url):
-    return urlopen(url, timeout=60).read().decode()
+    return download(url).decode()
 
 
 def names(prefix, more=""):

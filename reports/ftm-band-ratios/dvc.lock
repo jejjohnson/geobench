@@ -36,20 +36,20 @@ stages:
       nfiles: 4
     - path: fetch_passes.py
       hash: md5
-      md5: 6c73be747a79d3af042dd2b45fcdbaec
-      size: 4310
+      md5: 67e2814c9a13cfbbf2e510a85f25fa21
+      size: 4301
     - path: fit_reference_day.py
       hash: md5
-      md5: 797772514732cede2bcd9e5b5cb1bdeb
-      size: 15327
+      md5: d50a489a3009ac55c873b7fe49c35a01
+      size: 15396
     - path: fit_two_bands.py
       hash: md5
       md5: 460cc79c33856df7ca63a852dc876e3c
       size: 6988
     - path: gas.py
       hash: md5
-      md5: c9b21a30d6d7a6b51d5d30782338a33c
-      size: 4447
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
     - path: pyproject.toml
       hash: md5
       md5: d3395c7540f6f66d1115dbcaec577c13
@@ -168,6 +168,13 @@ stages:
           - 0.2
           flare: '20190926'
           last_weeks: '20200727'
+          beside: 3
+          every: 3
+          dots: 5
+          curve:
+          - 100.0
+          - 1000000.0
+          - 41
           averages:
             counts:
             - 1
@@ -180,6 +187,7 @@ stages:
           ghosts:
             until: '20200131'
             bound: 5000.0
+            smooth: 3
             shown:
             - '20191004'
             - '20191105'
@@ -219,7 +227,6 @@ stages:
           - 20000.0
           - 50000.0
           wind: 3.0
-          shown: 10000.0
           tries:
             count: 60
             seed: 111
@@ -420,8 +427,8 @@ stages:
     outs:
     - path: fits/reference_day.json
       hash: md5
-      md5: 663f5e1ec42aae8626bb1182fcbf448a
-      size: 96803
+      md5: 92f561d086490c6ab0299ed19dd675e8
+      size: 96839
     - path: fits/reference_day.npz
       hash: md5
       md5: 749d9b21d544857510b409e8794dfb28
@@ -492,32 +499,32 @@ stages:
       size: 2165
     - path: fetch_passes.py
       hash: md5
-      md5: 6c73be747a79d3af042dd2b45fcdbaec
-      size: 4310
+      md5: 67e2814c9a13cfbbf2e510a85f25fa21
+      size: 4301
     - path: figures.py
       hash: md5
       md5: e000441387cb59be3ca0b320a5d8976b
       size: 1600
     - path: fit_reference_day.py
       hash: md5
-      md5: 797772514732cede2bcd9e5b5cb1bdeb
-      size: 15327
+      md5: d50a489a3009ac55c873b7fe49c35a01
+      size: 15396
     - path: fit_two_bands.py
       hash: md5
       md5: 460cc79c33856df7ca63a852dc876e3c
       size: 6988
     - path: fits/reference_day.json
       hash: md5
-      md5: 663f5e1ec42aae8626bb1182fcbf448a
-      size: 96803
+      md5: 92f561d086490c6ab0299ed19dd675e8
+      size: 96839
     - path: fits/reference_day.npz
       hash: md5
       md5: 749d9b21d544857510b409e8794dfb28
       size: 766376
     - path: gas.py
       hash: md5
-      md5: c9b21a30d6d7a6b51d5d30782338a33c
-      size: 4447
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
     - path: maps.js
       hash: md5
       md5: c1641050ad1fda8624ae21606a3537fc
@@ -528,8 +535,8 @@ stages:
       size: 2897
     - path: reference_day.js
       hash: md5
-      md5: 158907192f7f22861ec94fbeb508b78e
-      size: 7621
+      md5: 824d4dca47a36ebc7540636a7d9db7c3
+      size: 7633
     - path: uv.lock
       hash: md5
       md5: 38ef21b667b23bca36ca2baab1cded41
@@ -652,6 +659,13 @@ stages:
           - 0.2
           flare: '20190926'
           last_weeks: '20200727'
+          beside: 3
+          every: 3
+          dots: 5
+          curve:
+          - 100.0
+          - 1000000.0
+          - 41
           averages:
             counts:
             - 1
@@ -664,6 +678,7 @@ stages:
           ghosts:
             until: '20200131'
             bound: 5000.0
+            smooth: 3
             shown:
             - '20191004'
             - '20191105'
@@ -703,7 +718,6 @@ stages:
           - 20000.0
           - 50000.0
           wind: 3.0
-          shown: 10000.0
           tries:
             count: 60
             seed: 111
@@ -904,13 +918,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-reference-day
       hash: md5
-      md5: c299ff0ea317b2256fb5153419ed3037.dir
-      size: 1850041
+      md5: fcc9c6eb87405900c1a1c896281ac00a.dir
+      size: 1850281
       nfiles: 5
     - path: html/reference_day
       hash: md5
-      md5: c299ff0ea317b2256fb5153419ed3037.dir
-      size: 1850041
+      md5: fcc9c6eb87405900c1a1c896281ac00a.dir
+      size: 1850281
       nfiles: 5
   fit_two_bands:
     cmd: env PYTHONPATH=../../src:../ftm-full-light uv run --locked python 
@@ -948,16 +962,16 @@ stages:
       nfiles: 4
     - path: fetch_passes.py
       hash: md5
-      md5: 6c73be747a79d3af042dd2b45fcdbaec
-      size: 4310
+      md5: 67e2814c9a13cfbbf2e510a85f25fa21
+      size: 4301
     - path: fit_two_bands.py
       hash: md5
       md5: 460cc79c33856df7ca63a852dc876e3c
       size: 6988
     - path: gas.py
       hash: md5
-      md5: c9b21a30d6d7a6b51d5d30782338a33c
-      size: 4447
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
     - path: pyproject.toml
       hash: md5
       md5: d3395c7540f6f66d1115dbcaec577c13
@@ -1028,7 +1042,6 @@ stages:
           - 20000.0
           - 50000.0
           wind: 3.0
-          shown: 10000.0
           tries:
             count: 60
             seed: 111
@@ -1229,8 +1242,8 @@ stages:
     outs:
     - path: fits/two_bands.json
       hash: md5
-      md5: f98722d22bb9e245e6d1e13d732ff3de
-      size: 12823
+      md5: 2747e1d3cc01c68f85dbf83584b08fb3
+      size: 12819
     - path: fits/two_bands.npz
       hash: md5
       md5: 2e58d3c092a24b8fff765a582581df87
@@ -1301,24 +1314,24 @@ stages:
       size: 1758
     - path: fetch_passes.py
       hash: md5
-      md5: 6c73be747a79d3af042dd2b45fcdbaec
-      size: 4310
+      md5: 67e2814c9a13cfbbf2e510a85f25fa21
+      size: 4301
     - path: figures.py
       hash: md5
       md5: e000441387cb59be3ca0b320a5d8976b
       size: 1600
     - path: fits/two_bands.json
       hash: md5
-      md5: f98722d22bb9e245e6d1e13d732ff3de
-      size: 12823
+      md5: 2747e1d3cc01c68f85dbf83584b08fb3
+      size: 12819
     - path: fits/two_bands.npz
       hash: md5
       md5: 2e58d3c092a24b8fff765a582581df87
       size: 861778
     - path: gas.py
       hash: md5
-      md5: c9b21a30d6d7a6b51d5d30782338a33c
-      size: 4447
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
     - path: maps.js
       hash: md5
       md5: c1641050ad1fda8624ae21606a3537fc

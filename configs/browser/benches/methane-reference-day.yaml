@@ -10,7 +10,7 @@ hidden: "Nothing: we know of no large leak over the fields, so all the gas that 
 seen: "two bands of Sentinel-2 over 4 by 4 km of fields on 31 clear days of 2024, and over the desert of the other page for a year"
 rival: straight-line
 verdict: >-
-  Over fields a pixel scatters by 41,000 ppm m when the two days are at most five days apart, and by 306,000 after two months, which is worse than no other day at all. The desert stays at 2,400 to 3,100. The fields fake a leak of 39 t/h within five days, the desert 1.3 t/h.
+  Over fields a pixel scatters by 41,000 ppm m when the two days are at most five days apart, and by 306,000 after two months, which is worse than no other day at all. The desert stays at 2,400 to 3,100. In a wind of 3 m/s the fields fake a leak of 39 t/h within five days. The desert fakes 1.3 t/h, and 12 if the other day has a small flame in it.
 # The figures of the page, by the name of their file: the stage `draw_reference_day` writes them for this page.
 figures:
   fields: "Pick a day, and a day to compare it with"

@@ -17,8 +17,8 @@ The fits and figures of chapter 11 of the methane series in plumax (`docs/methan
 
 **11.2 The reference day**
 
-- **Days apart.** Over irrigated fields a pixel scatters by 41,000 ppm m within five days, and after about a month a reference is worse than none (204,000). In the desert it goes from 2,400 to 3,100 in a year.
-- **Leaks that are not there.** The best fit of a plume anywhere in the frame is 39 t/h over fields within five days, and 1.3 t/h in the desert.
+- **Days apart.** Over irrigated fields a pixel scatters by 41,000 ppm m within five days, and between 40 and 120 days a reference is worse than none (204,000). Around half a year it is a little better again (158,000). In the desert it goes from 2,400 to 3,100 in a year.
+- **Leaks that are not there.** The best fit of a plume anywhere in the frame is 39 t/h over fields within five days, and 1.3 t/h in the desert, both in a wind of 3 m/s. With 26 September 2019 as the reference, when a small flame burned 1.1 km to the east, the desert fakes 12 t/h.
 - **Gas in the reference.** With the same wind on both days, two thirds of the plume vanish. The median of ten days with the leak running keeps 89 % of it.
 
 | File | What it is |

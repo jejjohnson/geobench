@@ -8,7 +8,7 @@ import numpy as np
 from air import GASES, Bands, opacity, slab, standard
 from fit_slab_or_layers import air_mass, kilograms, ppm_m
 from fit_sun_to_sensor import depths
-from plumax.gauss_plume import power_law_width, unit_column
+from plumax.gauss_plume import power_law_width, rotate_to_wind_frame, unit_column
 from radtrax.atmosphere import ATM_TO_PA
 from radtrax.retrieval.band_table import BandTable
 
@@ -63,18 +63,19 @@ def tables():
     }
 
 
-def leak(shape, rate, wind, toward, source, step=20.0):
+def leak(shape, rate, wind, toward, source):
     """The column of a steady leak, ppm m, on a grid that is finer than the pixels. `toward` is where the wind
     blows, in degrees anticlockwise from the right of the picture; `source` is a row and a column of pixels."""
-    fine = CONFIG["leak"]["fine"]
+    fine, step = CONFIG["leak"]["fine"], CONFIG["pixel"]
     y, x = (
         (np.arange(n * fine) + 0.5) / fine - s
         for n, s in zip(shape, source, strict=True)
     )
     x, y = np.meshgrid(x * step, -y * step)
     turn = np.deg2rad(toward)
-    along = jnp.array(x * np.cos(turn) + y * np.sin(turn))
-    across = jnp.array(y * np.cos(turn) - x * np.sin(turn))
+    along, across = rotate_to_wind_frame(
+        jnp.array(x), jnp.array(y), 0.0, 0.0, np.cos(turn), np.sin(turn)
+    )
     width = power_law_width(along, **CONFIG["leak"]["width"])
     column = unit_column(along, across, width, pixel_size=step / fine)
     return np.asarray(rate / HOUR / wind * column) / UNIT

@@ -156,7 +156,7 @@ def frames(light, days, table):
             )
             rows.append(
                 dict(
-                    side=2 * half * 20,
+                    side=2 * half * SHARED["pixel"],
                     covered=float(on.mean()),
                     every=read(signals(a, b)),
                     empty=read(look(a, b, t, path)[0]),
@@ -271,7 +271,7 @@ def ghosts(light, days, table):
     t, path = table[days[i]["craft"]], days[i]["path"]
     read = lambda s: gas(s, "MBMP", t, path)
     first = read(against(logs[i], logs[clean]))
-    parts, _ = label(uniform_filter(first, 3) > g["bound"])
+    parts, _ = label(uniform_filter(first, g["smooth"]) > g["bound"])
     middle = crop(parts, BEFORE["crop"])
     plume = parts == np.bincount(middle[middle > 0]).argmax()
     mass = lambda s: float(read(s)[plume].sum() * UNIT * SHARED["pixel"] ** 2)
@@ -331,7 +331,7 @@ def flare(light, days, pairs, which):
 
 def flame(light, days):
     """The brightest pixel near the source in band 12, on each day of the last weeks."""
-    near = crop(light[:, B12], 3).max((1, 2))
+    near = crop(light[:, B12], CONFIG["beside"]).max((1, 2))
     return [
         [d["day"], float(v)]
         for d, v in zip(days, near, strict=True)
@@ -370,7 +370,7 @@ if __name__ == "__main__":
             ),
             None,
         )
-        for i in leaking[::3]
+        for i in leaking[:: CONFIG["every"]]
         for r in leaking
         if i != r
     ]
@@ -393,7 +393,7 @@ if __name__ == "__main__":
             flame=flame(desert, dry),
             points={
                 "fields": [p[:2] for p in pairs["fields"]],
-                "desert": [p[:2] for p in long[::5]],
+                "desert": [p[:2] for p in long[:: CONFIG["dots"]]],
             },
             alone={
                 "desert": alone(desert, dry, closed, table),
@@ -412,7 +412,7 @@ if __name__ == "__main__":
                 dict(day=wet[i]["day"], craft=wet[i]["craft"], path=wet[i]["path"])
                 for i in shown
             ],
-            axis=(x := np.geomspace(100.0, 1e6, 41)).tolist(),
+            axis=(x := np.geomspace(*CONFIG["curve"])).tolist(),
             curves={
                 c: np.asarray(
                     table[c]["two"](x, float(np.mean([wet[i]["path"] for i in shown])))
