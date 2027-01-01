@@ -9,7 +9,7 @@ function line_(box, alt) {
 // ---- again: several plumes from the same place
 function again(box, alt) {
   const S = D.shown, V = S.seen.map(opened), W = S.film.map((f) => { const b = unpack(f.where, Uint8Array), o = new Uint8Array(1e4); for (let i = 0; i < 1e4; i++) o[i] = (b[i >> 3] >> (7 - (i & 7))) & 1; return o; }), tools = make("div", box, "tools"), s = slider(tools, "Plumes seen", 1, V.length, 1, 1, (v) => String(v)); let k = 0;
-  const edge = () => { let d = ""; const w = W[k], on = (r, c) => r >= 0 && c >= 0 && r < 100 && c < 100 && w[r * 100 + c]; for (let r = 0; r < 100; r++) for (let c = 0; c < 100; c++) if (on(r, c)) d += `M${c / 2},${r / 2}h0.5v0.5h-0.5z`; return `<path d="${d}" fill="var(--f3)" opacity="0.75"/>`; };
+  const edge = () => { let d = ""; const w = W[k], n = 2 * CELLS, on = (r, c) => w[r * n + c]; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (on(r, c)) d += `M${c / 2},${r / 2}h0.5v0.5h-0.5z`; return `<path d="${d}" fill="var(--f3)" opacity="0.75"/>`; };
   const go = square(box, alt, { value: (i) => V[k][i], over: () => edge() + pads() + around(S.place, "ink", 2.6) + breeze(S.told[k]) }); key(box, [["f1", "the newest plume", "dot"], ["f3", "where the leak is, with a chance of 90 %", "dot"], ["ink", "where it really is", "dot"]]); const out = quiet(box);
   const show = () => { s.put(); k = s.value - 1; go(); const f = S.film[k]; say(out, `After ${k + 1} plume${k ? "s" : ""}: `, [`${num(f.area, 2)} km²`], ` to search of 100. The chance that it is nobody we know: ${f.nobody > 0.995 ? "more than 99 %" : pc(f.nobody, 0)}.`); }; s.input.oninput = show; show();
 }

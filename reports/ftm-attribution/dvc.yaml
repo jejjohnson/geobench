@@ -411,7 +411,10 @@ stages:
     deps:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
       - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
       - ../ftm-advanced-filters/figures.py
       - ../ftm-advanced-filters/kit.js
       - ../ftm-beer-lambert/light.js
@@ -424,15 +427,23 @@ stages:
       - ../gp-red-tide/zoo.js
       - ../gp-three-approximations/approx.js
       - ../xev-seville-hottest-day/seville.js
+      - air.py
       - data/field.json
       - draw_prior.py
       - drawing.py
       - field.js
+      - field.py
       - fits/footprints.npz
       - fits/prior.json
       - prior.js
       - pyproject.toml
       - uv.lock
+    params:
+      - ../../configs/reports/ftm-attribution.yaml:
+          - air
+          - field
+          - make_field
+          - make_leaks
     outs:
       - html/prior
       - ../../docs/apps/browser/data/methane-site-map

@@ -1,5 +1,5 @@
 // ---- what the figures of chapter 24 share: the square of 10 by 10 km with its sites, and the gas that a leak puts into it
-const SIDE = 10000, CELLS = 50, STEP_M = SIDE / CELLS, NOISE_MG = 93;   // m, cells, m, mg/m2
+const { side: SIDE, cells: CELLS, noise: NOISE_MG } = DATA.field ? DATA.field.square : {}, STEP_M = SIDE / CELLS;   // m, cells, m, mg/m2
 const GAS = DATA.field && (() => { const g = DATA.field.gas; return { ...g, v: signed(g.values, g.scale).map((v) => v * v), logs: g.speeds.map(Math.log) }; })();
 const SITES = DATA.field ? DATA.field.sites : [], rad = (d) => (d * Math.PI) / 180;
 // mg/m2 in a cell from 1 kg/h so far upwind and aside [m], for a wind [m/s]

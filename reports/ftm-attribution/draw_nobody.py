@@ -2,6 +2,7 @@
 
 import numpy as np
 from drawing import HERE, draw, field, fit, gas
+from field import CELLS
 from fit_nobody import CONFIG
 
 from geobench.tutorials.digits import thin
@@ -63,7 +64,9 @@ if __name__ == "__main__":
                         area=m["area"],
                         where=pack(
                             np.packbits(
-                                np.array(list(m["where"]), int).reshape(100, 100)[::-1]
+                                np.array(list(m["where"]), int).reshape(
+                                    2 * CELLS, 2 * CELLS
+                                )[::-1]
                             ),
                             "u1",
                         ),

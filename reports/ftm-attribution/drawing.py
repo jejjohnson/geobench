@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from field import CELLS, NOISE, SIDE
 
 from geobench.tutorials.figures import pack
 from geobench.tutorials.pages import write_page
@@ -36,6 +37,7 @@ def field():
     # the square root, so that the thin far gas keeps its digits
     scale = 32000 / np.sqrt(values.max())
     return dict(
+        square=dict(side=SIDE, cells=CELLS, noise=round(1e6 * NOISE, 3)),  # m, mg m-2
         sites=(np.array(f["sites"]) * 1000).round().astype(int).tolist(),
         kind=f["kind"],
         chance=[round(1000 * c, 1) for c in f["chance"]],

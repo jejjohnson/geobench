@@ -2017,12 +2017,12 @@ stages:
       size: 3070
     - path: drawing.py
       hash: md5
-      md5: 033a84854e12ca0bbd97b662ec14a710
-      size: 2759
+      md5: b94242d5a3c09ce7761f6b5a794f0a7c
+      size: 2883
     - path: field.js
       hash: md5
-      md5: 65cdd673ed1ec917a448c2dbc9a73b9a
-      size: 6730
+      md5: 59ba31fa2ae43477fb27e09cd3fb6247
+      size: 6774
     - path: field.py
       hash: md5
       md5: 126995a80cbb6eb4e20048dd612b2813
@@ -2166,13 +2166,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-footprint
       hash: md5
-      md5: e3b87aa1b7786e61193833ceb6f7b68e.dir
-      size: 859656
+      md5: 1057d4adc1e4ae14174a63f2e9c491db.dir
+      size: 860314
       nfiles: 7
     - path: html/footprint
       hash: md5
-      md5: e3b87aa1b7786e61193833ceb6f7b68e.dir
-      size: 859656
+      md5: 1057d4adc1e4ae14174a63f2e9c491db.dir
+      size: 860314
       nfiles: 7
   draw_which:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_which.py
@@ -2267,12 +2267,12 @@ stages:
       size: 2525
     - path: drawing.py
       hash: md5
-      md5: 033a84854e12ca0bbd97b662ec14a710
-      size: 2759
+      md5: b94242d5a3c09ce7761f6b5a794f0a7c
+      size: 2883
     - path: field.js
       hash: md5
-      md5: 65cdd673ed1ec917a448c2dbc9a73b9a
-      size: 6730
+      md5: 59ba31fa2ae43477fb27e09cd3fb6247
+      size: 6774
     - path: field.py
       hash: md5
       md5: 126995a80cbb6eb4e20048dd612b2813
@@ -2500,13 +2500,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-which-site
       hash: md5
-      md5: 27b8f56646e5014a213134fb741fd650.dir
-      size: 782340
+      md5: 0bc1b7867b3c5750ec74e316aedb19ed.dir
+      size: 782904
       nfiles: 6
     - path: html/which
       hash: md5
-      md5: 27b8f56646e5014a213134fb741fd650.dir
-      size: 782340
+      md5: 0bc1b7867b3c5750ec74e316aedb19ed.dir
+      size: 782904
       nfiles: 6
   draw_prior:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_prior.py
@@ -2519,10 +2519,22 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
     - path: ../../src/geobench/tutorials/pages.py
       hash: md5
       md5: f54403b528d628be18533429e11d2309
       size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
     - path: ../ftm-advanced-filters/figures.py
       hash: md5
       md5: ad91cbc96171570d20a440176c86c6c3
@@ -2571,6 +2583,10 @@ stages:
       hash: md5
       md5: 5d23fe4f703998a45af6e9d07e19b3db
       size: 15234
+    - path: air.py
+      hash: md5
+      md5: 20b8886e1677fdb788c2155e48698fc7
+      size: 3795
     - path: data/field.json
       hash: md5
       md5: c148823e169a497fe41b39f4239aae27
@@ -2581,12 +2597,16 @@ stages:
       size: 1563
     - path: drawing.py
       hash: md5
-      md5: 033a84854e12ca0bbd97b662ec14a710
-      size: 2759
+      md5: b94242d5a3c09ce7761f6b5a794f0a7c
+      size: 2883
     - path: field.js
       hash: md5
-      md5: 65cdd673ed1ec917a448c2dbc9a73b9a
-      size: 6730
+      md5: 59ba31fa2ae43477fb27e09cd3fb6247
+      size: 6774
+    - path: field.py
+      hash: md5
+      md5: 126995a80cbb6eb4e20048dd612b2813
+      size: 4242
     - path: fits/footprints.npz
       hash: md5
       md5: cb53f1f456c9a2d2c8822d7bec8889d8
@@ -2607,16 +2627,104 @@ stages:
       hash: md5
       md5: 818454161497251b81d33d58ad17003a
       size: 240604
+    params:
+      ../../configs/reports/ftm-attribution.yaml:
+        air:
+          depth: 1200.0
+          lift: 1.0
+          roughness: 0.01
+          surface_share: 0.05
+          near_ground: 40.0
+          particles: 12000
+          step: 4.0
+          slices:
+          - 0
+          - 10
+          - 20
+          - 40
+          - 70
+          - 110
+          - 170
+          - 250
+          - 350
+          - 480
+          - 620
+          - 780
+          - 980
+          - 1200
+          cell: 100.0
+          reach: 14000.0
+          aside: 4000.0
+          seed: 240
+        field:
+          cells: 50
+          noise: 9.3e-05
+          fine: 5
+          wind:
+            turn: 30.0
+            speed: 0.3
+          rates:
+          - 500.0
+          - 8000.0
+          seen:
+            line: 3.0
+            least: 3
+        make_field:
+          origin:
+          - -103.7
+          - 32.05
+          corner:
+          - -16.0
+          - -8.0
+          side: 10.0
+          merge: 0.2
+          source: 0.15
+          near: 0.15
+          inside:
+            longitude:
+            - -104.2
+            - -103.2
+            latitude:
+            - 31.6
+            - 32.5
+          hectares:
+          - 0.8
+          - 1.5
+          blind:
+            seed: 0
+            places: 20000
+          added: 0.5
+        make_leaks:
+          seed: 241
+          count: 400
+          learn: 200
+          cell: 50.0
+          cells:
+          - 120
+          - 240
+          source:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
     outs:
     - path: ../../docs/apps/browser/data/methane-site-map
       hash: md5
-      md5: 5704ba6a7de920995faa7469e30170ab.dir
-      size: 422540
+      md5: 951904cd4546c0c834ba297befc13e5e.dir
+      size: 423010
       nfiles: 5
     - path: html/prior
       hash: md5
-      md5: 5704ba6a7de920995faa7469e30170ab.dir
-      size: 422540
+      md5: 951904cd4546c0c834ba297befc13e5e.dir
+      size: 423010
       nfiles: 5
   draw_nobody:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_nobody.py
@@ -2707,16 +2815,16 @@ stages:
       size: 642152
     - path: draw_nobody.py
       hash: md5
-      md5: a949d8a067a419be6b28a343e5eb4e16
-      size: 2610
+      md5: 0cc6e1eab519138585a1a68d1589b96d
+      size: 2716
     - path: drawing.py
       hash: md5
-      md5: 033a84854e12ca0bbd97b662ec14a710
-      size: 2759
+      md5: b94242d5a3c09ce7761f6b5a794f0a7c
+      size: 2883
     - path: field.js
       hash: md5
-      md5: 65cdd673ed1ec917a448c2dbc9a73b9a
-      size: 6730
+      md5: 59ba31fa2ae43477fb27e09cd3fb6247
+      size: 6774
     - path: field.py
       hash: md5
       md5: 126995a80cbb6eb4e20048dd612b2813
@@ -2735,8 +2843,8 @@ stages:
       size: 564350
     - path: nobody.js
       hash: md5
-      md5: 50cdc0eeb7208426e4921c420c38a8b4
-      size: 5293
+      md5: 4cbed836b2a5d2817cbbad4dda0c920e
+      size: 5260
     - path: pyproject.toml
       hash: md5
       md5: 996851a8b9a1e23739f4b9c56549a259
@@ -2925,13 +3033,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-no-site
       hash: md5
-      md5: 72b9384f5760bcfcd6e1124b75b1cb54.dir
-      size: 4328919
+      md5: e6dc607b91a30e75bbb0dea1f5f7ffe1.dir
+      size: 4329285
       nfiles: 6
     - path: html/nobody
       hash: md5
-      md5: 72b9384f5760bcfcd6e1124b75b1cb54.dir
-      size: 4328919
+      md5: e6dc607b91a30e75bbb0dea1f5f7ffe1.dir
+      size: 4329285
       nfiles: 6
   draw_positive:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_positive.py
@@ -3026,12 +3134,12 @@ stages:
       size: 2687
     - path: drawing.py
       hash: md5
-      md5: 033a84854e12ca0bbd97b662ec14a710
-      size: 2759
+      md5: b94242d5a3c09ce7761f6b5a794f0a7c
+      size: 2883
     - path: field.js
       hash: md5
-      md5: 65cdd673ed1ec917a448c2dbc9a73b9a
-      size: 6730
+      md5: 59ba31fa2ae43477fb27e09cd3fb6247
+      size: 6774
     - path: field.py
       hash: md5
       md5: 126995a80cbb6eb4e20048dd612b2813
@@ -3230,13 +3338,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-positive-rates
       hash: md5
-      md5: f94c779dafb2084b6ed481586b4f5711.dir
-      size: 516969
+      md5: c813c4994d6e5d014038410a0ea0beb5.dir
+      size: 517533
       nfiles: 6
     - path: html/positive
       hash: md5
-      md5: f94c779dafb2084b6ed481586b4f5711.dir
-      size: 516969
+      md5: c813c4994d6e5d014038410a0ea0beb5.dir
+      size: 517533
       nfiles: 6
   draw_winds:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_winds.py
@@ -3335,12 +3443,12 @@ stages:
       size: 3169
     - path: drawing.py
       hash: md5
-      md5: 033a84854e12ca0bbd97b662ec14a710
-      size: 2759
+      md5: b94242d5a3c09ce7761f6b5a794f0a7c
+      size: 2883
     - path: field.js
       hash: md5
-      md5: 65cdd673ed1ec917a448c2dbc9a73b9a
-      size: 6730
+      md5: 59ba31fa2ae43477fb27e09cd3fb6247
+      size: 6774
     - path: field.py
       hash: md5
       md5: 126995a80cbb6eb4e20048dd612b2813
@@ -3521,13 +3629,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-many-winds
       hash: md5
-      md5: eb83fa0fdc3c4b5c19963893df9b732e.dir
-      size: 524691
+      md5: 4b9b42af2189757eecd2ce8eebd42f4e.dir
+      size: 525255
       nfiles: 6
     - path: html/winds
       hash: md5
-      md5: eb83fa0fdc3c4b5c19963893df9b732e.dir
-      size: 524691
+      md5: 4b9b42af2189757eecd2ce8eebd42f4e.dir
+      size: 525255
       nfiles: 6
   fit_emulator:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py
@@ -3853,16 +3961,16 @@ stages:
       size: 4525
     - path: drawing.py
       hash: md5
-      md5: 033a84854e12ca0bbd97b662ec14a710
-      size: 2759
+      md5: b94242d5a3c09ce7761f6b5a794f0a7c
+      size: 2883
     - path: emulator.js
       hash: md5
       md5: 71f45aa13c1e71ba556c140e77a9a615
       size: 6190
     - path: field.js
       hash: md5
-      md5: 65cdd673ed1ec917a448c2dbc9a73b9a
-      size: 6730
+      md5: 59ba31fa2ae43477fb27e09cd3fb6247
+      size: 6774
     - path: field.py
       hash: md5
       md5: 126995a80cbb6eb4e20048dd612b2813
@@ -4065,11 +4173,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-footprint-emulator
       hash: md5
-      md5: 47dafc94d2a5b53617cc09ecd9c1bb39.dir
-      size: 1940416
+      md5: 9e33d2710f80540891cab895dbd5f998.dir
+      size: 1940724
       nfiles: 7
     - path: html/emulator
       hash: md5
-      md5: 47dafc94d2a5b53617cc09ecd9c1bb39.dir
-      size: 1940416
+      md5: 9e33d2710f80540891cab895dbd5f998.dir
+      size: 1940724
       nfiles: 7
