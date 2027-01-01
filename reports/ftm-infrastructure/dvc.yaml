@@ -855,6 +855,7 @@ stages:
       - fit_where.py
       - fits/country.json
       - fits/regions.json
+      - looked.json
       - maps
       - new_country.js
       - pyproject.toml

@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 
-from drawing import HERE, draw, fit, np, rings, settings, shot, thin
+from drawing import HERE, draw, example, fit, np, rings, settings, shot, thin
 from fields import Field
 from fit_where import found
 from scores import inside
@@ -41,20 +41,6 @@ def piece(field, top, left):
             ]
             for b, s in zip(boxes[near], scores[near], strict=True)
         ],
-    )
-
-
-def example(field, box):
-    """One of the mistakes that we looked at."""
-    half = CONFIG["half"]
-    corner = [
-        int(np.clip((a + b) / 2 - half, 0, field.side - 2 * half))
-        for a, b in (box[::2], box[1::2])
-    ]
-    top, left = corner
-    return dict(
-        shot=shot(field.light[:, top : top + 2 * half, left : left + 2 * half]),
-        box=(np.array(box) - [*corner, *corner]).round(1).tolist(),
     )
 
 
@@ -100,7 +86,7 @@ if __name__ == "__main__":
                 k: dict(
                     counts=Counter(r["we"] for r in looked[k]),
                     shown={
-                        w: example(field, looked[k][i]["box"])
+                        w: example(field, looked[k][i]["box"], CONFIG["half"])
                         for w, i in CONFIG["examples"][k].items()
                     },
                 )

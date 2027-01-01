@@ -78,6 +78,9 @@ def tells(yes, no):
 
 
 def best_line(boxes, scores, pads):
-    """The line on the score with the best F1, for a practice ground."""
+    """The line on the score with the best F1, for a practice ground. A list without any
+    finds has no such line, and gets the top of the scale."""
+    if len(scores) == 0:
+        return 1.0
     precision, recall, _ = curve(matched(boxes, pads) >= 0, len(pads))
     return float(scores[both(precision, recall).argmax()])

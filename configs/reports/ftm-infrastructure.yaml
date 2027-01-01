@@ -328,6 +328,7 @@ list_finds:
 draw_new_country:
   nets: [field_0, us_long]  # whose finds are shown
   side: 120  # pixels of each piece
+  half: 24  # pixels: half the side of a picture of a find that we looked at
   pieces:  # the first row and column: in each field a place where the first network does about as well as in all of it
     delaware: [277, 3867]
     midland: [1189, 927]

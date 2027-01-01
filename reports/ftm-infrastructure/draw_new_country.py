@@ -1,6 +1,9 @@
 """The figures of tutorial 22.7, from the saved numbers. Nothing is computed here."""
 
-from drawing import draw, fit, np, rings, settings, shot, thin
+import json
+from collections import Counter
+
+from drawing import HERE, draw, example, fit, np, rings, settings, shot, thin
 from fetch_fields import CONFIG as FETCH
 from fields import Field
 from fit_where import found
@@ -14,6 +17,7 @@ FIGURES = {
     "lines": "The line from home, and the best line",
     "few": "A few labels from the new field",
     "split": "Tested on tiles, tested on fields",
+    "looked": "We looked at what the map calls wrong",
 }
 CONFIG = read_settings(__file__)
 NETS = settings("fit_country")["nets"]
@@ -39,7 +43,20 @@ def piece(name, top, left):
     return out
 
 
+def judged(name, seen):
+    """What we said about a field's finds that the map doesn't have, and a picture of the
+    first one of each kind."""
+    field, first = Field(name), {}
+    for one in seen:
+        first.setdefault(one["we"], one["box"])
+    return dict(
+        counts=Counter(one["we"] for one in seen),
+        shown={w: example(field, box, CONFIG["half"]) for w, box in first.items()},
+    )
+
+
 if __name__ == "__main__":
+    looked = json.loads((HERE / "looked.json").read_text())["abroad"]
     f, r = fit("country"), fit("regions")
     fields = [
         dict(
@@ -66,5 +83,6 @@ if __name__ == "__main__":
                 for k in ("share", "guess", "tiles", "fields")
             },
             many=r["many"],
+            looked={name: judged(name, seen) for name, seen in looked.items()},
         ),
     )

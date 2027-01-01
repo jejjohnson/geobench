@@ -89,3 +89,16 @@ def draw(name, bench, figures, data):
         ],
         borrowed=BORROWED,
     )
+
+
+def example(field, box, half):
+    """One of the finds that we looked at, in a picture of 2 `half` pixels."""
+    corner = [
+        int(np.clip((a + b) / 2 - half, 0, field.side - 2 * half))
+        for a, b in (box[::2], box[1::2])
+    ]
+    top, left = corner
+    return dict(
+        shot=shot(field.light[:, top : top + 2 * half, left : left + 2 * half]),
+        box=(np.array(box) - [*corner, *corner]).round(1).tolist(),
+    )

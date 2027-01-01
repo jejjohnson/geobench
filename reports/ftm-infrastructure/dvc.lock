@@ -1510,8 +1510,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -2004,8 +2004,8 @@ stages:
       size: 2332
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -3004,8 +3004,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -3462,8 +3462,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: tiles.npz
       hash: md5
       md5: f0ad7f1d1b79fc5566f4c28554932786
@@ -3706,8 +3706,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: tiles.npz
       hash: md5
       md5: f0ad7f1d1b79fc5566f4c28554932786
@@ -3961,8 +3961,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -4281,8 +4281,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -4654,8 +4654,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -5105,8 +5105,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -5451,8 +5451,8 @@ stages:
       size: 2332
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
@@ -6017,8 +6017,8 @@ stages:
       size: 1791
     - path: drawing.py
       hash: md5
-      md5: 1dd95fa424d0982c6243d960ddf8361d
-      size: 2958
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
     - path: fields.py
       hash: md5
       md5: cb96ce899eec1cc36d46e5fa5f9a5576
@@ -6350,8 +6350,8 @@ stages:
       size: 2486
     - path: drawing.py
       hash: md5
-      md5: 1dd95fa424d0982c6243d960ddf8361d
-      size: 2958
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
     - path: fields.py
       hash: md5
       md5: cb96ce899eec1cc36d46e5fa5f9a5576
@@ -6710,8 +6710,8 @@ stages:
       size: 2325
     - path: drawing.py
       hash: md5
-      md5: 1dd95fa424d0982c6243d960ddf8361d
-      size: 2958
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
     - path: fields.py
       hash: md5
       md5: cb96ce899eec1cc36d46e5fa5f9a5576
@@ -6735,8 +6735,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: sites.js
       hash: md5
       md5: 9c769a266fb8084ef6e096425cdf44b9
@@ -7027,12 +7027,12 @@ stages:
       size: 15234
     - path: draw_where.py
       hash: md5
-      md5: 1055ed5c89191b0515658e2fe43b2f8c
-      size: 3780
+      md5: 392ab6f77ba95be170356c54e0545006
+      size: 3378
     - path: drawing.py
       hash: md5
-      md5: 1dd95fa424d0982c6243d960ddf8361d
-      size: 2958
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
     - path: fields.py
       hash: md5
       md5: cb96ce899eec1cc36d46e5fa5f9a5576
@@ -7072,8 +7072,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: sites.js
       hash: md5
       md5: 9c769a266fb8084ef6e096425cdf44b9
@@ -7447,8 +7447,8 @@ stages:
       size: 3231
     - path: drawing.py
       hash: md5
-      md5: 1dd95fa424d0982c6243d960ddf8361d
-      size: 2958
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
     - path: fields.py
       hash: md5
       md5: cb96ce899eec1cc36d46e5fa5f9a5576
@@ -7492,8 +7492,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: sites.js
       hash: md5
       md5: 9c769a266fb8084ef6e096425cdf44b9
@@ -7901,8 +7901,8 @@ stages:
       size: 4790
     - path: drawing.py
       hash: md5
-      md5: 1dd95fa424d0982c6243d960ddf8361d
-      size: 2958
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
     - path: fetch_lights.py
       hash: md5
       md5: 532fb735a4fe2a846ea8831c06f914d9
@@ -7953,8 +7953,8 @@ stages:
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: sites.js
       hash: md5
       md5: 9c769a266fb8084ef6e096425cdf44b9
@@ -8415,12 +8415,12 @@ stages:
       size: 4670
     - path: draw_new_country.py
       hash: md5
-      md5: c8a44961970abd61269c17eb1ae2dca6
-      size: 2329
+      md5: 3f995ad9469bdb14a5d12d7cac06bc9d
+      size: 3003
     - path: drawing.py
       hash: md5
-      md5: 1dd95fa424d0982c6243d960ddf8361d
-      size: 2958
+      md5: 5ec62f3ff702b02ea307151e752c4fa9
+      size: 3395
     - path: fetch_fields.py
       hash: md5
       md5: 20dd3e38d69a24dd044df5495ebe0296
@@ -8517,6 +8517,10 @@ stages:
       hash: md5
       md5: 0b3bd75d4fa91f225b2d2ec723edb0bc
       size: 1094
+    - path: looked.json
+      hash: md5
+      md5: 9cfb52ad2212b20446fdcd9cc3d28b59
+      size: 11372
     - path: maps
       hash: md5
       md5: 17425a078b12ce99ec6c9152b978a613.dir
@@ -8524,16 +8528,16 @@ stages:
       nfiles: 50
     - path: new_country.js
       hash: md5
-      md5: 863631820d06f9f0c917c60c62ea9d1d
-      size: 6183
+      md5: fcb64dbb4f1e746132e12a7c02b04b82
+      size: 7108
     - path: pyproject.toml
       hash: md5
       md5: 3e03e630588ac76fd35b62b3c9e6228a
       size: 515
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: sites.js
       hash: md5
       md5: 9c769a266fb8084ef6e096425cdf44b9
@@ -8549,6 +8553,7 @@ stages:
           - field_0
           - us_long
           side: 120
+          half: 24
           pieces:
             delaware:
             - 277
@@ -8851,14 +8856,14 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-new-country
       hash: md5
-      md5: a75694f74ba44406537a1b5e6394c199.dir
-      size: 621785
-      nfiles: 6
+      md5: 0ccc4d409a06d64a244d93c705e3a421.dir
+      size: 903986
+      nfiles: 7
     - path: html/new_country
       hash: md5
-      md5: a75694f74ba44406537a1b5e6394c199.dir
-      size: 621785
-      nfiles: 6
+      md5: 0ccc4d409a06d64a244d93c705e3a421.dir
+      size: 903986
+      nfiles: 7
   list_finds:
     cmd: env PYTHONPATH=../../src uv run --locked python list_finds.py
     deps:
@@ -8917,8 +8922,8 @@ stages:
       size: 2332
     - path: scores.py
       hash: md5
-      md5: 2bf0bf73ed11596eef910e7dfd06dfa5
-      size: 3137
+      md5: 44f828da612ea74bdd2e64dc8147d53e
+      size: 3259
     - path: uv.lock
       hash: md5
       md5: 03481b636a717428ff5d87674b5bddac
