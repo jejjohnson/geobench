@@ -48,7 +48,7 @@ def films():
     return out
 
 
-FIELD = read_settings(HERE / "field.py")
+FIELD = read_settings(HERE / "read_field.py")
 
 
 if __name__ == "__main__":

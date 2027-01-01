@@ -16,7 +16,7 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-FIELD = read_settings(HERE / "field.py")
+FIELD = read_settings(HERE / "read_field.py")
 LOW, HIGH, COUNT = CONFIG["alarms"]
 FALSE = np.geomspace(LOW, HIGH, int(COUNT))
 SEEN = np.linspace(0, 1, CONFIG["points"] + 1)

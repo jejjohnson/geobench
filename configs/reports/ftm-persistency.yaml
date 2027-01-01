@@ -42,15 +42,13 @@ fetch_field:  # not a stage: `data.dvc` holds what it wrote
   pixel: 20.0  # m, of the bands in the ratio
   at_once: 12
 
-field:  # the same detector over the gas field
+read_field:  # the same detector over the gas field
   around: 10  # the nearest passes in time whose middle is the ground without gas
   usable: 1.6  # times the noise of the typical pass
   line: 3.0  # times what a typical empty place reads. Higher than at the well: this ground is busier
   edge: 30  # pixels from the edge of the map that we leave out
   away: 15  # pixels: how far an empty place is from every pad
   seed: 265
-
-read_field:
   crafts: {S2A: S2A, S2B: S2B, S2C: S2B}  # whose bands we take for each satellite. radtrax has no response for Sentinel-2C
   view: 5.0  # degrees from straight down
   threads: 3

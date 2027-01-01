@@ -21,7 +21,6 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-FIELD = read_settings(HERE / "field.py")
 FETCH = read_settings(HERE / "fetch_field.py")
 
 
@@ -40,11 +39,11 @@ def pads():
 
 def empties(at, count):
     """Places drawn at random, all far from a pad."""
-    rng, out = np.random.default_rng(FIELD["seed"]), []
-    low, high = FIELD["edge"], np.array(FETCH["size"]) - FIELD["edge"]
+    rng, out = np.random.default_rng(CONFIG["seed"]), []
+    low, high = CONFIG["edge"], np.array(FETCH["size"]) - CONFIG["edge"]
     while len(out) < count:
         place = rng.integers(low, high)
-        if np.hypot(*(at - place).T).min() > FIELD["away"]:
+        if np.hypot(*(at - place).T).min() > CONFIG["away"]:
             out.append(place)
     return np.array(out)
 
@@ -56,7 +55,7 @@ def log_ratios():
         logs, names = f["ratios"] * np.float32(FETCH["step"]), f["names"]
     when = np.array([number(n.split("_")[2]) for n in names])
     order = np.argsort(np.abs(when - when[:, None]), axis=1, kind="stable")
-    return logs, names, order[:, 1 : FIELD["around"] + 1]
+    return logs, names, order[:, 1 : CONFIG["around"] + 1]
 
 
 def read_all(logs, around, at, forms):
@@ -89,7 +88,7 @@ def read_all(logs, around, at, forms):
 def looks(read, pad):
     """What a typical empty place reads on each day, and which days are looks."""
     noise = np.median(read[0][:, ~pad], 1)
-    return noise, noise <= FIELD["usable"] * np.median(noise)
+    return noise, noise <= CONFIG["usable"] * np.median(noise)
 
 
 @cache
@@ -134,7 +133,7 @@ def one_case(case, cut, crafts, around, middles, share, rate, winds):
 
 if __name__ == "__main__":
     listed, ids = pads()
-    edge, size = FIELD["edge"], np.array(FETCH["size"])
+    edge, size = CONFIG["edge"], np.array(FETCH["size"])
     inside = ((listed >= edge) & (listed < size - edge)).all(1)
     at = np.concatenate([listed[inside], empties(listed, inside.sum())])
     forms, (logs, names, around) = shapes(), log_ratios()

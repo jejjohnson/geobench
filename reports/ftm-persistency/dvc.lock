@@ -1706,8 +1706,8 @@ stages:
       size: 3018
     - path: read_field.py
       hash: md5
-      md5: f55925f5b36810b5355ebf0103b7acd1
-      size: 7339
+      md5: df601bad526a4095bd0f1194fbe8e583
+      size: 7305
     - path: uv.lock
       hash: md5
       md5: 576e640d56d8b0e76c8a2b0e96901a9e
@@ -1990,13 +1990,6 @@ stages:
           - 750
           pixel: 20.0
           at_once: 12
-        field:
-          around: 10
-          usable: 1.6
-          line: 3.0
-          edge: 30
-          away: 15
-          seed: 265
         plant:
           seed: 262
           torn: 48
@@ -2030,6 +2023,12 @@ stages:
           - 15.0
           - 30.0
         read_field:
+          around: 10
+          usable: 1.6
+          line: 3.0
+          edge: 30
+          away: 15
+          seed: 265
           crafts:
             S2A: S2A
             S2B: S2B
@@ -2129,8 +2128,8 @@ stages:
       size: 2203
     - path: fit_fools.py
       hash: md5
-      md5: b1c5002c25854f580279a3cdb0afdea8
-      size: 10211
+      md5: 3e77739cb787f861be941f32241270f1
+      size: 10216
     - path: fits/field.npz
       hash: md5
       md5: 23480c842592c1fdd80143bce3030f1d
@@ -2151,6 +2150,10 @@ stages:
       hash: md5
       md5: f5147188c9b6a54557349b9af03e3f49
       size: 3018
+    - path: read_field.py
+      hash: md5
+      md5: df601bad526a4095bd0f1194fbe8e583
+      size: 7305
     - path: uv.lock
       hash: md5
       md5: 576e640d56d8b0e76c8a2b0e96901a9e
@@ -2412,13 +2415,6 @@ stages:
           prior:
           - 0.5
           - 0.5
-        field:
-          around: 10
-          usable: 1.6
-          line: 3.0
-          edge: 30
-          away: 15
-          seed: 265
         fit_fools:
           seed: 267
           alarms:
@@ -2482,6 +2478,32 @@ stages:
           - 9.0
           - 15.0
           - 30.0
+        read_field:
+          around: 10
+          usable: 1.6
+          line: 3.0
+          edge: 30
+          away: 15
+          seed: 265
+          crafts:
+            S2A: S2A
+            S2B: S2B
+            S2C: S2B
+          view: 5.0
+          threads: 3
+          planted:
+            cases: 240
+            shares:
+            - 0.1
+            - 0.2
+            - 0.4
+            - 0.8
+            rates:
+            - 4.0
+            - 8.0
+            - 16.0
+            shake: 0.1
+            seed: 266
         watch:
           first: '20191009'
           last: '20200809'
@@ -2583,8 +2605,8 @@ stages:
       size: 4867
     - path: fit_rate.py
       hash: md5
-      md5: 7886fd641ae28d07c262c6841a9a37f1
-      size: 6173
+      md5: 0b4884f4faa42fb322d04890434293ce
+      size: 6967
     - path: fits/well.npz
       hash: md5
       md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
@@ -2980,8 +3002,8 @@ stages:
     outs:
     - path: fits/rate.json
       hash: md5
-      md5: 9a31bfa769c48a04991e3b08590a9f25
-      size: 7922
+      md5: 9f16fb4bd8cf483077f04a226a838492
+      size: 7936
   fit_wait:
     cmd: env 
       PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks
@@ -3049,16 +3071,16 @@ stages:
       size: 4867
     - path: fit_rate.py
       hash: md5
-      md5: 7886fd641ae28d07c262c6841a9a37f1
-      size: 6173
+      md5: 0b4884f4faa42fb322d04890434293ce
+      size: 6967
     - path: fit_wait.py
       hash: md5
       md5: 1e45643062a1e94ae5a22b2f354f0ad0
       size: 9057
     - path: fits/rate.json
       hash: md5
-      md5: 9a31bfa769c48a04991e3b08590a9f25
-      size: 7922
+      md5: 9f16fb4bd8cf483077f04a226a838492
+      size: 7936
     - path: fits/well.npz
       hash: md5
       md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
@@ -3481,8 +3503,8 @@ stages:
     outs:
     - path: fits/wait.json
       hash: md5
-      md5: 9d333473ac81e0f6d5b11d668f6e06df
-      size: 22714
+      md5: 2fab90ee61b034e28c054f2a711d8096
+      size: 22710
   draw_seen_k_of_n:
     cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
       --locked python draw_seen_k_of_n.py
@@ -4546,12 +4568,12 @@ stages:
       size: 1278
     - path: fit_rate.py
       hash: md5
-      md5: 7886fd641ae28d07c262c6841a9a37f1
-      size: 6173
+      md5: 0b4884f4faa42fb322d04890434293ce
+      size: 6967
     - path: fits/rate.json
       hash: md5
-      md5: 9a31bfa769c48a04991e3b08590a9f25
-      size: 7922
+      md5: 9f16fb4bd8cf483077f04a226a838492
+      size: 7936
     - path: looks.js
       hash: md5
       md5: 13b9bbc4d7caf5acf51123454c4f303b
@@ -4566,8 +4588,8 @@ stages:
       size: 3018
     - path: share_to_rate.js
       hash: md5
-      md5: 188cab502d37c40e36665a45d33a036a
-      size: 7004
+      md5: c420b6d691afed77d3a6d8ddc1a69537
+      size: 6979
     - path: uv.lock
       hash: md5
       md5: 576e640d56d8b0e76c8a2b0e96901a9e
@@ -4951,13 +4973,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-share-to-rate
       hash: md5
-      md5: 1b386647eb4a11fddca117cbb33205ec.dir
-      size: 204494
+      md5: 01c128e9b1c84c29beb0c1e5fd75b8f8.dir
+      size: 204344
       nfiles: 6
     - path: html/share_to_rate
       hash: md5
-      md5: 1b386647eb4a11fddca117cbb33205ec.dir
-      size: 204494
+      md5: 01c128e9b1c84c29beb0c1e5fd75b8f8.dir
+      size: 204344
       nfiles: 6
   draw_next_leak:
     cmd: env 
@@ -5066,16 +5088,16 @@ stages:
       size: 1278
     - path: fit_rate.py
       hash: md5
-      md5: 7886fd641ae28d07c262c6841a9a37f1
-      size: 6173
+      md5: 0b4884f4faa42fb322d04890434293ce
+      size: 6967
     - path: fit_wait.py
       hash: md5
       md5: 1e45643062a1e94ae5a22b2f354f0ad0
       size: 9057
     - path: fits/wait.json
       hash: md5
-      md5: 9d333473ac81e0f6d5b11d668f6e06df
-      size: 22714
+      md5: 2fab90ee61b034e28c054f2a711d8096
+      size: 22710
     - path: looks.js
       hash: md5
       md5: 13b9bbc4d7caf5acf51123454c4f303b
@@ -5502,13 +5524,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-next-leak
       hash: md5
-      md5: 8f50e124058e221169e23b1f595f70aa.dir
-      size: 231124
+      md5: ecb1a128b9931851b20b9055cae02817.dir
+      size: 230944
       nfiles: 6
     - path: html/next_leak
       hash: md5
-      md5: 8f50e124058e221169e23b1f595f70aa.dir
-      size: 231124
+      md5: ecb1a128b9931851b20b9055cae02817.dir
+      size: 230944
       nfiles: 6
   draw_fools_back:
     cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run 
@@ -5604,16 +5626,16 @@ stages:
       size: 121233941
     - path: draw_fools_back.py
       hash: md5
-      md5: c3b8263609db75baf1ad1293910593d0
-      size: 2891
+      md5: 004cac63bf8f263c71ba33e2783b8833
+      size: 2896
     - path: figuring.py
       hash: md5
       md5: ea80afde837db4eb63cc8387bc75284a
       size: 1278
     - path: fit_fools.py
       hash: md5
-      md5: b1c5002c25854f580279a3cdb0afdea8
-      size: 10211
+      md5: 3e77739cb787f861be941f32241270f1
+      size: 10216
     - path: fits/field.npz
       hash: md5
       md5: 23480c842592c1fdd80143bce3030f1d
@@ -5640,8 +5662,8 @@ stages:
       size: 3018
     - path: read_field.py
       hash: md5
-      md5: f55925f5b36810b5355ebf0103b7acd1
-      size: 7339
+      md5: df601bad526a4095bd0f1194fbe8e583
+      size: 7305
     - path: uv.lock
       hash: md5
       md5: 576e640d56d8b0e76c8a2b0e96901a9e
@@ -5938,13 +5960,6 @@ stages:
           - 750
           pixel: 20.0
           at_once: 12
-        field:
-          around: 10
-          usable: 1.6
-          line: 3.0
-          edge: 30
-          away: 15
-          seed: 265
         fit_fools:
           seed: 267
           alarms:
@@ -6009,6 +6024,12 @@ stages:
           - 15.0
           - 30.0
         read_field:
+          around: 10
+          usable: 1.6
+          line: 3.0
+          edge: 30
+          away: 15
+          seed: 265
           crafts:
             S2A: S2A
             S2B: S2B

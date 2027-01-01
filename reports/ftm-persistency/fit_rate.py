@@ -69,14 +69,34 @@ def events(count):
     return EmissionCatalog.from_events([one] * int(count))
 
 
+def leaks(days, last):
+    """Distinct leaks behind plumes on these days. One leak explains every plume up to
+    `last` days after its first one, and no later plume."""
+    count, first = 0, -np.inf
+    for day in days:
+        if day - first > last:
+            count, first = count + 1, day
+    return count
+
+
+def watch(days, last):
+    """Days in which the beginning of a leak would show in at least one look, and the same
+    with every look counted by its chance to see. A leak that `m` looks can see is missed by
+    all of them with the chance (1 - p)^m."""
+    edges = np.sort(np.r_[days - last, days])
+    middle, width = (edges[1:] + edges[:-1]) / 2, np.diff(edges)
+    looks = ((days[:, None] > middle) & (days[:, None] - last < middle)).sum(0)
+    missed = (1 - CONFIG["seen_again"]) ** looks
+    return width[looks > 0].sum(), ((1 - missed) * width).sum()
+
+
 def rate_of(days, seen, spell):
     """Starts a day of a source that leaks for `spell` hours at a time: plumax's rate, for
-    the time that the looks really cover. Hours that two looks cover count once, and so
+    the time that the looks really watch. Hours that two looks cover count once, and so
     does a leak that two looks can have seen."""
     last = spell / HOURS
-    covered = last + np.minimum(np.diff(days), last).sum()
-    hits = 1 + (np.diff(days[seen]) > last).sum()
-    watched = CONFIG["seen_again"] * covered
+    hits = leaks(days[seen], last)
+    covered, watched = watch(days, last)
     fit = fit_poisson_rate(events(hits), area=1.0, duration=watched)
     return dict(
         spell=spell,

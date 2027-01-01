@@ -104,7 +104,6 @@ stages:
           - make_plumes
       - ../../configs/reports/ftm-persistency.yaml:
           - fetch_field
-          - field
           - plant
           - read_field
           - watch
@@ -302,6 +301,7 @@ stages:
       - fits/well.npz
       - plant.py
       - pyproject.toml
+      - read_field.py
       - uv.lock
       - watch.py
     params:
@@ -317,9 +317,9 @@ stages:
           - make_plumes
       - ../../configs/reports/ftm-persistency.yaml:
           - counts
-          - field
           - fit_fools
           - plant
+          - read_field
           - watch
     outs:
       - fits/fools.json
@@ -597,7 +597,6 @@ stages:
           - counts
           - draw_fools_back
           - fetch_field
-          - field
           - fit_fools
           - plant
           - read_field
