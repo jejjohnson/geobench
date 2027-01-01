@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does a detector that expects strange pixels find smaller leaks in a city.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-heavy-tails
+problem: parameters-and-trends
+dataset: methane-city-landfill
+name: "Detectors for ground with heavy tails"
+report: ftm-advanced-filters
+drawn_by: draw_heavy_tails
+hidden: "The size of the leaks that are put into the clean ground"
+seen: "The light of the city with the leaks in it"
+rival: straight-line
+verdict: >-
+  At ten false finds in 104 km², half of the leaks of 449 kg/h are found with the matched filter, 339 with ACE and 292 with a filter for a t law with 30 degrees of freedom. At three false finds it is 746, 373 and 353. The 30 was the best of five on these leaks; with 3 degrees of freedom, near what fits the ground, it is 339 at ten.
+# The figures of the page, by the name of their file: the stage `draw_heavy_tails` writes them for this page.
+figures:
+  tail: "How often a clean pixel is far away"
+  border: "Three borders between ground and gas"
+  found: "The leak that each detector finds"
+next: >-
+  A t law for each kind of ground.

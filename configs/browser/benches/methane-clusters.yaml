@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does a background for each kind of ground find smaller leaks in a city.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-clusters
+problem: parameters-and-trends
+dataset: methane-city-landfill
+name: "A background for each kind of ground in a city"
+report: ftm-advanced-filters
+drawn_by: draw_clusters
+hidden: "The size of the leaks that are put into the clean ground"
+seen: "The light of the city with the leaks in it"
+rival: straight-line
+verdict: >-
+  One filter finds half of the leaks of 449 kg/h, a filter for each of four kinds of ground 313, and one filter with a zero and a noise for each kind 322, at ten false finds in 104 km². The kinds are sorted again with the leaks in the light; the mixture behind them is fitted without.
+# The figures of the page, by the name of their file: the stage `draw_clusters` writes them for this page.
+figures:
+  kinds: "Four kinds of ground in Buenos Aires"
+  noises: "One noise for the city, and the noise of each kind"
+  maps: "The same piece of the city, read in two ways"
+  chance: "What it does for a leak"
+next: >-
+  Kinds of ground that are sorted by the colours where methane is silent.

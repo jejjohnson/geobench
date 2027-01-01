@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: how many kinds of ground a city should have.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-how-many-clusters
+problem: parameters-and-trends
+dataset: methane-city-landfill
+name: "How many kinds of ground a city has"
+report: ftm-advanced-filters
+drawn_by: draw_how_many_clusters
+hidden: "The size of the leaks that are put into the clean ground"
+seen: "The light of the city with the leaks in it"
+rival: straight-line
+verdict: >-
+  From one cluster to two the leak that is found half of the time falls from 449 to 341 kg/h. After that only pixels that are shared out between the clusters keep gaining, to 298 with 32. A plume of 45 pixels in a cluster of 150 keeps 43 % of its gas. The mixture is fitted without the leaks.
+# The figures of the page, by the name of their file: the stage `draw_how_many_clusters` writes them for this page.
+figures:
+  eaten: "A small cluster eats the plume"
+  number: "What gets better with more clusters"
+  leak: "What more clusters do for a leak"
+next: >-
+  The same over a harbour, where a third of the ground is water.

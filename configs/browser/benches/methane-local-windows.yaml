@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: does a background from nearby pixels beat one from similar pixels.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-local-windows
+problem: parameters-and-trends
+dataset: methane-polder-fields
+name: "A background from the neighbourhood or from the kind of ground"
+report: ftm-advanced-filters
+drawn_by: draw_local_windows
+hidden: "The size of the leaks that are put into the clean ground"
+seen: "The light of the fields with the leaks in it"
+rival: straight-line
+verdict: >-
+  Half of the leaks of 757 kg/h are found with one filter, 583 with a zero for each detector column, 615 or more with moving windows, 285 with those zeros and four kinds of ground, and 259 with a zero for each kind and column. The mixture is fitted without the leaks.
+# The figures of the page, by the name of their file: the stage `draw_local_windows` writes them for this page.
+figures:
+  maps: "The fields of Flevoland, read in five ways"
+  window: "A window sees part of the plume as background"
+  ways: "The leak that each way finds"
+next: >-
+  An ocean or a plain under haze, where the ground changes slowly and a window may win.

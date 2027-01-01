@@ -1,0 +1,6 @@
+outs:
+- md5: 4f8cbc778950a48e57cb70dbee383ef3.dir
+  size: 87374513
+  nfiles: 12
+  hash: md5
+  path: archive

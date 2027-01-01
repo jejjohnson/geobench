@@ -1,0 +1,126 @@
+# The settings of reports/ftm-advanced-filters, a section for each script (geobench.tutorials.settings reads them).
+
+hunt:
+  window: [2110.0, 2390.0]  # nm: methane's strong window, as in chapter 12
+  # Ground that isn't used: the landfill of the city and its broad plume. Rows and columns, from and to
+  left_out: {city: [75, 275, 110, 265], farmland: [0, 0, 0, 0]}
+  darkest: 0.02  # mW m-2 nm-1 sr-1: a channel darker than this counts as this much, so that it has a logarithm
+  gas: [1.0, 1.0e+5, 200]  # ppm m, of the table from the gas to the light: from, to, how many
+  # How a method is judged: leaks go into clean ground and the whole method runs again. A find is `touch` pixels that touch, above the line
+  # that leaves `wrong` finds in the clean ground
+  leaks: {rates: [100.0, 3000.0, 12], wind: 3.0, layouts: 4, each: 24, reach: [40, 21], own: 0.02, seed: 131}
+  touch: 5
+  wrong: 10
+  tries: 400  # of the bootstrap over the leaks
+
+fit_clusters:
+  clusters: 4
+  every: 3  # the mixture is fitted to every third clean pixel
+  rounds: 60  # of the mixture's fit, at most
+  seed: 0
+  block: 20  # rows that stay together when the scene is split in two
+  show: {rows: [0, 110], columns: [170, 400]}  # the piece that is shown, with a motorway and a river
+
+fit_how_many_clusters:
+  clusters: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32]
+  patterns: 6  # that the pixels are sorted by, so that 32 clusters can be fitted
+  judged: [1, 2, 4, 8, 16, 32]  # the numbers of clusters that leaks are put in for
+  starts: [0, 1, 2]  # of the mixture's fit
+  pool: 300  # pixels that the shared covariance counts for
+  # A plume in a small cluster
+  small: {pixels: [80, 100, 120, 150, 200, 300, 500, 1000, 3000, 10000], plume: [15, 45], amount: 1000.0, repeats: 60}
+  seed: 132
+
+fit_local_windows:
+  windows: [5, 9, 15, 31, 61]  # pixels, the side of the square
+  guard: 9  # pixels in the middle that are left out of their own average
+  window: 31  # of the map that is shown, and of the filter with a variance for each channel
+  least: 10  # pixels that a kind needs in a column for a zero of its own
+  blocks: [1, 10, 50]  # detector columns that share a filter
+  clusters: 4
+  show: {rows: [0, 110], columns: [0, 230]}
+
+fit_two_passes:
+  piece: [120, 100]  # rows, columns: the small scene around the compressor station
+  places: 24
+  step: 4  # pixels between the places that are tried
+  rates: [300.0, 1000.0, 3000.0, 10000.0]  # kg/h
+  wind: 3.0
+  edge: 5  # pixels between the source and the edge of the piece
+  rounds: 6
+  blur: 1.0  # pixels, of the map that the mask is drawn on
+  line: 1.0  # noises of a pixel: above it, the blurred map is gas
+  grow: 2  # pixels
+  counts: 50.0  # ppm m: a pixel with more is part of the plume
+  clean: 1.0  # ppm m: a pixel with less is clean, for the one who knows the plume
+  shown: {rate: 3000.0, place: 0}
+  # The published plumes: pixels north, south, west and east of a source, above so many noises, in groups of at least so many
+  box: [15, 16, 10, 45]
+  sure: 3.0
+  least: 5
+  seed: 134
+
+fit_sparse:
+  prices: [0.5, 1.0, 2.0, 3.0]  # noises
+  again: {price: 3.0, rounds: 20}  # the price of a pixel that reads nothing, and how often it is set again
+  rates: [100.0, 3000.0, 9]  # kg/h
+  leaks: 40
+  layouts: 2  # of 24 leaks, to compare the light with its logarithm
+  amount: 1000.0  # ppm m, for bright and dark ground
+  bins: 8
+  seed: 135
+
+fit_heavy_tails:
+  weights: [3.0, 5.0, 10.0, 30.0, 100.0]  # degrees of freedom
+  falses: [3, 10, 30]  # finds in clean ground that the methods are compared at
+  clusters: 2
+  start: 0  # of the mixture's fit
+  fitted: [2.05, 200.0, 400]  # degrees of freedom that are tried against the distances: from, to, how many
+  dots: 1500
+  amount: 1000.0  # ppm m, put into clean pixels for the figure
+  seed: 136
+
+fit_several_gases:
+  window: [2045.0, 2390.0]  # nm: carbon dioxide's bands begin below methane's window
+  gases: [CH4, CO2, H2O, CO, N2O]
+  rich: 600.0  # ppm m: the pixels of a plume
+  box: [15, 15, 10, 45]  # pixels north, south, west and east of a source
+  least: 5  # of them, or the plume is left out
+  patch: 9  # pixels, the side of a patch of clean ground
+  into: 40  # clean places for a plume of methane alone
+  flare: {gas: 10000.0, burned: 0.9}  # kg/h of methane that goes up, and the share that burns
+  mean: 1000.0  # ppm m of methane, for the sums of the table
+  seed: 137
+
+fetch_archive:
+  # Tanager-1, Planet's open data (CC BY 4.0), deserts. The files are large, so only some rows and the channels of the window are read
+  host: https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery/basic_radiance_hdf5
+  scenes:
+    goldfield_1: {id: "20240925_185504_87_4001", where: "Nevada"}
+    goldfield_2: {id: "20240925_185509_74_4001", where: "Nevada"}
+    goldfield_3: {id: "20250222_190237_16_4001", where: "Nevada"}
+    sonora_1: {id: "20250501_185910_74_4001", where: "Arizona"}
+    nubia: {id: "20250509_090323_87_4001", where: "Sudan"}
+    riyadh: {id: "20250515_080954_16_4001", where: "Saudi Arabia"}
+    ferlo: {id: "20250516_121248_87_4001", where: "Senegal"}
+    permian: {id: "20250528_180922_74_4001", where: "Texas"}
+    hadramaut: {id: "20250608_074757_58_4001", where: "Yemen"}
+    sonora_2: {id: "20250729_185845_51_4001", where: "Mexico"}
+    kalahari: {id: "20250829_093133_42_4001", where: "South Africa"}
+    air: {id: "20250928_111052_93_4001", where: "Niger"}
+  window: [2110.0, 2390.0]
+  steps: 20  # of the saved numbers in the noise of a dark pixel
+  noise: 0.01  # mW m-2 nm-1 sr-1
+  block: 2097152  # bytes that are read at once
+
+fit_many_scenes:
+  darkest: 0.05  # mW m-2 nm-1 sr-1: a pixel with a darker channel is left out
+  least: 50  # clean pixels that a detector column needs
+  counts: [1, 2, 3, 4, 6, 8, 12]  # scenes in the archive
+  orders: 60
+  own: [10, 30, 60, 80, 120, 200, 320, 500, 1000, 3000, 10000]  # clean pixels of the new scene
+  repeats: 24
+  weight: 300  # pixels that the archive counts for
+  smooth: 5.0  # columns: what is smoother than this is ground, not stripes
+  batch: 20000  # pixels that are in memory at once
+  seed: 138
