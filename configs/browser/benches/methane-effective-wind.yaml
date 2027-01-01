@@ -1,0 +1,24 @@
+# A page of a tutorial report that ranks nothing on hidden data. It asks: which wind belongs to which length, and which error leads.
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-effective-wind
+problem: parameters-and-trends
+dataset: methane-leaking-desert
+name: "The effective wind and the error budget"
+report: ftm-mass-balance
+drawn_by: draw_effective_wind
+hidden: "The size of 200 simulated leaks that did not fit the wind"
+seen: "The mass, the length and a wind at 10 m that is wrong by up to half"
+rival: straight-line
+verdict: >-
+  With a wind of its own, each length gives 0.95 to 1.01 times the true leak in the middle. The wind of another length can give 2.8 times, and a mask two pixels wider 0.73. With a wind at 10 m that is off by 30 % the leak is off by 34 to 39 %. Error bars with both parts hold 76 to 82 % where they promise 80, with the wind alone 54 to 66.
+# The figures of the page, by the name of their file: the stage `draw_effective_wind` writes them for this page.
+figures:
+  height: "The wind that carries the gas"
+  fit: "The wind that makes the sum right"
+  swap: "The wind of one length, used with another"
+  masks: "The same wind with another mask"
+  budget: "Which error leads"
+  holds: "Does the error bar hold?"
+  published: "Four published leaks, three lengths"
+next: >-
+  The same with plumes from a large-eddy simulation.
