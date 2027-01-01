@@ -77,6 +77,8 @@ if __name__ == "__main__":
                     right=f[k]["right"],
                     overlaps=[thin(v, 3) for v in f[k]["overlaps"]],
                     sizes=f[k]["sizes"],
+                    far=thin(f[k]["far"], 2),
+                    sides=thin(f[k]["sides"], 2),
                 )
                 for k in [*nets, "bright"]
             },

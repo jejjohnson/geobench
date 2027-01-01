@@ -14,6 +14,7 @@ FIGURES = {
     "echo": "How loud the loudest pixel is",
     "finder": "What radar adds to the finder",
     "night": "The oil field at night",
+    "glow": "Light at night, by the pads around",
     "hot": "Hot spots at night, flames by day",
     "flame": "A flame, close up",
 }
@@ -83,6 +84,7 @@ if __name__ == "__main__":
                     for p, m in f["radar"]["middle"].items()
                 },
                 counts=f["radar"]["counts"],
+                tells={p: thin(v["tanks"], 3) for p, v in f["radar"]["tells"].items()},
             ),
             finder={
                 k: dict(
@@ -105,6 +107,11 @@ if __name__ == "__main__":
                 metres=LIGHTS["step"] * 111320,
                 towns=towns,
             ),
+            glow=[
+                dict(cells=g["cells"], light=[thin(v, 3) for v in g["light"]])
+                for g in f["light"]
+            ],
+            pads=FIT["pads"],
             # hot cells: where they are in the field, and the excess in 1 to 5 nights
             hot=[
                 [
@@ -117,6 +124,8 @@ if __name__ == "__main__":
             side=field.side,
             heat=dict(
                 chance=thin(f["heat"]["chance"], 2),
+                by_pad=thin(f["heat"]["by_pad"], 2),
+                close=FIT["by_pad"],
                 reach=FIT["reach"],
                 least=FIT["lines"][0],
                 shown=CONFIG["shown"],

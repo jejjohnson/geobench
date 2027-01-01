@@ -7027,8 +7027,8 @@ stages:
       size: 15234
     - path: draw_where.py
       hash: md5
-      md5: 392ab6f77ba95be170356c54e0545006
-      size: 3378
+      md5: 3d7ef1f874c7aec3cc177b79bd816b16
+      size: 3474
     - path: drawing.py
       hash: md5
       md5: 5ec62f3ff702b02ea307151e752c4fa9
@@ -7084,8 +7084,8 @@ stages:
       size: 117758
     - path: where.js
       hash: md5
-      md5: 039e77aa1b9031f8d2debe25b878ac5d
-      size: 9778
+      md5: 0b8012e399e2d8bbba5467806f5f5186
+      size: 9989
     params:
       ../../configs/reports/ftm-infrastructure.yaml:
         draw_where:
@@ -7370,13 +7370,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-where
       hash: md5
-      md5: 4d917fb4344873747118d5623ba8c127.dir
-      size: 571955
+      md5: bc98c4707142a89694ebff17400bf4cb.dir
+      size: 574076
       nfiles: 7
     - path: html/where
       hash: md5
-      md5: 4d917fb4344873747118d5623ba8c127.dir
-      size: 571955
+      md5: bc98c4707142a89694ebff17400bf4cb.dir
+      size: 574076
       nfiles: 7
   draw_count_tanks:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_count_tanks.py
@@ -7893,12 +7893,12 @@ stages:
       size: 15234
     - path: beyond_colour.js
       hash: md5
-      md5: 6e9e45d4b75e53eef4149a413e227894
-      size: 6505
+      md5: e67501aa358545403805f25a8cd4b190
+      size: 8192
     - path: draw_beyond_colour.py
       hash: md5
-      md5: bab6e75fbca911de6c1bb92215752562
-      size: 4790
+      md5: 66c59e4c8952d5a6c48f934d351fd28f
+      size: 5197
     - path: drawing.py
       hash: md5
       md5: 5ec62f3ff702b02ea307151e752c4fa9
@@ -8342,14 +8342,14 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-beyond-colour
       hash: md5
-      md5: 769e16aa202386c48dc5df79b18812f5.dir
-      size: 1222302
-      nfiles: 7
+      md5: 919730ac951e39a5ab5b2b895af295b9.dir
+      size: 1413228
+      nfiles: 8
     - path: html/beyond_colour
       hash: md5
-      md5: 769e16aa202386c48dc5df79b18812f5.dir
-      size: 1222302
-      nfiles: 7
+      md5: 919730ac951e39a5ab5b2b895af295b9.dir
+      size: 1413228
+      nfiles: 8
   draw_new_country:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_new_country.py
     deps:

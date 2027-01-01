@@ -17,6 +17,7 @@ figures:
   echo: "How loud the loudest pixel is"
   finder: "What radar adds to the finder"
   night: "The oil field at night"
+  glow: "Light at night, by the pads around"
   hot: "Hot spots at night, flames by day"
   flame: "A flame, close up"
 next: >-
