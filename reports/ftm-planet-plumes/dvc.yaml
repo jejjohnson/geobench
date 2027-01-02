@@ -1,0 +1,373 @@
+# The fits and figures of chapter 34 of the methane series: `pixi run dvc repro reports/ftm-planet-plumes/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about twenty minutes on four cores.
+stages:
+  fit_eye:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_eye.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/labels_empty.npz
+      - data/labels_plumes.npz
+      - data/labels_second.npz
+      - eye.py
+      - fit_eye.py
+      - orbits.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - eye
+          - fit_eye
+          - orbits
+    outs:
+      - fits/eye.json
+      - nets
+  scan:
+    cmd: env PYTHONPATH=../../src uv run --locked python scan.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/year
+      - eye.py
+      - nets
+      - orbits.py
+      - pyproject.toml
+      - scan.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - eye
+          - orbits
+          - scan
+    outs:
+      - fits/tiles.npz
+      - fits/finds.npz
+  plant:
+    cmd: env PYTHONPATH=../../src uv run --locked python plant.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/puff_plume.py
+      - data/year
+      - eye.py
+      - nets
+      - orbits.py
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - eye
+          - orbits
+          - plant
+    outs:
+      - fits/planted.npz
+  fit_scan:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_scan.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/settings.py
+      - data/year
+      - fit_scan.py
+      - fits/finds.npz
+      - fits/planted.npz
+      - fits/tiles.npz
+      - orbits.py
+      - pyproject.toml
+      - sky.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - fit_scan
+          - orbits
+          - sky
+    outs:
+      - fits/scan.json
+      - fits/sky.npz
+  fit_artefact:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_artefact.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - clues.py
+      - data/labels_second.npz
+      - eye.py
+      - fit_artefact.py
+      - nets
+      - orbits.py
+      - pyproject.toml
+      - scores.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - clues
+          - eye
+          - fit_artefact
+          - orbits
+    outs:
+      - fits/artefact.json
+      - fits/second.npz
+  judge_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python judge_year.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/settings.py
+      - clues.py
+      - data/finds.npz
+      - data/labels_second.npz
+      - data/year
+      - eye.py
+      - fit_artefact.py
+      - fit_scan.py
+      - fits/finds.npz
+      - fits/second.npz
+      - judge_year.py
+      - orbits.py
+      - pyproject.toml
+      - scores.py
+      - sky.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - clues
+          - eye
+          - fit_artefact
+          - fit_scan
+          - judge_year
+          - orbits
+          - sky
+    outs:
+      - fits/judged.json
+      - fits/judged.npz
+  fit_stack:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_stack.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/places.csv
+      - data/places.npz
+      - fit_stack.py
+      - orbits.py
+      - pyproject.toml
+      - stack.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - fit_stack
+          - orbits
+          - stack
+    outs:
+      - fits/stack.json
+  fit_cue:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_cue.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/settings.py
+      - cue.py
+      - data/published.csv
+      - data/sharp.npz
+      - fit_cue.py
+      - orbits.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - cue
+          - fit_cue
+          - orbits
+    outs:
+      - fits/cue.json
+  fit_total:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_total.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/extremes.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/settings.py
+      - cue.py
+      - data/published.csv
+      - data/sharp.npz
+      - data/year
+      - fit_total.py
+      - fits/planted.npz
+      - orbits.py
+      - pyproject.toml
+      - sky.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - cue
+          - fit_total
+          - orbits
+          - sky
+    outs:
+      - fits/total.json
+  draw_scan_the_world:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_scan_the_world.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - data/labels_empty.npz
+      - data/labels_plumes.npz
+      - draw_scan_the_world.py
+      - drawing.py
+      - fit_scan.py
+      - fits/scan.json
+      - fits/sky.npz
+      - orbits.py
+      - pyproject.toml
+      - scan_the_world.js
+      - sky.py
+      - uv.lock
+      - world.js
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - fit_scan
+          - orbits
+          - sky
+    outs:
+      - html/scan_the_world
+      - ../../docs/apps/browser/data/methane-scan-the-world
+  draw_plume_or_artefact:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_plume_or_artefact.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_plume_or_artefact.py
+      - drawing.py
+      - fits/artefact.json
+      - fits/judged.json
+      - fits/judged.npz
+      - plume_or_artefact.js
+      - pyproject.toml
+      - uv.lock
+      - world.js
+    outs:
+      - html/plume_or_artefact
+      - ../../docs/apps/browser/data/methane-plume-or-artefact
+  draw_stack_the_days:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_stack_the_days.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_stack_the_days.py
+      - drawing.py
+      - fit_stack.py
+      - fits/stack.json
+      - orbits.py
+      - pyproject.toml
+      - stack.py
+      - stack_the_days.js
+      - uv.lock
+      - world.js
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - fit_stack
+          - orbits
+          - stack
+    outs:
+      - html/stack_the_days
+      - ../../docs/apps/browser/data/methane-stack-the-days
+  draw_tip_and_cue:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_tip_and_cue.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - cue.py
+      - draw_tip_and_cue.py
+      - drawing.py
+      - fit_cue.py
+      - fits/cue.json
+      - orbits.py
+      - pyproject.toml
+      - tip_and_cue.js
+      - uv.lock
+      - world.js
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - cue
+          - fit_cue
+          - orbits
+    outs:
+      - html/tip_and_cue
+      - ../../docs/apps/browser/data/methane-tip-and-cue
+  draw_global_statistics:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_global_statistics.py
+    deps:
+      - ../../src/geobench/kb/backends/numpy/extremes.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - cue.py
+      - draw_global_statistics.py
+      - drawing.py
+      - fit_total.py
+      - fits/total.json
+      - global_statistics.js
+      - orbits.py
+      - pyproject.toml
+      - sky.py
+      - uv.lock
+      - world.js
+    params:
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - cue
+          - fit_total
+          - orbits
+          - sky
+    outs:
+      - html/global_statistics
+      - ../../docs/apps/browser/data/methane-global-statistics

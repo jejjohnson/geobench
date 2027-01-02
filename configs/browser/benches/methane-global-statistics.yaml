@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how much methane comes from giants, from small leaks, and from no leak at all?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-global-statistics
+problem: parameters-and-trends
+dataset: methane-sharp-looks
+name: "Giants, small leaks, diffuse gas"
+report: ftm-planet-plumes
+drawn_by: draw_global_statistics
+hidden: "The gas in leaks that no instrument sees, which nobody knows"
+seen: "The sizes of 35,000 plumes of planes, Tanager-1 and EMIT and 2,974 of TROPOMI, its clear looks, and the world's budget by sector"
+rival: straight-line
+verdict: >-
+  TROPOMI's plumes of 2021 carry 11.4 Tg a year (9.6 to 13.6), half of it in 40 squares of a degree, and with the missed ones leaks above 25 t/h carry about 16. Each instrument sees most gas just above its own limit, and the exponent of a power law rises with the cut from 2.2 to 3.6. Small leaks from 0.1 to 25 t/h add 6 Tg with an exponent of 1.6 and 180 with 2.4. Coal, oil, gas and waste let go 169, so one exponent for all sizes is at most 2.37.
+# The figures of the page, by the name of their file: the stage `draw_global_statistics` writes them for this page.
+figures:
+  sizes: "Every instrument sees its own leaks"
+  tail: "Is it a power law?"
+  budget: "Giants, small leaks, and no leak at all"
+next: >-
+  Sharp looks at places drawn at random.
