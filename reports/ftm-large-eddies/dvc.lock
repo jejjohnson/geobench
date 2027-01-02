@@ -13,8 +13,8 @@ stages:
       size: 11201
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: pyproject.toml
       hash: md5
       md5: 60a9efdf84fb6c1e41d0c9cbfd685520
@@ -77,12 +77,12 @@ stages:
     outs:
     - path: fits/eddies_100.npz
       hash: md5
-      md5: 4d56083be0e22755172bd40700cab7b0
-      size: 8481855
+      md5: 09d1845da2b97fc168987d59b7f26d91
+      size: 8483939
     - path: fits/moment_100.npz
       hash: md5
-      md5: c08a6ae7001c66b45fc7387c73642e63
-      size: 415015
+      md5: 66aa4bfad93bb44f9ca74b04b7b1436f
+      size: 408764
   make_eddies_50:
     cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 50
     deps:
@@ -96,8 +96,8 @@ stages:
       size: 11201
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: pyproject.toml
       hash: md5
       md5: 60a9efdf84fb6c1e41d0c9cbfd685520
@@ -179,8 +179,8 @@ stages:
       size: 11201
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: pyproject.toml
       hash: md5
       md5: 60a9efdf84fb6c1e41d0c9cbfd685520
@@ -274,8 +274,8 @@ stages:
       size: 1157
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: make_station.py
       hash: md5
       md5: 9af4af33e73163c85f494dc065612b8b
@@ -783,8 +783,8 @@ stages:
       size: 1157
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: pyproject.toml
       hash: md5
       md5: 60a9efdf84fb6c1e41d0c9cbfd685520
@@ -955,8 +955,8 @@ stages:
       size: 7109
     - path: fits/eddies_100.npz
       hash: md5
-      md5: 4d56083be0e22755172bd40700cab7b0
-      size: 8481855
+      md5: 09d1845da2b97fc168987d59b7f26d91
+      size: 8483939
     - path: fits/eddies_25.npz
       hash: md5
       md5: e8604aafe085aa240a6335be3a01a0b0
@@ -971,8 +971,8 @@ stages:
       size: 1157
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: pyproject.toml
       hash: md5
       md5: 60a9efdf84fb6c1e41d0c9cbfd685520
@@ -1223,8 +1223,8 @@ stages:
       size: 1157
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: make_station.py
       hash: md5
       md5: 9af4af33e73163c85f494dc065612b8b
@@ -2475,8 +2475,8 @@ stages:
       size: 1157
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: pyproject.toml
       hash: md5
       md5: 60a9efdf84fb6c1e41d0c9cbfd685520
@@ -2795,8 +2795,8 @@ stages:
       size: 8498
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: pyproject.toml
       hash: md5
       md5: 60a9efdf84fb6c1e41d0c9cbfd685520
@@ -3000,13 +3000,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-large-eddies
       hash: md5
-      md5: 4cf96baf0dd337b31cdcfed5a081f5eb.dir
-      size: 14535541
+      md5: 8b7a42eae6b154335f2ad5ac317ca88f.dir
+      size: 14535968
       nfiles: 7
     - path: html/large_eddies
       hash: md5
-      md5: 4cf96baf0dd337b31cdcfed5a081f5eb.dir
-      size: 14535541
+      md5: 8b7a42eae6b154335f2ad5ac317ca88f.dir
+      size: 14535968
       nfiles: 7
   draw_five_models:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_five_models.py
@@ -3121,8 +3121,8 @@ stages:
       size: 1157
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: make_station.py
       hash: md5
       md5: 9af4af33e73163c85f494dc065612b8b
@@ -3366,8 +3366,8 @@ stages:
       size: 1157
     - path: make_eddies.py
       hash: md5
-      md5: a1dc9acf17caeb5d8d11d8463205363c
-      size: 6925
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
     - path: make_station.py
       hash: md5
       md5: 9af4af33e73163c85f494dc065612b8b

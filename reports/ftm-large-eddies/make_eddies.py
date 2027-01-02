@@ -6,6 +6,7 @@ each level) and `fits/moment_<cube>.npz` (the last moment whole). The finest tak
 an hour on four cores.
 """
 
+import math
 import sys
 import time
 from pathlib import Path
@@ -58,8 +59,8 @@ def finer(state, times):
 
 
 def run(air, state, gas, step, seconds, sources, keep):
-    n = round(seconds / step)
-    out, (star, fast) = march(air, (*state, gas), step, n, sources, keep)
+    n = math.ceil(seconds / step)  # a step as long as asked, or a bit shorter, so that the time comes out
+    out, (star, fast) = march(air, (*state, gas), seconds / n, n, sources, keep)
     fast = float(fast.max())
     if not np.isfinite(fast):
         raise SystemExit("the run blew up")
