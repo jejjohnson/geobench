@@ -10,7 +10,7 @@ hidden: "The emission of 40 fields that we made"
 seen: "One look and many looks of a point imager, an area mapper and a global mapper at each field, with a wind that is a little wrong"
 rival: straight-line
 verdict: >-
-  In one look the point imager finds 20 % of a field's gas. One look of a mapper is no better than the same guess for every square. With many looks (17, 7 and 100) the global mapper has the smallest error from squares of 11 km on, 44 % at 28 km, while the point imager stays 91 % off there but knows best where the gas is. On the real box the three say 13, 41 and 24 t/h, and the plumes of a plane 63.
+  In one look the point imager finds 22 % of a field's gas in the middle, and 2 to 52 % with the wind. One look of a mapper is no better than the same guess for every square. With many looks (17, 7 and 100) the global mapper has the smallest error, 40 % at 28 km, because it comes most often: with 7 looks it is about as far off as the area mapper. The point imager stays 86 % off there but knows best where the gas is. On the real box the three say 13, 41 and 24 t/h, and the plumes of a plane 63.
 # The figures of the page, by the name of their file: the stage `draw_three_eyes` writes them for this page.
 figures:
   field: "One field, three eyes"

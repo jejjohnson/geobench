@@ -3,7 +3,7 @@ const D = DATA, RULES = [["shared", "share each leak by area", "f1"], ["middle",
 
 // ---- the same gas on a tilted grid, by four rules
 function rules4(box, alt) {
-  swap(box, ["7 km pixels", "25 km pixels"], 0, (h, k) => { const G = D.grids[["7", "25"][k]], e = k ? 5 : 2.5; rowsOf(h, alt, RULES.map(([n, w, c]) => ({ words: w, half: G[n][1], likely: [G[n][0], G[n][2]], colour: c })), { x: [0, e], ticks: step(0, e, k ? 1 : 0.5), xlab: "gas on the new pixels over the gas there was", tell: (r) => [big(r.words) + ": ", [r.likely[0] === r.likely[1] ? "always 1.00" : `${num(r.half, 2)} in the middle`], r.likely[0] === r.likely[1] ? ". Not a kilogram is lost." : `, and ${num(r.likely[0], 2)} to ${num(r.likely[1], 2)} in 9 of 10 cases.`] }); });
+  swap(box, ["7 km pixels", "25 km pixels"], 0, (h, k) => { const G = D.grids[["7", "25"][k]], e = k ? 5 : 2.5; rowsOf(h, alt, RULES.map(([n, w, c]) => ({ words: w, half: G[n][1], likely: [G[n][0], G[n][2]], colour: c })), { x: [0, e * 1.04], ticks: step(0, e, k ? 1 : 0.5), xlab: "gas on the new pixels over the gas there was", tell: (r) => [big(r.words) + ": ", [r.likely[0] === r.likely[1] ? "always 1.00" : `${num(r.half, 2)} in the middle`], r.likely[0] === r.likely[1] ? ". Not a kilogram is lost." : `, and ${num(r.likely[0], 2)} to ${num(r.likely[1], 2)} in 9 of 10 cases.`] }); });
 }
 
 // ---- one leak in a pixel
@@ -17,7 +17,7 @@ function dilute(box, alt) {
 // ---- correct for what was missed
 function misses(box, alt) {
   const B = D.blocks, K = [["seen", "only what was found", "f4"], ["all", "each find counts for its likes, plus small sites", "f2"], ["spread", "the same gas, spread over the sites", "f1"]], X = B.map((_, i) => i), W = B.map((v, i) => (i === B.length - 1 ? "box" : num(v, 0)));
-  swap(box, ["one look", "17 looks"], 0, (h, k) => { const C = D.corrections[["1", "17"][k]]; curves(h, alt, { x: X, y: [0, k ? 1.7 : 4.3], ticks: X.map((i) => [i, W[i]]), rows: (k ? [0, 0.5, 1, 1.5] : [0, 1, 2, 3, 4]).map((v) => [v, off(v)]), xlab: "side of a square, km", ylab: "typical error", lines: () => K.map(([n, , c]) => ({ y: C[n].errors, colour: c, dots: true })), keys: K.map(([, w, c]) => [c, w]), first: X.length - 1, tell: (i) => [i === X.length - 1 ? "The whole box: " : `Squares of ${km(B[i])}: `, [`${off(C.seen.errors[i])} off`], ` with the finds alone, ${off(C.all.errors[i])} when each find counts for its likes, and ${off(C.spread.errors[i])} when that gas is spread over the sites.`] }); });
+  swap(box, ["one look", "17 looks"], 0, (h, k) => { const C = D.corrections[["1", "17"][k]]; curves(h, alt, { x: X, y: [0, k ? 1.7 : 4.8], ticks: X.map((i) => [i, W[i]]), rows: (k ? [0, 0.5, 1, 1.5] : [0, 1, 2, 3, 4]).map((v) => [v, off(v)]), xlab: "side of a square, km", ylab: "typical error", lines: () => K.map(([n, , c]) => ({ y: C[n].errors, colour: c, dots: true })), keys: K.map(([, w, c]) => [c, w]), first: X.length - 1, tell: (i) => [i === X.length - 1 ? "The whole box: " : `Squares of ${km(B[i])}: `, [`${off(C.seen.errors[i])} off`], ` with the finds alone, ${off(C.all.errors[i])} when each find counts for its likes, and ${off(C.spread.errors[i])} when that gas is spread over the sites.`] }); });
 }
 
 // ---- the plane's gas in wide squares beside two satellites'

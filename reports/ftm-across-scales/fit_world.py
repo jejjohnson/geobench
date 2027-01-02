@@ -138,7 +138,9 @@ def world():
     told, each, spreads = carry(new[kinds].to_numpy(float), n, gas, off, guess, c["loose"], rng, CONFIG["draws"])  # fmt: skip
     seen = np.exp(rng.normal(np.log(gas), off, (len(told), len(gas))))
     rest = new.iso_code.to_numpy() != "USA"
-    firm = each @ new.loc[rest, kinds].to_numpy(float).T  # the same without a factor of their own
+    firm = (
+        each @ new.loc[rest, kinds].to_numpy(float).T
+    )  # the same without a factor of their own
     pooled = gas.sum() / n[:, :2].sum() * new.loc[rest, ["gas", "oil"]].to_numpy().sum()
     ten = table("basins")
     # the ten basins as seen, in place of what the United States are told to give off
@@ -149,7 +151,9 @@ def world():
     usa = new.loc[~rest, kinds].to_numpy(float)[0] - ten[0][kinds].sum().to_numpy(float)
     outside = each @ np.maximum(usa, 0) * np.exp(rng.normal(0, spreads))
     total = seen.sum(1) + told[:, rest].sum(1) + checked + outside
-    top = np.flatnonzero(rest)[np.argsort(-np.median(told[:, rest], 0))[: CONFIG["top"]]]
+    top = np.flatnonzero(rest)[
+        np.argsort(-np.median(told[:, rest], 0))[: CONFIG["top"]]
+    ]
     return dict(
         missing=missing, seen=np.quantile(seen.sum(1), SPAN).tolist(), surveyed=len(d),
         new=np.quantile(told.sum(1), SPAN).tolist(), countries=len(new),

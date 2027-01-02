@@ -1,10 +1,12 @@
 # The fits and figures of chapter 30 of the methane series: `pixi run dvc repro -s` with the stages of this file
-# Every stage runs in the environment of this folder (`uv.lock`). Together they take about five minutes on four cores.
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about ten minutes on four cores.
 # The `fetch_*.py` aren't stages: they read files that were downloaded by hand, and write `data/`, which `data.dvc` holds.
 stages:
   fit_views:
     cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python fit_views.py
     deps:
+      - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-basin-total/data/flights.json
       - ../ftm-basin-total/data/ground.npz
@@ -37,6 +39,8 @@ stages:
   fit_up:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_up.py
     deps:
+      - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-basin-total/data/flights.json
       - ../ftm-basin-total/data/ground.npz
@@ -67,6 +71,8 @@ stages:
   fit_down:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_down.py
     deps:
+      - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-basin-total/data/flights.json
       - ../ftm-basin-total/data/ground.npz
@@ -97,6 +103,8 @@ stages:
   fit_joint:
     cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python fit_joint.py
     deps:
+      - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-basin-total/data/flights.json
       - ../ftm-basin-total/data/ground.npz
@@ -138,6 +146,7 @@ stages:
   fit_nested:
     cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python fit_nested.py
     deps:
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-basin-total/data/winds.npz
       - ../ftm-basin-total/wide.py
@@ -156,6 +165,7 @@ stages:
   fit_year:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_year.py
     deps:
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-basin-total/wide.py
       - ../ftm-memory/data/site.npz
@@ -177,6 +187,7 @@ stages:
   fit_world:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_world.py
     deps:
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-basin-total/wide.py
       - data/countries.csv
@@ -257,6 +268,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-advanced-filters/figures.py
@@ -294,6 +306,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-advanced-filters/figures.py
@@ -366,7 +379,6 @@ stages:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
-      - ../../src/geobench/tutorials/settings.py
       - ../ftm-advanced-filters/figures.py
       - ../ftm-advanced-filters/kit.js
       - ../ftm-basin-total/basin.js
@@ -387,9 +399,6 @@ stages:
       - scales.js
       - snapshot_to_year.js
       - uv.lock
-    params:
-      - ../../configs/reports/ftm-across-scales.yaml:
-          - fit_year
     outs:
       - html/snapshot_to_year
       - ../../docs/apps/browser/data/methane-snapshot-to-year

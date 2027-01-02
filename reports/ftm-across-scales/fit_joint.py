@@ -173,14 +173,21 @@ def drawn(k):
         own = 1 + x[2 * N + j]
         if name == "point":
             _, share, error = data[name]
-            data[name] = own * share * large + rng.normal(0, np.sqrt(error)), share, error
+            data[name] = (
+                own * share * large + rng.normal(0, np.sqrt(error)),
+                share,
+                error,
+            )
         else:
             a, _ = data[name]
             values, axes = np.linalg.eigh(a)
             noise = axes @ (np.sqrt(np.maximum(values, 0)) * rng.standard_normal(N))
             data[name] = a, own * a @ both + noise
     fixed = together(data, prior)
-    return [float(split(*v)[0].sum() / both.sum() - 1) for v in (fixed, chased(data, prior, fixed))]
+    return [
+        float(split(*v)[0].sum() / both.sum() - 1)
+        for v in (fixed, chased(data, prior, fixed))
+    ]
 
 
 def chased(data, prior, answer):

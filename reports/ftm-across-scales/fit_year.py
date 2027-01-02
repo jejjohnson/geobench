@@ -114,7 +114,12 @@ def year(gas, rng):
             mended.append(look / other / made.mean())
             sure.append(look / hour / made.mean())
         out.append(dict(gap=gap, looks=CONFIG["clear"] * n * CONFIG["block"] / gap, raw=spread(told, 1), mended=spread(mended, 1), sure=spread(sure, 1)))  # fmt: skip
-    return dict(rows=out, hour=float(hour), hour_range=np.quantile(others, SPAN).tolist(), mass=float(gas.mean() * 8760 / 1e3))
+    return dict(
+        rows=out,
+        hour=float(hour),
+        hour_range=np.quantile(others, SPAN).tolist(),
+        mass=float(gas.mean() * 8760 / 1e3),
+    )
 
 
 if __name__ == "__main__":

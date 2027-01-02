@@ -10,7 +10,7 @@ hidden: "The same gas carried as puffs all the way, on 30 afternoons of 2024"
 seen: "The winds of ERA5 and a grid with cells of 28 km"
 rival: straight-line
 verdict: >-
-  With all gas in the grid at once, pixels within 100 km are 81 % off and the strongest has 0.21 of its gas. Puffs that are handed over at half a cell (14 km) leave no error there and 26 % in the cells of the whole region. No gas is lost. The rate of a 20 t/h leak from one picture spreads over 14 to 31 t/h with the grid, and 15 to 25 with the handover. The truth is made of puffs, so this tests the handover and not the puffs.
+  With all gas in the grid at once, pixels within 100 km are 81 % off and the strongest has 0.21 of its gas. Puffs that are handed over when they are as wide as a cell (half-width 14 km) leave no error there and 26 % in the cells of the whole region. No gas is lost. The rate of a 20 t/h leak from one picture spreads over 14 to 31 t/h with the grid, and 15 to 24 with the handover. The truth is made of puffs, so this tests the handover and not the puffs.
 # The figures of the page, by the name of their file: the stage `draw_plume_in_a_cell` writes them for this page.
 figures:
   afternoon: "One afternoon, three ways"

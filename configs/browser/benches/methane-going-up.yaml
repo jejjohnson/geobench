@@ -10,7 +10,7 @@ hidden: "The emission of made fields, with the small leaks that no look finds"
 seen: "The leaks that a point imager found, and the tilted pixels of a satellite"
 rival: straight-line
 verdict: >-
-  Shared by area, tilted pixels hold 1.00 of a field's gas. Read at the middle of each pixel they hold 0.44 to 2.2 of it. Counting each find for its likes takes the total from 81 % off to 28 % after one look, but small squares get worse unless that gas is spread over the sites.
+  Shared by area, tilted pixels hold 1.00 of a field's gas. Read at the middle of each 7 km pixel they hold 0.49 to 1.8 of it. Counting each find for its likes and adding known small sites takes the total from 81 % off to 29 % after one look, and to 36 % without the small sites. Small squares get worse unless that gas is spread over the sites.
 # The figures of the page, by the name of their file: the stage `draw_going_up` writes them for this page.
 figures:
   rules: "Gas on a tilted grid"

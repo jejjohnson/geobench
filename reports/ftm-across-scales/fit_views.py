@@ -198,7 +198,9 @@ def main():
     truth = np.stack([r[0] for r in rows])
     table = {}
     for name in rows[0][1]:
-        for j, word in enumerate(("few", "low") if "same" in name else ("look", "many")):
+        for j, word in enumerate(
+            ("few", "low") if "same" in name else ("look", "many")
+        ):
             got = np.stack([r[1][name][j] for r in rows])
             table[f"{name.removesuffix('_same')}_{word}"] = dict(
                 errors=[miss(got, truth, b) for b in BLOCKS],

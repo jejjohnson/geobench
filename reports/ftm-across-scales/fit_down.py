@@ -146,7 +146,6 @@ def real(rng):
     truth = gas_by_square(leaks, days)
     there = np.isfinite(truth)
 
-
     def crossed(mix):
         """Powers from one half of the wide squares, and shares by them in the other."""
         mixes, out = [], np.zeros(ROWS * COLUMNS)
@@ -162,7 +161,8 @@ def real(rng):
     mixes, learned = crossed(CONFIG["mix"])
     every = np.arange(ROWS * COLUMNS)
     rivals = {
-        "+".join(mix): nats(crossed(mix)[1], leaks, every)[0] for mix in CONFIG["rivals"]
+        "+".join(mix): nats(crossed(mix)[1], leaks, every)[0]
+        for mix in CONFIG["rivals"]
     }
     # the plane's own leaks of some days, for the others
     gains = []
@@ -276,7 +276,9 @@ def made(rng):
         # true rests differ is what the rests show beyond their error
         for name, map_ in (("calm", kinds["ground"]), ("calm_even", kinds["even"])):
             mean = up(map_) / map_.sum() * left.sum()
-            own = max(np.var(left - mean) - c["error"] ** 2, (c["floor"] * c["error"]) ** 2)
+            own = max(
+                np.var(left - mean) - c["error"] ** 2, (c["floor"] * c["error"]) ** 2
+            )
             calm = mean + own / (own + c["error"] ** 2) * (left - mean)
             ways[name] = found + calm[WIDE] * (map_ / up(map_)[WIDE])
         # the box's rest alone, as if no wide square had been read

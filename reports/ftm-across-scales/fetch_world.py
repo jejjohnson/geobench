@@ -103,7 +103,11 @@ def main(folder):
         HERE / "data/regions.csv", index=False, float_format="%.5g"
     )
     made = pd.read_csv(folder / "owid-energy-data.csv")
-    made = made[made.iso_code.notna() & (made.year <= YEAR) & (made.year >= YEAR - CONFIG["back"])]
+    made = made[
+        made.iso_code.notna()
+        & (made.year <= YEAR)
+        & (made.year >= YEAR - CONFIG["back"])
+    ]
     made = made.sort_values("year")[["country", "iso_code", "year", "gas_production", "oil_production"]]  # fmt: skip
     made = made.dropna(subset=["gas_production", "oil_production"], how="all")
     made = made.groupby("iso_code").last().reset_index().fillna(0)

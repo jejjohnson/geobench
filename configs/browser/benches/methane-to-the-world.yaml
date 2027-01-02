@@ -10,7 +10,7 @@ hidden: "Each of ten US basins and 18 countries, hidden once"
 seen: "The totals of the others, and lists of sites, output and flares"
 rival: straight-line
 verdict: >-
-  A hidden basin is off by a factor of 2.6 from its wells, stations and plants, and 2.5 from the gas and oil that it makes. A hidden country is off by 3.4, and 16 of 18 lie in the 90 % range. The world's oil and gas comes to 54 Mt a year (33 to 145), 17 of it seen from space. With one rate for all places the 42 unseen countries get 22 Mt instead of 37.
+  A hidden basin is off by a factor of 2.6 from its wells, stations and plants, and 2.5 from the gas and oil that it makes. A hidden country is off by 3.4, and 16 of 18 lie in the 90 % range. The world's oil and gas comes to 52 Mt a year (37 to 111), 25 of it seen from space. With one rate for all places the 41 unseen countries get 18 Mt instead of 25, and no range.
 # The figures of the page, by the name of their file: the stage `draw_to_the_world` writes them for this page.
 figures:
   kinds: "What one site gives off"

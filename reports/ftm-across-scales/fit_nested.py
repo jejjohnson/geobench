@@ -148,9 +148,7 @@ def one(hour):
     winds = Winds(hour - CONFIG["hours"])
     puffs, grid, moves = run(winds, np.inf)
     truth, cells = ppb(picture(puffs, grid)), lay(*puffs, edges(CELL))
-    out = dict(
-        truth=truth, moves=[moves], rows=[]
-    )
+    out = dict(truth=truth, moves=[moves], rows=[])
     noise = np.random.default_rng([CONFIG["seed"], hour]).normal(size=truth.shape)
     see = truth * CONFIG["leak_rate"] + noise * CONFIG["noise"]
     for hand in CONFIG["hand"]:
@@ -171,7 +169,9 @@ def one(hour):
     laid = ppb(picture(((),) * 4, cells))
     out["laid"] = dict(
         top=float(laid.max() / truth.max()),
-        near=float(np.sqrt(((laid - truth)[near] ** 2).sum() / (truth[near] ** 2).sum())),
+        near=float(
+            np.sqrt(((laid - truth)[near] ** 2).sum() / (truth[near] ** 2).sum())
+        ),
     )
     out["own"] = float((truth * see)[near].sum() / (truth[near] ** 2).sum())
     return out
@@ -179,7 +179,9 @@ def one(hour):
 
 if __name__ == "__main__":
     mid = 0.5 * (edges(FINE)[1:] + edges(FINE)[:-1])
-    hours = CONFIG["hour"] + 24 * np.linspace(*CONFIG["span"], CONFIG["days"]).astype(int)
+    hours = CONFIG["hour"] + 24 * np.linspace(*CONFIG["span"], CONFIG["days"]).astype(
+        int
+    )
     with ProcessPoolExecutor(os.cpu_count()) as pool:
         runs = list(pool.map(one, hours))
     table = []

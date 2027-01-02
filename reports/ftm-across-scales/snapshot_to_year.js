@@ -17,7 +17,7 @@ function few(box, alt) {
 // ---- how fast a mean gets calm
 function stretches(box, alt) {
   const A = D.averages, X = A.map((a) => a[0]), w = ["a minute", "10 minutes", "an hour", "6 hours", "a day", "3 days", "a week"], L = (v) => clamp(lg(v), -1.6, 0.8);
-  curves(box, alt, { x: X, log: true, y: [-1.6, 0.7], ticks: [[X[0], "1 min"], [1, "1 h"], [24, "1 day"], [168, "1 week"]], rows: [0.03, 0.1, 0.3, 1, 3].map((v) => [lg(v), num(v, v < 0.1 ? 2 : v < 1 ? 1 : 0)]), xlab: "length of the stretch", ylab: "spread over the mean", lines: () => [{ y: A.map((a) => L(a[1])), colour: "f1", dots: true }, { y: A.map((a) => L(a[2])), colour: "ink", dash: true }], keys: [["f1", "means over such stretches"], ["ink", "if each minute were on its own"]], first: 4, tell: (i) => [`Means over ${w[i]} differ by `, [`${num(A[i][1], 1)} times the true mean`], `. If each minute were on its own it would be ${num(A[i][2], 2)}.`] });
+  curves(box, alt, { x: X, log: true, y: [-1.6, 0.7], ticks: [[X[0], "1 min"], [1, "1 h"], [24, "1 d"], [168, "7 d"]], rows: [0.03, 0.1, 0.3, 1, 3].map((v) => [lg(v), num(v, v < 0.1 ? 2 : v < 1 ? 1 : 0)]), xlab: "length of the stretch", ylab: "spread over the mean", lines: () => [{ y: A.map((a) => L(a[1])), colour: "f1", dots: true }, { y: A.map((a) => L(a[2])), colour: "ink", dash: true }], keys: [["f1", "means over such stretches"], ["ink", "if each minute were on its own"]], first: 4, tell: (i) => [`Means over ${w[i]} differ by `, [`${num(A[i][1], 1)} times the true mean`], `. If each minute were on its own it would be ${num(A[i][2], 2)}.`] });
 }
 
 // ---- a number of looks, of sites, and a year of passes

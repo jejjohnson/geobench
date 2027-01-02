@@ -21,7 +21,7 @@ function rule(box, alt) {
 // ---- the world
 function world(box, alt) {
   const K = [["observed", `${W.surveyed} countries and ten US basins, as seen`, "f1"], ["others", `${W.countries - 1} other countries, told from them`, "f2"], ["pooled", "those, with one rate: all gas over all output", "f4"], ["with_usa", "the world", "f1"], ["total", "the world, with the United States told too", "f4"]];
-  W.pooled = [W.pooled, W.pooled, W.pooled].flat().slice(0, 3); rowsOf(box, alt, K.map(([n, w, c]) => ({ words: w, half: W[n][1] / 1e3, likely: [W[n][0] / 1e3, W[n][2] / 1e3], r: W[n], colour: c })), { first: 3, x: [0, 150], ticks: step(0, 150, 50), xlab: "million tonnes of methane a year", tell: (r) => [big(r.words) + ": ", [Mt(r.r[1])], r.r[0] === r.r[2] ? "." : `, and ${Mt(r.r[0])} to ${Mt(r.r[2])}.`] });
+  W.pooled = [W.pooled, W.pooled, W.pooled].flat().slice(0, 3); rowsOf(box, alt, K.map(([n, w, c]) => ({ words: w, half: W[n][1] / 1e3, likely: [W[n][0] / 1e3, W[n][2] / 1e3], r: W[n], colour: c })), { first: 3, x: [0, 158], ticks: step(0, 150, 50), xlab: "million tonnes of methane a year", tell: (r) => [big(r.words) + ": ", [Mt(r.r[1])], r.r[0] === r.r[2] ? "." : `, and ${Mt(r.r[0])} to ${Mt(r.r[2])}.`] });
 }
 function top(box, alt) {
   rowsOf(box, alt, W.top.map(([n, ...r]) => ({ words: n, half: lg(r[1]), likely: [lg(r[0]), lg(r[2])], r, colour: "f2" })), { x: [1.7, 4.9], ticks: [[2, "0.1"], [3, "1"], [4, "10"]], xlab: "million tonnes a year", tell: (r) => [`${r.words}: `, [Mt(r.r[1])], `, and ${Mt(r.r[0])} to ${Mt(r.r[2])}. The survey has no number for it.`] });
