@@ -3225,6 +3225,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -3315,8 +3319,8 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -3327,16 +3331,16 @@ stages:
       size: 5520
     - path: run_window.py
       hash: md5
-      md5: 8b3fffb280abd91e0e7c2fc00dfcfa84
-      size: 4633
+      md5: cea408fc3ea94fed946782f0222ca7e8
+      size: 4746
     - path: straight.py
       hash: md5
       md5: a20b6efd354ada2525f9cb35becfff26
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -3555,8 +3559,8 @@ stages:
     outs:
     - path: fits/window_all_known_satellite.npz
       hash: md5
-      md5: c6015454c2eafa0686c02d8454e285ab
-      size: 1466235
+      md5: fade3e1eae4561faea2adeb84ed5f79b
+      size: 1466273
   run_filter_local:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py local
     deps:
@@ -3564,6 +3568,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -3658,16 +3666,16 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: 21172c7a2398ecdc33f1df43cc1141a4
-      size: 9121
+      md5: e9e6575d8b3f55db55de696ca24c03f6
+      size: 9126
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733
@@ -3678,8 +3686,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -3904,8 +3912,8 @@ stages:
     outs:
     - path: fits/filter_local.npz
       hash: md5
-      md5: 26687da7a2b682a6d04c7c83eec14ada
-      size: 12600551
+      md5: 5ffd8768eaec3ae2e1a2c6fa00f81e9a
+      size: 12600627
   run_filter_everywhere:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py 
       everywhere
@@ -3914,6 +3922,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -4008,16 +4020,16 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: 21172c7a2398ecdc33f1df43cc1141a4
-      size: 9121
+      md5: e9e6575d8b3f55db55de696ca24c03f6
+      size: 9126
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733
@@ -4028,8 +4040,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -4254,8 +4266,8 @@ stages:
     outs:
     - path: fits/filter_everywhere.npz
       hash: md5
-      md5: f80471eb85aba12bfa1b09d01da22f88
-      size: 12625311
+      md5: 3adb489cd4f0afade0cfc634e8adee78
+      size: 12625522
   run_filter_small:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py small
     deps:
@@ -4263,6 +4275,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -4357,16 +4373,16 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: 21172c7a2398ecdc33f1df43cc1141a4
-      size: 9121
+      md5: e9e6575d8b3f55db55de696ca24c03f6
+      size: 9126
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733
@@ -4377,8 +4393,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -4603,8 +4619,8 @@ stages:
     outs:
     - path: fits/filter_small.npz
       hash: md5
-      md5: 526afdb7092d826e691d56e1e4725fb3
-      size: 5156719
+      md5: 2d44cf32ec3088d0215421a6f49e96c1
+      size: 5156531
   fit_regions:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_regions.py
     deps:
@@ -4612,6 +4628,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -4650,8 +4670,8 @@ stages:
       size: 3309
     - path: fit_regions.py
       hash: md5
-      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
-      size: 8361
+      md5: 38993053a5d2ff29441ac0c60742c757
+      size: 8357
     - path: fits/eyes.npz
       hash: md5
       md5: 007141ba5c9994422f765562e0f75f69
@@ -4710,8 +4730,8 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -4726,8 +4746,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -4959,8 +4979,8 @@ stages:
     outs:
     - path: fits/regions.json
       hash: md5
-      md5: 741b6bbd6f4d4b1b77e9777f69f4fe31
-      size: 3346270
+      md5: a41970860e66518391597822b438c513
+      size: 3346254
   fit_backwards:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
     deps:
@@ -4968,6 +4988,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -5002,12 +5026,12 @@ stages:
       size: 3309
     - path: fit_backwards.py
       hash: md5
-      md5: 78c827f858993c8d4a33de83c8c5b7c1
-      size: 5709
+      md5: c8f75e9a967995c935e8b2477a074fa2
+      size: 5727
     - path: fit_regions.py
       hash: md5
-      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
-      size: 8361
+      md5: 38993053a5d2ff29441ac0c60742c757
+      size: 8357
     - path: fits/eyes.npz
       hash: md5
       md5: 007141ba5c9994422f765562e0f75f69
@@ -5070,12 +5094,12 @@ stages:
       size: 5988045
     - path: fits/window_all_known_satellite.npz
       hash: md5
-      md5: c6015454c2eafa0686c02d8454e285ab
-      size: 1466235
+      md5: fade3e1eae4561faea2adeb84ed5f79b
+      size: 1466273
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -5094,8 +5118,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -5353,8 +5377,8 @@ stages:
     outs:
     - path: fits/backwards.json
       hash: md5
-      md5: bf0d46513402512713778941d608b390
-      size: 3894039
+      md5: d101afdd9d2fe572e3b943ba0e9a28a5
+      size: 3893998
   fit_local_filter:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_local_filter.py
     deps:
@@ -5362,6 +5386,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -5396,28 +5424,28 @@ stages:
       size: 3309
     - path: fit_local_filter.py
       hash: md5
-      md5: c49fdb88eb5f1dd792c59123bedcd777
-      size: 7899
+      md5: 0483a9d35a62831eac017b824bb285ef
+      size: 7944
     - path: fit_regions.py
       hash: md5
-      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
-      size: 8361
+      md5: 38993053a5d2ff29441ac0c60742c757
+      size: 8357
     - path: fits/eyes.npz
       hash: md5
       md5: 007141ba5c9994422f765562e0f75f69
       size: 38948736
     - path: fits/filter_everywhere.npz
       hash: md5
-      md5: f80471eb85aba12bfa1b09d01da22f88
-      size: 12625311
+      md5: 3adb489cd4f0afade0cfc634e8adee78
+      size: 12625522
     - path: fits/filter_local.npz
       hash: md5
-      md5: 26687da7a2b682a6d04c7c83eec14ada
-      size: 12600551
+      md5: 5ffd8768eaec3ae2e1a2c6fa00f81e9a
+      size: 12600627
     - path: fits/filter_small.npz
       hash: md5
-      md5: 526afdb7092d826e691d56e1e4725fb3
-      size: 5156719
+      md5: 2d44cf32ec3088d0215421a6f49e96c1
+      size: 5156531
     - path: fits/responses_0.npz
       hash: md5
       md5: ac8383da24bfa8a63d5b6729a8b1b5c2
@@ -5472,16 +5500,16 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: 21172c7a2398ecdc33f1df43cc1141a4
-      size: 9121
+      md5: e9e6575d8b3f55db55de696ca24c03f6
+      size: 9126
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733
@@ -5492,8 +5520,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -5765,8 +5793,8 @@ stages:
     outs:
     - path: fits/local_filter.json
       hash: md5
-      md5: 62af35b7da1137ea57211249ad199ca5
-      size: 924129
+      md5: 3da4e4df62289a070a3ec78f4ae6d1e4
+      size: 924068
   fit_sources_and_oh:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_sources_and_oh.py
     deps:
@@ -5774,6 +5802,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -5876,8 +5908,8 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -5892,8 +5924,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -6129,6 +6161,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -6171,8 +6207,8 @@ stages:
       size: 9605
     - path: fit_regions.py
       hash: md5
-      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
-      size: 8361
+      md5: 38993053a5d2ff29441ac0c60742c757
+      size: 8357
     - path: fits/eyes.npz
       hash: md5
       md5: 007141ba5c9994422f765562e0f75f69
@@ -6231,8 +6267,8 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -6247,8 +6283,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -6506,8 +6542,8 @@ stages:
     outs:
     - path: fits/bright_deserts.json
       hash: md5
-      md5: 812a456e088884096c3d2a13621c5cca
-      size: 3761421
+      md5: 83b42662edab5b429a057eea7e047a11
+      size: 3761509
   fit_late_peak:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_late_peak.py
     deps:
@@ -6515,6 +6551,10 @@ stages:
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
       size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/runs.py
       hash: md5
       md5: 91be0c488ddb35dc0d31c9fdddc62382
@@ -6621,8 +6661,8 @@ stages:
       size: 5988045
     - path: inverse.py
       hash: md5
-      md5: 412b8a024bf836b455e2d0b975cc7c2d
-      size: 4633
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -6637,8 +6677,8 @@ stages:
       size: 1814
     - path: trust.py
       hash: md5
-      md5: 68dff04538d3dd6a4eb3546082d90ea9
-      size: 2429
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
     - path: truth.py
       hash: md5
       md5: 11aebd1172eb72da177c3884a974618f
@@ -6942,8 +6982,8 @@ stages:
       size: 2829
     - path: fits/regions.json
       hash: md5
-      md5: 741b6bbd6f4d4b1b77e9777f69f4fe31
-      size: 3346270
+      md5: a41970860e66518391597822b438c513
+      size: 3346254
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -6963,13 +7003,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-regions
       hash: md5
-      md5: f4b64b6592cf51b7f7abbd9d076885af.dir
-      size: 3609716
+      md5: c550d9b503547ee345bf97197edf40dc.dir
+      size: 3609737
       nfiles: 7
     - path: html/regions
       hash: md5
-      md5: f4b64b6592cf51b7f7abbd9d076885af.dir
-      size: 3609716
+      md5: c550d9b503547ee345bf97197edf40dc.dir
+      size: 3609737
       nfiles: 7
   draw_backwards:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_backwards.py
@@ -7048,8 +7088,8 @@ stages:
       size: 2829
     - path: fits/backwards.json
       hash: md5
-      md5: bf0d46513402512713778941d608b390
-      size: 3894039
+      md5: d101afdd9d2fe572e3b943ba0e9a28a5
+      size: 3893998
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74
@@ -7065,13 +7105,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-backwards
       hash: md5
-      md5: bbf6445ac38b1b14dd910d78da47dc08.dir
-      size: 4684227
+      md5: 730c8ef4cf408cfd2b337e21541bccd4.dir
+      size: 4684276
       nfiles: 7
     - path: html/backwards
       hash: md5
-      md5: bbf6445ac38b1b14dd910d78da47dc08.dir
-      size: 4684227
+      md5: 730c8ef4cf408cfd2b337e21541bccd4.dir
+      size: 4684276
       nfiles: 7
   draw_local_filter:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_local_filter.py
@@ -7146,8 +7186,8 @@ stages:
       size: 2829
     - path: fits/local_filter.json
       hash: md5
-      md5: 62af35b7da1137ea57211249ad199ca5
-      size: 924129
+      md5: 3da4e4df62289a070a3ec78f4ae6d1e4
+      size: 924068
     - path: local_filter.js
       hash: md5
       md5: 1d72f321755f99d40f8ec7546b13e1cd
@@ -7167,13 +7207,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-local-filter
       hash: md5
-      md5: 8b8c6b064d78f614b0e7cced8800090c.dir
-      size: 1187403
+      md5: 331d558825ea28e93728dbfee254f7ce.dir
+      size: 1187493
       nfiles: 6
     - path: html/local_filter
       hash: md5
-      md5: 8b8c6b064d78f614b0e7cced8800090c.dir
-      size: 1187403
+      md5: 331d558825ea28e93728dbfee254f7ce.dir
+      size: 1187493
       nfiles: 6
   draw_sources_and_oh:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_sources_and_oh.py
@@ -7354,8 +7394,8 @@ stages:
       size: 2829
     - path: fits/bright_deserts.json
       hash: md5
-      md5: 812a456e088884096c3d2a13621c5cca
-      size: 3761421
+      md5: 83b42662edab5b429a057eea7e047a11
+      size: 3761509
     - path: pyproject.toml
       hash: md5
       md5: e8c9286fe887c1640764a3b788f61e74

@@ -8,6 +8,8 @@ from beliefs import CONFIG as BELIEFS, of_regions, tents
 from eyes import means
 from world import HERE, ROWS, prior, unknowns
 
+from geobench.tutorials.inversions import closed_answer
+
 
 @dataclass
 class Problem:
@@ -97,12 +99,8 @@ def seen(runs, p):
 
 
 def invert(p):
-    """The closed answer: the departures, their covariance, and the gain's two parts."""
-    weighted = p.h.T / p.r
-    precise = weighted @ p.h + np.linalg.inv(p.b)
-    cov = np.linalg.inv(precise)
-    cov = (cov + cov.T) / 2
-    return cov @ (weighted @ p.y), cov
+    """The closed answer: the departures and their covariance."""
+    return closed_answer(p.h, p.y, p.r, p.b)
 
 
 def yearly(p):

@@ -37,7 +37,7 @@ Ranges hold 90 %.
 - About 40 readings of the satellite count as one, because the misses of neighbours and of months next to each other are alike. Without that the satellite misses flasks that it never saw by 46 ppb, and with it by 20.
 - In a made-up world the sum is right, but the truth of 8 of 24 sources lies outside of their ranges: the pattern inside a region is fixed.
 - With a flux for every box and month the same readings give 581 Tg, and a made-up world is missed by 4.6 Tg a source instead of 5.0. Twelve rounds, no range.
-- An ensemble filter with 32 worlds and the satellite alone agrees with the closed answer for each source (555 Tg in all, 530 to 580, against 573). Without a limit to how far a box may look it is too sure of itself.
+- An ensemble filter with 32 worlds and the satellite alone agrees with the closed answer for each source (555 Tg in all, 531 to 580, against 573). Without a limit to how far a box may look it is too sure of itself.
 - With OH free the range of the sum grows from 7 to 18 Tg on either side. For 2019 the answer then slides to 512 Tg and 15 % less OH, which is hard to believe.
 - 10 ppb too much over North Africa and the Middle East make 9 Tg of false sources, and 10 Tg of false sinks downwind.
 - The wetlands of the north are centred 25 days after mid-July (18 to 32), 11 days later than in WetCHARTs. We can't tell the season of the tropics.

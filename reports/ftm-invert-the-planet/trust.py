@@ -11,18 +11,23 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 
 
-def real(runs, crowd=None, **how):
+def real(runs, crowd=None, eye=None, **how):
     """The measurements of 2019 with their variances. The satellite's is that of what is
     left after a first fit, times `crowd`, since boxes next to each other are wrong
-    together. A station's is that of its own months around the first fit."""
+    together. A station's is that of its own months around the first fit. With an `eye`,
+    "sat" or "flasks", the other one isn't in the problem and has no say in the
+    variances."""
     p = problem(runs, **how)
     p = p.take(~np.isin(p.site, CONFIG["leave_out"]))
+    if eye:
+        p = p.take(p.sat if eye == "sat" else ~p.sat)
     crowd = CONFIG["crowd"] if crowd is None else crowd
     p.r[:] = 15.0**2 * crowd
     for _ in range(CONFIG["rounds"]):
         q, _ = invert(p)
         left = p.y - p.h @ q
-        p.r[p.sat] = np.mean(left[p.sat] ** 2) * crowd
+        if p.sat.any():
+            p.r[p.sat] = np.mean(left[p.sat] ** 2) * crowd
         for site in np.unique(p.site[~p.sat]):
             here = ~p.sat & (p.site == site)
             p.r[here] = (

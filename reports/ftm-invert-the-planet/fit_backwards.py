@@ -89,7 +89,8 @@ def main():
     q, cov = invert(p)
     known = replace(p, y=known_world(runs, p)["y"])
     kq, kcov = invert(known)
-    sq, scov = invert(p.take(p.sat))
+    alone = real(runs, eye="sat")
+    sq, scov = invert(alone)
     before, a = prior().sum(1), yearly(p)
     more = {k: v.sum(0) for k, v in added().items()}
     usual = sources()["rest"].sum(0) + sources()["wetlands"].sum(0)
@@ -102,7 +103,7 @@ def main():
             CASES,
             (q, kq, sq),
             (cov, kcov, scov),
-            (p, known, p.take(p.sat)),
+            (p, known, alone),
             strict=True,
         )
     ):

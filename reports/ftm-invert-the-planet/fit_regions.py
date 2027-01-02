@@ -144,8 +144,8 @@ def main():
     )
     # each eye alone, judged by the other
     out["alone"] = {}
-    for name, mine in dict(sat=p.sat, flasks=~p.sat).items():
-        one = p.take(mine)
+    for name in ("sat", "flasks"):
+        one = real(runs, eye=name)
         oq, ocov = invert(one)
         out["alone"][name] = dict(
             **table(one, oq, ocov), whole=whole(one, oq, ocov), misses=score(p, oq)
@@ -155,7 +155,7 @@ def main():
     for crowd in CONFIG["try"]:
         t = real(runs, crowd)
         tq, tcov = invert(t)
-        sq, _ = invert(t.take(t.sat))
+        sq, _ = invert(real(runs, crowd, eye="sat"))
         out["trust"].append(
             dict(
                 crowd=crowd,

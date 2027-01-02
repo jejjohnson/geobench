@@ -64,10 +64,11 @@ def main(cases):
     size = len(root_diag(p))
     some = p.h[:, -size:] * root_diag(p)  # first air and offsets, whitened
     y = np.stack([known_world(runs, p)["y"] if c == "known" else p.y for c in cases])
+    alone = real(runs, eye="sat").r[0]  # the satellite's, with no flasks in it
     trust = np.stack(
         [
             (p.sat if c == "satellite" else ~p.sat if c == "flasks" else True)
-            / p.r
+            / (alone if c == "satellite" else p.r)
             * np.ones(len(p.y))
             for c in cases
         ]

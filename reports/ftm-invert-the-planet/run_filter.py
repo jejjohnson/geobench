@@ -142,17 +142,15 @@ def main(name):
     # the crowd's own luck, and the errors of the known world, the same for every run
     rng, errors = (np.random.default_rng([CONFIG["seed"], k]) for k in (0, 1))
     runs = responses()
-    p = real(runs)
+    p = real(runs, eye="sat")  # no flasks, not in the variances either
     winds, (warm, below) = load(), weather()
     loss = sum(losses(warm, below))
     e = np.load(HERE / "fits/eyes.npz")
     near = np.abs(air.ROWS[e["sat_box"] // 72]) <= BELIEFS["within"]
     day, box, sees = e["sat_day"][near], e["sat_box"][near], e["sat_sees_low"][near]
-    offset = (
-        tents(air.ROWS[box // 72]) @ settled(runs, p.take(p.sat))["offsets"]
-    )  # no flasks
+    offset = tents(air.ROWS[box // 72]) @ settled(runs, p)["offsets"]
     said = (e["sat_blended"] - e["sat_fixed_low"])[near] - offset
-    trust = 1 / (2 * p.r[p.sat][0])  # a half month is trusted half as much as a month
+    trust = 1 / (2 * p.r[0])  # a half month is trusted half as much as a month
     count, back = job["members"], job["lag"]
     crowd = Crowd(rng, count)
     first = crowd.air(below[0])

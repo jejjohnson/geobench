@@ -412,6 +412,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python run_window.py all known satellite
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -463,6 +464,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py local
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -514,6 +516,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py everywhere
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -565,6 +568,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py small
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -616,6 +620,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_regions.py
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
@@ -667,6 +672,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
@@ -725,6 +731,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_local_filter.py
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
@@ -782,6 +789,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_sources_and_oh.py
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
@@ -834,6 +842,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_bright_deserts.py
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
@@ -887,6 +896,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_late_peak.py
     deps:
       - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py

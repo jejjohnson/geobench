@@ -143,13 +143,14 @@ def main():
 
     # the long runs, which see the satellite alone: so does the closed answer. In the
     # known world they know the offsets, and the first air is that of the maps
-    a, few = yearly(p), p.take(p.sat)
+    a, few = yearly(p), real(runs, eye="sat")
     q, cov = invert(few)
     known = replace(p, y=w["y"] - p.h[:, size:] @ w["some"])
+    own = known_world(runs, few)
     sure = few.b.copy()
     belts = ends(p)[1]
     sure[belts, belts] = 1e-12 * np.eye(belts.stop - belts.start)
-    kq, kcov = invert(replace(few, y=known.y[p.sat], b=sure))
+    kq, kcov = invert(replace(few, y=own["y"] - few.h[:, size:] @ own["some"], b=sure))
     out["real"] = table(few, q, cov)
     out["known"] = dict(**table(few, kq, kcov), truth=prior().sum(1) + truth)
     out["runs"] = {}
@@ -194,9 +195,7 @@ def main():
                 for k, v in out["runs"].items()
             },
         ),
-        real=dict(
-            maps=score(p, 0 * q), exact=score(p, q)
-        ),
+        real=dict(maps=score(p, 0 * q), exact=score(p, q)),
     )
     save("local_filter", out)
     return out
