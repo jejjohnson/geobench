@@ -13,8 +13,8 @@ stages:
       size: 31249
     - path: fit_one_box.py
       hash: md5
-      md5: 828e7025eeb0bf450a7f2eb1a93e02c8
-      size: 9314
+      md5: b4fbb2e2b2abfc4dc029650b89003158
+      size: 9377
     - path: planet.py
       hash: md5
       md5: 5aac7d55c46b0877ec9186728e571ca5
@@ -32,7 +32,9 @@ stages:
         fit_one_box:
           seed: 311
           draws: 20000
+          before: 1750
           first: 1984
+          last: 2025
           smooth: 5
           spells:
             plateau:
@@ -115,6 +117,9 @@ stages:
       ../../configs/reports/ftm-planet-boxes.yaml:
         fit_isotopes:
           seed: 313
+          years:
+          - 2000
+          - 2025
           draws: 4000
           signatures:
             microbes:
@@ -367,12 +372,12 @@ stages:
       size: 31249
     - path: fit_cut.py
       hash: md5
-      md5: a16a5c05773bb850ac2d849cb5053be8
-      size: 9012
+      md5: 746241683a7108a5ad9f9d361ccbeb4b
+      size: 9067
     - path: fit_one_box.py
       hash: md5
-      md5: 828e7025eeb0bf450a7f2eb1a93e02c8
-      size: 9314
+      md5: b4fbb2e2b2abfc4dc029650b89003158
+      size: 9377
     - path: planet.py
       hash: md5
       md5: 5aac7d55c46b0877ec9186728e571ca5
@@ -439,6 +444,7 @@ stages:
             scale: 1.0
           cut:
             until: 2100
+            from: 2025
             by: 2030
             now:
             - 2020
@@ -465,7 +471,9 @@ stages:
         fit_one_box:
           seed: 311
           draws: 20000
+          before: 1750
           first: 1984
+          last: 2025
           smooth: 5
           spells:
             plateau:
@@ -624,8 +632,8 @@ stages:
       size: 31249
     - path: fit_two_boxes.py
       hash: md5
-      md5: de11acb809908ee271cbabf17c9672ac
-      size: 9696
+      md5: d6d8a615fe0ce304f7fd4f27370f940f
+      size: 9709
     - path: planet.py
       hash: md5
       md5: 5aac7d55c46b0877ec9186728e571ca5
@@ -658,6 +666,9 @@ stages:
             years: 30.0
             points: 121
           methane:
+            years:
+            - 2000
+            - 2025
             oh_share: 0.89
             ratios:
             - 1.0
@@ -721,8 +732,8 @@ stages:
       size: 31249
     - path: fit_isotopes.py
       hash: md5
-      md5: cd515c19a91a2dab7b68514bf9efd036
-      size: 11424
+      md5: c070358775973260a33143ed0675fea2
+      size: 11507
     - path: planet.py
       hash: md5
       md5: 5aac7d55c46b0877ec9186728e571ca5
@@ -739,6 +750,9 @@ stages:
       ../../configs/reports/ftm-planet-boxes.yaml:
         fit_isotopes:
           seed: 313
+          years:
+          - 2000
+          - 2025
           draws: 4000
           signatures:
             microbes:
@@ -806,8 +820,8 @@ stages:
     outs:
     - path: fits/isotopes.json
       hash: md5
-      md5: c137effe3abbf5412c9274f180d6c9a2
-      size: 17351
+      md5: fdc01a941427e73d93659e372f9198f1
+      size: 17403
   draw_isotopes:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_isotopes.py
     deps:
@@ -869,8 +883,8 @@ stages:
       size: 1123
     - path: fits/isotopes.json
       hash: md5
-      md5: c137effe3abbf5412c9274f180d6c9a2
-      size: 17351
+      md5: fdc01a941427e73d93659e372f9198f1
+      size: 17403
     - path: isotopes.js
       hash: md5
       md5: 9e43ec713982de6603669388a13324e0
@@ -890,13 +904,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-isotopes
       hash: md5
-      md5: 93b2ebe07e729a39f29400e4e87548fa.dir
-      size: 271652
+      md5: abdb4bc0e7653ff3d1a7fa9b85cb9102.dir
+      size: 271827
       nfiles: 7
     - path: html/isotopes
       hash: md5
-      md5: 93b2ebe07e729a39f29400e4e87548fa.dir
-      size: 271652
+      md5: abdb4bc0e7653ff3d1a7fa9b85cb9102.dir
+      size: 271827
       nfiles: 7
   draw_what_a_cut_buys:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_what_a_cut_buys.py

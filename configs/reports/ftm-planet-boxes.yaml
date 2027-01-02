@@ -27,7 +27,9 @@ planet:  # what every page shares
 fit_one_box:  # 31.1
   seed: 311
   draws: 20000
+  before: 1750  # before people let out much
   first: 1984  # the first year that NOAA's flasks cover the planet
+  last: 2025  # the last year with a level; emissions end a year before
   smooth: 5  # years either side, for the tap since 1750: ice cores are blurred
   spells: {plateau: [2000, 2006], decade: [2010, 2019], covid: [2020, 2022], last: [2020, 2024]}
   change: [plateau, last]
@@ -42,7 +44,7 @@ fit_two_boxes:  # 31.2
   scale: 100.0  # Tg/yr, for the solver
   clock: {years: [1995, 2020], north: [0.94, 0.015], error: 0.02, wander: 0.1}  # SF6; the share let out in the north and our error of it; ppt; how much its logarithm moves from one year to the next
   puff: {years: 30.0, points: 121}
-  methane: {oh_share: 0.89, ratios: [1.0, 1.26], error: 2.0, wander: 10.0, tries: 200, early: [2000, 2006], late: [2020, 2024]}  # OH north over south; ppb; Tg from one year to the next
+  methane: {years: [2000, 2025], oh_share: 0.89, ratios: [1.0, 1.26], error: 2.0, wander: 10.0, tries: 200, early: [2000, 2006], late: [2020, 2024]}  # OH north over south; ppb; Tg from one year to the next
   parity:  # methyl chloroform
     years: [1998, 2014]
     ratios: [0.5, 1.7, 121]
@@ -57,6 +59,7 @@ fit_two_boxes:  # 31.2
 
 fit_isotopes:  # 31.3
   seed: 313
+  years: [2000, 2025]
   draws: 4000
   signatures:  # permil, and our error of the planet's mean of each: Michel and others (2024); Schwietzke and others (2016)
     microbes: [-61.7, 0.7]
@@ -131,7 +134,8 @@ fit_cut:  # 31.5
   tap: {open: 100, scale: 1.0}  # years
   cut:
     until: 2100
-    by: 2030  # a straight line from 2025
+    from: 2025
+    by: 2030  # a straight line from there
     now: [2020, 2024]  # the tap of these years goes on
     human: 369.0  # Tg/yr, Global Methane Budget, from the air
     human_error: 13.0

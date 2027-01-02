@@ -105,10 +105,11 @@ def tuned(seen, error, mixing, ratio, tau, wander):
 
 
 def methane(table, mixings):
-    """The taps of both halves from 2000 to 2025, for a few ratios of the OH."""
+    """The taps of both halves, year by year, for a few ratios of the OH."""
     rule = CONFIG["methane"]
-    seen = jnp.asarray(table.loc[2000:2025, ["ch4_n", "ch4_s"]].values)
-    years = np.arange(2000, 2026)
+    a, b = rule["years"]
+    seen = jnp.asarray(table.loc[a:b, ["ch4_n", "ch4_s"]].values)
+    years = np.arange(a, b + 1)
     rng = np.random.default_rng(CONFIG["seed"])
     solve = jax.jit(tuned)
     middle = float(np.median(mixings))

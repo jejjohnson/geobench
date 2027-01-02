@@ -10,7 +10,8 @@ from planet import TAU, TG, draws, march, record, save, span
 
 CONFIG = read_settings(__file__)
 KINDS = ("microbes", "fossil", "fire")
-YEARS = np.arange(2000, 2026)
+A, B = CONFIG["years"]
+YEARS = np.arange(A, B + 1)
 SCALE = CONFIG["scale"]
 
 
@@ -71,7 +72,8 @@ def unmix(seen, fire, marks, tau, prefers):
             marks,
             tau,
             prefers,
-        ),
+        )
+        + (level[0] + x[0], begin + x[1]),  # the air on the first of January
     )
 
 
@@ -108,10 +110,10 @@ def means(two):
 def history(table, solve):
     """The two taps of each year, with every doubt, and what each doubt alone costs."""
     rng = np.random.default_rng(CONFIG["seed"])
-    part = table.loc[2000:2025]
+    part = table.loc[A:B]
     carbon = ((part.d13c_n + part.d13c_s) / 2).values
     seen = jnp.asarray(part.ch4.values), jnp.asarray(carbon)
-    fires = part.fires.ffill().values + CONFIG["biofuel"]  # 2025 isn't out: as 2024
+    fires = part.fires.ffill().values + CONFIG["biofuel"]  # the last year isn't out
     best, cov, fit = jax.tree.map(
         lambda v: v[0], solve(seen, *guesses(rng, fires, 1, ()))
     )
@@ -132,6 +134,7 @@ def history(table, solve):
         level=seen[0],
         carbon=carbon,
         fit=dict(level=fit[0], carbon=fit[1]),
+        start=[float(v) for v in fit[2:]],
         fires=fires,
         best=np.asarray(best).T,
         range=[span(some[..., k]) for k in (0, 1)],
@@ -146,7 +149,7 @@ def history(table, solve):
 
 def shortcut(table):
     """The balance of a settled box, used on each year as if the air had settled."""
-    part = table.loc[2000:2025]
+    part = table.loc[A:B]
     carbon = ((part.d13c_n + part.d13c_s) / 2).values
     marks = {k: v[0] for k, v in CONFIG["signatures"].items()}
     fires = part.fires.ffill().values + CONFIG["biofuel"]
@@ -202,7 +205,7 @@ def stay(found):
     come = np.c_[found["best"].T, found["fires"]]
     from_ = rule["after"] < YEARS
     come[from_] = come[(rule["after"] - rule["mean"] < YEARS) & ~from_].mean(0)
-    begin = (float(found["fit"]["level"][0]), float(found["fit"]["carbon"][0]))
+    begin = tuple(found["start"])
     was = np.c_[found["best"].T, found["fires"]]
     args = marks, TAU, CONFIG["drain"][0]
     a, b = (run(begin, jnp.asarray(v), *args) for v in (was, come))
@@ -259,9 +262,9 @@ if __name__ == "__main__":
     found["signatures"] = {k: v[0] for k, v in CONFIG["signatures"].items()}
     found["drain"] = CONFIG["drain"][0]
     found["inventory"] = dict(
-        fossil=table.edgar_fossil.loc[2000:2024].values,
+        fossil=table.edgar_fossil.loc[A : B - 1].values,
         microbes=(table.edgar_livestock + table.edgar_rice + table.edgar_waste)
-        .loc[2000:2024]
+        .loc[A : B - 1]
         .values,
     )
     save("isotopes", found)

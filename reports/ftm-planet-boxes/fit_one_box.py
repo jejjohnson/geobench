@@ -10,6 +10,7 @@ from planet import HERE, TAU, TG, march, record, save, span
 CONFIG = read_settings(__file__)
 PLANET = read_settings(HERE / "planet.py")
 ERROR = PLANET["lifetime"]["error"]
+OLD, LAST = CONFIG["before"], CONFIG["last"]
 RNG = np.random.default_rng(CONFIG["seed"])
 
 
@@ -23,7 +24,7 @@ def taps(table):
     """The tap of each year, the means of a few spells, and the error of the lifetime."""
     level = table.ch4
     taus = RNG.normal(TAU, ERROR, CONFIG["draws"])
-    recent = tap(level, TAU).loc[CONFIG["first"] : 2024]
+    recent = tap(level, TAU).loc[CONFIG["first"] : LAST - 1]
     spells = {}
     for name, (a, b) in CONFIG["spells"].items():
         each = np.array([tap(level, t).loc[a:b].mean() for t in taus])
@@ -70,11 +71,11 @@ def learn(x):
 
 
 def forecast(table):
-    """Learn from 1984 to 1997, and say the rest."""
+    """Learn from the first years, and say the rest."""
     a, b = CONFIG["forecast"]["learn"]
     level = table.ch4
     x = level.loc[a:b].values
-    years = np.arange(b + 1, 2026)
+    years = np.arange(b + 1, LAST + 1)
     n = len(years)
     memory, settled, noise, best = learn(x)
     at = np.full(len(memory), x[-1])
@@ -123,7 +124,7 @@ def backtest(table, years=CONFIG["backtest"]["ahead"]):
     rule = CONFIG["backtest"] | dict(ahead=years)
     level = table.ch4
     out = {k: [] for k in ("box", "rising", "line", "same")}
-    starts = range(CONFIG["first"] + rule["window"] - 1, 2026 - min(rule["ahead"]))
+    starts = range(CONFIG["first"] + rule["window"] - 1, LAST + 1 - min(rule["ahead"]))
     kept = np.exp(-1 / TAU)
     for now in starts:
         x = level.loc[now - rule["window"] + 1 : now].values
@@ -178,8 +179,8 @@ def feedback(table):
         out["puff"][name] = np.append(1.0, gone)
         out["puff"][f"{name}_time"] = float(-1 / np.log(gone[0]))
 
-    human = (table.people + table.fires).loc[1750:2024]
-    start = table.ch4[1750] * TG
+    human = (table.people + table.fires).loc[OLD : LAST - 1]
+    start = table.ch4[OLD] * TG
     rise = dict(years=human.index, seen=table.ch4.loc[human.index].values)
     rise["human"] = human.values
     for name, p in dict(fixed=0.0, moving=power).items():
@@ -190,7 +191,7 @@ def feedback(table):
         rise[f"{name}_nature"] = nature
     out["rise"] = rise
 
-    begin = table.ch4[2025] * TG
+    begin = table.ch4[LAST] * TG
     nature = rule["nature"]
     after = np.arange(1, rule["after"] + 1)
     stop = {}
@@ -201,7 +202,7 @@ def feedback(table):
             jnp.full(len(after), float(nature)),
         )[1]
         stop[name] = np.append(begin, level) / TG
-    out["stop"] = dict(years=np.append(0, after), **stop, old=table.ch4[1750])
+    out["stop"] = dict(years=np.append(0, after), **stop, old=table.ch4[OLD])
     return out
 
 

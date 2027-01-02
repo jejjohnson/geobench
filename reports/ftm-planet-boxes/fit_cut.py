@@ -95,20 +95,21 @@ def paths(table):
     century, with what we don't know."""
     rule = CONFIG["cut"]
     rng = np.random.default_rng(CONFIG["seed"])
-    years = np.arange(2025, rule["until"] + 1)
+    first = rule["from"]
+    years = np.arange(first, rule["until"] + 1)
     count = len(years)
-    begin = float(table.ch4[2025]) * TG
+    begin = float(table.ch4[first]) * TG
     now = float(tap(table.ch4, TAU).loc[rule["now"][0] : rule["now"][1]].mean())
     # the level is a mean over a year, so its step to the next one feels the tap halfway
     half = years + 0.5
-    ramp = np.clip((half - 2025) / (rule["by"] - 2025), 0, 1)
+    ramp = np.clip((half - first) / (rule["by"] - first), 0, 1)
     human = rule["human"]
     worlds_ = {}
     for name, share in rule["worlds"].items():
         worlds_[name] = now - human * share * ramp
 
     more = (1 + rule["rise"]["rate"]) ** (
-        np.minimum(half, rule["rise"]["until"]) - 2025
+        np.minimum(half, rule["rise"]["until"]) - first
     ) - 1
     worlds_["rise"] = now + human * more
 
@@ -204,7 +205,8 @@ if __name__ == "__main__":
     found = dict(tonne=tonne(), flows=flows(), paths=paths(table), leak=leak())
     found["seen"] = seen(table, found["paths"])
     found["push_now"] = {
-        k: float(table[f"erf_ch4_{k}"][2025]) for k in ("p05", "p50", "p95")
+        k: float(table[f"erf_ch4_{k}"][CONFIG["cut"]["from"]])
+        for k in ("p05", "p50", "p95")
     }
     save("cut", found)
     t = found["tonne"]["table"]
