@@ -198,3 +198,45 @@ fit_one_planet:
   rounds: 400  # of finding the weights
   draws: 40000
   levels: [0.5, 0.8, 0.9]
+
+basin:  # 35.3: a square of 40 km in New Mexico's part of the Permian
+  box: [32.0, 32.35, -103.95, -103.55]  # degrees: south, north, west, east
+  redraws: 400
+  cut: 100.0  # kg/h: a large leak
+  listed: 1300.0  # kg/h: MethaneSAT's authors take larger leaks out of the map (Bushey 2026)
+  covered: 0.5  # a picture of MethaneSAT has to see this share of the box
+  quarters: {tanager: [2024-10, 8], tropomi: [2024-01, 4]}  # the first month, and how many quarters of a year; the other dates come with the data
+  loose: 3.0  # before TROPOMI, the total may be off by this share
+  own: {plane: 0.2, tanager: 0.35, methanesat: 0.3, tropomi: 0.25, teams: 0.25}  # what an instrument always has wrong, in the logarithm
+  broken: {chance: 0.1, times: 4.0}  # one in ten instruments is off by so much more than that
+  least: 0.02
+  floor: 0.1  # t/h: a campaign that finds less counts as this
+  usual: 0.5  # the spread of the seasons, before the data: half a bell this wide
+  belief: {large: [2.7, 1.5], small: [1.5, 1.5]}  # ln t/h: middle and spread, wide
+  grid: {large: [0.5, 300.0, 90], small: [0.2, 100.0, 70], spread: [0.0, 1.2, 25]}
+  draws: 40000
+
+fit_basin:
+  seed: 353
+  range: [0.05, 0.5, 0.95]
+  levels: [0.5, 0.8, 0.9]
+  worlds: 96  # made squares
+  spread: 0.5  # of a season's own factor in made squares, in the logarithm: what the real one has in the middle
+  busy: 0.5  # how far a made square's leaks may be from chapter 30's, in the logarithm
+  plane: [2, 4, 3, 6, 3, 8]  # looks in each campaign
+  wind: 4.0  # m/s
+  most: 2.0  # the largest chance error of a reading, in the logarithm
+  misread: 0.4  # of one reading, in the logarithm
+  tanager: 3  # looks in each season
+  pictures: {area: 6, globe: 100}
+  near: [0.1, 0.2, 0.5]  # km from a leak to a site
+  moved: 2.0  # km: the same leaks somewhere near, to see what chance gives
+  more: {flights: 4, teams: 0.4}  # what the next campaign may bring: flights, or sites on foot until we know to this (logarithm) whether ours are like the others
+  guesses:  # others that somebody could have about the instruments
+    small faults: {own: 0.5}
+    large faults: {own: 2.0}
+    none broken: {chance: 0.0}
+    often broken: {chance: 0.3}
+    less small gas: {small: [0.5, 1.5]}  # ln t/h, before any reading
+    more small gas: {small: [2.5, 1.5]}
+    smooth map: {smooth: true}  # MethaneSAT's map gives back as little as our own way of reading it does (30.4)

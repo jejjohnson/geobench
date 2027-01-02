@@ -4710,3 +4710,671 @@ stages:
       md5: ef7181b808272b6ca76bfd14b2a4bded.dir
       size: 498342
       nfiles: 7
+  fit_basin:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_basin.py
+    deps:
+    - path: ../../src/geobench/tutorials/hidden.py
+      hash: md5
+      md5: f8591b8560bb86f832505b3faf860ace
+      size: 1731
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-across-scales/data/methanesat.npz
+      hash: md5
+      md5: f4584816f986768f7269ba8efd310d12
+      size: 25431
+    - path: ../ftm-across-scales/field.py
+      hash: md5
+      md5: b8b0fcbea28252f29a4e9323b3943d29
+      size: 8869
+    - path: ../ftm-across-scales/fit_down.py
+      hash: md5
+      md5: 8f23d848c554c84e28d651606aa126af
+      size: 13228
+    - path: ../ftm-across-scales/fit_joint.py
+      hash: md5
+      md5: fd2efaeabe0de7ae7d56ef9eed3207d0
+      size: 17403
+    - path: ../ftm-across-scales/fit_views.py
+      hash: md5
+      md5: ba7963be1c132e348616b97f5a303546
+      size: 8741
+    - path: ../ftm-across-scales/fits/joint.json
+      hash: md5
+      md5: a69968f5c77f613162686bfefb1f41f4
+      size: 26416
+    - path: ../ftm-across-scales/fits/views.json
+      hash: md5
+      md5: 530e6aa8bef526ba03b1b8dbf5c7ff07
+      size: 203273
+    - path: ../ftm-across-scales/views.py
+      hash: md5
+      md5: 93f267da5e0bf1eaebda7c5eda8bfc1d
+      size: 2063
+    - path: ../ftm-basin-total/data/flights.json
+      hash: md5
+      md5: ec1ebc784eaa155e82d3e7e6843a4be8
+      size: 2563816
+    - path: ../ftm-basin-total/data/ground.npz
+      hash: md5
+      md5: bcc11b6ed74990a548d2183f14f0a273
+      size: 566358
+    - path: ../ftm-basin-total/data/winds.npz
+      hash: md5
+      md5: 278d087bac1ba99b3d632d9d84b4f0c4
+      size: 163133441
+    - path: ../ftm-basin-total/fit_account.py
+      hash: md5
+      md5: 60ba43492e672bbab07cfdd05b896ea3
+      size: 11941
+    - path: ../ftm-basin-total/fit_snapshots.py
+      hash: md5
+      md5: 1a1d22e17ffee2f1395ed5877b364643
+      size: 8087
+    - path: ../ftm-basin-total/fit_worlds.py
+      hash: md5
+      md5: f1b4a275bc3c3f8f27ca395d89c097f7
+      size: 4300
+    - path: ../ftm-basin-total/fits/footprints.npz
+      hash: md5
+      md5: cbe99f04f8b6a89c42a5221cb63d2a3c
+      size: 21679121
+    - path: ../ftm-basin-total/flights.py
+      hash: md5
+      md5: b974237673ee85d2f23fa6f7657a8379
+      size: 3185
+    - path: ../ftm-basin-total/spread.py
+      hash: md5
+      md5: 36ee594de3c39ab7725002e59e8295af
+      size: 915
+    - path: ../ftm-basin-total/wide.py
+      hash: md5
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
+    - path: ../ftm-planet-plumes/data/sharp.npz
+      hash: md5
+      md5: fd4aca412e58acfafbfd273576d8fe64
+      size: 1583337
+    - path: ../xev-permian-looks/fits/pairs.json
+      hash: md5
+      md5: aa6ee9d8570fd2808915a90fd2f5f448
+      size: 9686
+    - path: basin.py
+      hash: md5
+      md5: 75c7d9901f208bdb5d2ad6c097168f3e
+      size: 14043
+    - path: fit_basin.py
+      hash: md5
+      md5: aac1a2391e255c433ab8f8380ac4fddf
+      size: 15509
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    params:
+      ../../configs/reports/ftm-across-scales.yaml:
+        field:
+          box:
+          - 32.0
+          - 32.75
+          - -104.25
+          - -103.25
+          small: 0.05
+          large: 0.25
+          air: 0.89
+          made:
+            leaks: 300
+            busy: 0.2
+            middle: 170.0
+            spread: 0.72
+            power: 0.43
+            floor: 0.01
+            lumps: 1.0
+            site: 2.4
+            site_spread: 1.5
+            drips: 0.3
+          point:
+            half: 177.0
+            wind: 3.0
+            power: 1.3
+            slope: 2.6
+            best: 0.9
+            misread: 1.5
+          area:
+            pixel: 2.0
+            noise: 5.0
+            alike: 8.0
+          globe:
+            pixel: 6.5
+            noise: 9.0
+            alike: 15.0
+          winds:
+            hour: 20
+            least: 1.5
+            scatter: 1.2
+        fit_down:
+          seed: 303
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          cut: 100.0
+          least: 0.5
+          mix:
+          - gas
+          rivals:
+          - - gas
+            - oil
+          - - gas
+            - sites
+          - - gas
+            - stations
+          loose: 0.7
+          floor: 0.1
+          again: 50
+          splits: 200
+          trust: 0.5
+          made:
+            fields: 300
+            slope: 0.1
+            error: 4.0
+            looks: 17
+            part: 0.7
+            floor: 0.1
+        fit_joint:
+          seed: 304
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          believe:
+            large: 50.0
+            lump: 0.3
+            large_off:
+            - 1.0
+            - 0.6
+            site: 3.0
+            small_off:
+            - 0.4
+            - 0.5
+          factor: 0.2
+          least: 0.01
+          mixed: 0.5
+          rounds: 6
+          fewer: 2.0
+          made:
+            practice: 24
+            fields: 60
+            looks:
+              point: 17
+              area: 7
+              globe: 100
+          real:
+            factor:
+            - 0.4
+            - 0.4
+            - 0.35
+            back:
+              point: 1.0
+              area: 1.0
+              globe: 0.84
+          picture: 1.0
+          drawn: 20
+          afternoons: 200
+        fit_views:
+          seed: 301
+          fields: 40
+          blocks:
+          - 1
+          - 2
+          - 3
+          - 5
+          looks:
+            point: 17
+            area: 7
+            globe: 100
+          low: 0.5
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          cut: 100.0
+          covered: 0.5
+          step: 0.01
+          sizes:
+          - 0
+          - 50
+          - 100
+          - 200
+          - 500
+          - 1000
+          named: 1300.0
+        views:
+          opinion:
+            mean: 0.3
+            apart: 1.0
+            shared: 0.6
+      ../../configs/reports/ftm-basin-total.yaml:
+        fit_account:
+          seed: 291
+          draws: 4000
+          shared_wind: 0.1
+          day_wind: 0.2
+          largest: 20000.0
+          nodes: 401
+          simple:
+            leaks: 300
+            reading: 1.8
+            games: 200
+            mean: 5.0
+            spread: 0.9
+            looks: 3
+          other:
+            half: 81.0
+            power: 1.3
+            best: 0.8
+            misread: 1.83
+        fit_compare:
+          seed: 294
+          draws: 20000
+          gas:
+            state_2022: 2.74
+            state_2020: 1.97
+            state_2024: 3.6
+          methane:
+            weight: 0.0192
+            share: 0.8
+          list_spread: 0.6
+          flown:
+            rate: 74.2
+            low: 64.0
+            high: 84.5
+          fitted:
+            rate: 146.0
+            error: 35.0
+          others:
+            Estrada and others, 2019 to 2024:
+            - 308
+            - 240
+            - 388
+            Varon and others, 2019 to 2023:
+            - 457
+            - 331
+            - 582
+            MethaneSAT, 2024 to 2025:
+            - 440
+            - 
+            - 
+          methanesat_west: 0.17
+        fit_snapshots:
+          seed: 292
+          redraws: 1000
+          numbers:
+          - 3
+          - 10
+          - 30
+          - 100
+          - 200
+          - 300
+          - 1000
+          - 3000
+          top: 0.05
+          bins: 30
+          games: 20000
+          whole: 100
+          fewest: 1000
+          example: May 2024
+          worst: 1000.0
+          least: 0.1
+          more:
+          - 1
+          - 2
+          - 4
+          - 8
+        fit_wide:
+          seed: 30
+          prior:
+            total: 300.0
+            floor: 1.0
+          redraws: 150
+          splits: 40
+          near: 0.15
+          totals:
+          - 150.0
+          - 600.0
+          weeks:
+          - 115
+          - 143
+          quick:
+            constant: 2.0
+            ring: 1.5
+            inside: 6
+            around: 20
+            hours: 6
+          mixed:
+            at:
+            - 32.5
+            - -103.0
+            around:
+            - 2.5
+            - 3.0
+            lowest: 50.0
+            levels: 2
+        fit_worlds:
+          seed: 29
+          winds: 24
+          each: 50
+          scatter:
+          - 1.0
+          - 2.0
+          scale: 0.08
+          new_mexico:
+          - 20.0
+          - 250.0
+          rest:
+          - 80.0
+          - 700.0
+          other:
+          - 0.5
+          - 2.0
+          lumps: 0.7
+        flights:
+          step: 0.01
+          wind: 3.0
+          line:
+          - half
+          - power
+          - blur
+          - ceiling
+          cut: 100.0
+        spread:
+          grid:
+          - 0.0
+          - 3.0
+          - 601
+          usual: 0.5
+        wide:
+          grid:
+            box:
+            - 29.0
+            - 36.0
+            - -108.0
+            - -98.5
+            step: 0.25
+          regions:
+            new_mexico:
+            - 32.0
+            - 32.96
+            - -104.39
+            - -103.16
+            permian:
+            - 30.5
+            - 34.0
+            - -105.0
+            - -100.5
+          cells:
+            readings: 1500
+            least: 3
+            rows: 15
+            near: 7
+          looks:
+            box:
+            - 30.0
+            - 35.0
+            - -106.5
+            - -99.5
+            core:
+            - 31.0
+            - 34.0
+            - -105.0
+            - -101.0
+            highest: 1900.0
+            least: 70
+          wind:
+            deep: 500.0
+            factor: 1.18
+            turn: -4.3
+          error:
+            hours: 9.0
+            degrees: 3.0
+          footprint:
+            particles: 24
+            step: 0.33333333
+            gust: 1.0
+            memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
+          noise:
+            cell: 6.0
+            reading: 12.0
+            alike: 6.0
+          ppb: 5.72e-06
+      ../../configs/reports/ftm-capstones.yaml:
+        basin:
+          box:
+          - 32.0
+          - 32.35
+          - -103.95
+          - -103.55
+          redraws: 400
+          cut: 100.0
+          listed: 1300.0
+          covered: 0.5
+          quarters:
+            tanager:
+            - 2024-10
+            - 8
+            tropomi:
+            - 2024-01
+            - 4
+          loose: 3.0
+          own:
+            plane: 0.2
+            tanager: 0.35
+            methanesat: 0.3
+            tropomi: 0.25
+            teams: 0.25
+          broken:
+            chance: 0.1
+            times: 4.0
+          least: 0.02
+          floor: 0.1
+          usual: 0.5
+          belief:
+            large:
+            - 2.7
+            - 1.5
+            small:
+            - 1.5
+            - 1.5
+          grid:
+            large:
+            - 0.5
+            - 300.0
+            - 90
+            small:
+            - 0.2
+            - 100.0
+            - 70
+            spread:
+            - 0.0
+            - 1.2
+            - 25
+          draws: 40000
+        fit_basin:
+          seed: 353
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+          worlds: 96
+          spread: 0.5
+          busy: 0.5
+          plane:
+          - 2
+          - 4
+          - 3
+          - 6
+          - 3
+          - 8
+          wind: 4.0
+          most: 2.0
+          misread: 0.4
+          tanager: 3
+          pictures:
+            area: 6
+            globe: 100
+          near:
+          - 0.1
+          - 0.2
+          - 0.5
+          moved: 2.0
+          more:
+            flights: 4
+            teams: 0.4
+          guesses:
+            small faults:
+              own: 0.5
+            large faults:
+              own: 2.0
+            none broken:
+              chance: 0.0
+            often broken:
+              chance: 0.3
+            less small gas:
+              small:
+              - 0.5
+              - 1.5
+            more small gas:
+              small:
+              - 2.5
+              - 1.5
+            smooth map:
+              smooth: true
+    outs:
+    - path: fits/basin.json
+      hash: md5
+      md5: ff72c69a65b2e28617e191b8ba52a4b2
+      size: 114582
+  draw_one_basin:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_basin.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../ftm-populations/leaks.js
+      hash: md5
+      md5: ebf7b648a6764363d2430228c34c6b5d
+      size: 2740
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-looks/shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_one_basin.py
+      hash: md5
+      md5: ac2d020463662e584b51f7c75baf0a38
+      size: 2044
+    - path: figuring.py
+      hash: md5
+      md5: 35fab1f93cb330e5ee2b7ee532f91020
+      size: 1928
+    - path: fits/basin.json
+      hash: md5
+      md5: ff72c69a65b2e28617e191b8ba52a4b2
+      size: 114582
+    - path: one_basin.js
+      hash: md5
+      md5: df5bc602aab5c541d75809a14fd6dc4a
+      size: 12203
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-basin
+      hash: md5
+      md5: 22e9f88ebde4f7a9e4a93c5086aee215.dir
+      size: 723182
+      nfiles: 7
+    - path: html/one_basin
+      hash: md5
+      md5: 22e9f88ebde4f7a9e4a93c5086aee215.dir
+      size: 723182
+      nfiles: 7

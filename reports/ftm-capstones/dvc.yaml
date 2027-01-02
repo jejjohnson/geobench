@@ -391,6 +391,59 @@ stages:
           - world
     outs:
       - fits/one_planet.json
+  fit_basin:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_basin.py
+    deps:
+      - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-across-scales/data/methanesat.npz
+      - ../ftm-across-scales/field.py
+      - ../ftm-across-scales/fit_down.py
+      - ../ftm-across-scales/fit_joint.py
+      - ../ftm-across-scales/fit_views.py
+      - ../ftm-across-scales/fits/joint.json
+      - ../ftm-across-scales/fits/views.json
+      - ../ftm-across-scales/views.py
+      - ../ftm-basin-total/data/flights.json
+      - ../ftm-basin-total/data/ground.npz
+      - ../ftm-basin-total/data/winds.npz
+      - ../ftm-basin-total/fit_account.py
+      - ../ftm-basin-total/fit_snapshots.py
+      - ../ftm-basin-total/fit_worlds.py
+      - ../ftm-basin-total/fits/footprints.npz
+      - ../ftm-basin-total/flights.py
+      - ../ftm-basin-total/spread.py
+      - ../ftm-basin-total/wide.py
+      - ../ftm-planet-plumes/data/sharp.npz
+      - ../xev-permian-looks/fits/pairs.json
+      - basin.py
+      - fit_basin.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_down
+          - fit_joint
+          - fit_views
+          - views
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - fit_account
+          - fit_compare
+          - fit_snapshots
+          - fit_wide
+          - fit_worlds
+          - flights
+          - spread
+          - wide
+      - ../../configs/reports/ftm-capstones.yaml:
+          - basin
+          - fit_basin
+    outs:
+      - fits/basin.json
   draw_one_scene:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_one_scene.py
     deps:
@@ -480,6 +533,33 @@ stages:
     outs:
       - html/one_planet
       - ../../docs/apps/browser/data/methane-one-planet
+  draw_one_basin:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_basin.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../ftm-populations/leaks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_basin.py
+      - figuring.py
+      - fits/basin.json
+      - one_basin.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/one_basin
+      - ../../docs/apps/browser/data/methane-one-basin
   draw_blind_test:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_blind_test.py
     deps:
