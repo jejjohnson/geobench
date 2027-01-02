@@ -107,6 +107,7 @@ stages:
   judge_year:
     cmd: env PYTHONPATH=../../src uv run --locked python judge_year.py
     deps:
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/settings.py
       - clues.py
       - data/finds.npz
@@ -200,6 +201,7 @@ stages:
   draw_scan_the_world:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_scan_the_world.py
     deps:
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
@@ -334,6 +336,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_global_statistics.py
     deps:
       - ../../src/geobench/kb/backends/numpy/extremes.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/globe.py

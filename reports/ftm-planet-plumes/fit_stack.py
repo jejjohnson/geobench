@@ -17,9 +17,8 @@ def picture(looks, turn=True):
     """The average of the looks in ppb for a wind of their middle speed, turned with the
     wind or with north on top."""
     speed = np.array([np.hypot(*k["wind"]) for k in looks])
-    cells, gas, of = turned(
-        looks, angle(looks) if turn else np.full(len(looks), np.pi / 2)
-    )
+    # an angle of zero leaves east along the first side and north along the second
+    cells, gas, of = turned(looks, angle(looks) if turn else np.zeros(len(looks)))
     m = average(cells, gas, speed[of]) / np.median(speed)
     count = np.bincount(cells, minlength=m.size).reshape(m.shape)
     m = np.where(count >= CONFIG["seen"] * len(looks), m, np.nan)  # cells of a few days

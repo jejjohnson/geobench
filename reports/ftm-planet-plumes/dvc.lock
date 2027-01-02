@@ -277,6 +277,10 @@ stages:
   judge_year:
     cmd: env PYTHONPATH=../../src uv run --locked python judge_year.py
     deps:
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -721,8 +725,8 @@ stages:
       size: 91951976
     - path: fit_stack.py
       hash: md5
-      md5: 3bfe8fe3e000c32a3280e70b99d370e9
-      size: 6882
+      md5: 0d485bf13beb16f90ec4d8affd7c99f5
+      size: 6941
     - path: orbits.py
       hash: md5
       md5: 82a2f8d60e3fa922a712d702409c4d4d
@@ -801,8 +805,8 @@ stages:
     outs:
     - path: fits/stack.json
       hash: md5
-      md5: 62876f1857f68b804da9fd3e6035e2de
-      size: 75957
+      md5: 562fc6b23c6512b0b6a54f023fd81353
+      size: 76502
   draw_stack_the_days:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_stack_the_days.py
     deps:
@@ -868,12 +872,12 @@ stages:
       size: 1357
     - path: fit_stack.py
       hash: md5
-      md5: 3bfe8fe3e000c32a3280e70b99d370e9
-      size: 6882
+      md5: 0d485bf13beb16f90ec4d8affd7c99f5
+      size: 6941
     - path: fits/stack.json
       hash: md5
-      md5: 62876f1857f68b804da9fd3e6035e2de
-      size: 75957
+      md5: 562fc6b23c6512b0b6a54f023fd81353
+      size: 76502
     - path: orbits.py
       hash: md5
       md5: 82a2f8d60e3fa922a712d702409c4d4d
@@ -960,12 +964,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-stack-the-days
       hash: md5
-      md5: 7383fe336a14c26229d0a9086f8a296f.dir
+      md5: 15532096a48599ea2cc41d79071e959d.dir
       size: 197253
       nfiles: 4
     - path: html/stack_the_days
       hash: md5
-      md5: 7383fe336a14c26229d0a9086f8a296f.dir
+      md5: 15532096a48599ea2cc41d79071e959d.dir
       size: 197253
       nfiles: 4
   fit_scan:
@@ -1062,6 +1066,10 @@ stages:
   draw_scan_the_world:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_scan_the_world.py
     deps:
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/digits.py
       hash: md5
       md5: 5fe6a56fc03f676de6cf6b61b9747479
@@ -1469,6 +1477,10 @@ stages:
       hash: md5
       md5: ab3ee18d6ef799384a3a7566a615411e
       size: 15641
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/digits.py
       hash: md5
       md5: 5fe6a56fc03f676de6cf6b61b9747479
