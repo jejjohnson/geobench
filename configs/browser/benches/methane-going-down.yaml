@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: who inside a wide pixel let the gas go?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-going-down
+problem: parameters-and-trends
+dataset: methane-one-box
+name: "Going down"
+report: ftm-across-scales
+drawn_by: draw_going_down
+hidden: "The finds of a plane on the other half of its days, and the truth of 300 made fields"
+seen: "Totals of 12 wide squares, the leaks that were found, and a map of sites"
+rival: straight-line
+verdict: >-
+  In the real box, shares by the number of sites or by the gas that they make put 43 % of the gas into the wrong small square, as even shares do. The gas to the power 0.4 has 40 %, the finds of other days 32 %, and chance alone 27 %. In made fields 11 % of the rests are below zero. Cut at zero they add 2.8 t/h to a box of 96. Pulled to their mean they are 105 % off for a small square and 29 % for a wide one, and the box's rest shared by the sites does as well.
+# The figures of the page, by the name of their file: the stage `draw_going_down` writes them for this page.
+figures:
+  share: "Share one pixel by hand"
+  down: "The box, brought down"
+  rule: "Which map to share by?"
+  rests: "Less than nothing"
+  ways: "Six ways to share"
+next: >-
+  The same test in a basin with other machines.
