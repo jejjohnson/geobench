@@ -463,6 +463,7 @@ stages:
   run_filter_local:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py local
     deps:
+      - ../../src/geobench/tutorials/ensembles.py
       - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
@@ -515,6 +516,7 @@ stages:
   run_filter_everywhere:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py everywhere
     deps:
+      - ../../src/geobench/tutorials/ensembles.py
       - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
@@ -567,6 +569,7 @@ stages:
   run_filter_small:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py small
     deps:
+      - ../../src/geobench/tutorials/ensembles.py
       - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
@@ -730,6 +733,7 @@ stages:
   fit_local_filter:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_local_filter.py
     deps:
+      - ../../src/geobench/tutorials/ensembles.py
       - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/runs.py
