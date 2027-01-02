@@ -14,7 +14,7 @@ from fit_scene import (
     model_wind,
     trials,
 )
-from opened import HERE, save
+from shelf import save
 
 from geobench.tutorials.settings import read_settings
 
@@ -50,10 +50,24 @@ if __name__ == "__main__":
                 like=int(links.like(mass).sum()),
                 answer=bar(made),
                 parts=np.quantile(made, np.linspace(0.005, 0.995, 199)),
-                budget={k: v for k, v in budget(links, mass, length, winds, rng).items() if k != "shares"},
+                budget={
+                    k: v
+                    for k, v in budget(links, mass, length, winds, rng).items()
+                    if k != "shares"
+                },
                 gas=crop(scene.gas_map, at, show).round().astype(int),
-                light=(100 * crop(scene.grey / np.median(scene.grey), at, show)).round().astype(int),
+                light=(100 * crop(scene.grey / np.median(scene.grey), at, show))
+                .round()
+                .astype(int),
                 mask=crop(mask, at, show).astype(int),
             )
         )
-    save("answer", dict(noise=scene.noise, finds=len(finds), shares=[f["share"] for f in finds], answers=answers))
+    save(
+        "answer",
+        dict(
+            noise=scene.noise,
+            finds=len(finds),
+            shares=[f["share"] for f in finds],
+            answers=answers,
+        ),
+    )

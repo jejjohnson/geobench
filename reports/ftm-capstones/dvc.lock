@@ -1,0 +1,4712 @@
+schema: '2.0'
+stages:
+  fit_wide:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_wide.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-planet-plumes/orbits.py
+      hash: md5
+      md5: 82a2f8d60e3fa922a712d702409c4d4d
+      size: 4527
+    - path: ../ftm-planet-plumes/stack.py
+      hash: md5
+      md5: 7df69c145912b1d109326a1facf72c87
+      size: 5037
+    - path: data/wide.npz
+      hash: md5
+      md5: df242c632f17f37eb8d43539eef0c83c
+      size: 7024309
+    - path: fit_wide.py
+      hash: md5
+      md5: 9f38c3b1ea1f9d0170302358eeb1f99a
+      size: 3225
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    params:
+      ../../configs/reports/ftm-capstones.yaml:
+        fit_wide:
+          seed: 20270102
+          at:
+          - 31.6585
+          - 5.9053
+          orbit: 90
+          leak:
+          - '2019-10-09'
+          - '2020-08-09'
+          put: 20
+          around:
+          - - 40
+            - 0
+          - - -40
+            - 0
+          - - 0
+            - 40
+          - - 0
+            - -40
+          - - 28
+            - 28
+          - - -28
+            - 28
+          - - 28
+            - -28
+          - - -28
+            - -28
+      ../../configs/reports/ftm-planet-plumes.yaml:
+        orbits:
+          quality: 100
+          south: -60.0
+          stripes:
+            rows: 200
+            wide: 25
+            least: 20
+            whole: 2000
+          tile:
+            side: 32
+            step: 16
+            least: 0.2
+        stack:
+          cell: 7.0
+          along:
+          - -63.0
+          - 105.0
+          across:
+          - -63.0
+          - 63.0
+          near: 30.0
+          least: 3
+          calm: 2.0
+          strip: 21.0
+          side: 35.0
+          lines:
+          - 7.0
+          - 56.0
+          ppb: 5.72e-06
+          lift: 1.4
+          swaps: 60
+          leak:
+            speed: 0.3
+            way: 20.0
+            open: 0.5
+            pixel: 7.0
+    outs:
+    - path: fits/wide.json
+      hash: md5
+      md5: 75457b81e9bd6678c497210b49454c39
+      size: 21620
+  answer_scene:
+    cmd: env PYTHONPATH=../../src uv run --locked python answer_scene.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-advanced-filters/hunt.py
+      hash: md5
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-learned-detectors/grounds.py
+      hash: md5
+      md5: 98b99b1d6518bfd8bd297852fb30aa34
+      size: 3116
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: ../ftm-matched-filter/ground.py
+      hash: md5
+      md5: 588e78ed8a3d712604e31a9f7481a133
+      size: 4920
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/target.py
+      hash: md5
+      md5: 4a60f4a7469facd66224fb835cefadb2
+      size: 3691
+    - path: ../ftm-near-ground/fits/winds.json
+      hash: md5
+      md5: 37c37b20c102a962761e225e0d60fe1b
+      size: 25464
+    - path: answer_scene.py
+      hash: md5
+      md5: 417db62dec27fbf6f2b6242d5d6fb605
+      size: 2306
+    - path: chain.py
+      hash: md5
+      md5: 5f6bdc6bbec45cfe452f1fa32d05ba92
+      size: 6352
+    - path: data/casa_grande.npz
+      hash: md5
+      md5: 9f4c9cb19ef598d1d0c31452b46d3a6c
+      size: 31520195
+    - path: data/weather.npz
+      hash: md5
+      md5: b2805953166d159d463d8f7b767c4ec3
+      size: 18063
+    - path: fit_scene.py
+      hash: md5
+      md5: 6df3e849802d129b666198a817fd1157
+      size: 18070
+    - path: opened.py
+      hash: md5
+      md5: c89d0dd462ec583dfa5e4f375a14cfac
+      size: 2440
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    params:
+      ../../configs/reports/ftm-advanced-filters.yaml:
+        hunt:
+          window:
+          - 2110.0
+          - 2390.0
+          left_out:
+            city:
+            - 75
+            - 275
+            - 110
+            - 265
+            farmland:
+            - 0
+            - 0
+            - 0
+            - 0
+          darkest: 0.02
+          gas:
+          - 1.0
+          - 100000.0
+          - 200
+          leaks:
+            rates:
+            - 100.0
+            - 3000.0
+            - 12
+            wind: 3.0
+            layouts: 4
+            each: 24
+            reach:
+            - 40
+            - 21
+            own: 0.02
+            seed: 131
+          touch: 5
+          wrong: 10
+          tries: 400
+      ../../configs/reports/ftm-capstones.yaml:
+        answer_scene:
+          seed: 355
+          when: 2024-11-21T18:37
+        chain:
+          around:
+            step: 3
+            side: 15
+          blur: 1.0
+          line: 4.5
+          least: 5
+          grow: 2
+          ring:
+          - 2
+          - 6
+          said:
+          - 0.3
+          - 10.0
+          - 98
+        fetch_weather:
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          hrrr: https://storage.googleapis.com/high-resolution-rapid-refresh
+          fields:
+            east: UGRD:10 m above ground
+            north: VGRD:10 m above ground
+            east_80: UGRD:80 m above ground
+            north_80: VGRD:80 m above ground
+            depth: HPBL:surface
+          spacing:
+          - 13
+          - 7
+          scenes:
+            midland:
+              middle:
+              - 31.67
+              - -102.25
+              hours:
+              - 2025-05-28T17
+              - 2025-05-28T18
+              - 2025-05-28T19
+              airports:
+                midland: '72265023023'
+                odessa: '72264803031'
+            casa_grande:
+              middle:
+              - 32.77
+              - -111.8
+              hours:
+              - 2024-11-21T18
+              - 2024-11-21T19
+              airports:
+                casa_grande: '72274803914'
+          well:
+            at:
+            - 31.6585
+            - 5.9053
+            from: 2019-09
+            months: 12
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              east: 128_165_10u
+              north: 128_166_10v
+              east_100: 228_246_100u
+              north_100: 228_247_100v
+              depth: 128_159_blh
+            airport:
+              code: '60581099999'
+              at:
+              - 31.673
+              - 6.1404
+        fit_scene:
+          seed: 351
+          when: 2025-05-28T18:09
+          half: 45
+          away: 15
+          near: 4
+          length: longest
+          leaks:
+            count: 1600
+            rates:
+            - 100.0
+            - 5000.0
+          like: 1.6
+          fewest: 30
+          light: 0.05
+          share: 0.7
+          draws: 20000
+          bins:
+          - 100.0
+          - 3200.0
+          - 41
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+          - 0.95
+          elsewhere: 300
+          pad: 0.25
+          plain: 0.05
+          core: 6.0
+          lines:
+          - 1.0
+          - 8.0
+          - 15
+          show: 20
+          smallest:
+            rates:
+            - 50.0
+            - 2000.0
+            - 9
+            count: 120
+            winds:
+            - 3.0
+            - 5.0
+        opened:
+          darkest: 0.05
+          pressure:
+            midland: 0.91
+            casa_grande: 0.95
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+      ../../configs/reports/ftm-learned-detectors.yaml:
+        fetch_grounds:
+          host: 
+            https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+          window:
+          - 2110.0
+          - 2390.0
+          steps: 20
+          noise: 0.01
+          scenes:
+            goldfield:
+              id: '20240925_185509_74_4001'
+              kind: desert
+              where: Nevada
+              rows:
+              - 200
+              - 360
+            sonora_1:
+              id: '20250501_185910_74_4001'
+              kind: desert
+              where: Arizona
+              rows:
+              - 200
+              - 360
+            sonora_2:
+              id: '20250729_185850_46_4001'
+              kind: desert
+              where: Mexico
+              rows:
+              - 200
+              - 360
+            nubia:
+              id: '20250509_090323_87_4001'
+              kind: desert
+              where: Sudan
+              rows:
+              - 200
+              - 360
+            ferlo:
+              id: '20250516_121248_87_4001'
+              kind: desert
+              where: Senegal
+              rows:
+              - 200
+              - 360
+            kalahari:
+              id: '20250829_093133_42_4001'
+              kind: desert
+              where: South Africa
+              rows:
+              - 200
+              - 360
+            air:
+              id: '20250928_111052_93_4001'
+              kind: desert
+              where: Niger
+              rows:
+              - 200
+              - 360
+            egypt:
+              id: '20250606_090504_75_4001'
+              kind: desert
+              where: Egypt
+              rows:
+              - 170
+              - 330
+            saigon:
+              id: '20250407_035509_25_4001'
+              kind: city
+              where: Ho Chi Minh City
+              rows:
+              - 0
+              - 160
+            portland:
+              id: '20250423_193451_57_4001'
+              kind: city
+              where: Portland
+              rows:
+              - 200
+              - 360
+            nagoya:
+              id: '20250503_020525_16_4001'
+              kind: city
+              where: Nagoya
+              rows:
+              - 100
+              - 260
+            oakland:
+              id: '20250514_193937_64_4001'
+              kind: city
+              where: Oakland
+              rows:
+              - 330
+              - 490
+            jacksonville:
+              id: '20250516_164837_16_4001'
+              kind: city
+              where: Jacksonville
+              rows:
+              - 200
+              - 360
+            rochester:
+              id: '20250704_165208_78_4001'
+              kind: city
+              where: Rochester
+              rows:
+              - 180
+              - 340
+            thessaloniki:
+              id: '20250712_100036_58_4001'
+              kind: city
+              where: Thessaloniki
+              rows:
+              - 20
+              - 180
+            detroit:
+              id: '20250914_171527_18_4001'
+              kind: city
+              where: Detroit
+              rows:
+              - 200
+              - 360
+            sindh:
+              id: '20250114_062056_92_4001'
+              kind: plumes
+              where: Pakistan
+              rows:
+              - 230
+              - 600
+            yamal:
+              id: '20250226_065447_19_4001'
+              kind: plumes
+              where: Siberia
+              rows:
+              - 430
+              - 747
+              trust_clouds: false
+            santos_1:
+              id: '20250423_134021_00_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 440
+              - 640
+            santos_2:
+              id: '20250423_134026_31_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 0
+              - 400
+          beside: desert
+        grounds:
+          darkest: 0.05
+          least: 30
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-matched-filter.yaml:
+        ground:
+          scene: desert
+          window:
+          - 2110.0
+          - 2390.0
+          plumes:
+            near: 5
+            blur: 2.0
+            above: 0.8
+            grow: 3
+            passes: 2
+          crop:
+            rows:
+            - 228
+            - 308
+            columns:
+            - 420
+            - 600
+      ../../configs/reports/ftm-near-ground.yaml:
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+    outs:
+    - path: fits/answer.json
+      hash: md5
+      md5: ddacffe0614235f62885993ce83fb290
+      size: 29031
+  fit_meter:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_meter.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-advanced-filters/hunt.py
+      hash: md5
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-detection/data
+      hash: md5
+      md5: a6e33fc9f47013c9826774f5f786b38b.dir
+      size: 29918260
+      nfiles: 7
+    - path: ../ftm-detection/pictures.py
+      hash: md5
+      md5: 8434c041476578ce08a919185f9a7539
+      size: 3954
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-learned-detectors/grounds.py
+      hash: md5
+      md5: 98b99b1d6518bfd8bd297852fb30aa34
+      size: 3116
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-matched-filter/ground.py
+      hash: md5
+      md5: 588e78ed8a3d712604e31a9f7481a133
+      size: 4920
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/target.py
+      hash: md5
+      md5: 4a60f4a7469facd66224fb835cefadb2
+      size: 3691
+    - path: ../ftm-near-ground/fits/winds.json
+      hash: md5
+      md5: 37c37b20c102a962761e225e0d60fe1b
+      size: 25464
+    - path: ../ftm-persistency/fits/torn.npz
+      hash: md5
+      md5: d006890c691cb24a3157b84abfa360f0
+      size: 2897410
+    - path: ../ftm-persistency/plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: ../ftm-persistency/watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    - path: chain.py
+      hash: md5
+      md5: 5f6bdc6bbec45cfe452f1fa32d05ba92
+      size: 6352
+    - path: data/claims.csv
+      hash: md5
+      md5: c4cb986356c71df119921d1559e4835e
+      size: 11586
+    - path: data/meter_winds.json
+      hash: md5
+      md5: b6bb80f0e94a1af6c469f1888b97fa21
+      size: 1753
+    - path: fit_meter.py
+      hash: md5
+      md5: fc2181fcdf8272b53c76ac71588c4e82
+      size: 8874
+    - path: opened.py
+      hash: md5
+      md5: c89d0dd462ec583dfa5e4f375a14cfac
+      size: 2440
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    - path: year.py
+      hash: md5
+      md5: 2530cbb9b03c26eb25e7cfbe1801c96a
+      size: 12059
+    params:
+      ../../configs/reports/ftm-advanced-filters.yaml:
+        hunt:
+          window:
+          - 2110.0
+          - 2390.0
+          left_out:
+            city:
+            - 75
+            - 275
+            - 110
+            - 265
+            farmland:
+            - 0
+            - 0
+            - 0
+            - 0
+          darkest: 0.02
+          gas:
+          - 1.0
+          - 100000.0
+          - 200
+          leaks:
+            rates:
+            - 100.0
+            - 3000.0
+            - 12
+            wind: 3.0
+            layouts: 4
+            each: 24
+            reach:
+            - 40
+            - 21
+            own: 0.02
+            seed: 131
+          touch: 5
+          wrong: 10
+          tries: 400
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-capstones.yaml:
+        chain:
+          around:
+            step: 3
+            side: 15
+          blur: 1.0
+          line: 4.5
+          least: 5
+          grow: 2
+          ring:
+          - 2
+          - 6
+          said:
+          - 0.3
+          - 10.0
+          - 98
+        fit_meter:
+          seed: 356
+          sigmas:
+          - 0.674
+          - 1.0
+          - 1.645
+          - 1.96
+          levels:
+          - 0.5
+          - 0.68
+          - 0.9
+          - 0.95
+          redraws: 2000
+          sizes:
+          - 0
+          - 700
+          - 1200
+          - 1600
+          - 3000
+          - 8000
+          each: 24
+          rates:
+          - 0.1
+          - 40.0
+          - 240
+          draws: 4000
+          calm: 0.3
+          show: 40
+        look_landsat:
+          pixel: 30.0
+          clean:
+          - '20190928'
+          - '20200813'
+          - '20200829'
+          seed: 352
+        opened:
+          darkest: 0.05
+          pressure:
+            midland: 0.91
+            casa_grande: 0.95
+        year:
+          first: '2019-09-01'
+          last: '2020-09-01'
+          stopped: '2020-08-10'
+          hour: 10
+          every: 4
+          draws: 400
+          rates:
+          - 0.3
+          - 80.0
+          - 48
+          usable: 1.6
+          winds: 24
+          calm: 0.5
+          sure: 30.0
+          finest: 0.5
+          prior:
+            middle:
+            - 1.6
+            - 1.0
+            spread:
+            - -0.7
+            - 0.6
+            memory:
+            - 2.3
+            - 1.2
+            spell:
+            - 3.4
+            - 1.2
+            pause:
+            - 1.6
+            - 1.2
+          starts:
+          - -0.5
+          - 0.5
+          tails: 5
+          tries: 4000
+          rounds: 4
+          wider: 1.15
+          widest: 1.5
+      ../../configs/reports/ftm-detection.yaml:
+        pictures:
+          open:
+            ehrenberg:
+            - '20211019'
+            - '20211022'
+            - '20211024'
+            - '20211027'
+            - '20211029'
+            - '20211103'
+            casa_grande:
+            - '20221011'
+            - '20221024'
+            - '20221026'
+            - '20221029'
+            - '20221031'
+            - '20221103'
+            - '20221108'
+            - '20221110'
+            - '20221115'
+            - '20221118'
+            - '20221123'
+            - '20221128'
+            - '20221130'
+          sources:
+            ehrenberg:
+            - 100
+            - 100
+            casa_grande:
+            - 100
+            - 100
+          clouds: 20.0
+          calm: 0.02
+          before: 6
+          least: 0.008
+          blur: 1.0
+          blur_own: 1.0
+          halvings: 14
+          touch: 5
+          near: 15
+          wrong: 0.05
+          about: 40
+          empties: 40
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-learned-detectors.yaml:
+        fetch_grounds:
+          host: 
+            https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+          window:
+          - 2110.0
+          - 2390.0
+          steps: 20
+          noise: 0.01
+          scenes:
+            goldfield:
+              id: '20240925_185509_74_4001'
+              kind: desert
+              where: Nevada
+              rows:
+              - 200
+              - 360
+            sonora_1:
+              id: '20250501_185910_74_4001'
+              kind: desert
+              where: Arizona
+              rows:
+              - 200
+              - 360
+            sonora_2:
+              id: '20250729_185850_46_4001'
+              kind: desert
+              where: Mexico
+              rows:
+              - 200
+              - 360
+            nubia:
+              id: '20250509_090323_87_4001'
+              kind: desert
+              where: Sudan
+              rows:
+              - 200
+              - 360
+            ferlo:
+              id: '20250516_121248_87_4001'
+              kind: desert
+              where: Senegal
+              rows:
+              - 200
+              - 360
+            kalahari:
+              id: '20250829_093133_42_4001'
+              kind: desert
+              where: South Africa
+              rows:
+              - 200
+              - 360
+            air:
+              id: '20250928_111052_93_4001'
+              kind: desert
+              where: Niger
+              rows:
+              - 200
+              - 360
+            egypt:
+              id: '20250606_090504_75_4001'
+              kind: desert
+              where: Egypt
+              rows:
+              - 170
+              - 330
+            saigon:
+              id: '20250407_035509_25_4001'
+              kind: city
+              where: Ho Chi Minh City
+              rows:
+              - 0
+              - 160
+            portland:
+              id: '20250423_193451_57_4001'
+              kind: city
+              where: Portland
+              rows:
+              - 200
+              - 360
+            nagoya:
+              id: '20250503_020525_16_4001'
+              kind: city
+              where: Nagoya
+              rows:
+              - 100
+              - 260
+            oakland:
+              id: '20250514_193937_64_4001'
+              kind: city
+              where: Oakland
+              rows:
+              - 330
+              - 490
+            jacksonville:
+              id: '20250516_164837_16_4001'
+              kind: city
+              where: Jacksonville
+              rows:
+              - 200
+              - 360
+            rochester:
+              id: '20250704_165208_78_4001'
+              kind: city
+              where: Rochester
+              rows:
+              - 180
+              - 340
+            thessaloniki:
+              id: '20250712_100036_58_4001'
+              kind: city
+              where: Thessaloniki
+              rows:
+              - 20
+              - 180
+            detroit:
+              id: '20250914_171527_18_4001'
+              kind: city
+              where: Detroit
+              rows:
+              - 200
+              - 360
+            sindh:
+              id: '20250114_062056_92_4001'
+              kind: plumes
+              where: Pakistan
+              rows:
+              - 230
+              - 600
+            yamal:
+              id: '20250226_065447_19_4001'
+              kind: plumes
+              where: Siberia
+              rows:
+              - 430
+              - 747
+              trust_clouds: false
+            santos_1:
+              id: '20250423_134021_00_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 440
+              - 640
+            santos_2:
+              id: '20250423_134026_31_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 0
+              - 400
+          beside: desert
+        grounds:
+          darkest: 0.05
+          least: 30
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-matched-filter.yaml:
+        ground:
+          scene: desert
+          window:
+          - 2110.0
+          - 2390.0
+          plumes:
+            near: 5
+            blur: 2.0
+            above: 0.8
+            grow: 3
+            passes: 2
+          crop:
+            rows:
+            - 228
+            - 308
+            columns:
+            - 420
+            - 600
+      ../../configs/reports/ftm-near-ground.yaml:
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+      ../../configs/reports/ftm-persistency.yaml:
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/meter.json
+      hash: md5
+      md5: f4369657fb1577b2c90ff1c4fecadc89
+      size: 388089
+  look_landsat:
+    cmd: env PYTHONPATH=../../src uv run --locked python look_landsat.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: ../ftm-band-ratios/gas.py
+      hash: md5
+      md5: ead5745c8da8cb33e76aa43639105d7a
+      size: 4483
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-full-light/fit_slab_or_layers.py
+      hash: md5
+      md5: 79466b0c003f7ef58ab57cb3be9f408b
+      size: 5641
+    - path: ../ftm-full-light/fit_sun_to_sensor.py
+      hash: md5
+      md5: b809fe7981bddc5d460a0ca7a8cee638
+      size: 11034
+    - path: ../ftm-persistency/fits/torn.npz
+      hash: md5
+      md5: d006890c691cb24a3157b84abfa360f0
+      size: 2897410
+    - path: ../ftm-persistency/plant.py
+      hash: md5
+      md5: 272a11d9c980f10bc6024a9c5ad58281
+      size: 3716
+    - path: ../ftm-persistency/watch.py
+      hash: md5
+      md5: ec6459d11c682118a381450ff9ddce5f
+      size: 4551
+    - path: data/landsat.json
+      hash: md5
+      md5: 75bd7a6fe814266e057ac1adab0a5a87
+      size: 4196
+    - path: data/landsat.npz
+      hash: md5
+      md5: d360af24ed4a221b2555c74b75e04c3c
+      size: 4089304
+    - path: look_landsat.py
+      hash: md5
+      md5: 9099001c789459bfb61e591801210a21
+      size: 5861
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    params:
+      ../../configs/reports/ftm-band-ratios.yaml:
+        fetch_passes:
+          host: https://storage.googleapis.com/gcp-public-data-sentinel-2
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-sentinel-2/o
+          bands:
+            B04: 2
+            B8A: 1
+            B11: 1
+            B12: 1
+          scale: 0.0001
+          offset: -1000
+          at_once: 32
+          places:
+            desert:
+              tile: 32/S/KA
+              middle:
+              - 31.6585
+              - 5.9053
+              half: 100
+              from: '20190901'
+              to: '20200901'
+              clouds: 100.0
+            farmland:
+              tile: 31/T/BG
+              middle:
+              - 41.74
+              - 0.34
+              half: 100
+              from: '20240101'
+              to: '20241231'
+              clouds: 60.0
+        gas:
+          pixel: 20.0
+          crafts:
+          - S2A
+          - S2B
+          plumes:
+            least: 30.0
+            most: 3000000.0
+            count: 75
+          paths:
+          - 2.0
+          - 3.6
+          - 9
+          leak:
+            fine: 4
+            width:
+              reference_width: 76.0
+              width_exponent: 0.92
+              reference_distance: 1000.0
+          background:
+            threshold: 8000.0
+            sigma_px: 2.0
+            level: 0.05
+      ../../configs/reports/ftm-capstones.yaml:
+        fetch_landsat:
+          host: https://storage.googleapis.com/gcp-public-data-landsat
+          list: 
+            https://storage.googleapis.com/storage/v1/b/gcp-public-data-landsat/o
+          tiles:
+          - 193/038
+          - 193/037
+          - 194/038
+          - 192/038
+          from: '20190901'
+          to: '20200901'
+          bands:
+            B4: 1
+            B5: 1
+            B6: 1
+            B7: 1
+          middle:
+          - 31.6585
+          - 5.9053
+          half: 67
+          at_once: 16
+        look_landsat:
+          pixel: 30.0
+          clean:
+          - '20190928'
+          - '20200813'
+          - '20200829'
+          seed: 352
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+        fit_slab_or_layers:
+          angles:
+          - 35.0
+          - 0.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 10
+          plumes:
+            least: 100.0
+            most: 100000.0
+            count: 31
+          plume: 1000.0
+          suns:
+          - 0.0
+          - 30.0
+          - 45.0
+          - 60.0
+          - 70.0
+          pressures:
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.7
+          - 0.94
+        fit_sun_to_sensor:
+          ground: 0.55
+          angles:
+          - 35.0
+          - 0.0
+          sun_heat: 5772.0
+          sun_radius: 0.0046524
+          july: 1.0167
+          axis:
+            range:
+            - 2060.0
+            - 2385.0
+            step: 1.0
+          channels:
+            centre:
+            - 2062.0
+            - 2385.0
+            step: 7.4
+            width: 8.8
+          narrow:
+            centre:
+            - 2305.0
+            - 2385.0
+            step: 0.1
+            width: 0.25
+          suns:
+          - 0.0
+          - 15.0
+          - 30.0
+          - 40.0
+          - 50.0
+          - 60.0
+          - 65.0
+          - 70.0
+          - 75.0
+          plumes:
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          - 10000.0
+          - 30000.0
+          lamp:
+            water:
+            - 0.0
+            - 6.0
+            - 7
+            paths:
+            - 1.9
+            - 3.6
+            - 6
+            draws: 2000
+            seed: 92
+            tries:
+              warmer air:
+                warmer: 20.0
+              a stronger continuum:
+                times: 1.5
+      ../../configs/reports/ftm-mass-balance.yaml:
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-persistency.yaml:
+        plant:
+          seed: 262
+          torn: 48
+          cell: 10.0
+          cells:
+          - 120
+          - 200
+          at:
+          - 60
+          - 4
+          worlds:
+            wind:
+            - 2.0
+            - 7.0
+            depth:
+            - 800.0
+            - 1800.0
+            strength:
+            - 0.4
+            - 0.9
+          each: 16
+          rates:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 3.0
+          - 4.5
+          - 6.0
+          - 9.0
+          - 15.0
+          - 30.0
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/landsat.npz
+      hash: md5
+      md5: d349377543af6c110a86b89f0cb85c78
+      size: 64123
+  fit_one_planet:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_one_planet.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: ../ftm-invert-the-planet/beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: ../ftm-invert-the-planet/data/others.npz
+      hash: md5
+      md5: 71fa4eebfdb1647df1bd7539546ffbf9
+      size: 328582
+    - path: ../ftm-invert-the-planet/eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: ../ftm-invert-the-planet/fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: ../ftm-invert-the-planet/fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: ../ftm-invert-the-planet/fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: ../ftm-invert-the-planet/fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: ../ftm-invert-the-planet/fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: ../ftm-invert-the-planet/fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: ../ftm-invert-the-planet/fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: ../ftm-invert-the-planet/fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: ../ftm-invert-the-planet/fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: ../ftm-invert-the-planet/fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: ../ftm-invert-the-planet/fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: ../ftm-invert-the-planet/fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: ../ftm-invert-the-planet/fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: ../ftm-invert-the-planet/fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: ../ftm-invert-the-planet/inverse.py
+      hash: md5
+      md5: 5523841830338630f6ec17ac4c605b9d
+      size: 4535
+    - path: ../ftm-invert-the-planet/run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: ../ftm-invert-the-planet/straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: ../ftm-invert-the-planet/trust.py
+      hash: md5
+      md5: 73b4aec9f028d901a90ca0948b9094a2
+      size: 2643
+    - path: ../ftm-invert-the-planet/truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: ../ftm-invert-the-planet/world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    - path: fit_one_planet.py
+      hash: md5
+      md5: dc2d88f64df7409df62b30d4873957fb
+      size: 6972
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    - path: versions.py
+      hash: md5
+      md5: bf556ef3097e89908fe72095e93e9427
+      size: 4483
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-capstones.yaml:
+        fit_one_planet:
+          seed: 354
+          chapter:
+            maps: ours
+            satellite: blended
+            oh: 0.01
+            crowd: 40
+            spread: 1.0
+          witness: 11.0
+          together: 600.0
+          rounds: 400
+          draws: 40000
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+        versions:
+          factors:
+            maps:
+            - ours
+            - others
+            satellite:
+            - blended
+            - operational
+            oh:
+            - 0.01
+            - 2.0
+            - 5.0
+            crowd:
+            - 10
+            - 40
+            - 160
+            spread:
+            - 0.5
+            - 1.0
+            - 2.0
+          own: 5.0
+          start: 15.0
+          rounds: 3
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/one_planet.json
+      hash: md5
+      md5: a0a30a00e2ddc33dd1d2d7293f07b71a
+      size: 434089
+  fit_scene:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_scene.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-advanced-filters/hunt.py
+      hash: md5
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-full-light/data
+      hash: md5
+      md5: 82edfc35e1b5b890f327970fd9e81741.dir
+      size: 168833559
+      nfiles: 13
+    - path: ../ftm-learned-detectors/grounds.py
+      hash: md5
+      md5: 98b99b1d6518bfd8bd297852fb30aa34
+      size: 3116
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: ../ftm-matched-filter/ground.py
+      hash: md5
+      md5: 588e78ed8a3d712604e31a9f7481a133
+      size: 4920
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/target.py
+      hash: md5
+      md5: 4a60f4a7469facd66224fb835cefadb2
+      size: 3691
+    - path: ../ftm-near-ground/fits/winds.json
+      hash: md5
+      md5: 37c37b20c102a962761e225e0d60fe1b
+      size: 25464
+    - path: chain.py
+      hash: md5
+      md5: 5f6bdc6bbec45cfe452f1fa32d05ba92
+      size: 6352
+    - path: data/catalogue.json
+      hash: md5
+      md5: 0ef312d23fc79960800ec7e7436ea9eb
+      size: 1309
+    - path: data/midland.npz
+      hash: md5
+      md5: cfeff467bb6e6e7c5f014c72ac2a9815
+      size: 54594236
+    - path: data/weather.npz
+      hash: md5
+      md5: b2805953166d159d463d8f7b767c4ec3
+      size: 18063
+    - path: fit_scene.py
+      hash: md5
+      md5: 6df3e849802d129b666198a817fd1157
+      size: 18070
+    - path: opened.py
+      hash: md5
+      md5: c89d0dd462ec583dfa5e4f375a14cfac
+      size: 2440
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    params:
+      ../../configs/reports/ftm-advanced-filters.yaml:
+        hunt:
+          window:
+          - 2110.0
+          - 2390.0
+          left_out:
+            city:
+            - 75
+            - 275
+            - 110
+            - 265
+            farmland:
+            - 0
+            - 0
+            - 0
+            - 0
+          darkest: 0.02
+          gas:
+          - 1.0
+          - 100000.0
+          - 200
+          leaks:
+            rates:
+            - 100.0
+            - 3000.0
+            - 12
+            wind: 3.0
+            layouts: 4
+            each: 24
+            reach:
+            - 40
+            - 21
+            own: 0.02
+            seed: 131
+          touch: 5
+          wrong: 10
+          tries: 400
+      ../../configs/reports/ftm-capstones.yaml:
+        chain:
+          around:
+            step: 3
+            side: 15
+          blur: 1.0
+          line: 4.5
+          least: 5
+          grow: 2
+          ring:
+          - 2
+          - 6
+          said:
+          - 0.3
+          - 10.0
+          - 98
+        fetch_weather:
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          hrrr: https://storage.googleapis.com/high-resolution-rapid-refresh
+          fields:
+            east: UGRD:10 m above ground
+            north: VGRD:10 m above ground
+            east_80: UGRD:80 m above ground
+            north_80: VGRD:80 m above ground
+            depth: HPBL:surface
+          spacing:
+          - 13
+          - 7
+          scenes:
+            midland:
+              middle:
+              - 31.67
+              - -102.25
+              hours:
+              - 2025-05-28T17
+              - 2025-05-28T18
+              - 2025-05-28T19
+              airports:
+                midland: '72265023023'
+                odessa: '72264803031'
+            casa_grande:
+              middle:
+              - 32.77
+              - -111.8
+              hours:
+              - 2024-11-21T18
+              - 2024-11-21T19
+              airports:
+                casa_grande: '72274803914'
+          well:
+            at:
+            - 31.6585
+            - 5.9053
+            from: 2019-09
+            months: 12
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              east: 128_165_10u
+              north: 128_166_10v
+              east_100: 228_246_100u
+              north_100: 228_247_100v
+              depth: 128_159_blh
+            airport:
+              code: '60581099999'
+              at:
+              - 31.673
+              - 6.1404
+        fit_scene:
+          seed: 351
+          when: 2025-05-28T18:09
+          half: 45
+          away: 15
+          near: 4
+          length: longest
+          leaks:
+            count: 1600
+            rates:
+            - 100.0
+            - 5000.0
+          like: 1.6
+          fewest: 30
+          light: 0.05
+          share: 0.7
+          draws: 20000
+          bins:
+          - 100.0
+          - 3200.0
+          - 41
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+          - 0.95
+          elsewhere: 300
+          pad: 0.25
+          plain: 0.05
+          core: 6.0
+          lines:
+          - 1.0
+          - 8.0
+          - 15
+          show: 20
+          smallest:
+            rates:
+            - 50.0
+            - 2000.0
+            - 9
+            count: 120
+            winds:
+            - 3.0
+            - 5.0
+        opened:
+          darkest: 0.05
+          pressure:
+            midland: 0.91
+            casa_grande: 0.95
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+      ../../configs/reports/ftm-learned-detectors.yaml:
+        fetch_grounds:
+          host: 
+            https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+          window:
+          - 2110.0
+          - 2390.0
+          steps: 20
+          noise: 0.01
+          scenes:
+            goldfield:
+              id: '20240925_185509_74_4001'
+              kind: desert
+              where: Nevada
+              rows:
+              - 200
+              - 360
+            sonora_1:
+              id: '20250501_185910_74_4001'
+              kind: desert
+              where: Arizona
+              rows:
+              - 200
+              - 360
+            sonora_2:
+              id: '20250729_185850_46_4001'
+              kind: desert
+              where: Mexico
+              rows:
+              - 200
+              - 360
+            nubia:
+              id: '20250509_090323_87_4001'
+              kind: desert
+              where: Sudan
+              rows:
+              - 200
+              - 360
+            ferlo:
+              id: '20250516_121248_87_4001'
+              kind: desert
+              where: Senegal
+              rows:
+              - 200
+              - 360
+            kalahari:
+              id: '20250829_093133_42_4001'
+              kind: desert
+              where: South Africa
+              rows:
+              - 200
+              - 360
+            air:
+              id: '20250928_111052_93_4001'
+              kind: desert
+              where: Niger
+              rows:
+              - 200
+              - 360
+            egypt:
+              id: '20250606_090504_75_4001'
+              kind: desert
+              where: Egypt
+              rows:
+              - 170
+              - 330
+            saigon:
+              id: '20250407_035509_25_4001'
+              kind: city
+              where: Ho Chi Minh City
+              rows:
+              - 0
+              - 160
+            portland:
+              id: '20250423_193451_57_4001'
+              kind: city
+              where: Portland
+              rows:
+              - 200
+              - 360
+            nagoya:
+              id: '20250503_020525_16_4001'
+              kind: city
+              where: Nagoya
+              rows:
+              - 100
+              - 260
+            oakland:
+              id: '20250514_193937_64_4001'
+              kind: city
+              where: Oakland
+              rows:
+              - 330
+              - 490
+            jacksonville:
+              id: '20250516_164837_16_4001'
+              kind: city
+              where: Jacksonville
+              rows:
+              - 200
+              - 360
+            rochester:
+              id: '20250704_165208_78_4001'
+              kind: city
+              where: Rochester
+              rows:
+              - 180
+              - 340
+            thessaloniki:
+              id: '20250712_100036_58_4001'
+              kind: city
+              where: Thessaloniki
+              rows:
+              - 20
+              - 180
+            detroit:
+              id: '20250914_171527_18_4001'
+              kind: city
+              where: Detroit
+              rows:
+              - 200
+              - 360
+            sindh:
+              id: '20250114_062056_92_4001'
+              kind: plumes
+              where: Pakistan
+              rows:
+              - 230
+              - 600
+            yamal:
+              id: '20250226_065447_19_4001'
+              kind: plumes
+              where: Siberia
+              rows:
+              - 430
+              - 747
+              trust_clouds: false
+            santos_1:
+              id: '20250423_134021_00_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 440
+              - 640
+            santos_2:
+              id: '20250423_134026_31_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 0
+              - 400
+          beside: desert
+        grounds:
+          darkest: 0.05
+          least: 30
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-matched-filter.yaml:
+        ground:
+          scene: desert
+          window:
+          - 2110.0
+          - 2390.0
+          plumes:
+            near: 5
+            blur: 2.0
+            above: 0.8
+            grow: 3
+            passes: 2
+          crop:
+            rows:
+            - 228
+            - 308
+            columns:
+            - 420
+            - 600
+      ../../configs/reports/ftm-near-ground.yaml:
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+    outs:
+    - path: fits/scene.json
+      hash: md5
+      md5: 9f5203c43dd7bd0d57dcb055a0e13d13
+      size: 594369
+    - path: fits/scene.npz
+      hash: md5
+      md5: 8013becee997e4a06d9805a26fbc5b20
+      size: 2220817
+  fit_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_year.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-advanced-filters/hunt.py
+      hash: md5
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
+    - path: ../ftm-band-ratios/data
+      hash: md5
+      md5: 66e01b3fcf38d769866f6b75b0db47c1.dir
+      size: 59403133
+      nfiles: 4
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-learned-detectors/grounds.py
+      hash: md5
+      md5: 98b99b1d6518bfd8bd297852fb30aa34
+      size: 3116
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-matched-filter/ground.py
+      hash: md5
+      md5: 588e78ed8a3d712604e31a9f7481a133
+      size: 4920
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/target.py
+      hash: md5
+      md5: 4a60f4a7469facd66224fb835cefadb2
+      size: 3691
+    - path: ../ftm-near-ground/fits/winds.json
+      hash: md5
+      md5: 37c37b20c102a962761e225e0d60fe1b
+      size: 25464
+    - path: ../ftm-persistency/fits/planted.npy
+      hash: md5
+      md5: d843ddfeba1549f6c84d5d5d41cc7c87
+      size: 278528
+    - path: ../ftm-persistency/fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: chain.py
+      hash: md5
+      md5: 5f6bdc6bbec45cfe452f1fa32d05ba92
+      size: 6352
+    - path: data/well_weather.npz
+      hash: md5
+      md5: 5e3fea9dcaaaf6de276903b3bc7e215b
+      size: 235195
+    - path: fit_year.py
+      hash: md5
+      md5: 75efc631fa83efd2a7211c9b2c7efe74
+      size: 6178
+    - path: fits/landsat.npz
+      hash: md5
+      md5: d349377543af6c110a86b89f0cb85c78
+      size: 64123
+    - path: opened.py
+      hash: md5
+      md5: c89d0dd462ec583dfa5e4f375a14cfac
+      size: 2440
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    - path: year.py
+      hash: md5
+      md5: 2530cbb9b03c26eb25e7cfbe1801c96a
+      size: 12059
+    params:
+      ../../configs/reports/ftm-advanced-filters.yaml:
+        hunt:
+          window:
+          - 2110.0
+          - 2390.0
+          left_out:
+            city:
+            - 75
+            - 275
+            - 110
+            - 265
+            farmland:
+            - 0
+            - 0
+            - 0
+            - 0
+          darkest: 0.02
+          gas:
+          - 1.0
+          - 100000.0
+          - 200
+          leaks:
+            rates:
+            - 100.0
+            - 3000.0
+            - 12
+            wind: 3.0
+            layouts: 4
+            each: 24
+            reach:
+            - 40
+            - 21
+            own: 0.02
+            seed: 131
+          touch: 5
+          wrong: 10
+          tries: 400
+      ../../configs/reports/ftm-capstones.yaml:
+        chain:
+          around:
+            step: 3
+            side: 15
+          blur: 1.0
+          line: 4.5
+          least: 5
+          grow: 2
+          ring:
+          - 2
+          - 6
+          said:
+          - 0.3
+          - 10.0
+          - 98
+        fit_year:
+          seed: 353
+          shared:
+            wind: 0.093
+            light: 0.05
+            shape: 0.1
+          line: 2.0
+          believed:
+          - 1.0
+          - 0.05
+          - 0.0
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+        look_landsat:
+          pixel: 30.0
+          clean:
+          - '20190928'
+          - '20200813'
+          - '20200829'
+          seed: 352
+        opened:
+          darkest: 0.05
+          pressure:
+            midland: 0.91
+            casa_grande: 0.95
+        year:
+          first: '2019-09-01'
+          last: '2020-09-01'
+          stopped: '2020-08-10'
+          hour: 10
+          every: 4
+          draws: 400
+          rates:
+          - 0.3
+          - 80.0
+          - 48
+          usable: 1.6
+          winds: 24
+          calm: 0.5
+          sure: 30.0
+          finest: 0.5
+          prior:
+            middle:
+            - 1.6
+            - 1.0
+            spread:
+            - -0.7
+            - 0.6
+            memory:
+            - 2.3
+            - 1.2
+            spell:
+            - 3.4
+            - 1.2
+            pause:
+            - 1.6
+            - 1.2
+          starts:
+          - -0.5
+          - 0.5
+          tails: 5
+          tries: 4000
+          rounds: 4
+          wider: 1.15
+          widest: 1.5
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+      ../../configs/reports/ftm-learned-detectors.yaml:
+        fetch_grounds:
+          host: 
+            https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+          window:
+          - 2110.0
+          - 2390.0
+          steps: 20
+          noise: 0.01
+          scenes:
+            goldfield:
+              id: '20240925_185509_74_4001'
+              kind: desert
+              where: Nevada
+              rows:
+              - 200
+              - 360
+            sonora_1:
+              id: '20250501_185910_74_4001'
+              kind: desert
+              where: Arizona
+              rows:
+              - 200
+              - 360
+            sonora_2:
+              id: '20250729_185850_46_4001'
+              kind: desert
+              where: Mexico
+              rows:
+              - 200
+              - 360
+            nubia:
+              id: '20250509_090323_87_4001'
+              kind: desert
+              where: Sudan
+              rows:
+              - 200
+              - 360
+            ferlo:
+              id: '20250516_121248_87_4001'
+              kind: desert
+              where: Senegal
+              rows:
+              - 200
+              - 360
+            kalahari:
+              id: '20250829_093133_42_4001'
+              kind: desert
+              where: South Africa
+              rows:
+              - 200
+              - 360
+            air:
+              id: '20250928_111052_93_4001'
+              kind: desert
+              where: Niger
+              rows:
+              - 200
+              - 360
+            egypt:
+              id: '20250606_090504_75_4001'
+              kind: desert
+              where: Egypt
+              rows:
+              - 170
+              - 330
+            saigon:
+              id: '20250407_035509_25_4001'
+              kind: city
+              where: Ho Chi Minh City
+              rows:
+              - 0
+              - 160
+            portland:
+              id: '20250423_193451_57_4001'
+              kind: city
+              where: Portland
+              rows:
+              - 200
+              - 360
+            nagoya:
+              id: '20250503_020525_16_4001'
+              kind: city
+              where: Nagoya
+              rows:
+              - 100
+              - 260
+            oakland:
+              id: '20250514_193937_64_4001'
+              kind: city
+              where: Oakland
+              rows:
+              - 330
+              - 490
+            jacksonville:
+              id: '20250516_164837_16_4001'
+              kind: city
+              where: Jacksonville
+              rows:
+              - 200
+              - 360
+            rochester:
+              id: '20250704_165208_78_4001'
+              kind: city
+              where: Rochester
+              rows:
+              - 180
+              - 340
+            thessaloniki:
+              id: '20250712_100036_58_4001'
+              kind: city
+              where: Thessaloniki
+              rows:
+              - 20
+              - 180
+            detroit:
+              id: '20250914_171527_18_4001'
+              kind: city
+              where: Detroit
+              rows:
+              - 200
+              - 360
+            sindh:
+              id: '20250114_062056_92_4001'
+              kind: plumes
+              where: Pakistan
+              rows:
+              - 230
+              - 600
+            yamal:
+              id: '20250226_065447_19_4001'
+              kind: plumes
+              where: Siberia
+              rows:
+              - 430
+              - 747
+              trust_clouds: false
+            santos_1:
+              id: '20250423_134021_00_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 440
+              - 640
+            santos_2:
+              id: '20250423_134026_31_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 0
+              - 400
+          beside: desert
+        grounds:
+          darkest: 0.05
+          least: 30
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-matched-filter.yaml:
+        ground:
+          scene: desert
+          window:
+          - 2110.0
+          - 2390.0
+          plumes:
+            near: 5
+            blur: 2.0
+            above: 0.8
+            grow: 3
+            passes: 2
+          crop:
+            rows:
+            - 228
+            - 308
+            columns:
+            - 420
+            - 600
+      ../../configs/reports/ftm-persistency.yaml:
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/year.json
+      hash: md5
+      md5: 77378892eb85012c63cd57f63f82f5d7
+      size: 103453
+  draw_one_scene:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_scene.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../ftm-populations/leaks.js
+      hash: md5
+      md5: ebf7b648a6764363d2430228c34c6b5d
+      size: 2740
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-looks/shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_one_scene.py
+      hash: md5
+      md5: e2d0481db617e01346ba08ab8765e39a
+      size: 1363
+    - path: figuring.py
+      hash: md5
+      md5: 35fab1f93cb330e5ee2b7ee532f91020
+      size: 1928
+    - path: fits/scene.json
+      hash: md5
+      md5: 9f5203c43dd7bd0d57dcb055a0e13d13
+      size: 594369
+    - path: fits/scene.npz
+      hash: md5
+      md5: 8013becee997e4a06d9805a26fbc5b20
+      size: 2220817
+    - path: one_scene.js
+      hash: md5
+      md5: 8ebfd78f92c08f48cde998e7958c07ca
+      size: 10230
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    params:
+      ../../configs/reports/ftm-capstones.yaml:
+        fit_scene:
+          seed: 351
+          when: 2025-05-28T18:09
+          half: 45
+          away: 15
+          near: 4
+          length: longest
+          leaks:
+            count: 1600
+            rates:
+            - 100.0
+            - 5000.0
+          like: 1.6
+          fewest: 30
+          light: 0.05
+          share: 0.7
+          draws: 20000
+          bins:
+          - 100.0
+          - 3200.0
+          - 41
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+          - 0.95
+          elsewhere: 300
+          pad: 0.25
+          plain: 0.05
+          core: 6.0
+          lines:
+          - 1.0
+          - 8.0
+          - 15
+          show: 20
+          smallest:
+            rates:
+            - 50.0
+            - 2000.0
+            - 9
+            count: 120
+            winds:
+            - 3.0
+            - 5.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-scene
+      hash: md5
+      md5: 3f546dff8973bed9c59da3684d36069a.dir
+      size: 4038576
+      nfiles: 7
+    - path: html/one_scene
+      hash: md5
+      md5: 3f546dff8973bed9c59da3684d36069a.dir
+      size: 4038576
+      nfiles: 7
+  draw_one_planet:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_planet.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-around-the-planet/data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: ../ftm-around-the-planet/world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-looks/shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_one_planet.py
+      hash: md5
+      md5: 4777af5b81d50847d36a97fbfba9f81e
+      size: 3273
+    - path: figuring.py
+      hash: md5
+      md5: 35fab1f93cb330e5ee2b7ee532f91020
+      size: 1928
+    - path: fits/one_planet.json
+      hash: md5
+      md5: a0a30a00e2ddc33dd1d2d7293f07b71a
+      size: 434089
+    - path: one_planet.js
+      hash: md5
+      md5: 5b4f0f6dedeb0652bb2e0634f9535271
+      size: 10178
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-planet
+      hash: md5
+      md5: 7a0895cdd18482d2d25efffdab2e4884.dir
+      size: 681813
+      nfiles: 6
+    - path: html/one_planet
+      hash: md5
+      md5: 7a0895cdd18482d2d25efffdab2e4884.dir
+      size: 681813
+      nfiles: 6
+  draw_blind_test:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_blind_test.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../ftm-populations/leaks.js
+      hash: md5
+      md5: ebf7b648a6764363d2430228c34c6b5d
+      size: 2740
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-looks/shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: blind_test.js
+      hash: md5
+      md5: 5d9f353d076ad2cbaeb84d22b5573cc4
+      size: 7695
+    - path: draw_blind_test.py
+      hash: md5
+      md5: 69c6bedec136e6eb0991d856ac7d0ee6
+      size: 1661
+    - path: figuring.py
+      hash: md5
+      md5: 35fab1f93cb330e5ee2b7ee532f91020
+      size: 1928
+    - path: fits/answer.json
+      hash: md5
+      md5: ddacffe0614235f62885993ce83fb290
+      size: 29031
+    - path: fits/meter.json
+      hash: md5
+      md5: f4369657fb1577b2c90ff1c4fecadc89
+      size: 388089
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    outs:
+    - path: ../../docs/apps/browser/data/methane-blind-test
+      hash: md5
+      md5: 142900b6ea18633345672adce18a32a1.dir
+      size: 1067807
+      nfiles: 5
+    - path: html/blind_test
+      hash: md5
+      md5: 142900b6ea18633345672adce18a32a1.dir
+      size: 1067807
+      nfiles: 5
+  exam_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python exam_year.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/gaussian_plume.py
+      hash: md5
+      md5: 893fa3311f28a3a2b1ab921ac0f53633
+      size: 3275
+    - path: ../ftm-advanced-filters/hunt.py
+      hash: md5
+      md5: 38b557345302b6bd6392f8a37c673032
+      size: 10191
+    - path: ../ftm-band-ratios/data
+      hash: md5
+      md5: 66e01b3fcf38d769866f6b75b0db47c1.dir
+      size: 59403133
+      nfiles: 4
+    - path: ../ftm-full-light/air.py
+      hash: md5
+      md5: a777ae05eebd29b0e268fba1e5998ac3
+      size: 4844
+    - path: ../ftm-full-light/continuum.py
+      hash: md5
+      md5: c96013c7a80c7cf2aea0de0c1aafdeaf
+      size: 1335
+    - path: ../ftm-learned-detectors/grounds.py
+      hash: md5
+      md5: 98b99b1d6518bfd8bd297852fb30aa34
+      size: 3116
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-matched-filter/ground.py
+      hash: md5
+      md5: 588e78ed8a3d712604e31a9f7481a133
+      size: 4920
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/target.py
+      hash: md5
+      md5: 4a60f4a7469facd66224fb835cefadb2
+      size: 3691
+    - path: ../ftm-near-ground/fits/winds.json
+      hash: md5
+      md5: 37c37b20c102a962761e225e0d60fe1b
+      size: 25464
+    - path: ../ftm-persistency/fits/planted.npy
+      hash: md5
+      md5: d843ddfeba1549f6c84d5d5d41cc7c87
+      size: 278528
+    - path: ../ftm-persistency/fits/well.npz
+      hash: md5
+      md5: 1a65ca0c0b5687d1e42f60b1640c5a8f
+      size: 21748988
+    - path: chain.py
+      hash: md5
+      md5: 5f6bdc6bbec45cfe452f1fa32d05ba92
+      size: 6352
+    - path: data/well_weather.npz
+      hash: md5
+      md5: 5e3fea9dcaaaf6de276903b3bc7e215b
+      size: 235195
+    - path: exam_year.py
+      hash: md5
+      md5: 35f2a2bcba78ba19ee86870538c9f5b2
+      size: 2205
+    - path: fit_year.py
+      hash: md5
+      md5: 75efc631fa83efd2a7211c9b2c7efe74
+      size: 6178
+    - path: fits/landsat.npz
+      hash: md5
+      md5: d349377543af6c110a86b89f0cb85c78
+      size: 64123
+    - path: opened.py
+      hash: md5
+      md5: c89d0dd462ec583dfa5e4f375a14cfac
+      size: 2440
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: shelf.py
+      hash: md5
+      md5: f119cb001244dab478449656272eda23
+      size: 408
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    - path: year.py
+      hash: md5
+      md5: 2530cbb9b03c26eb25e7cfbe1801c96a
+      size: 12059
+    params:
+      ../../configs/reports/ftm-advanced-filters.yaml:
+        hunt:
+          window:
+          - 2110.0
+          - 2390.0
+          left_out:
+            city:
+            - 75
+            - 275
+            - 110
+            - 265
+            farmland:
+            - 0
+            - 0
+            - 0
+            - 0
+          darkest: 0.02
+          gas:
+          - 1.0
+          - 100000.0
+          - 200
+          leaks:
+            rates:
+            - 100.0
+            - 3000.0
+            - 12
+            wind: 3.0
+            layouts: 4
+            each: 24
+            reach:
+            - 40
+            - 21
+            own: 0.02
+            seed: 131
+          touch: 5
+          wrong: 10
+          tries: 400
+      ../../configs/reports/ftm-capstones.yaml:
+        chain:
+          around:
+            step: 3
+            side: 15
+          blur: 1.0
+          line: 4.5
+          least: 5
+          grow: 2
+          ring:
+          - 2
+          - 6
+          said:
+          - 0.3
+          - 10.0
+          - 98
+        exam_year:
+          seed: 354
+          exam: 48
+          few:
+            looks:
+            - 6
+            - 12
+            - 24
+            - 48
+            - 96
+            times: 6
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+        fit_year:
+          seed: 353
+          shared:
+            wind: 0.093
+            light: 0.05
+            shape: 0.1
+          line: 2.0
+          believed:
+          - 1.0
+          - 0.05
+          - 0.0
+          levels:
+          - 0.5
+          - 0.8
+          - 0.9
+        look_landsat:
+          pixel: 30.0
+          clean:
+          - '20190928'
+          - '20200813'
+          - '20200829'
+          seed: 352
+        opened:
+          darkest: 0.05
+          pressure:
+            midland: 0.91
+            casa_grande: 0.95
+        year:
+          first: '2019-09-01'
+          last: '2020-09-01'
+          stopped: '2020-08-10'
+          hour: 10
+          every: 4
+          draws: 400
+          rates:
+          - 0.3
+          - 80.0
+          - 48
+          usable: 1.6
+          winds: 24
+          calm: 0.5
+          sure: 30.0
+          finest: 0.5
+          prior:
+            middle:
+            - 1.6
+            - 1.0
+            spread:
+            - -0.7
+            - 0.6
+            memory:
+            - 2.3
+            - 1.2
+            spell:
+            - 3.4
+            - 1.2
+            pause:
+            - 1.6
+            - 1.2
+          starts:
+          - -0.5
+          - 0.5
+          tails: 5
+          tries: 4000
+          rounds: 4
+          wider: 1.15
+          widest: 1.5
+      ../../configs/reports/ftm-full-light.yaml:
+        air:
+          ch4: 1.9e-06
+          co2: 0.000425
+          band:
+            centre: 2317.0
+            width: 8.5
+          slab:
+            pressure: 1.0
+            temperature: 288.0
+          satellites:
+            Sentinel-2 B12:
+              window: long
+              srf:
+              - S2A
+              - B12
+            Sentinel-2 B11:
+              window: short
+              srf:
+              - S2A
+              - B11
+            EMIT:
+              window: long
+              centre: 2317.0
+              width: 8.8
+            Tanager-1:
+              window: long
+              centre: 2317.0
+              width: 5.5
+            TROPOMI:
+              window: long
+              centre: 2317.1
+              width: 0.25
+            GHGSat:
+              window: short
+              centre: 1666.0
+              width: 0.3
+        cut_tables:
+          windows:
+            long:
+            - 4180.0
+            - 4900.0
+            short:
+            - 5900.0
+            - 6500.0
+          gases:
+            long:
+            - CH4
+            - H2O
+            - CO2
+            - N2O
+            - CO
+            short:
+            - CH4
+            - H2O
+            - CO2
+          temperatures:
+          - 180.0
+          - 300.0
+      ../../configs/reports/ftm-learned-detectors.yaml:
+        fetch_grounds:
+          host: 
+            https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery
+          window:
+          - 2110.0
+          - 2390.0
+          steps: 20
+          noise: 0.01
+          scenes:
+            goldfield:
+              id: '20240925_185509_74_4001'
+              kind: desert
+              where: Nevada
+              rows:
+              - 200
+              - 360
+            sonora_1:
+              id: '20250501_185910_74_4001'
+              kind: desert
+              where: Arizona
+              rows:
+              - 200
+              - 360
+            sonora_2:
+              id: '20250729_185850_46_4001'
+              kind: desert
+              where: Mexico
+              rows:
+              - 200
+              - 360
+            nubia:
+              id: '20250509_090323_87_4001'
+              kind: desert
+              where: Sudan
+              rows:
+              - 200
+              - 360
+            ferlo:
+              id: '20250516_121248_87_4001'
+              kind: desert
+              where: Senegal
+              rows:
+              - 200
+              - 360
+            kalahari:
+              id: '20250829_093133_42_4001'
+              kind: desert
+              where: South Africa
+              rows:
+              - 200
+              - 360
+            air:
+              id: '20250928_111052_93_4001'
+              kind: desert
+              where: Niger
+              rows:
+              - 200
+              - 360
+            egypt:
+              id: '20250606_090504_75_4001'
+              kind: desert
+              where: Egypt
+              rows:
+              - 170
+              - 330
+            saigon:
+              id: '20250407_035509_25_4001'
+              kind: city
+              where: Ho Chi Minh City
+              rows:
+              - 0
+              - 160
+            portland:
+              id: '20250423_193451_57_4001'
+              kind: city
+              where: Portland
+              rows:
+              - 200
+              - 360
+            nagoya:
+              id: '20250503_020525_16_4001'
+              kind: city
+              where: Nagoya
+              rows:
+              - 100
+              - 260
+            oakland:
+              id: '20250514_193937_64_4001'
+              kind: city
+              where: Oakland
+              rows:
+              - 330
+              - 490
+            jacksonville:
+              id: '20250516_164837_16_4001'
+              kind: city
+              where: Jacksonville
+              rows:
+              - 200
+              - 360
+            rochester:
+              id: '20250704_165208_78_4001'
+              kind: city
+              where: Rochester
+              rows:
+              - 180
+              - 340
+            thessaloniki:
+              id: '20250712_100036_58_4001'
+              kind: city
+              where: Thessaloniki
+              rows:
+              - 20
+              - 180
+            detroit:
+              id: '20250914_171527_18_4001'
+              kind: city
+              where: Detroit
+              rows:
+              - 200
+              - 360
+            sindh:
+              id: '20250114_062056_92_4001'
+              kind: plumes
+              where: Pakistan
+              rows:
+              - 230
+              - 600
+            yamal:
+              id: '20250226_065447_19_4001'
+              kind: plumes
+              where: Siberia
+              rows:
+              - 430
+              - 747
+              trust_clouds: false
+            santos_1:
+              id: '20250423_134021_00_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 440
+              - 640
+            santos_2:
+              id: '20250423_134026_31_4001'
+              kind: plumes
+              where: off Brazil
+              rows:
+              - 0
+              - 400
+          beside: desert
+        grounds:
+          darkest: 0.05
+          least: 30
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-matched-filter.yaml:
+        ground:
+          scene: desert
+          window:
+          - 2110.0
+          - 2390.0
+          plumes:
+            near: 5
+            blur: 2.0
+            above: 0.8
+            grow: 3
+            passes: 2
+          crop:
+            rows:
+            - 228
+            - 308
+            columns:
+            - 420
+            - 600
+      ../../configs/reports/ftm-persistency.yaml:
+        watch:
+          first: '20191009'
+          last: '20200809'
+          clean:
+          - '20190901'
+          - '20190909'
+          - '20190916'
+          - '20190919'
+          - '20190924'
+          - '20190926'
+          - '20190929'
+          - '20191001'
+          - '20191004'
+          - '20191006'
+          source:
+          - 100
+          - 100
+          plume:
+            wind: 3.0
+            directions: 24
+            half: 25
+            faint: 30.0
+          reach: 3
+          places:
+            edge: 30
+            step: 10
+            away: 40
+          usable: 1.6
+          line: 2.0
+    outs:
+    - path: fits/year_exam.json
+      hash: md5
+      md5: 13f50fd7b6013d26febbe2339b931dd3
+      size: 10322
+  draw_one_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_year.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../ftm-populations/leaks.js
+      hash: md5
+      md5: ebf7b648a6764363d2430228c34c6b5d
+      size: 2740
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-permian-looks/shared.js
+      hash: md5
+      md5: 6d4a9fd6feddc77feea1c042eae746c4
+      size: 3833
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_one_year.py
+      hash: md5
+      md5: 2a9b885fda93f7e51f14f146cde17c6b
+      size: 1904
+    - path: figuring.py
+      hash: md5
+      md5: 35fab1f93cb330e5ee2b7ee532f91020
+      size: 1928
+    - path: fits/wide.json
+      hash: md5
+      md5: 75457b81e9bd6678c497210b49454c39
+      size: 21620
+    - path: fits/year.json
+      hash: md5
+      md5: 77378892eb85012c63cd57f63f82f5d7
+      size: 103453
+    - path: fits/year_exam.json
+      hash: md5
+      md5: 13f50fd7b6013d26febbe2339b931dd3
+      size: 10322
+    - path: one_year.js
+      hash: md5
+      md5: 334b0d0c9a2f19f86f2286e124d3b8fc
+      size: 10699
+    - path: pyproject.toml
+      hash: md5
+      md5: 3c1066aa046e21c94bd5b808db14a36d
+      size: 3888
+    - path: uv.lock
+      hash: md5
+      md5: 0599f7d93a3b5313e35bfa8088464974
+      size: 125086
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-year
+      hash: md5
+      md5: ef7181b808272b6ca76bfd14b2a4bded.dir
+      size: 498342
+      nfiles: 7
+    - path: html/one_year
+      hash: md5
+      md5: ef7181b808272b6ca76bfd14b2a4bded.dir
+      size: 498342
+      nfiles: 7

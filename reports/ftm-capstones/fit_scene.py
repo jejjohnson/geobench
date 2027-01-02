@@ -5,9 +5,17 @@ import json
 
 import numpy as np
 
-from chain import CONFIG as CHAIN, Picture, Winds, laid, mass_and_length, smooth_ground, torn
+from chain import (
+    CONFIG as CHAIN,
+    Picture,
+    Winds,
+    laid,
+    mass_and_length,
+    smooth_ground,
+    torn,
+)
 from geophysix.wind import wind_direction
-from opened import HERE, save
+from shelf import HERE, save
 from scipy.ndimage import binary_dilation, gaussian_filter
 
 from geobench.tutorials.groups import touching_groups
@@ -30,7 +38,9 @@ HALF = CONFIG["half"]
 def last(when, wind, turn, now):
     """An airport's last report before a minute."""
     k = np.flatnonzero(when <= np.datetime64(now))[-1]
-    comes_from = None if np.isnan(turn[k]) else float(turn[k])  # calm, or from all sides
+    comes_from = (
+        None if np.isnan(turn[k]) else float(turn[k])
+    )  # calm, or from all sides
     return dict(when=str(when[k]), wind=float(wind[k]), turn=comes_from)
 
 
@@ -185,9 +195,7 @@ def budget(links, mass, length, winds, rng):
     shares = []
     for k in range(2 ** len(NAMES)):  # which links are perfect, one bit each
         made = draws(*(n for i, n in enumerate(NAMES) if k >> i & 1))
-        shares.append(
-            dict(bars=np.histogram(made, edges)[0] / len(made), **bar(made))
-        )
+        shares.append(dict(bars=np.histogram(made, edges)[0] / len(made), **bar(made)))
     return dict(
         names=NAMES,
         edges=edges,
@@ -213,8 +221,12 @@ def exam(d, links, test, hrrr, rng):
         low, middle, high = np.quantile(draws, [0.05, 0.5, 0.95])
         rows.append(
             [
-                d["rate"][i], low, middle, high,
-                np.mean(draws < d["rate"][i]), np.mean(sure < d["rate"][i]),
+                d["rate"][i],
+                low,
+                middle,
+                high,
+                np.mean(draws < d["rate"][i]),
+                np.mean(sure < d["rate"][i]),
             ]  # fmt: skip
         )
     rows = np.array(rows)
@@ -405,9 +417,13 @@ if __name__ == "__main__":
             finds=[
                 f
                 | dict(
-                    place=[float(v[f["at"]]) for v in (scene.latitude, scene.longitude)],
+                    place=[
+                        float(v[f["at"]]) for v in (scene.latitude, scene.longitude)
+                    ],
                     gas=crop(scene.gas_map, f["at"], show).round().astype(int),
-                    light=(100 * crop(scene.grey / np.median(scene.grey), f["at"], show))
+                    light=(
+                        100 * crop(scene.grey / np.median(scene.grey), f["at"], show)
+                    )
                     .round()
                     .astype(int),
                 )

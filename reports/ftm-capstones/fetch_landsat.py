@@ -29,9 +29,7 @@ def folders(tile):
         found += json.loads(answer).get("prefixes", [])
     day = lambda f: f.rstrip("/").split("/")[-1].split("_")[3]
     return [
-        f
-        for f in found
-        if "_RT/" not in f and CONFIG["from"] <= day(f) < CONFIG["to"]
+        f for f in found if "_RT/" not in f and CONFIG["from"] <= day(f) < CONFIG["to"]
     ]
 
 

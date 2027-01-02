@@ -58,7 +58,7 @@ fit_scene:  # 35.1
   like: 1.6  # a leak that was put in resembles the find if its mass is within this factor
   fewest: 30  # leaks that resemble a mass, or it isn't tested
   light: 0.05  # the gas that a ppm m stands for: HITRAN's error bars move methane by 2.7 % (7.3), a plume in layers 1 to 9 % (9.3)
-  share: 0.7  # of what is odd about a find that methane has to explain: EMIT's published line (18.3)
+  share: 0.7  # of what is odd about a find that methane has to explain: borrowed from EMIT's 0.3 (18.3), whose measure is another
   draws: 20000
   bins: [100.0, 3200.0, 41]  # kg/h: the edges of the histograms
   levels: [0.5, 0.8, 0.9, 0.95]
@@ -128,7 +128,11 @@ fit_year:
   seed: 353
   shared: {wind: 0.093, light: 0.05, shape: 0.10}  # errors that all looks have in common, in ln of the rate: what ERA5 keeps getting wrong at one place (2.3), the gas that a signal stands for (7.3, 9.3), and our plumes against real ones (a guess)
   line: 2.0  # times the noise: a plume, as in ftm-persistency
-  one: 0.5  # the error of one rate, as a share of it, for the formula
+  believed: [1.0, 0.05, 0.0]  # the rule of a wind model that is right: no stretch, a blur of 5 cm/s
+  levels: [0.5, 0.8, 0.9]
+
+exam_year:
+  seed: 354
   exam: 48  # made-up years
   few: {looks: [6, 12, 24, 48, 96], times: 6}
   levels: [0.5, 0.8, 0.9]
@@ -136,3 +140,61 @@ fit_year:
 answer_scene:  # 35.5
   seed: 355
   when: "2024-11-21T18:37"
+
+fit_wide:
+  seed: 20270102
+  at: [31.6585, 5.9053]
+  orbit: 90  # minutes that hold one pass
+  leak: ["2019-10-09", "2020-08-09"]
+  put: 20  # t/h, added to the looks without the leak
+  around: [[40, 0], [-40, 0], [0, 40], [0, -40], [28, 28], [-28, 28], [28, -28], [-28, -28]]  # km north, east
+
+fetch_meter:  # 35.5: Stanford's metered releases of 2021 (Sherwin et al. 2023) and 2022 (Sherwin et al. 2024)
+  tests:
+    "2021":
+      url: "https://github.com/esherwin/SatelliteTesting"
+      commit: 4d7c182acee290014d9e0fa8ec95dcc06d79cd27
+      file: Data/matchedDF_Satellites_230130.csv
+      columns: {time: Stanford_timestamp, rate: cr_kgh_CH4_mean300}
+    "2022":
+      url: "https://github.com/sahar-elabbadi/SU-Controlled-Releases-2022"
+      commit: cd8d50e6eed32bef8accae4547b13f6bafa781d3
+      file: 05_satellites/01_input_data/Satellite_results_consolidated_clean_20230627.csv
+      columns: {time: "DateTime (UTC)", rate: ch4_kgh_mean}
+  brackets: [SRON]  # gives the least and the most of its answers, and no sigma: counted on its own
+  sites: {ehrenberg: [33.630637, -114.489480], casa_grande: [32.8218489, -111.7857599]}
+  passes:  # of Sentinel-2, UTC, with the meter on
+    ehrenberg: ["2021-10-19T18:25", "2021-10-22T18:35", "2021-10-27T18:35", "2021-10-29T18:25", "2021-11-03T18:25"]
+    casa_grande: ["2022-10-26T18:15", "2022-11-08T18:25", "2022-11-15T18:15", "2022-11-18T18:25"]
+
+fit_meter:
+  seed: 356
+  sigmas: [0.674, 1.0, 1.645, 1.96]  # half the width of a bar, in its own sigmas
+  levels: [0.5, 0.68, 0.9, 0.95]  # what such a bar should hold
+  redraws: 2000
+  sizes: [0, 700, 1200, 1600, 3000, 8000]  # kg/h: the groups of the meter's rates
+  each: 24  # leaks of our own in a picture
+  rates: [0.1, 40.0, 240]  # t/h: what the meter may read, as likely in each octave
+  draws: 4000
+  calm: 0.3  # m/s: the least wind that we believe
+  show: 40  # pixels of 20 m on each side of the pad
+
+versions:  # 35.4: every choice that somebody could defend, each with each
+  factors:
+    maps: [ours, others]  # of coal, oil and gas, rice and wetlands: chapter 33's, and its rivals
+    satellite: [blended, operational]  # TROPOMI corrected with GOSAT, and as it comes
+    oh: [0.01, 2.0, 5.0]  # %, one sigma of what OH has wrong everywhere alike: nothing, a good gas to measure it with, and 33.4's
+    crowd: [10, 40, 160]  # readings of the satellite that count as one
+    spread: [0.5, 1.0, 2.0]  # times chapter 33's error of the maps
+  own: 5.0  # %, and of what a belt and season have wrong on their own
+  start: 15.0  # ppb, the first guess of a reading's error
+  rounds: 3  # of fitting and looking at what is left
+
+fit_one_planet:
+  seed: 354
+  chapter: {maps: ours, satellite: blended, oh: 0.01, crowd: 40, spread: 1.0}  # the version of 33.1
+  witness: 11.0  # % less OH than in the model, at most: then methane lives a year longer, which methyl chloroform still allows (33.4)
+  together: 600.0  # km: stations nearer than this are hidden together
+  rounds: 400  # of finding the weights
+  draws: 40000
+  levels: [0.5, 0.8, 0.9]

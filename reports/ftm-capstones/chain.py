@@ -5,7 +5,7 @@ the same steps to say how wrong each of them is."""
 from functools import partial
 
 import numpy as np
-from opened import REPORTS, Opened
+from opened import Opened
 from scipy.ndimage import (
     binary_dilation,
     gaussian_filter,
@@ -13,6 +13,7 @@ from scipy.ndimage import (
     median_filter,
 )
 from scipy.stats import rice
+from shelf import REPORTS
 
 from geobench.tutorials.groups import touching_groups
 from geobench.tutorials.settings import read_settings

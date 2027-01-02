@@ -1,17 +1,14 @@
 """A whole scene that no chapter has looked at, with what `hunt.Scene` of chapter 13
 has, and the filter's map of it."""
 
-import json
 import sys
-from pathlib import Path
 
 import numpy as np
+from shelf import HERE, REPORTS
 
 from geobench.tutorials.settings import read_settings
 
 
-HERE = Path(__file__).resolve().parent
-REPORTS = HERE.parent
 # chapter 13: the judge; 16: what a detector sees; 19: masks and winds; 20: fits
 sys.path += [
     str(REPORTS / f"ftm-{name}")
@@ -23,8 +20,8 @@ sys.path += [
     )
 ]
 
-from grounds import HUNT, look  # noqa: E402
-from hunt import Fingerprint, Scene, side_lengths, weigh  # noqa: E402
+from grounds import HUNT  # noqa: E402
+from hunt import Fingerprint, Scene, side_lengths  # noqa: E402
 
 
 CONFIG = read_settings(__file__)
@@ -67,10 +64,3 @@ class Opened(Scene):
         )
         at = np.unravel_index(away.argmin(), away.shape)
         return tuple(int(v) for v in at), float(away.min() * 111195)
-
-
-def save(name, values):
-    """Write `fits/<name>.json`."""
-    (HERE / "fits").mkdir(exist_ok=True)
-    text = json.dumps(values, default=lambda v: v.tolist(), allow_nan=False)
-    (HERE / f"fits/{name}.json").write_text(text + "\n")

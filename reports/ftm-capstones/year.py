@@ -6,10 +6,9 @@ import json
 import jax
 import jax.numpy as jnp
 import numpy as np
-from chain import Winds
 from jax.scipy.special import logsumexp
 from jax.scipy.stats import norm
-from opened import HERE, REPORTS
+from shelf import HERE, REPORTS
 from scipy.optimize import minimize
 from scipy.stats import rice
 
@@ -18,7 +17,9 @@ from geobench.tutorials.settings import read_settings
 
 jax.config.update("jax_enable_x64", True)
 CONFIG = read_settings(__file__)
-ASSUMED = read_settings(REPORTS / "ftm-persistency/watch.py")["plume"]["wind"]  # m/s
+PLUME = read_settings(REPORTS / "ftm-persistency/watch.py")["plume"]
+ASSUMED = PLUME["wind"]  # m/s
+BARE = read_settings(HERE / "look_landsat.py")["clean"]  # taught Landsat's detector
 GRID = jnp.linspace(*np.log(CONFIG["rates"][:2]), CONFIG["rates"][2])  # ln t/h
 DAYS = np.arange(CONFIG["first"], CONFIG["last"], dtype="datetime64[D]")
 
@@ -89,7 +90,9 @@ def steps(h):
     still = norm.logpdf(GRID, mean, sd)
     still = jnp.exp(still - logsumexp(still))
     # a grid that is coarser than a day's change would hold the rate fast
-    wide = jnp.maximum(sd * jnp.sqrt(1 - keep**2), CONFIG["finest"] * (GRID[1] - GRID[0]))
+    wide = jnp.maximum(
+        sd * jnp.sqrt(1 - keep**2), CONFIG["finest"] * (GRID[1] - GRID[0])
+    )
     go = norm.logpdf(GRID[None], mean + keep * (GRID[:, None] - mean), wide)
     go = jnp.exp(go - logsumexp(go, 1, keepdims=True))
     top = jnp.concatenate([jnp.array([1 - start]), start * still])
@@ -142,14 +145,18 @@ def posterior(looks, rng, count):
     value = np.maximum(value, 1 / CONFIG["widest"] ** 2)
     nu, n = CONFIG["tails"], CONFIG["tries"]
     root = axes / np.sqrt(value)
-    for _ in range(CONFIG["rounds"]):  # the cloud moves to where the last one weighed most
+    for _ in range(
+        CONFIG["rounds"]
+    ):  # the cloud moves to where the last one weighed most
         z = rng.standard_normal((n, 5)) / np.sqrt(rng.chisquare(nu, n) / nu)[:, None]
         h = best + CONFIG["wider"] * z @ root.T
         log = np.asarray(many(h, looks)) + 0.5 * (nu + 5) * np.log1p((z**2).sum(1) / nu)
         w = np.exp(log - log.max())
         w /= w.sum()
         worth = float(1 / (w**2).sum())
-        flat = np.sqrt(w) / np.sqrt(w).sum()  # milder weights, which few draws can't rule
+        flat = (
+            np.sqrt(w) / np.sqrt(w).sum()
+        )  # milder weights, which few draws can't rule
         best = flat @ h
         root = np.linalg.cholesky(((h - best).T * flat) @ (h - best))
     return h[rng.choice(n, count, p=w)], worth
@@ -160,7 +167,9 @@ def days_of(h, looks, rng):
     ahead, step = np.asarray(chances(h, looks)), np.asarray(moves(h))
     count, days, _ = ahead.shape
     state = np.empty((count, days), int)
-    pick = lambda p: (p.cumsum(1) < rng.random((count, 1)) * p.sum(1, keepdims=True)).sum(1)
+    pick = lambda p: (
+        p.cumsum(1) < rng.random((count, 1)) * p.sum(1, keepdims=True)
+    ).sum(1)
     state[:, -1] = pick(ahead[:, -1])
     for t in range(days - 2, -1, -1):
         state[:, t] = pick(ahead[:, t] * step[np.arange(count), :, state[:, t + 1]])
@@ -189,7 +198,10 @@ def table():
     ] + [
         dict(day=d, craft="L8", reading=r, noise=n, toward=w)
         for d, r, n, w in zip(
-            land["days"], land["well"], np.median(land["empty"], 1), land["toward"],
+            land["days"],
+            land["well"],
+            np.median(land["empty"], 1),
+            land["toward"],
             strict=True,
         )  # fmt: skip
     ]
@@ -197,14 +209,16 @@ def table():
     speed = np.hypot(air["east"], air["north"])
     for r in rows:
         day = f"{r['day'][:4]}-{r['day'][4:6]}-{r['day'][6:]}"
-        hour = (np.datetime64(f"{day}T{CONFIG['hour']:02d}") - air["hour"][0]).astype(int)
+        hour = (np.datetime64(f"{day}T{CONFIG['hour']:02d}") - air["hour"][0]).astype(
+            int
+        )
         r |= dict(
             day=day,
             reading=float(r["reading"]),
             noise=float(r["noise"]),
             wind=float(speed[hour]),
             blows=float(np.degrees(np.arctan2(air["north"][hour], air["east"][hour]))),
-            toward=float(r["toward"]) * 15.0,
+            toward=float(r["toward"]) * 360 / PLUME["directions"],
             usable=bool(r["noise"] <= CONFIG["usable"]),
         )
     return sorted(rows, key=lambda r: (r["day"], r["craft"]))
@@ -218,7 +232,9 @@ def evidence(rows, readers, hrs):
         k = int((np.datetime64(r["day"]) - DAYS[0]).astype(int))
         reader = readers["L8" if r["craft"] == "L8" else "S2"]
         winds = quarters(hrs, r["wind"], CONFIG["winds"])
-        leak = np.append(0, rates)[:, None] * ASSUMED / np.maximum(winds, CONFIG["calm"])
+        leak = (
+            np.append(0, rates)[:, None] * ASSUMED / np.maximum(winds, CONFIG["calm"])
+        )
         law = reader.law(reader.p, jnp.asarray(leak), r["reading"], r["noise"])
         out[k] += np.asarray(logsumexp(law, 1)) - np.log(len(winds))
     return out
@@ -226,11 +242,17 @@ def evidence(rows, readers, hrs):
 
 def quiet():
     """Whether a day is known to be quiet: the days before the leak whose pictures taught
-    the detector the bare ground, and all days after the operator stopped it."""
+    the detectors the bare ground, and all days after the operator stopped it."""
     out = np.arange(len(DAYS)) >= number(CONFIG["stopped"])
-    for day in read_settings(REPORTS / "ftm-persistency/watch.py")["clean"]:
-        out[number(f"{day[:4]}-{day[4:6]}-{day[6:]}")] = True
+    for day in bare():
+        out[number(day)] = True
     return out
+
+
+def bare():
+    """The days whose pictures taught a detector what the ground looks like without gas."""
+    days = read_settings(REPORTS / "ftm-persistency/watch.py")["clean"] + BARE
+    return [f"{d[:4]}-{d[4:6]}-{d[6:]}" for d in days]
 
 
 def number(day):
@@ -276,7 +298,7 @@ def readers():
         noise, empty, made = np.median(f["empty"], 1), f["empty"], f["planted"]
     use = (noise <= CONFIG["usable"]) & ~np.isin(
         [str(d) for d in np.load(HERE / "fits/landsat.npz")["days"]],
-        read_settings(HERE / "look_landsat.py")["clean"],
+        BARE,
     )
     its = np.repeat(noise[use], empty.shape[1])
     out["L8"] = Reader(

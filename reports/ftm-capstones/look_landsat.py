@@ -6,14 +6,16 @@ import sys
 from functools import cache
 
 import numpy as np
-from opened import HERE, REPORTS
+from shelf import HERE, REPORTS
 from scipy.ndimage import map_coordinates, uniform_filter
 
 from geobench.tutorials.runs import run_jobs
 from geobench.tutorials.settings import read_settings
 
 
-sys.path += [str(REPORTS / f"ftm-{n}") for n in ("persistency", "band-ratios", "full-light")]
+sys.path += [
+    str(REPORTS / f"ftm-{n}") for n in ("persistency", "band-ratios", "full-light")
+]
 
 from air import GASES, opacity, slab, standard  # isort: skip
 from fit_slab_or_layers import air_mass, kilograms  # isort: skip
@@ -48,7 +50,10 @@ def table():
         )[0, ::-1]
         light = np.array(
             [
-                [np.exp(-a * (lines + square + dry + k * x * UNIT)) @ share for x in plumes]
+                [
+                    np.exp(-a * (lines + square + dry + k * x * UNIT)) @ share
+                    for x in plumes
+                ]
                 for a in paths
             ]
         )
@@ -69,7 +74,9 @@ def passes():
     half = read_settings(HERE / "fetch_landsat.py")["half"]
     at = half + (np.arange(SIDE) - WATCH["source"][0]) * PIXEL / CONFIG["pixel"]
     grid = np.stack(np.meshgrid(at, at, indexing="ij"))
-    for one, d in zip(light, json.loads((HERE / "data/landsat.json").read_text()), strict=True):
+    for one, d in zip(
+        light, json.loads((HERE / "data/landsat.json").read_text()), strict=True
+    ):
         ratio = np.log(one[names.index("B6")] / one[names.index("B7")])
         days[d["day"]] = d | dict(path=air_mass(d["sun"], 0.0))  # the later copy stays
         logs[d["day"]] = map_coordinates(ratio, grid, order=1)
@@ -106,7 +113,9 @@ def one_pass(i):
         cut = np.s_[row - half : row + half, column - half : column + half]
         for rate in PLANT["rates"]:
             extra = mean_signal(rate * gas, of, path)
-            rows.append([rate, reading_at(s[cut] + extra, forms, steep, (half, half))[0]])
+            rows.append(
+                [rate, reading_at(s[cut] + extra, forms, steep, (half, half))[0]]
+            )
     row, column = WATCH["source"]
     return dict(
         day=days[i]["day"],

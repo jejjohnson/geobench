@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how large is the one leak in this picture, and which link of the chain makes its error bar?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-scene
+problem: parameters-and-trends
+dataset: methane-midland-scene
+name: "One scene, from photons to kilograms an hour"
+report: ftm-capstones
+drawn_by: draw_one_scene
+hidden: "The rates of 730 leaks that we put into the same picture"
+seen: "One picture of Tanager-1 over Midland, the wind of HRRR, and as many other planted leaks to learn the errors from"
+rival: straight-line
+verdict: >-
+  Of 26 finds one passes the test for methane. It lets out 690 kg/h, with a 90 % range of 330 to 1,190; Carbon Mapper says 857 ± 124. The wind is off by 27 %, the shape of a ragged plume by 23 %, noise and outline by 22 %, and light to gas by 5 %. The 90 % ranges hold 90 % of the planted leaks (72 % of those below 150 kg/h), and 61 % if the wind is taken as exact.
+# The figures of the page, by the name of their file: the stage `draw_one_scene` writes them for this page.
+figures:
+  finds: "Everything that the filter found"
+  light: "The light of the last find"
+  outline: "From a map to kilograms"
+  wind: "A rate for every wind"
+  bar: "One error bar, link by link"
+  exam: "Does the bar hold?"
+next: >-
+  A picture over a site with a mast.

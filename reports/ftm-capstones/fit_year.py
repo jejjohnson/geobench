@@ -4,10 +4,21 @@ import json
 
 import numpy as np
 from chain import Winds
-from opened import HERE, REPORTS, save
-from year import ASSUMED, CONFIG as YEAR, DAYS, NAMES, Law, number, quiet, readers, table
+from shelf import REPORTS, save
+from year import (
+    ASSUMED,
+    CONFIG as YEAR,
+    DAYS,
+    NAMES,
+    Law,
+    bare,
+    era5,
+    number,
+    quiet,
+    readers,
+    table,
+)
 
-from geobench.tutorials.runs import run_jobs
 from geobench.tutorials.settings import read_settings
 
 
@@ -21,7 +32,8 @@ def era():
 
 
 def span(v, parts=(0.05, 0.5, 0.95)):
-    return np.quantile(v, parts)
+    """The 90 % range and the middle of the draws, which are the first axis."""
+    return np.quantile(v, parts, axis=0)
 
 
 def kind(craft):
@@ -30,28 +42,33 @@ def kind(craft):
 
 def shared(rng, count):
     """The factor that every look of a draw has in common."""
-    return np.exp(sum(s * rng.standard_normal(count) for s in CONFIG["shared"].values()))
+    return np.exp(
+        sum(s * rng.standard_normal(count) for s in CONFIG["shared"].values())
+    )
 
 
-def by_hand(rows, read, days=len(DAYS)):
+def by_hand(rows, read):
     """Three sums that need no chain   [kt]: the plumes' mean rate all year; zeros for the
-    clear looks without one; and each plume over the chance to see it."""
-    line = CONFIG["line"]
+    clear looks without one; and each plume over the chance to see it. A clear look on a
+    day that is known to be quiet is a zero too."""
+    line, known = CONFIG["line"], quiet()
     rate, seen = [], []
     for r in rows:
-        reader, hit = read[kind(r["craft"])], r["reading"] > line * r["noise"]
+        reader = read[kind(r["craft"])]
+        hit = r["reading"] > line * r["noise"] and not known[number(r["day"])]
         leak = float(reader.invert(r["reading"], r["noise"])) if hit else 0.0
         rate.append(leak * r["wind"] / ASSUMED)
-        seen.append(float(reader.seen(max(leak, 1e-3), r["noise"], line)) if hit else 1.0)
+        seen.append(
+            float(reader.seen(max(leak, 1e-3), r["noise"], line)) if hit else 1.0
+        )
     rate, seen = np.array(rate), np.array(seen)
-    hours, hit = days * 24 / 1000, rate > 0
-    s, off = rate[hit].std() / rate[hit].mean(), CONFIG["one"]
-    share = (hit / seen).sum() / len(rate)
+    hours, hit = len(DAYS) * 24 / 1000, rate > 0
+    each = rate / seen
     return dict(
         plumes=float(rate[hit].mean() * hours),
         zeros=float(rate.mean() * hours),
-        over_chance=float((rate / seen).mean() * hours),
-        error=float(np.sqrt(((1 + s**2) * (1 + off**2) / min(share, 1) - 1) / len(rate))),
+        over_chance=float(each.mean() * hours),
+        error=float(each.std(ddof=1) / each.mean() / np.sqrt(len(each))),
         looks=len(rate),
         seen=int(hit.sum()),
         rate=rate,
@@ -59,36 +76,37 @@ def by_hand(rows, read, days=len(DAYS)):
     )
 
 
-def one_exam(k):
-    """A made-up year with the same looks: how the true mass lies among the draws."""
-    rng = np.random.default_rng([CONFIG["seed"], 1, k])
-    read, hrs, rows = readers(), era(), usable()
-    law = Law(rows, read, hrs, quiet(), rng, 8)
-    truth = law.rates[0]
-    made = []
-    for r in rows:
-        wind = hrs.draw(r["wind"], 1, rng)[0]
-        leak = truth[number(r["day"])] * ASSUMED / max(wind, YEAR["calm"])
-        made.append(r | dict(reading=float(read[kind(r["craft"])].draw(leak, r["noise"], rng))))
-    got = Law(made, read, hrs, quiet(), rng)
-    mass = truth.sum() * 24 / 1000
-    return dict(number=k, truth=mass, rank=float((got.mass < mass).mean()), got=span(got.mass).tolist())
+def clear():
+    return [r for r in table() if r["usable"]]
 
 
-def few(looks, k):
-    """The same year from a few of its looks, spread at random."""
-    rng = np.random.default_rng([CONFIG["seed"], 2, looks, k])
-    rows, read = usable(), readers()
-    some = [rows[i] for i in np.sort(rng.choice(len(rows), looks, replace=False))]
-    hand = by_hand(some, read)
-    got = Law(some, read, era(), quiet(), rng)
-    return dict(looks=looks, got=span(got.mass).tolist(), hand=hand["over_chance"], error=hand["error"])
+def asked(rows, known):
+    """The looks on days whose answer isn't given."""
+    return [r for r in rows if not known[number(r["day"])]]
 
 
 def usable():
-    """The looks that count: clear ones, on days whose answer isn't given."""
-    known = quiet()
-    return [r for r in table() if r["usable"] and not known[number(r["day"])]]
+    return asked(clear(), quiet())
+
+
+def mast():
+    """ERA5's wind above the well and the airport's, 27 km away, in the hour of the passes
+    and in all hours: both means, and how far one is from the other   [m/s]."""
+    air = era5()
+    at = [np.abs(air["airport_when"] - h).argmin() for h in air["hour"]]
+    gap = np.abs(air["airport_when"][at] - air["hour"])
+    said, real = np.hypot(air["east"], air["north"]), air["airport_wind"][at]
+    near = gap <= np.timedelta64(30, "m")
+    passes = near & (np.arange(len(said)) % 24 == YEAR["hour"])
+    return {
+        name: dict(
+            era5=float(said[m].mean()),
+            mast=float(real[m].mean()),
+            off=float(np.sqrt(np.mean((said[m] - real[m]) ** 2))),
+            hours=int(m.sum()),
+        )
+        for name, m in dict(passes=passes, all=near).items()
+    }
 
 
 def forecast(rows, out, read, hrs, known, rng):
@@ -103,10 +121,20 @@ def forecast(rows, out, read, hrs, known, rng):
         leak = rate * ASSUMED / np.maximum(wind, YEAR["calm"])
         made = read[kind(out)].draw(leak, r["noise"], rng)
         got.append(
-            dict(day=r["day"], reading=r["reading"], made=span(made), rank=float(np.mean(made < r["reading"])))
+            dict(
+                day=r["day"],
+                reading=r["reading"],
+                made=span(made),
+                rank=float(np.mean(made < r["reading"])),
+            )
         )
     ranks = np.array([g["rank"] for g in got])
-    return dict(rows=got, holds=[float(np.mean(np.abs(ranks - 0.5) < v / 2)) for v in CONFIG["levels"]])
+    pairs = np.log([[g["made"][1], g["reading"]] for g in got])
+    return dict(
+        rows=got,
+        skill=float(np.corrcoef(pairs.T)[0, 1]),
+        holds=[float(np.mean(np.abs(ranks - 0.5) < v / 2)) for v in CONFIG["levels"]],
+    )
 
 
 def describe(law, factor):
@@ -122,15 +150,13 @@ def describe(law, factor):
 if __name__ == "__main__":
     rng = np.random.default_rng(CONFIG["seed"])
     read, hrs, known, rows = readers(), era(), quiet(), usable()
+    late_rng = np.random.default_rng([CONFIG["seed"], 1])
     law = Law(rows, read, hrs, known, rng)
     factor = shared(rng, YEAR["draws"])
     open_end = known.copy()
     open_end[number(YEAR["stopped"]) :] = False
-    late = [r for r in table() if r["usable"] and not open_end[number(r["day"])]]
-    exams = run_jobs(one_exam, [(k,) for k in range(CONFIG["exam"])])
-    rule = CONFIG["few"]
-    thin = run_jobs(few, [(n, k) for n in rule["looks"] for k in range(rule["times"])])
-    ranks = np.array([e["rank"] for e in exams])
+    taught = [number(day) for day in bare()]
+    late = [r for r in asked(clear(), open_end) if number(r["day"]) not in taught]
     save(
         "year",
         dict(
@@ -141,16 +167,25 @@ if __name__ == "__main__":
             law=describe(law, factor)
             | dict(
                 chain={n: span(np.exp(v)) for n, v in zip(NAMES, law.h.T, strict=True)},
-                band=span(law.rates, (0.05, 0.5, 0.95)),
+                band=span(law.rates),
                 on=(law.rates > 0).mean(0),
                 growing=span(np.cumsum(law.rates, 1) * 0.024),
             ),
-            crafts={c: describe(Law([r for r in rows if r["craft"] == c], read, hrs, known, rng), factor) for c in CRAFTS},
+            crafts={
+                c: describe(
+                    Law([r for r in rows if r["craft"] == c], read, hrs, known, rng),
+                    factor,
+                )
+                for c in CRAFTS
+            },
             without_end=describe(Law(late, read, hrs, open_end, rng), factor),
-            hand=by_hand(rows, read),
+            hand=by_hand(clear(), read),
+            mast=mast(),
+            # the same year if the wind of ERA5 were the real one
+            believed=describe(
+                Law(rows, read, Winds(CONFIG["believed"]), known, late_rng), factor
+            ),
             forecast={c: forecast(rows, c, read, hrs, known, rng) for c in CRAFTS},
-            exam=dict(rows=exams, levels=CONFIG["levels"], holds=[float(np.mean(np.abs(ranks - 0.5) < v / 2)) for v in CONFIG["levels"]]),
-            few=thin,
             shared=float(np.sqrt(sum(s**2 for s in CONFIG["shared"].values()))),
         ),
     )

@@ -1,0 +1,510 @@
+# The fits and figures of chapter 35 of the methane series: `pixi run dvc repro reports/ftm-capstones/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`), and borrows modules, data and fits of the chapters before it. `exam_year` takes a quarter of an hour on four cores, the others some minutes at most.
+# The `fetch_*.py` aren't stages: they read archives that are large or grow, and write `data/`, which `data.dvc` holds.
+stages:
+  look_landsat:
+    cmd: env PYTHONPATH=../../src uv run --locked python look_landsat.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-persistency/fits/torn.npz
+      - ../ftm-persistency/plant.py
+      - ../ftm-persistency/watch.py
+      - data/landsat.json
+      - data/landsat.npz
+      - look_landsat.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-capstones.yaml:
+          - fetch_landsat
+          - look_landsat
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - plant
+          - watch
+    outs:
+      - fits/landsat.npz
+  fit_scene:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_scene.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fits/plumes.npz
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - ../ftm-near-ground/fits/winds.json
+      - chain.py
+      - data/catalogue.json
+      - data/midland.npz
+      - data/weather.npz
+      - fit_scene.py
+      - opened.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-capstones.yaml:
+          - chain
+          - fetch_weather
+          - fit_scene
+          - opened
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds
+          - grounds
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fit_winds
+    outs:
+      - fits/scene.json
+      - fits/scene.npz
+  answer_scene:
+    cmd: env PYTHONPATH=../../src uv run --locked python answer_scene.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fits/plumes.npz
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - ../ftm-near-ground/fits/winds.json
+      - answer_scene.py
+      - chain.py
+      - data/casa_grande.npz
+      - data/weather.npz
+      - fit_scene.py
+      - opened.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-capstones.yaml:
+          - answer_scene
+          - chain
+          - fetch_weather
+          - fit_scene
+          - opened
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds
+          - grounds
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fit_winds
+    outs:
+      - fits/answer.json
+  fit_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_year.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-band-ratios/data
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - ../ftm-near-ground/fits/winds.json
+      - ../ftm-persistency/fits/planted.npy
+      - ../ftm-persistency/fits/well.npz
+      - chain.py
+      - data/well_weather.npz
+      - fit_year.py
+      - fits/landsat.npz
+      - opened.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+      - year.py
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-capstones.yaml:
+          - chain
+          - fit_year
+          - look_landsat
+          - opened
+          - year
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds
+          - grounds
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-persistency.yaml:
+          - watch
+    outs:
+      - fits/year.json
+  exam_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python exam_year.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-band-ratios/data
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - ../ftm-near-ground/fits/winds.json
+      - ../ftm-persistency/fits/planted.npy
+      - ../ftm-persistency/fits/well.npz
+      - chain.py
+      - data/well_weather.npz
+      - exam_year.py
+      - fit_year.py
+      - fits/landsat.npz
+      - opened.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+      - year.py
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-capstones.yaml:
+          - chain
+          - exam_year
+          - fit_year
+          - look_landsat
+          - opened
+          - year
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds
+          - grounds
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-persistency.yaml:
+          - watch
+    outs:
+      - fits/year_exam.json
+  fit_wide:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_wide.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-planet-plumes/orbits.py
+      - ../ftm-planet-plumes/stack.py
+      - data/wide.npz
+      - fit_wide.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-capstones.yaml:
+          - fit_wide
+      - ../../configs/reports/ftm-planet-plumes.yaml:
+          - orbits
+          - stack
+    outs:
+      - fits/wide.json
+  fit_meter:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_meter.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../../src/geobench/worlds/referees/gaussian_plume.py
+      - ../ftm-advanced-filters/hunt.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-detection/data
+      - ../ftm-detection/pictures.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-learned-detectors/grounds.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-matched-filter/ground.py
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/target.py
+      - ../ftm-near-ground/fits/winds.json
+      - ../ftm-persistency/fits/torn.npz
+      - ../ftm-persistency/plant.py
+      - ../ftm-persistency/watch.py
+      - chain.py
+      - data/claims.csv
+      - data/meter_winds.json
+      - fit_meter.py
+      - opened.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+      - year.py
+    params:
+      - ../../configs/reports/ftm-advanced-filters.yaml:
+          - hunt
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-capstones.yaml:
+          - chain
+          - fit_meter
+          - look_landsat
+          - opened
+          - year
+      - ../../configs/reports/ftm-detection.yaml:
+          - pictures
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-learned-detectors.yaml:
+          - fetch_grounds
+          - grounds
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-matched-filter.yaml:
+          - ground
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fit_winds
+      - ../../configs/reports/ftm-persistency.yaml:
+          - plant
+          - watch
+    outs:
+      - fits/meter.json
+  fit_one_planet:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_one_planet.py
+    deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/inversions.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/planet.py
+      - ../ftm-invert-the-planet/beliefs.py
+      - ../ftm-invert-the-planet/data/others.npz
+      - ../ftm-invert-the-planet/eyes.py
+      - ../ftm-invert-the-planet/fits/eyes.npz
+      - ../ftm-invert-the-planet/fits/responses_0.npz
+      - ../ftm-invert-the-planet/fits/responses_1.npz
+      - ../ftm-invert-the-planet/fits/responses_10.npz
+      - ../ftm-invert-the-planet/fits/responses_11.npz
+      - ../ftm-invert-the-planet/fits/responses_2.npz
+      - ../ftm-invert-the-planet/fits/responses_3.npz
+      - ../ftm-invert-the-planet/fits/responses_4.npz
+      - ../ftm-invert-the-planet/fits/responses_5.npz
+      - ../ftm-invert-the-planet/fits/responses_6.npz
+      - ../ftm-invert-the-planet/fits/responses_7.npz
+      - ../ftm-invert-the-planet/fits/responses_8.npz
+      - ../ftm-invert-the-planet/fits/responses_9.npz
+      - ../ftm-invert-the-planet/fits/responses_others.npz
+      - ../ftm-invert-the-planet/inverse.py
+      - ../ftm-invert-the-planet/run_responses.py
+      - ../ftm-invert-the-planet/straight.py
+      - ../ftm-invert-the-planet/trust.py
+      - ../ftm-invert-the-planet/truth.py
+      - ../ftm-invert-the-planet/world.py
+      - fit_one_planet.py
+      - pyproject.toml
+      - shelf.py
+      - uv.lock
+      - versions.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-capstones.yaml:
+          - fit_one_planet
+          - versions
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/one_planet.json
+  draw_one_scene:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_scene.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../ftm-populations/leaks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_scene.py
+      - figuring.py
+      - fits/scene.json
+      - fits/scene.npz
+      - one_scene.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-capstones.yaml:
+          - fit_scene
+    outs:
+      - html/one_scene
+      - ../../docs/apps/browser/data/methane-one-scene
+  draw_one_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_year.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../ftm-populations/leaks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_year.py
+      - figuring.py
+      - fits/wide.json
+      - fits/year.json
+      - fits/year_exam.json
+      - one_year.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/one_year
+      - ../../docs/apps/browser/data/methane-one-year
+  draw_one_planet:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_planet.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-around-the-planet/data/coast.json
+      - ../ftm-around-the-planet/world.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_planet.py
+      - figuring.py
+      - fits/one_planet.json
+      - one_planet.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/one_planet
+      - ../../docs/apps/browser/data/methane-one-planet
+  draw_blind_test:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_blind_test.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../ftm-populations/leaks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
+      - ../xev-seville-hottest-day/seville.js
+      - blind_test.js
+      - draw_blind_test.py
+      - figuring.py
+      - fits/answer.json
+      - fits/meter.json
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/blind_test
+      - ../../docs/apps/browser/data/methane-blind-test
