@@ -1,0 +1,205 @@
+# The settings of reports/ftm-around-the-planet, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_winds:  # MERRA-2 (NASA GMAO, public domain) on 4 by 5 degrees, by the GEOS-Chem project
+  winds: "https://geos-chem.s3.amazonaws.com/GEOS_4x5/MERRA2/"
+  year: 2019
+  workers: 7  # days at once
+  gravity: 9.80665  # m/s2
+  gas_constant: 287.05  # J/kg/K, dry air
+  radius: 6371000.0  # m
+  layers: &layers [0, 1, 3, 5, 8, 11, 14, 17, 20, 22, 24, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 42, 44, 46, 50, 55, 72]  # the edges that are kept, of 73
+  by_parts: {from: "2019-07-01", days: 10}  # these days are also kept in parts of three hours
+  hybrid:  # the pressure at the edge of a layer is a [hPa] + b times that at the ground
+    a: [0, 0.04804826, 6.593752, 13.1348, 19.61311, 26.09201, 32.57081, 38.98201, 45.33901, 51.69611, 58.05321, 64.36264, 70.62198, 78.83422, 89.09992, 99.36521, 109.1817, 118.9586, 128.6959, 142.91, 156.26, 169.609, 181.619, 193.097, 203.259, 212.15, 218.776, 223.898, 224.363, 216.865, 201.192, 176.93, 150.393, 127.837, 108.663, 92.36572, 78.51231, 66.60341, 56.38791, 47.64391, 40.17541, 33.81001, 28.36781, 23.73041, 19.7916, 16.4571, 13.6434, 11.2769, 9.292942, 7.619842, 6.216801, 5.046801, 4.076571, 3.276431, 2.620211, 2.08497, 1.65079, 1.30051, 1.01944, 0.7951341, 0.6167791, 0.4758061, 0.3650411, 0.2785261, 0.211349, 0.159495, 0.119703, 0.08934502, 0.06600001, 0.04758501, 0.0327, 0.02, 0.01]
+    b: [1, 0.984952, 0.963406, 0.941865, 0.920387, 0.898908, 0.877429, 0.856018, 0.8346609, 0.8133039, 0.7919469, 0.7706375, 0.7493782, 0.721166, 0.6858999, 0.6506349, 0.6158184, 0.5810415, 0.5463042, 0.4945902, 0.4437402, 0.3928911, 0.3433811, 0.2944031, 0.2467411, 0.2003501, 0.1562241, 0.1136021, 0.06372006, 0.02801004, 0.006960025, 8.175413e-09, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+fetch_maps:  # all of it in the open bucket of the GEOS-Chem project, which took each from its authors
+  bucket: "https://geos-chem.s3.amazonaws.com/"
+  workers: 5
+  radius: 6371000.0  # m
+  layers: *layers
+  avogadro: 6.02214e+23  # 1/mol
+  oh_mole: 17.007  # g/mol
+  first: "GEOSCHEM_RESTARTS/v2025-07/GEOSChem.Restart.carbon.20190101_0000z.nc4"  # methane on 1 January 2019, for the shape of the first air
+  oh: "HEMCO/OH/v2022-11/v5-07-08/OH_3Dglobal.geos5.72L.4x5.nc"  # a month each, GEOS-Chem v5-07-08 (Park and others 2004)
+  above: "HEMCO/CH4/v2024-01/GC_CH4_LOSS/GCC14_72LM.ch4loss.4x5.nc4"  # the loss above the weather, GEOS-Chem 14
+  maps:
+    cattle: {file: "HEMCO/CH4/v2024-02/EDGARv8/2019/v8.0_FT2022_GHG_CH4_2019_{part}_flx.nc", parts: [ENF, MNM], variable: emi_ch4}  # EDGAR v8, the year 2019 by the month
+    rice: {file: "HEMCO/CH4/v2024-02/EDGARv8/2019/v8.0_FT2022_GHG_CH4_2019_{part}_flx.nc", parts: [AGS], variable: emi_ch4}
+    waste: {file: "HEMCO/CH4/v2024-02/EDGARv8/2019/v8.0_FT2022_GHG_CH4_2019_{part}_flx.nc", parts: [SWD_LDF, SWD_INC, WWT], variable: emi_ch4}
+    coal: {file: "HEMCO/CH4/v2024-02/EDGARv8/2019/v8.0_FT2022_GHG_CH4_2019_{part}_flx.nc", parts: [PRO_COAL], variable: emi_ch4}
+    oil_gas: {file: "HEMCO/CH4/v2024-02/EDGARv8/2019/v8.0_FT2022_GHG_CH4_2019_{part}_flx.nc", parts: [PRO_OIL, PRO_GAS, REF_TRF], variable: emi_ch4}
+    other: {file: "HEMCO/CH4/v2024-02/EDGARv8/2019/v8.0_FT2022_GHG_CH4_2019_{part}_flx.nc", parts: [RCO, ENE, IND, TRO, CHE, IRO, AWB, TNR_Other, TNR_Ship], variable: emi_ch4}
+    coal_gfei: {file: "HEMCO/CH4/v2025-08/GFEIv3/Global_Fuel_Exploitation_Inventory_v3_2020_Coal.nc", variable: Coal}  # GFEI v3, 2020, Scarpelli and others
+    oil_gfei: {file: "HEMCO/CH4/v2025-08/GFEIv3/Global_Fuel_Exploitation_Inventory_v3_2020_Oil_All.nc", variable: Oil_All}
+    gas_gfei: {file: "HEMCO/CH4/v2025-08/GFEIv3/Global_Fuel_Exploitation_Inventory_v3_2020_Gas_All.nc", variable: Gas_All}
+    rice_grpi: {file: "HEMCO/CH4/v2025-01/GRPI/GRPI_01x01.nc", variable: emi_ch4}  # Chen and others (2025)
+    wetlands: {file: "HEMCO/CH4/v2024-01/JPL_WetCharts/HEensemble/WetCHARTs_Highest_performance_Ensemble_v1.3.1_2010_2019.nc", variable: wetland_CH4_emissions, pick: [108, 120], scale: 1.1574074e-11}  # nine models of WetCHARTs 1.3.1 in 2019; mg/m2/day to kg/m2/s
+    wetlands_lpj: {file: "HEMCO/CH4/v2025-09/LPJ_MERRA2/LPJ_MERRA2_2019_0.5x0.5.nc", variable: emis_ch4}  # LPJ-EOSIM with MERRA-2
+    fires: {file: "HEMCO/CH4/v2024-01/GFED/GFED4_CH4_FIRE_2019.nc", variable: emi_ch4, each: day, scale: 2.6638e-22}  # GFED 4; molecules/cm2/s to kg/m2/s
+    termites: {file: "HEMCO/CH4/v2026-02/CAMS_Termites/CAMS-GLOB-TERM_v1.1_methane_2000.nc", variable: CH4}
+    seeps: {file: "HEMCO/CH4/v2020-04/Seeps/Etiope_CH4GeologicalEmis_ScaledToHmiel.1x1.nc", variable: emi_ch4}
+    reservoirs: {file: "HEMCO/CH4/v2024-01/ResME/ResME_{part}_Emissions.0.1x0.1.nc", parts: [Surface, Dam], variable: CH4emis}
+    soils: {file: "HEMCO/CH4/v2019-10/MeMo_SoilAbs/MeMo_CH4uptake_Climatology.nc", variable: CH4uptake}  # what soils take in, MeMo
+    sf6: {file: "HEMCO/SF6/v2019-01/EDGAR_v42_SF6_IPCC_2.generic.01x01.nc", variable: emi_sf6, last: true}  # EDGAR 4.2, 2008: only its pattern is used
+  sharpest: {parts: [ENF, PRO_COAL, PRO_OIL, PRO_GAS, SWD_LDF], keep: 6}  # the strongest pixels of some EDGAR files, before they are added up
+
+fetch_marks:
+  flasks:  # NOAA GML's files of August 2025 and January 2026, CC0, at a fixed commit of two projects that keep a copy
+    methane: "https://raw.githubusercontent.com/Ilovecodinghhh/upgrade_two_isotope_model/05242a095ec532daaf07d8a06748d2329c9a1942/sitesdata/methane_ppb/"
+    list: "ch4_sites_inventory.csv"
+    month: "noaa_gml_2025_monthly/{gas}_{site}_surface-flask_1_ccgg_month.txt"
+    others: "https://raw.githubusercontent.com/alberthnahas/GHG/777065424c52546c83ac55aa5afb27e5dc61ecf5/noaa_flask/"
+    month_others: "{gas}_{site}_surface-flask_1_ccgg_month.txt"
+    sf6: [brw, kum, mlo, smo, spo]
+    from: 2000
+  plane: "https://raw.githubusercontent.com/Ilovecodinghhh/upgrade_two_isotope_model/05242a095ec532daaf07d8a06748d2329c9a1942/ImportantReferences/Basu2022ACP_DS/nc/ch4_HIP_aircraft_event_NOAA.nc"  # HIPPO, NOAA's flasks
+  age:  # Garny and others (2024), CC BY 4.0
+    url: "https://zenodo.org/api/records/13906743/files/Age_Data_v2.zip/content"
+    files: {balloon: "ISSI_Publish_v2/InSitu/Binned/Binned_seasonal_Balloon.nc", plane: "ISSI_Publish_v2/InSitu/Binned/Binned_seasonal_20km_latitude_Aircraft.nc"}
+  coast: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_coastline.geojson"  # Natural Earth, public domain
+  satellite:  # TROPOMI corrected with GOSAT: Balasus and others (2023). Contains modified Copernicus Sentinel data [2019]
+    bucket: "https://blended-tropomi-gosat-methane.s3.amazonaws.com/"
+    year: 2019
+    workers: 8
+    quality: 1  # of `qa_value`
+    coast: 20000.0  # chi2 above which a pixel with water in it is dropped
+    within: 80.0  # degrees of latitude
+
+air:  # the model that every page uses
+  gravity: 9.80665  # m/s2
+  radius: 6371000.0  # m
+  steps: 48  # a day
+  belts: [[2, 10], [6, 3]]  # next to each pole, two rows take ten short steps to the east in each step of the others, and the next six take three
+  stir: 50.0  # m2/s, how fast the air near the ground is mixed while the mixing layer is deep enough
+
+planet:  # how high the ground of a box is, from the weight of its air
+  scale: 7600.0  # m, in which air gets e times thinner
+  sea: 1008.0  # hPa of dry air at the sea
+
+fit_globe:  # 32.1
+  every: 5  # days, for the numbers that don't need them all
+  level: 1900.0  # ppb, the evenly mixed gas
+  even_days: 10
+  ball: {days: 12, steps: 1152, from: [0.0, -90.0], size: 30.0, angles: [0, 45, 90]}  # degrees; a hill of 30 degrees, once around in 12 days (Williamson and others 1992, test 1)
+  puffs:
+    size: 1.0  # Tg
+    places: {permian: [32.0, -102.0], congo: [-1.0, 18.0]}
+    days: [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90]
+  by_parts: {place: [32.0, -102.0], layers: 8, days: 9}
+
+burn:
+  rate: 2.45e-12  # cm3/s, methane and OH (JPL 19-5)
+  barrier: 1775.0  # K
+
+run_gases:  # the long runs that 32.2 to 32.5 read; each year has the winds of 2019
+  first: 1866.0  # ppb near the ground, about the mean over the globe of 2019
+  heavy: &heavy 9.0  # Gg of SF6 a year, what its growth in 2019 asks for
+  groups:
+    heavy: {kind: heavy, years: 3}
+    heavy_no_storms: {kind: heavy, years: 3, with_storms: false}
+    heavy_no_stirring: {kind: heavy, years: 3, with_stirring: false}
+    clock: {kind: clock, years: 12}
+    whole:
+      kind: methane
+      years: 3
+      double: true
+      days: true  # the days of the first gas are kept
+      air: true
+      gases:
+        all: {taps: &every [cattle, rice, waste, coal, oil_gas, other, wetlands, fires, termites, seeps, reservoirs, soils]}
+        steady_loss: {taps: *every, steady: [loss]}
+        steady_taps: {taps: *every, steady: [taps]}
+    calm:  # neither the sources nor the losses have a season: only the winds do
+      kind: methane
+      years: 3
+      double: true
+      air: true
+      gases:
+        steady: {taps: *every, steady: [taps, loss]}
+    sectors:  # each from an empty start
+      kind: methane
+      years: 2
+      air: false
+      gases:
+        cattle: {taps: [cattle]}
+        rice: {taps: [rice]}
+        waste: {taps: [waste]}
+        coal: {taps: [coal]}
+        oil_gas: {taps: [oil_gas]}
+        other: {taps: [other]}
+        wetlands: {taps: [wetlands]}
+        fires: {taps: [fires]}
+        small: {taps: [termites, seeps, reservoirs]}
+        soils: {taps: [soils]}
+    rivals:  # the same sources on other maps
+      kind: methane
+      years: 2
+      air: false
+      gases:
+        rice_grpi: {taps: [rice_grpi]}
+        coal_gfei: {taps: [coal_gfei]}
+        oil_gas_gfei: {taps: [oil_gfei, gas_gfei]}
+        wetlands_lpj: {taps: [wetlands_lpj]}
+        wetlands_0: {taps: ["wetlands:0"]}
+        wetlands_1: {taps: ["wetlands:1"]}
+        wetlands_2: {taps: ["wetlands:2"]}
+        wetlands_3: {taps: ["wetlands:3"]}
+        wetlands_4: {taps: ["wetlands:4"]}
+        wetlands_5: {taps: ["wetlands:5"]}
+        wetlands_6: {taps: ["wetlands:6"]}
+        wetlands_7: {taps: ["wetlands:7"]}
+        wetlands_8: {taps: ["wetlands:8"]}
+
+fit_up:  # 32.2
+  year: 2019
+  heavy: *heavy
+  places: {texas: [32.0, -102.0], congo: [-1.0, 18.0]}
+  starts: {january: 0, july: 181}  # days of the year
+  days: 30
+  bands: [0, 1, 2, 4, 6, 8, 10, 12, 15, 18, 100]  # km
+  tower: 5.0  # km
+  highest: 35  # km, of the samples of old air
+  fewest: 5  # samples of a plane in one place
+
+fit_burn:  # 32.3
+  rungs: [0, 21, 1]  # km, steps of height for the picture of the loss
+  years: [2015, 2023]  # of the flasks, for a mean season
+  fewest: 4  # whole years of a station
+  north: 50  # degrees; what each source does to the seasons north of it
+
+fit_emission_maps:  # 32.4
+  years: [2019, 2019]  # of the flasks
+  fewest: 10  # months of a station in that year
+  next_door: [amy, tap, dsi, sgp]  # stations next to big sources, which the model misses by more than 60 ppb
+  sources:
+    wetlands: [wetlands]
+    cattle: [cattle]
+    waste: [waste]
+    oil_gas: [oil_gas]
+    coal: [coal]
+    rice: [rice]
+    reservoirs: [reservoirs]
+    termites: [termites, seeps]
+    fires: [fires]
+    other: [other]
+  rivals:  # two maps of one source
+    coal: [[coal], [coal_gfei]]
+    oil_gas: [[oil_gas], [oil_gfei, gas_gfei]]
+    rice: [[rice], [rice_grpi]]
+    wetlands: [[wetlands], [wetlands_lpj]]
+  swaps: {coal: [coal, coal_gfei], oil_gas: [oil_gas, oil_gas_gfei], rice: [rice, rice_grpi], wetlands: [wetlands, wetlands_lpj]}
+  adds_up: {sources: [coal, waste, cattle], days: 30}  # a dye each against one for all
+  tags: [wetlands, cattle, waste, oil_gas, coal, rice, small, fires, other, soils]
+
+fit_seen:  # 32.5
+  fewest: 20  # good pixels in a box and day
+  years: [2019, 2019]  # of the flasks
+  months: 10  # of a station in that year
+  lowest: 1500.0  # ppb, below which a flask of the plane is taken as spoilt
+  top: 2  # of the satellite's twelve layers, everything above about 165 hPa
+  spots: {india: [11.25, 78.15], brazil: [-19.75, -44.65], sumatra: [-3.75, 103.75]}  # where a map has one very strong pixel
+  kernels: {north: [40, 80], middle: [-20, 20], south: [-60, -30]}  # degrees of latitude
+  flights: [2009.5, 2010.1, 2010.6, 2011.56]  # between the five series of HIPPO
+  belts: [-90, -50, -20, 20, 50, 90]  # degrees of latitude
+  rungs: [0, 1, 2, 4, 6, 8, 10, 13.5]  # km

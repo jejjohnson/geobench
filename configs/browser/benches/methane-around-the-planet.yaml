@@ -1,0 +1,24 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: does an evenly mixed gas stay even on borrowed winds?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-around-the-planet
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "Carry a gas on a sphere"
+report: ftm-around-the-planet
+drawn_by: draw_globe
+hidden: "That an even gas stays even, and a hill that comes back after one trip"
+seen: "The winds of 2019 as means of a day, and the weight of the air"
+rival: straight-line
+verdict: >-
+  With the winds as they come an even gas is off by 81 ppb after one day. A push of 0.23 m/s, next to a north-south wind of 7.4, mends that to rounding. After one trip around the globe 58 to 69 % of a hill's height is left with tilted boxes, and 14 to 28 % with flat ones. A puff from Texas is still 77 % in the north after 90 days.
+# The figures of the page, by the name of their file: the stage `draw_globe` writes them for this page.
+figures:
+  boxes: "Boxes get thin towards the poles"
+  even: "An evenly mixed gas that doesn't stay even"
+  push: "A small push that mends the wind"
+  ball: "A hill of gas, once around the world"
+  puff: "One million tonnes, day by day"
+  across: "Who gets across the equator"
+  daily: "Eight winds a day, or one"
+next: >-
+  Storms and mixing: what takes the gas up.

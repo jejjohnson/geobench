@@ -1,0 +1,16 @@
+# The environment of every stage: `PYTHONPATH=../../src uv run python fit_<page>.py` in this folder.
+[project]
+name = "ftm-around-the-planet"
+version = "0"
+requires-python = "==3.13.*"
+dependencies = [
+    "jax==0.12.2",
+    "netcdf4==1.7.6",  # `fetch_*.py` only
+    "numpy==2.4.6",
+    "pandas==2.3.3",
+    "pyyaml==6.0.3",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false

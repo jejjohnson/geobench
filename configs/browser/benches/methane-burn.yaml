@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: who makes the seasons of methane, the drain or the sources?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-burn
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "Burn it: OH, soils and the seasons"
+report: ftm-around-the-planet
+drawn_by: draw_burn
+hidden: "The seasons at 47 stations, as means over 2015 to 2023"
+seen: "The winds and the warmth of 2019, a map of OH for each month, and public maps of all sources"
+rival: straight-line
+verdict: >-
+  With OH by the month, the stratosphere and the soils methane lives 9.1 years, and 72 % of it burns between 28 degrees south and north. At the median station south of 20 degrees south the full model misses the season by 2.8 ppb, a fire that burns the same all year by 12.6, and steady sources by 2.1. North of 50 it's 9.4, 15.1 and 20.3. Between 20 and 50 north no run is better than saying that there's no season (12.7 against 12.2).
+# The figures of the page, by the name of their file: the stage `draw_burn` writes them for this page.
+figures:
+  speed: "Cold air burns slowly"
+  sunlight: "The fire follows the Sun"
+  where: "Where methane burns, month by month"
+  seasons: "The season at seven stations"
+  misses: "Who has the season right"
+next: >-
+  OH that reacts to the methane.
