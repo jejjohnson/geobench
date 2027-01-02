@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: from which leak on does a small network find a plume in a year of TROPOMI?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-scan-the-world
+problem: parameters-and-trends
+dataset: methane-tropomi-year
+name: "Scan the world"
+report: ftm-planet-plumes
+drawn_by: draw_scan_the_world
+hidden: "Labelled tiles of other places and orbits, the plumes that experts published for 2021, and plumes put into real tiles"
+seen: "The methane of a tile of 32 by 32 pixels"
+rival: straight-line
+verdict: >-
+  With 1 % of the empty tiles flagged, the network finds 69 % of the labelled plumes at new places, and the loudest spot 31 %. Of the published plumes of 2021 it flags 70 %, the loudest spot 45 % with as many tiles. It sees half of the planted leaks at about 40 t/h. On leaks above 64 t/h the loudest spot is better, 83 % against 54 % at the top. A third of its finds lie on the ice of Greenland, since only 4 of 2,242 empty tiles came from there.
+# The figures of the page, by the name of their file: the stage `draw_scan_the_world` writes them for this page.
+figures:
+  tiles: "Plume or nothing?"
+  world: "A year of finds"
+  curve: "From which leak on?"
+next: >-
+  Labels from ice and salt, and a picture that does not saturate at 100 ppb.

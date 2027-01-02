@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: do the plumes of a wide satellite say where a sharp one should look?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-tip-and-cue
+problem: parameters-and-trends
+dataset: methane-sharp-looks
+name: "Tip and cue"
+report: ftm-planet-plumes
+drawn_by: draw_tip_and_cue
+hidden: "The outcome of real looks of Tanager-1 and EMIT at 3,480 places"
+seen: "TROPOMI's plumes of 2021 within 50 km"
+rival: straight-line
+verdict: >-
+  Tanager-1 found methane in 11 % of its looks where TROPOMI had seen nothing, and in 84 % where it had seen 15 plumes or more. After 200 looks the list of TROPOMI has found 44 % of the methane, a model of the expected gain 40 %, known plumes 23 % and looks anywhere 5 %. For the total, looks shared out by Neyman's rule are off by 20 %, looks anywhere by 32 %, and the busiest places taken for all are 8.1 times too high.
+# The figures of the page, by the name of their file: the stage `draw_tip_and_cue` writes them for this page.
+figures:
+  odds: "Does a hint from the wide eye help?"
+  hunt: "A hunt with few looks"
+  census: "The same looks as a count"
+next: >-
+  A plan that knows orbits and clouds.
