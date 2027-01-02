@@ -1,0 +1,24 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: which random gusts make plumes wave as real ones do?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-random-paths
+problem: parameters-and-trends
+dataset: methane-landfill-plumes
+name: "Random puff paths"
+report: ftm-gaussian-puff
+drawn_by: draw_random_paths
+hidden: "The middles of plumes over the other half of the landfills"
+seen: "The plumes of one half, and the gusts of a mast"
+rival: straight-line
+verdict: >-
+  A mast's gusts, 25 % of the wind and 4.8 minutes long, say that a plume swings by 212 m at 1 km; 400 simulated pictures say 215 m, and at 4 km 412 against 605 m. Gusts that all puffs share beat gusts that each puff keeps by 5.2 nats a plume, and one push at the start by 0.6.
+# The figures of the page, by the name of their file: the stage `draw_random_paths` writes them for this page.
+figures:
+  gust: "How long a gust lasts"
+  walks: "One puff, many ways"
+  stray: "How far the plume's middle swings"
+  share: "Who shares a gust?"
+  judged: "Put to real plumes"
+  average: "How many pictures make a plume?"
+  lumps: "How uneven is the gas along the plume?"
+next: >-
+  Gusts that have a size.

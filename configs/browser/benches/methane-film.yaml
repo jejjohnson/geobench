@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: can one picture be read as the history of a leak?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-film
+problem: parameters-and-trends
+dataset: methane-plume-film
+name: "A wind and a leak that change"
+report: ftm-gaussian-puff
+drawn_by: draw_film
+hidden: "The rate on the meter, 150 kg/h"
+seen: "One picture of the plume, and the wind of the five minutes before"
+rival: steady-plume
+verdict: >-
+  With the wind of the moment the picture says 800 kg/h three minutes ago. With the record of the mast it says about 220 kg/h all along, still 1.5 times the meter. Puffs miss the gas per metre by a factor of 1.60, a steady plume by 1.81.
+# The figures of the page, by the name of their file: the stage `draw_film` writes them for this page.
+figures:
+  film: "Three pictures in half a minute"
+  wind: "The wind of the ten minutes before"
+  follow: "Puffs in a wind that turns"
+  metre: "Gas per metre: seen, and said by the puffs"
+  history: "One picture, read as a history"
+  turns: "Where is the gas beside the straight plume?"
+next: >-
+  A wind that isn't the same everywhere.

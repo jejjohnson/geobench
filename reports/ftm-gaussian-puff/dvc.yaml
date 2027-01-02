@@ -1,0 +1,186 @@
+# The fits and figures of chapter 4 of the methane series: `pixi run dvc repro reports/ftm-gaussian-puff/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about a minute and a half.
+stages:
+  fit_rows:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_rows.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - fit_rows.py
+      - puffs.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fit_rows
+          - puffs
+    outs:
+      - fits/rows.json
+  fit_film:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_film.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/film.npz
+      - fit_film.py
+      - puffs.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fetch_film
+          - fit_film
+          - puffs
+    outs:
+      - fits/film.json
+  fit_turns:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_turns.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/winds.npz
+      - fit_turns.py
+      - puffs.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fit_turns
+          - puffs
+    outs:
+      - fits/turns.json
+  fit_paths:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_paths.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/data/landfills.npz
+      - ../ftm-gaussian-plume/fit_axis.py
+      - ../ftm-gaussian-plume/fits/blowout.npz
+      - ../ftm-gaussian-plume/grass.py
+      - data/winds.npz
+      - fit_paths.py
+      - puffs.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - fit_axis
+          - grass
+          - make_blowout
+      - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fit_paths
+          - puffs
+    outs:
+      - fits/paths.json
+      - fits/pictures.npz
+  draw_one_puff:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_puff.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_puff.py
+      - drawing.py
+      - fit_rows.py
+      - fits/film.json
+      - fits/rows.json
+      - one_puff.js
+      - puffs.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fit_rows
+          - puffs
+    outs:
+      - html/one_puff
+      - ../../docs/apps/browser/data/methane-one-puff
+  draw_film:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_film.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - data/film.npz
+      - draw_film.py
+      - drawing.py
+      - film.js
+      - fit_film.py
+      - fits/film.json
+      - fits/turns.json
+      - puffs.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fetch_film
+          - fit_film
+          - puffs
+    outs:
+      - html/film
+      - ../../docs/apps/browser/data/methane-film
+  draw_random_paths:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_random_paths.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/fit_axis.py
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_random_paths.py
+      - drawing.py
+      - fit_paths.py
+      - fits/paths.json
+      - fits/pictures.npz
+      - puffs.py
+      - pyproject.toml
+      - random_paths.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - fit_axis
+          - grass
+          - make_blowout
+      - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fit_paths
+          - puffs
+    outs:
+      - html/random_paths
+      - ../../docs/apps/browser/data/methane-random-paths

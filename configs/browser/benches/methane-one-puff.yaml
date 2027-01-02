@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how close must puffs be to make a plume?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-puff
+problem: parameters-and-trends
+dataset: methane-plume-film
+name: "One puff, then many"
+report: ftm-gaussian-puff
+drawn_by: draw_one_puff
+hidden: "The gas of the steady plume's formula"
+seen: "Rows of puffs, from one every 5 s to one every 80 s"
+rival: steady-plume
+verdict: >-
+  Two puffs may be two widths apart: equal puffs then swing by 1.4 % around the plume, growing ones by 3 to 9 %. At three widths it's 22 %. From 100 m on, in 3 m/s and under clouds, that's a puff every 5.3 s.
+# The figures of the page, by the name of their file: the stage `draw_one_puff` writes them for this page.
+figures:
+  puff: "One puff goes by"
+  row: "A row of puffs becomes a plume"
+  gap: "How far apart may they be?"
+  often: "How often to let one go"
+  front: "A leak that has just begun"
+  ribbon: "How wide is a puff?"
+next: >-
+  Puffs that merge as they grow.

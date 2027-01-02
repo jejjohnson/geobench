@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-metec-wind
+name: "METEC: a spring of wind by the minute"
+what: "Speed and direction of the wind, the median of the sensors around a test site for leaks"
+# No file in configs/records/: the report keeps its own copy of the table.
+records: []
+unit: "m/s and degrees"
+carrier: GeoMultiTimeSeries
+place: "Fort Collins, Colorado"
+years: "28 January to 16 May 2022"
+size: "155,075 minutes without a gap"
+source: "Jia and others (2025), Scientific Reports 15, 18710, with the code FastGaussianPuff"
+reference: {text: "The code and its test data, MIT", url: "https://github.com/Hammerling-Research-Group/FastGaussianPuff"}
+get: {text: "GitHub", url: "https://github.com/Hammerling-Research-Group/FastGaussianPuff"}
+used: []
+trap: >-
+  One value a minute, and a median over sensors: gusts of seconds aren't in it.
