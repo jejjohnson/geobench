@@ -308,8 +308,8 @@ stages:
       size: 5845
     - path: fit_scan.py
       hash: md5
-      md5: 6c07b9bdc3c28802aa3153890d3c1579
-      size: 3699
+      md5: 67e897dd2870a9a95fa4ca765d6166a2
+      size: 3601
     - path: fits/finds.npz
       hash: md5
       md5: 39243dd058d97152bb93995d7bb5f12a
@@ -572,6 +572,10 @@ stages:
       hash: md5
       md5: ab3ee18d6ef799384a3a7566a615411e
       size: 15641
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/globe.py
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
@@ -599,8 +603,8 @@ stages:
       nfiles: 12
     - path: fit_total.py
       hash: md5
-      md5: 60996e4e7e7a52ce2b67feda9420ba31
-      size: 6320
+      md5: 538b575c4a90f5fddadc8fbb7a19bbfb
+      size: 6358
     - path: fits/planted.npz
       hash: md5
       md5: 78bd880049b729f34e93f52b76d50ad5
@@ -967,6 +971,10 @@ stages:
   fit_scan:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_scan.py
     deps:
+    - path: ../../src/geobench/kb/backends/numpy/statistics.py
+      hash: md5
+      md5: ac5d3cb4237ebd16924f2621f2f19a68
+      size: 7596
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -978,8 +986,8 @@ stages:
       nfiles: 12
     - path: fit_scan.py
       hash: md5
-      md5: 6c07b9bdc3c28802aa3153890d3c1579
-      size: 3699
+      md5: 67e897dd2870a9a95fa4ca765d6166a2
+      size: 3601
     - path: fits/finds.npz
       hash: md5
       md5: 39243dd058d97152bb93995d7bb5f12a
@@ -1124,8 +1132,8 @@ stages:
       size: 1357
     - path: fit_scan.py
       hash: md5
-      md5: 6c07b9bdc3c28802aa3153890d3c1579
-      size: 3699
+      md5: 67e897dd2870a9a95fa4ca765d6166a2
+      size: 3601
     - path: fits/scan.json
       hash: md5
       md5: 63570c031932bd1ea88e2b5528e9a077
@@ -1531,8 +1539,8 @@ stages:
       size: 1357
     - path: fit_total.py
       hash: md5
-      md5: 60996e4e7e7a52ce2b67feda9420ba31
-      size: 6320
+      md5: 538b575c4a90f5fddadc8fbb7a19bbfb
+      size: 6358
     - path: fits/total.json
       hash: md5
       md5: 8a83528db2b854417326ea923d7c665f

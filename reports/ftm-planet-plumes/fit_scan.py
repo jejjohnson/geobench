@@ -5,6 +5,7 @@ import numpy as np
 from orbits import CONFIG as ORBITS, HERE, months, save
 from sky import WIDE, looks, square_of
 
+from geobench.kb.backends.numpy.statistics import binned_detection_fraction
 from geobench.tutorials.settings import read_settings
 
 
@@ -46,30 +47,21 @@ if __name__ == "__main__":
     near = lambda pick: caught(plumes, t["orbit"][pick], middle[pick], c["inner"])
     loud = np.argsort(-t["loud"])[: flagged.sum()]
     line = np.sort(t["loud"])[-flagged.sum()]
-    bands, steps = (
-        np.digitize(p["wind"], c["winds"]),
-        np.digitize(p["rate"], c["rates"]),
-    )
+    band = np.digitize(p["wind"], c["winds"])
     chance = {}
     for name, now, before in (
         ("eye", p["score"] > 0, p["before"] > 0),
         ("loud", p["loud"] > line, p["loud_before"] > line),
     ):
         # tiles that a rule calls a plume before we put one there don't count
-        part = [
-            [
-                now[(bands == b) & (steps == s) & ~before]
-                for s in range(1, len(c["rates"]))
-            ]
-            for b in range(len(c["winds"]) + 1)
-        ]
+        picks = [~before & (band == b) for b in range(len(c["winds"]) + 1)]
+        found = lambda pick: binned_detection_fraction(
+            p["rate"][pick], now[pick], np.array(c["rates"])
+        )
         chance[name] = dict(
-            share=[[q.mean() for q in row] for row in part],
-            every=[
-                np.concatenate([row[s] for row in part]).mean()
-                for s in range(len(part[0]))
-            ],
-            count=[[len(q) for q in row] for row in part],
+            share=[found(pick) for pick in picks],
+            every=found(~before),
+            count=[np.histogram(p["rate"][pick], c["rates"])[0] for pick in picks],
             false=before.mean(),
         )
     seen, square = looks(), square_of(f["north"], f["east"])

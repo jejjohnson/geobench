@@ -63,6 +63,7 @@ stages:
   fit_scan:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_scan.py
     deps:
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/settings.py
       - data/year
       - fit_scan.py
@@ -175,6 +176,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_total.py
     deps:
       - ../../src/geobench/kb/backends/numpy/extremes.py
+      - ../../src/geobench/kb/backends/numpy/statistics.py
       - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - cue.py

@@ -8,6 +8,7 @@ from scipy.ndimage import maximum_filter
 from sky import CONFIG as SKY, looks, square_of
 
 from geobench.kb.backends.numpy.extremes import cut_lognormal_cost, maximum_likelihood
+from geobench.kb.backends.numpy.statistics import binned_detection_fraction
 from geobench.tutorials.settings import read_settings
 
 
@@ -124,9 +125,8 @@ if __name__ == "__main__":
         k: p[k][(p["before"] < 0) & (p["near"] >= SKY["share"])]
         for k in ("rate", "score")
     }
-    strong = np.digitize(np.log10(p["rate"]), c["bands"])
-    hit = np.array(
-        [(p["score"][strong == k] > 0).mean() for k in range(len(c["bands"]) + 1)]
+    hit = binned_detection_fraction(
+        np.log10(p["rate"]), p["score"] > 0, np.array([-np.inf, *c["bands"], np.inf])
     )
     chance = hit[np.digitize(np.log10(t["source_rate_th"]), c["bands"])]
     land = seen.ravel() > 0
