@@ -1,0 +1,2187 @@
+schema: '2.0'
+stages:
+  make_blowout:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_blowout.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/eddy_plume.py
+      hash: md5
+      md5: df390a07b0f3590cf51028406bf9995e
+      size: 7888
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: make_blowout.py
+      hash: md5
+      md5: 5a0f957c4dfa4ee48de370bc6f96d606
+      size: 1034
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+        make_blowout:
+          rate: 10000.0
+          wind: 3.0
+          depth: 1200.0
+          strength: 0.6
+          size: 30.0
+          cells:
+          - 120
+          - 200
+          source:
+          - 59.5
+          - 10.0
+          count: 400
+          seed: 301
+          rule:
+            step: 4.0
+            puffs: 12
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+    outs:
+    - path: fits/blowout.npz
+      hash: md5
+      md5: 03510f03ea9e43b556735669a8e3a374
+      size: 16873349
+  fit_formula:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_formula.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/grass.npz
+      hash: md5
+      md5: 7fd1e77624e76ef5444a0097067f278a
+      size: 37529
+    - path: fit_formula.py
+      hash: md5
+      md5: 38da57c6239f5728553ed45b18ad98b0
+      size: 5984
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fit_formula:
+          shown:
+            20: windy afternoon
+            25: sunny and light wind
+            45: near sunset
+            58: cold evening
+          shape:
+            to: 4.0
+            points: 81
+          wall:
+            arc: 100
+            from: 0.12
+            points: 800
+            over: 0.05
+            near: 0.15
+          narrow:
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.15
+          - 0.2
+          - 0.25
+          - 0.3
+          - 0.35
+          - 0.4
+          - 0.45
+          - 0.5
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+    outs:
+    - path: fits/formula.json
+      hash: md5
+      md5: 29afd28de4100efd1b0761eb304d1d2f
+      size: 89978
+  fit_ground:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_ground.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/grass.npz
+      hash: md5
+      md5: 7fd1e77624e76ef5444a0097067f278a
+      size: 37529
+    - path: fit_ground.py
+      hash: md5
+      md5: aeaf0ff16dd81e48bb5ab56bfcf10574
+      size: 8995
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fit_ground:
+          windy: 6.0
+          roughness:
+          - 0.001
+          - 0.05
+          - 79
+          felt:
+            to: 4.0
+            points: 400
+          tall:
+          - 0.5
+          - 2000.0
+          - 800
+          high: 10.0
+          vertical:
+            to: 3.0
+            points: 61
+            over: 0.05
+            start:
+            - 1.0
+            - 4.0
+            - 1.5
+          far: 400.0
+          curve:
+          - 30.0
+          - 10000.0
+          - 60
+          lid:
+            height: 500.0
+            from: 100.0
+            far: 30000.0
+            points: 60
+            mirrors: 20
+            letters:
+            - B
+            - C
+            - D
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+    outs:
+    - path: fits/ground.json
+      hash: md5
+      md5: abffff345c26b82cf3e92cd63a1227cb
+      size: 106720
+  fit_rise:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_rise.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-near-ground/data/era5.npz
+      hash: md5
+      md5: 3fdca8e0bfbe1eae032a38994027ff7f
+      size: 4964802
+    - path: ../ftm-near-ground/weather.py
+      hash: md5
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
+    - path: fit_rise.py
+      hash: md5
+      md5: 4d52e0c3574d74186a50cad0d3550225
+      size: 7574
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fit_rise:
+          air:
+            temperature: 290.0
+            pressure: 100000.0
+            mole: 0.02897
+            methane: 0.01604
+            gas_constant: 8.314
+            gravity: 9.80665
+            heat: 1005.0
+            density: 0.665
+          final: 2.6
+          spread: 3.5
+          entrainment: 0.6
+          stack:
+            temperature: 400.0
+            diameter: 50.0
+          rate: 1000.0
+          wind: 3.0
+          far: 2000.0
+          flare:
+            energy: 50000000.0
+            shone: 0.55
+            height: 10.0
+          gases:
+            exhaust:
+              megawatts: 2.0
+            flare:
+              burnt: 10000.0
+          burns:
+          - 100
+          - 1000
+          - 10000
+          curve:
+          - 10.0
+          - 10000.0
+          - 61
+          letters:
+          - B
+          - D
+          - E
+          nose: 1.5
+          year:
+            place: midland
+            roughness: 0.1
+            least: 0.5
+            far: 5000.0
+            hours:
+            - 17
+            - 18
+            - 19
+            - 20
+            top: 200.0
+            points: 300
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        weather:
+          near: 10
+          mast:
+            step: 5
+            sun: 12
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+          rounds: 40
+    outs:
+    - path: fits/rise.json
+      hash: md5
+      md5: a6b072a94bc30314bcf2e900fdc3c709
+      size: 61996
+  fit_axis:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_axis.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/landfills.npz
+      hash: md5
+      md5: 7adfcf27de17b9566f38903335a2c20c
+      size: 1200505
+    - path: fit_axis.py
+      hash: md5
+      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
+      size: 10984
+    - path: fits/blowout.npz
+      hash: md5
+      md5: 03510f03ea9e43b556735669a8e3a374
+      size: 16873349
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fetch_landfills:
+          from: https://zenodo.org/api/records/16641834/files
+          table: 0e3ba8fae21d6f888413148a76edc5de
+          pictures: 73dfac1de3e17b8e1eab7cc7f3ce6cf7
+          steps:
+          - -500.0
+          - 5001.0
+          - 50.0
+          fewest: 3
+        fit_axis:
+          ppm_m: 1503759.0
+          mean:
+            pictures:
+            - 1
+            - 4
+            - 16
+            - 64
+            tries: 200
+            at:
+            - 500.0
+            - 1000.0
+            - 2000.0
+            - 4000.0
+            seed: 302
+          burst:
+            every: 2
+            shown: 6
+            rows:
+            - 20
+            - 100
+            means:
+            - 4
+            - 16
+            - 400
+          full: 3000.0
+          told:
+          - 3
+          - 20
+          - 57
+          - 90
+          real:
+            least: 1000.0
+          kinds:
+          - straight
+          - random_walk
+          - matern32
+          turn: 0.3
+          start:
+          - 50.0
+          - 30.0
+          - 100.0
+          - 1000.0
+          search:
+            maxiter: 300
+            xatol: 0.005
+            fatol: 0.0005
+          hide:
+            end:
+            - 0.6
+            - 1.0
+            gap:
+            - 0.35
+            - 0.65
+            bar: 1.2816
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+        make_blowout:
+          rate: 10000.0
+          wind: 3.0
+          depth: 1200.0
+          strength: 0.6
+          size: 30.0
+          cells:
+          - 120
+          - 200
+          source:
+          - 59.5
+          - 10.0
+          count: 400
+          seed: 301
+          rule:
+            step: 4.0
+            puffs: 12
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+    outs:
+    - path: fits/axis.json
+      hash: md5
+      md5: be0b4707e7ff501bd000a72020ded3e6
+      size: 619352
+  fit_sources:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_sources.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/landfills.npz
+      hash: md5
+      md5: 7adfcf27de17b9566f38903335a2c20c
+      size: 1200505
+    - path: fit_sources.py
+      hash: md5
+      md5: 9a69925fc791e44dfc754ee3781a42e5
+      size: 7164
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fetch_landfills:
+          from: https://zenodo.org/api/records/16641834/files
+          table: 0e3ba8fae21d6f888413148a76edc5de
+          pictures: 73dfac1de3e17b8e1eab7cc7f3ce6cf7
+          steps:
+          - -500.0
+          - 5001.0
+          - 50.0
+          fewest: 3
+        fit_sources:
+          letters:
+          - B
+          - D
+          - F
+          letter: D
+          strips: 64
+          dense: 801
+          sizes:
+          - 100
+          - 500
+          - 1000
+          far:
+          - 0.6
+          - 100.0
+          - 80
+          near: 0.1
+          line: 500.0
+          line_at:
+          - 300.0
+          - 1000.0
+          - 3000.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 16
+          - 24
+          - 32
+          curve:
+          - 30.0
+          - 10000.0
+          - 60
+          camera:
+            pixel: 30.0
+            from: -1500.0
+            to: 6000.0
+            side: 1500.0
+            strips: 24
+            wind: 3.0
+            least: 0.00013
+            rates:
+            - 500
+            - 1000
+            - 2000
+            - 4000
+            - 8000
+            - 16000
+            sizes:
+            - 100
+            - 300
+            - 500
+            - 1000
+          real:
+            from: -300.0
+            to: 1500.0
+            start:
+            - 100.0
+            - 0.08
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+    outs:
+    - path: fits/sources.json
+      hash: md5
+      md5: 288734f53d12d35ded9a849a380c6a8c
+      size: 40103
+  draw_plume_formula:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_plume_formula.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_plume_formula.py
+      hash: md5
+      md5: 66801f26c2626848c04ff18e0e0f6919
+      size: 915
+    - path: drawing.py
+      hash: md5
+      md5: 5d67c04e61c5aaecc9501d4fdd30be07
+      size: 1520
+    - path: fit_formula.py
+      hash: md5
+      md5: 38da57c6239f5728553ed45b18ad98b0
+      size: 5984
+    - path: fits/formula.json
+      hash: md5
+      md5: 29afd28de4100efd1b0761eb304d1d2f
+      size: 89978
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: plume_formula.js
+      hash: md5
+      md5: 6efe840b676581bab76ec6c7e6c43aa1
+      size: 8705
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fit_formula:
+          shown:
+            20: windy afternoon
+            25: sunny and light wind
+            45: near sunset
+            58: cold evening
+          shape:
+            to: 4.0
+            points: 81
+          wall:
+            arc: 100
+            from: 0.12
+            points: 800
+            over: 0.05
+            near: 0.15
+          narrow:
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.15
+          - 0.2
+          - 0.25
+          - 0.3
+          - 0.35
+          - 0.4
+          - 0.45
+          - 0.5
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+    outs:
+    - path: ../../docs/apps/browser/data/methane-plume-formula
+      hash: md5
+      md5: 94b387a88f09fee397f14b496e984f2f.dir
+      size: 523125
+      nfiles: 7
+    - path: html/plume_formula
+      hash: md5
+      md5: 94b387a88f09fee397f14b496e984f2f.dir
+      size: 523125
+      nfiles: 7
+  draw_ground_and_lid:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_ground_and_lid.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_ground_and_lid.py
+      hash: md5
+      md5: 18614fba3b63938d8b2e09ee735254d4
+      size: 951
+    - path: drawing.py
+      hash: md5
+      md5: 5d67c04e61c5aaecc9501d4fdd30be07
+      size: 1520
+    - path: fits/ground.json
+      hash: md5
+      md5: abffff345c26b82cf3e92cd63a1227cb
+      size: 106720
+    - path: ground_and_lid.js
+      hash: md5
+      md5: 9cbcb313ae73f74cde7ee2dccb5c4880
+      size: 7961
+    - path: plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    outs:
+    - path: ../../docs/apps/browser/data/methane-ground-and-lid
+      hash: md5
+      md5: 7d589328ed31bb2d4d75abfd8a5d013f.dir
+      size: 518524
+      nfiles: 7
+    - path: html/ground_and_lid
+      hash: md5
+      md5: 7d589328ed31bb2d4d75abfd8a5d013f.dir
+      size: 518524
+      nfiles: 7
+  draw_hot_gas:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_hot_gas.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../ftm-near-ground/weather.py
+      hash: md5
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_hot_gas.py
+      hash: md5
+      md5: d5864640655e5dbe7b8e7483686b26ee
+      size: 1040
+    - path: drawing.py
+      hash: md5
+      md5: 5d67c04e61c5aaecc9501d4fdd30be07
+      size: 1520
+    - path: fit_rise.py
+      hash: md5
+      md5: 4d52e0c3574d74186a50cad0d3550225
+      size: 7574
+    - path: fits/rise.json
+      hash: md5
+      md5: a6b072a94bc30314bcf2e900fdc3c709
+      size: 61996
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: hot_gas.js
+      hash: md5
+      md5: 6928117dcc93e764e4a1c89953b823ae
+      size: 6799
+    - path: plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fit_rise:
+          air:
+            temperature: 290.0
+            pressure: 100000.0
+            mole: 0.02897
+            methane: 0.01604
+            gas_constant: 8.314
+            gravity: 9.80665
+            heat: 1005.0
+            density: 0.665
+          final: 2.6
+          spread: 3.5
+          entrainment: 0.6
+          stack:
+            temperature: 400.0
+            diameter: 50.0
+          rate: 1000.0
+          wind: 3.0
+          far: 2000.0
+          flare:
+            energy: 50000000.0
+            shone: 0.55
+            height: 10.0
+          gases:
+            exhaust:
+              megawatts: 2.0
+            flare:
+              burnt: 10000.0
+          burns:
+          - 100
+          - 1000
+          - 10000
+          curve:
+          - 10.0
+          - 10000.0
+          - 61
+          letters:
+          - B
+          - D
+          - E
+          nose: 1.5
+          year:
+            place: midland
+            roughness: 0.1
+            least: 0.5
+            far: 5000.0
+            hours:
+            - 17
+            - 18
+            - 19
+            - 20
+            top: 200.0
+            points: 300
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        weather:
+          near: 10
+          mast:
+            step: 5
+            sun: 12
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+          rounds: 40
+    outs:
+    - path: ../../docs/apps/browser/data/methane-hot-gas
+      hash: md5
+      md5: 2d46e77c80fb1d47be9f52fd6b413eef.dir
+      size: 337754
+      nfiles: 6
+    - path: html/hot_gas
+      hash: md5
+      md5: 2d46e77c80fb1d47be9f52fd6b413eef.dir
+      size: 337754
+      nfiles: 6
+  draw_wavy_axis:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_wavy_axis.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_wavy_axis.py
+      hash: md5
+      md5: bf87c93fa9a78d4148d26c3f944d744c
+      size: 1395
+    - path: drawing.py
+      hash: md5
+      md5: 5d67c04e61c5aaecc9501d4fdd30be07
+      size: 1520
+    - path: fit_axis.py
+      hash: md5
+      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
+      size: 10984
+    - path: fits/axis.json
+      hash: md5
+      md5: be0b4707e7ff501bd000a72020ded3e6
+      size: 619352
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    - path: wavy_axis.js
+      hash: md5
+      md5: a265e6852bf29bc13df890279e631cba
+      size: 8371
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fetch_landfills:
+          from: https://zenodo.org/api/records/16641834/files
+          table: 0e3ba8fae21d6f888413148a76edc5de
+          pictures: 73dfac1de3e17b8e1eab7cc7f3ce6cf7
+          steps:
+          - -500.0
+          - 5001.0
+          - 50.0
+          fewest: 3
+        fit_axis:
+          ppm_m: 1503759.0
+          mean:
+            pictures:
+            - 1
+            - 4
+            - 16
+            - 64
+            tries: 200
+            at:
+            - 500.0
+            - 1000.0
+            - 2000.0
+            - 4000.0
+            seed: 302
+          burst:
+            every: 2
+            shown: 6
+            rows:
+            - 20
+            - 100
+            means:
+            - 4
+            - 16
+            - 400
+          full: 3000.0
+          told:
+          - 3
+          - 20
+          - 57
+          - 90
+          real:
+            least: 1000.0
+          kinds:
+          - straight
+          - random_walk
+          - matern32
+          turn: 0.3
+          start:
+          - 50.0
+          - 30.0
+          - 100.0
+          - 1000.0
+          search:
+            maxiter: 300
+            xatol: 0.005
+            fatol: 0.0005
+          hide:
+            end:
+            - 0.6
+            - 1.0
+            gap:
+            - 0.35
+            - 0.65
+            bar: 1.2816
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+        make_blowout:
+          rate: 10000.0
+          wind: 3.0
+          depth: 1200.0
+          strength: 0.6
+          size: 30.0
+          cells:
+          - 120
+          - 200
+          source:
+          - 59.5
+          - 10.0
+          count: 400
+          seed: 301
+          rule:
+            step: 4.0
+            puffs: 12
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-wavy-axis
+      hash: md5
+      md5: fa615055bafa16e1fcc07801591bae95.dir
+      size: 2491669
+      nfiles: 6
+    - path: html/wavy_axis
+      hash: md5
+      md5: fa615055bafa16e1fcc07801591bae95.dir
+      size: 2491669
+      nfiles: 6
+  draw_many_sources:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_many_sources.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_many_sources.py
+      hash: md5
+      md5: 25b6b8ab9040767e2fd6218f33cd2d47
+      size: 757
+    - path: drawing.py
+      hash: md5
+      md5: 5d67c04e61c5aaecc9501d4fdd30be07
+      size: 1520
+    - path: fit_sources.py
+      hash: md5
+      md5: 9a69925fc791e44dfc754ee3781a42e5
+      size: 7164
+    - path: fits/sources.json
+      hash: md5
+      md5: 288734f53d12d35ded9a849a380c6a8c
+      size: 40103
+    - path: grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: many_sources.js
+      hash: md5
+      md5: d968643a5446b0cefa3f9a23c0203bf2
+      size: 10135
+    - path: plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: pyproject.toml
+      hash: md5
+      md5: 3d14fa5436daf7898e86c2a241cb43e2
+      size: 3616
+    - path: uv.lock
+      hash: md5
+      md5: 4b7796995270a9d5e26cf9c523d726a1
+      size: 107439
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fetch_landfills:
+          from: https://zenodo.org/api/records/16641834/files
+          table: 0e3ba8fae21d6f888413148a76edc5de
+          pictures: 73dfac1de3e17b8e1eab7cc7f3ce6cf7
+          steps:
+          - -500.0
+          - 5001.0
+          - 50.0
+          fewest: 3
+        fit_sources:
+          letters:
+          - B
+          - D
+          - F
+          letter: D
+          strips: 64
+          dense: 801
+          sizes:
+          - 100
+          - 500
+          - 1000
+          far:
+          - 0.6
+          - 100.0
+          - 80
+          near: 0.1
+          line: 500.0
+          line_at:
+          - 300.0
+          - 1000.0
+          - 3000.0
+          counts:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 8
+          - 12
+          - 16
+          - 24
+          - 32
+          curve:
+          - 30.0
+          - 10000.0
+          - 60
+          camera:
+            pixel: 30.0
+            from: -1500.0
+            to: 6000.0
+            side: 1500.0
+            strips: 24
+            wind: 3.0
+            least: 0.00013
+            rates:
+            - 500
+            - 1000
+            - 2000
+            - 4000
+            - 8000
+            - 16000
+            sizes:
+            - 100
+            - 300
+            - 500
+            - 1000
+          real:
+            from: -300.0
+            to: 1500.0
+            start:
+            - 100.0
+            - 0.08
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+    outs:
+    - path: ../../docs/apps/browser/data/methane-many-sources
+      hash: md5
+      md5: 672d6272d35b18fb4f8348ce8e6e18cc.dir
+      size: 323618
+      nfiles: 7
+    - path: html/many_sources
+      hash: md5
+      md5: 672d6272d35b18fb4f8348ce8e6e18cc.dir
+      size: 323618
+      nfiles: 7

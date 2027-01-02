@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-prairie-grass
+name: "Project Prairie Grass: 68 releases of gas over a field"
+what: "Sulphur dioxide let go for ten minutes, caught on five arcs and six towers, with the wind and temperature on a mast"
+# No file in configs/records/: the report keeps its own cut of the printed volumes.
+records: []
+unit: "mg/m³, m/s and °C"
+carrier: GeoMultiTimeSeries
+place: "O'Neill, Nebraska"
+years: "July and August 1956"
+size: "68 releases; 545 samplers on arcs of 50 to 800 m, 54 on towers at 100 m"
+source: "Barad (1958), Geophysical Research Papers 59, in the open transcription prairie-grass-ocr"
+reference: {text: "The transcription, CC0", url: "https://github.com/anderzzz/prairie-grass-ocr"}
+get: {text: "GitHub", url: "https://github.com/anderzzz/prairie-grass-ocr"}
+used: []
+trap: >-
+  Releases 63 and 64 were never printed. The curves of Pasquill and Gifford were drawn partly from these releases, so a test of them here is a friendly one.

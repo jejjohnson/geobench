@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-landfill-plumes
+name: Plumes over landfills, from GHGSat's satellites
+what: "The gas, the middle and the width of 1,083 plumes, in steps of 50 m along their way, worked out from the published pictures"
+# No file in configs/records/: the report keeps numbers worked out from the pictures, and no picture.
+records: []
+unit: "ppb of the column, and m"
+carrier: GeoMultiTimeSeries
+place: "151 landfills and dumps around the world"
+years: "2021 and 2022"
+size: "1,519 looks with 1,085 plumes, at pixels of about 27 m"
+source: "Dogniaux and others (2025), data of GHGSat, CC BY-NC-SA 4.0"
+reference: {text: "Dogniaux and others 2025", url: "https://doi.org/10.1038/s41586-025-09683-8"}
+get: {text: "Zenodo", url: "https://zenodo.org/records/16641834"}
+used: []
+trap: >-
+  The pictures hold only the gas inside a mask, so the faint edges are cut off. Two plumes have no pinned source, and one plume in seven has more than one.

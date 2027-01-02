@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how good are the six curves for the widths of a plume, and when does the lid matter?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-ground-and-lid
+problem: parameters-and-trends
+dataset: methane-prairie-grass
+name: "Ground, lid and dispersion curves"
+report: ftm-gaussian-plume
+drawn_by: draw_ground_and_lid
+hidden: "The strongest gas on each arc, and the widths"
+seen: "The leak, the wind and the temperature on a mast"
+rival: straight-line
+verdict: >-
+  71 % of 315 peaks are within a factor of two, and the middle one is 0.89 times the measured gas. It is 97 % for letter C and 51 % for F, and at 800 m the formula is 1.32 times the measured gas by day and 0.34 times by night.
+# The figures of the page, by the name of their file: the stage `draw_ground_and_lid` writes them for this page.
+figures:
+  mirror: "Two mirrors"
+  widths: "How wide and how tall, letter by letter"
+  floor: "Is it a bell with height?"
+  score: "The strongest gas, measured and said"
+  byletter: "Which letters work"
+  lid: "How far until the lid matters"
+next: >-
+  A field test that the curves were not drawn from.
