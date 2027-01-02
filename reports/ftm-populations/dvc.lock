@@ -579,8 +579,8 @@ stages:
       size: 20402
     - path: fit_few.py
       hash: md5
-      md5: c6b808d528c6cd0c0d66255b4911fdbd
-      size: 11368
+      md5: 744d2a1c35896ef6ae5958ec99f3f14d
+      size: 11659
     - path: fit_thinned.py
       hash: md5
       md5: 0bd5443b6ee4b2c08741cf5a685f29f2
@@ -806,8 +806,8 @@ stages:
     outs:
     - path: fits/few.json
       hash: md5
-      md5: 4b48ed53bf766ce0ed739ab8ec5064e8
-      size: 306334
+      md5: bdcb23680a5e9292cc559cc6338eddae
+      size: 306337
   fit_missing:
     cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
       run --locked python fit_missing.py
@@ -1798,8 +1798,8 @@ stages:
       size: 1382
     - path: fits/few.json
       hash: md5
-      md5: 4b48ed53bf766ce0ed739ab8ec5064e8
-      size: 306334
+      md5: bdcb23680a5e9292cc559cc6338eddae
+      size: 306337
     - path: leaks.js
       hash: md5
       md5: ebf7b648a6764363d2430228c34c6b5d
@@ -1815,12 +1815,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-few-leaks
       hash: md5
-      md5: 0c0eb9446af299874164f1795348ddf4.dir
+      md5: 188f66f0e80b57c4324dccab95a8b050.dir
       size: 787330
       nfiles: 6
     - path: html/few_leaks
       hash: md5
-      md5: 0c0eb9446af299874164f1795348ddf4.dir
+      md5: 188f66f0e80b57c4324dccab95a8b050.dir
       size: 787330
       nfiles: 6
   draw_missing_mass:

@@ -170,6 +170,10 @@ if __name__ == "__main__":
     names = np.unique(flight)
     draws = eyes()
     middle = {k: jnp.median(v) for k, v in draws.items()}
+    # for each flight, the eye that hasn't seen its looks
+    blind = [
+        {k: jnp.median(v) for k, v in eyes(without=name).items()} for name in names
+    ]
     # round 0: everything. Then each flight hidden. Then sets of flights drawn again, each
     # with an eye of its own.
     hidden = (flight != names[:, None]).astype(float)
@@ -180,7 +184,7 @@ if __name__ == "__main__":
     ]
     which = rng.integers(len(draws["half"]), size=n)
     seen_by = {
-        k: jnp.r_[jnp.full(1 + len(names), middle[k]), v[which]]
+        k: jnp.r_[middle[k], jnp.stack([b[k] for b in blind]), v[which]]
         for k, v in draws.items()
     }
     data = Record(*(jnp.asarray(v) for v in record))
@@ -205,11 +209,16 @@ if __name__ == "__main__":
     f = normal.pdf(GRID[:, None], np.log(found), CONFIG["laser"]["smooth"]).sum(1)
     f = f / f.sum()
     each = np.asarray(seen_sizes(f, middle, data))
-    scores["laser"] = np.array([each[flight == k].sum() for k in names])
+    scores["laser"] = np.array(
+        [
+            np.asarray(seen_sizes(f, eye, data))[flight == k].sum()
+            for eye, k in zip(blind, names, strict=True)
+        ]
+    )
     gas = who_makes_the_gas(f[None])
     out["laser"] = dict(
         nats=each.sum(),
-        hidden=each.sum(),
+        hidden=scores["laser"].sum(),
         gas=gas,
         density=f / STEP,
         bars=expected_bars(f, middle, record),
