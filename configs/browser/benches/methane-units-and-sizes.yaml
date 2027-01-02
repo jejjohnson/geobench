@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: what does a ppm m weigh where the leaks are, and how large is a leak?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-units-and-sizes
+problem: parameters-and-trends
+dataset: methane-year-of-weather
+name: "The units and the sizes"
+report: ftm-once-through
+drawn_by: draw_units_and_sizes
+hidden: "Nothing: these are units"
+seen: "The pressure and temperature of ERA5 at ten airports in each hour of 2024, and the published sizes of six leaks"
+rival: straight-line
+verdict: >-
+  In the Permian Basin 1 ppm m weighs 0.88 of its value at sea level and 15 degrees in the middling hour, 0.83 to 0.94 in 9 of 10 hours. So with the number of the handbooks a leak is 14 % too high there. In 3 m/s half of the leaks of 88 to 124 kg/h are seen by GHGSat, and of 16 t/h by TROPOMI.
+# The figures of the page, by the name of their file: the stage `draw_units_and_sizes` writes them for this page.
+figures:
+  convert: "One leak for seven people"
+  sights: "One plume, three ways to look at it"
+  weigh: "What does a ppm m weigh?"
+  ladder: "From a stove to a blowout"
+  traps: "Mix-ups multiply"
+next: >-
+  The air at the height of the plume, not at the ground.
