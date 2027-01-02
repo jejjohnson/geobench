@@ -2481,7 +2481,7 @@ stages:
       size: 15234
     - path: burn.js
       hash: md5
-      md5: 99a475aa1bf59b8b9848ef17b52e2fee
+      md5: c16284c26aac5e3e96c6bfcbd0e389e9
       size: 5524
     - path: data/coast.json
       hash: md5
@@ -2514,12 +2514,12 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-burn
       hash: md5
-      md5: 8a843625bdf9e4e802987aa82b81344c.dir
+      md5: fccfcf3a16e9a0b2ec3ef736e5a0e112.dir
       size: 732654
       nfiles: 6
     - path: html/burn
       hash: md5
-      md5: 8a843625bdf9e4e802987aa82b81344c.dir
+      md5: fccfcf3a16e9a0b2ec3ef736e5a0e112.dir
       size: 732654
       nfiles: 6
   draw_emission_maps:
