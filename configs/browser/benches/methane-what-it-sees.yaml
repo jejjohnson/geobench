@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: what does it cost to compare a model with a satellite, a station and a plane as if they were the same?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-what-it-sees
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "What the model should see: stations, satellite columns"
+report: ftm-around-the-planet
+drawn_by: draw_what_it_sees
+hidden: "A year of TROPOMI columns, flasks at 50 stations, and 1,385 flasks from a plane"
+seen: "The winds of 2019 and public maps of all sources"
+rival: straight-line
+verdict: >-
+  Leaving out the averaging kernel costs 7 ppb on average and 14 at 70 degrees north, because the top of the model is wrong: with the satellite's guess there it is 0.2. Mountain stations are missed by 14 ppb at their height and by 18 on the ground. Model and satellite are 26 ppb apart, and 17 once the satellite's guess replaces the top two of twelve layers of the model. The plane finds the same fault above 10 km in the Arctic.
+# The figures of the page, by the name of their file: the stage `draw_what_it_sees` writes them for this page.
+figures:
+  kernel: "How much of each height a satellite sees"
+  cost: "What it costs to leave the kernel out"
+  looks: "Where and when the satellite looks"
+  against: "The satellite and the model, seen alike"
+  stations: "A station on a mountain isn't on the ground"
+  planes: "A plane from pole to pole"
+next: >-
+  Winds by the hour, and all 72 layers.

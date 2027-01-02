@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-tropomi-labels
+name: Tiles of TROPOMI with labels
+what: "Tiles with a plume, tiles without one, and tiles that an earlier network had called plumes, each labelled by hand; and a list of the 2,974 plumes that experts found in 2021"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "ppb of dry air"
+carrier: a picture for each tile
+place: "The whole planet"
+years: "2018 to 2020, and 2021 for the list"
+size: "828 plumes, 2,242 empty tiles, and 843 to be told apart"
+source: "SRON, CC BY 4.0"
+reference: {text: "Schuit and others, Automated detection of methane super-emitters (2023)", url: "https://doi.org/10.5194/acp-23-9071-2023"}
+get: {text: "Zenodo", url: "https://zenodo.org/records/13903869"}
+used: []
+trap: >-
+  The 2,242 empty tiles come from only six orbits. A network that learns from them has never seen ice.

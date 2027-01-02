@@ -1,0 +1,428 @@
+# The model, the fits and the figures of chapter 32 of the methane series: `pixi run dvc repro reports/ftm-around-the-planet/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The long runs take about three hours on four cores, the rest ten minutes.
+stages:
+  run_heavy:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py heavy
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/heavy.npz
+  run_heavy_no_storms:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py heavy_no_storms
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/heavy_no_storms.npz
+  run_heavy_no_stirring:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py heavy_no_stirring
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/heavy_no_stirring.npz
+  run_clock:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py clock
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/clock.npz
+  run_whole:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py whole
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/whole.npz
+  run_calm:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py calm
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/calm.npz
+  run_sectors:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py sectors
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/sectors.npz
+  run_rivals:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py rivals
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/winds.npz
+      - planet.py
+      - pyproject.toml
+      - run_gases.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+          - run_gases
+    outs:
+      - fits/rivals.npz
+  fit_globe:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_globe.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - data/winds.npz
+      - data/winds_by_parts.npz
+      - fit_globe.py
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - fit_globe
+          - planet
+    outs:
+      - fits/globe.json
+  fit_up:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_up.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - data/age.csv
+      - data/maps.npz
+      - data/stations.csv
+      - data/winds.npz
+      - fit_up.py
+      - fits/clock.npz
+      - fits/heavy.npz
+      - fits/heavy_no_stirring.npz
+      - fits/heavy_no_storms.npz
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - fit_up
+          - planet
+    outs:
+      - fits/up.json
+  fit_burn:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_burn.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/stations.csv
+      - data/winds.npz
+      - fit_burn.py
+      - fits/calm.npz
+      - fits/sectors.npz
+      - fits/whole.npz
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - fit_burn
+          - planet
+    outs:
+      - fits/burn.json
+  fit_emission_maps:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emission_maps.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/maps.npz
+      - data/pixels.json
+      - data/stations.csv
+      - data/winds.npz
+      - fit_emission_maps.py
+      - fits/rivals.npz
+      - fits/sectors.npz
+      - fits/whole.npz
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - fit_emission_maps
+          - planet
+    outs:
+      - fits/emission_maps.json
+  fit_seen:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_seen.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - air.py
+      - burn.py
+      - data/plane.csv
+      - data/satellite.npz
+      - data/stations.csv
+      - data/winds.npz
+      - fit_seen.py
+      - fits/whole.npz
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - fit_seen
+          - planet
+    outs:
+      - fits/seen.json
+  draw_globe:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_globe.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - data/coast.json
+      - draw_globe.py
+      - drawing.py
+      - fits/globe.json
+      - globe.js
+      - pyproject.toml
+      - uv.lock
+      - world.js
+    outs:
+      - html/globe
+      - ../../docs/apps/browser/data/methane-around-the-planet
+  draw_up_and_over:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_up_and_over.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/coast.json
+      - draw_up_and_over.py
+      - drawing.py
+      - fits/up.json
+      - planet.py
+      - pyproject.toml
+      - up_and_over.js
+      - uv.lock
+      - world.js
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - planet
+    outs:
+      - html/up_and_over
+      - ../../docs/apps/browser/data/methane-up-and-over
+  draw_burn:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_burn.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - burn.js
+      - data/coast.json
+      - draw_burn.py
+      - drawing.py
+      - fits/burn.json
+      - pyproject.toml
+      - uv.lock
+      - world.js
+    outs:
+      - html/burn
+      - ../../docs/apps/browser/data/methane-burn
+  draw_emission_maps:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_emission_maps.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - data/coast.json
+      - draw_emission_maps.py
+      - drawing.py
+      - emission_maps.js
+      - fits/emission_maps.json
+      - pyproject.toml
+      - uv.lock
+      - world.js
+    outs:
+      - html/emission_maps
+      - ../../docs/apps/browser/data/methane-emission-maps
+  draw_what_it_sees:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_what_it_sees.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - air.py
+      - data/coast.json
+      - draw_what_it_sees.py
+      - drawing.py
+      - fits/seen.json
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+      - what_it_sees.js
+      - world.js
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - planet
+    outs:
+      - html/what_it_sees
+      - ../../docs/apps/browser/data/methane-what-it-sees

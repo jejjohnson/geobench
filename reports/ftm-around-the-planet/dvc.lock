@@ -1,0 +1,2747 @@
+schema: '2.0'
+stages:
+  run_heavy:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py heavy
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id001
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id001
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id001
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id001
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/heavy.npz
+      hash: md5
+      md5: eba527c8b476f7edb864752aea68d1c0
+      size: 3676365
+  run_heavy_no_storms:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py 
+      heavy_no_storms
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id002
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id002
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id002
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id002
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/heavy_no_storms.npz
+      hash: md5
+      md5: 2981d241794563b3c0ce89a0671c5f18
+      size: 3679595
+  run_heavy_no_stirring:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py 
+      heavy_no_stirring
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id003
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id003
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id003
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id003
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/heavy_no_stirring.npz
+      hash: md5
+      md5: 193a7b4e7e5230548e01fe11b9a15c9a
+      size: 3683179
+  run_clock:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py clock
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id004
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id004
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id004
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id004
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/clock.npz
+      hash: md5
+      md5: ee1ae72204804f526504592334ef01dd
+      size: 3691406
+  run_whole:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py whole
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id005
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id005
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id005
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id005
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+  run_calm:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py calm
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id006
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id006
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id006
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id006
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/calm.npz
+      hash: md5
+      md5: 0e8e0b18106308c61495a95caacd6ca8
+      size: 3428143
+  run_sectors:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py sectors
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id007
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id007
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id007
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id007
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/sectors.npz
+      hash: md5
+      md5: 13629072ba5a350dd988c4f7fef43ac1
+      size: 37401029
+  run_rivals:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_gases.py rivals
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: run_gases.py
+      hash: md5
+      md5: f589be35dd7d683c24062482e608c1e1
+      size: 3810
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+        run_gases:
+          first: 1866.0
+          heavy: 9.0
+          groups:
+            heavy:
+              kind: heavy
+              years: 3
+            heavy_no_storms:
+              kind: heavy
+              years: 3
+              with_storms: false
+            heavy_no_stirring:
+              kind: heavy
+              years: 3
+              with_stirring: false
+            clock:
+              kind: clock
+              years: 12
+            whole:
+              kind: methane
+              years: 3
+              double: true
+              days: true
+              air: true
+              gases:
+                all:
+                  taps: &id008
+                  - cattle
+                  - rice
+                  - waste
+                  - coal
+                  - oil_gas
+                  - other
+                  - wetlands
+                  - fires
+                  - termites
+                  - seeps
+                  - reservoirs
+                  - soils
+                steady_loss:
+                  taps: *id008
+                  steady:
+                  - loss
+                steady_taps:
+                  taps: *id008
+                  steady:
+                  - taps
+            calm:
+              kind: methane
+              years: 3
+              double: true
+              air: true
+              gases:
+                steady:
+                  taps: *id008
+                  steady:
+                  - taps
+                  - loss
+            sectors:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                cattle:
+                  taps:
+                  - cattle
+                rice:
+                  taps:
+                  - rice
+                waste:
+                  taps:
+                  - waste
+                coal:
+                  taps:
+                  - coal
+                oil_gas:
+                  taps:
+                  - oil_gas
+                other:
+                  taps:
+                  - other
+                wetlands:
+                  taps:
+                  - wetlands
+                fires:
+                  taps:
+                  - fires
+                small:
+                  taps:
+                  - termites
+                  - seeps
+                  - reservoirs
+                soils:
+                  taps:
+                  - soils
+            rivals:
+              kind: methane
+              years: 2
+              air: false
+              gases:
+                rice_grpi:
+                  taps:
+                  - rice_grpi
+                coal_gfei:
+                  taps:
+                  - coal_gfei
+                oil_gas_gfei:
+                  taps:
+                  - oil_gfei
+                  - gas_gfei
+                wetlands_lpj:
+                  taps:
+                  - wetlands_lpj
+                wetlands_0:
+                  taps:
+                  - wetlands:0
+                wetlands_1:
+                  taps:
+                  - wetlands:1
+                wetlands_2:
+                  taps:
+                  - wetlands:2
+                wetlands_3:
+                  taps:
+                  - wetlands:3
+                wetlands_4:
+                  taps:
+                  - wetlands:4
+                wetlands_5:
+                  taps:
+                  - wetlands:5
+                wetlands_6:
+                  taps:
+                  - wetlands:6
+                wetlands_7:
+                  taps:
+                  - wetlands:7
+                wetlands_8:
+                  taps:
+                  - wetlands:8
+    outs:
+    - path: fits/rivals.npz
+      hash: md5
+      md5: 24795fae4330d940049cc424043f0047
+      size: 48404641
+  fit_globe:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_globe.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: data/winds_by_parts.npz
+      hash: md5
+      md5: 222f22f2937c7d184674d19801635b19
+      size: 53734471
+    - path: fit_globe.py
+      hash: md5
+      md5: 0d58bff95d4f1be023161a7a12f61f92
+      size: 8479
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        fit_globe:
+          every: 5
+          level: 1900.0
+          even_days: 10
+          ball:
+            days: 12
+            steps: 1152
+            from:
+            - 0.0
+            - -90.0
+            size: 30.0
+            angles:
+            - 0
+            - 45
+            - 90
+          puffs:
+            size: 1.0
+            places:
+              permian:
+              - 32.0
+              - -102.0
+              congo:
+              - -1.0
+              - 18.0
+            days:
+            - 1
+            - 2
+            - 3
+            - 5
+            - 7
+            - 10
+            - 14
+            - 21
+            - 30
+            - 45
+            - 60
+            - 90
+          by_parts:
+            place:
+            - 32.0
+            - -102.0
+            layers: 8
+            days: 9
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+    outs:
+    - path: fits/globe.json
+      hash: md5
+      md5: 7b6feba9241ced355a41f2980e38b031
+      size: 3059923
+  fit_up:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_up.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: data/age.csv
+      hash: md5
+      md5: 88db6e2ed3cd073268d2a268b2b89f9c
+      size: 22015
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/stations.csv
+      hash: md5
+      md5: 857443ff7c88dd524c1e1dcde0da5a37
+      size: 744862
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: fit_up.py
+      hash: md5
+      md5: 13d3d7d9463249cb45c90699b072df00
+      size: 5552
+    - path: fits/clock.npz
+      hash: md5
+      md5: ee1ae72204804f526504592334ef01dd
+      size: 3691406
+    - path: fits/heavy.npz
+      hash: md5
+      md5: eba527c8b476f7edb864752aea68d1c0
+      size: 3676365
+    - path: fits/heavy_no_stirring.npz
+      hash: md5
+      md5: 193a7b4e7e5230548e01fe11b9a15c9a
+      size: 3683179
+    - path: fits/heavy_no_storms.npz
+      hash: md5
+      md5: 2981d241794563b3c0ce89a0671c5f18
+      size: 3679595
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        fit_up:
+          year: 2019
+          heavy: 9.0
+          places:
+            texas:
+            - 32.0
+            - -102.0
+            congo:
+            - -1.0
+            - 18.0
+          starts:
+            january: 0
+            july: 181
+          days: 30
+          bands:
+          - 0
+          - 1
+          - 2
+          - 4
+          - 6
+          - 8
+          - 10
+          - 12
+          - 15
+          - 18
+          - 100
+          tower: 5.0
+          highest: 35
+          fewest: 5
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+    outs:
+    - path: fits/up.json
+      hash: md5
+      md5: d73ed422bb7daf8c216dd24d08bc1d1f
+      size: 308051
+  fit_burn:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_burn.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/stations.csv
+      hash: md5
+      md5: 857443ff7c88dd524c1e1dcde0da5a37
+      size: 744862
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: fit_burn.py
+      hash: md5
+      md5: da751dd8dd2dc3b48a46176c2a449e82
+      size: 6013
+    - path: fits/calm.npz
+      hash: md5
+      md5: 0e8e0b18106308c61495a95caacd6ca8
+      size: 3428143
+    - path: fits/sectors.npz
+      hash: md5
+      md5: 13629072ba5a350dd988c4f7fef43ac1
+      size: 37401029
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        fit_burn:
+          rungs:
+          - 0
+          - 21
+          - 1
+          years:
+          - 2015
+          - 2023
+          fewest: 4
+          north: 50
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+    outs:
+    - path: fits/burn.json
+      hash: md5
+      md5: f650332b39f5c0d633f055d39504d766
+      size: 296359
+  fit_emission_maps:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emission_maps.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: data/pixels.json
+      hash: md5
+      md5: ad3181ebf75c9f55c96ef119f51cd830
+      size: 935
+    - path: data/stations.csv
+      hash: md5
+      md5: 857443ff7c88dd524c1e1dcde0da5a37
+      size: 744862
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: fit_emission_maps.py
+      hash: md5
+      md5: 7fabce356f9952338a592a77a9153553
+      size: 6039
+    - path: fits/rivals.npz
+      hash: md5
+      md5: 24795fae4330d940049cc424043f0047
+      size: 48404641
+    - path: fits/sectors.npz
+      hash: md5
+      md5: 13629072ba5a350dd988c4f7fef43ac1
+      size: 37401029
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        fit_emission_maps:
+          years:
+          - 2019
+          - 2019
+          fewest: 10
+          next_door:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          sources:
+            wetlands:
+            - wetlands
+            cattle:
+            - cattle
+            waste:
+            - waste
+            oil_gas:
+            - oil_gas
+            coal:
+            - coal
+            rice:
+            - rice
+            reservoirs:
+            - reservoirs
+            termites:
+            - termites
+            - seeps
+            fires:
+            - fires
+            other:
+            - other
+          rivals:
+            coal:
+            - - coal
+            - - coal_gfei
+            oil_gas:
+            - - oil_gas
+            - - oil_gfei
+              - gas_gfei
+            rice:
+            - - rice
+            - - rice_grpi
+            wetlands:
+            - - wetlands
+            - - wetlands_lpj
+          swaps:
+            coal:
+            - coal
+            - coal_gfei
+            oil_gas:
+            - oil_gas
+            - oil_gas_gfei
+            rice:
+            - rice
+            - rice_grpi
+            wetlands:
+            - wetlands
+            - wetlands_lpj
+          adds_up:
+            sources:
+            - coal
+            - waste
+            - cattle
+            days: 30
+          tags:
+          - wetlands
+          - cattle
+          - waste
+          - oil_gas
+          - coal
+          - rice
+          - small
+          - fires
+          - other
+          - soils
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+    outs:
+    - path: fits/emission_maps.json
+      hash: md5
+      md5: 713fcc1ab66bbde4c6d3dcec6b56306d
+      size: 650525
+  fit_seen:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_seen.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: data/plane.csv
+      hash: md5
+      md5: d82b26b1a68377ff020f5a13c69e024f
+      size: 61140
+    - path: data/satellite.npz
+      hash: md5
+      md5: 518f0d3ac9296093ffe15428ab2986eb
+      size: 36156678
+    - path: data/stations.csv
+      hash: md5
+      md5: 857443ff7c88dd524c1e1dcde0da5a37
+      size: 744862
+    - path: data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: fit_seen.py
+      hash: md5
+      md5: 6fe6406b63137483d592fada99a37d8f
+      size: 8791
+    - path: fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        fit_seen:
+          fewest: 20
+          years:
+          - 2019
+          - 2019
+          months: 10
+          lowest: 1500.0
+          top: 2
+          spots:
+            india:
+            - 11.25
+            - 78.15
+            brazil:
+            - -19.75
+            - -44.65
+            sumatra:
+            - -3.75
+            - 103.75
+          kernels:
+            north:
+            - 40
+            - 80
+            middle:
+            - -20
+            - 20
+            south:
+            - -60
+            - -30
+          flights:
+          - 2009.5
+          - 2010.1
+          - 2010.6
+          - 2011.56
+          belts:
+          - -90
+          - -50
+          - -20
+          - 20
+          - 50
+          - 90
+          rungs:
+          - 0
+          - 1
+          - 2
+          - 4
+          - 6
+          - 8
+          - 10
+          - 13.5
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+    outs:
+    - path: fits/seen.json
+      hash: md5
+      md5: 4fd60743e0e0e074bb327558b16998e4
+      size: 335707
+  draw_globe:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_globe.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: draw_globe.py
+      hash: md5
+      md5: 194fd99a7f6b7607775a9f6d2f62d187
+      size: 1786
+    - path: drawing.py
+      hash: md5
+      md5: eb2123c91fc8e437ada3aea6fbbe65a6
+      size: 1960
+    - path: fits/globe.json
+      hash: md5
+      md5: 7b6feba9241ced355a41f2980e38b031
+      size: 3059923
+    - path: globe.js
+      hash: md5
+      md5: e4791a01f2e50e5ffc0d076b86c48f9c
+      size: 6770
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    - path: world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    outs:
+    - path: ../../docs/apps/browser/data/methane-around-the-planet
+      hash: md5
+      md5: e2a2aff731d241fcf00b08f9768ed19d.dir
+      size: 3446517
+      nfiles: 8
+    - path: html/globe
+      hash: md5
+      md5: e2a2aff731d241fcf00b08f9768ed19d.dir
+      size: 3446517
+      nfiles: 8
+  draw_up_and_over:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_up_and_over.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: draw_up_and_over.py
+      hash: md5
+      md5: f1dd4bd52fa31d81197cd26e20d587b2
+      size: 1141
+    - path: drawing.py
+      hash: md5
+      md5: eb2123c91fc8e437ada3aea6fbbe65a6
+      size: 1960
+    - path: fits/up.json
+      hash: md5
+      md5: d73ed422bb7daf8c216dd24d08bc1d1f
+      size: 308051
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: up_and_over.js
+      hash: md5
+      md5: 02b91ce92e92dbc94d21d60367855de2
+      size: 6239
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    - path: world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-up-and-over
+      hash: md5
+      md5: 5b16172986c1c61fc81a22a404938782.dir
+      size: 1004862
+      nfiles: 7
+    - path: html/up_and_over
+      hash: md5
+      md5: 5b16172986c1c61fc81a22a404938782.dir
+      size: 1004862
+      nfiles: 7
+  draw_burn:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_burn.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: burn.js
+      hash: md5
+      md5: c16284c26aac5e3e96c6bfcbd0e389e9
+      size: 5524
+    - path: data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: draw_burn.py
+      hash: md5
+      md5: f9ac9b19cc88dac8eb45aefd026d9700
+      size: 1324
+    - path: drawing.py
+      hash: md5
+      md5: eb2123c91fc8e437ada3aea6fbbe65a6
+      size: 1960
+    - path: fits/burn.json
+      hash: md5
+      md5: f650332b39f5c0d633f055d39504d766
+      size: 296359
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    - path: world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    outs:
+    - path: ../../docs/apps/browser/data/methane-burn
+      hash: md5
+      md5: fccfcf3a16e9a0b2ec3ef736e5a0e112.dir
+      size: 732654
+      nfiles: 6
+    - path: html/burn
+      hash: md5
+      md5: fccfcf3a16e9a0b2ec3ef736e5a0e112.dir
+      size: 732654
+      nfiles: 6
+  draw_emission_maps:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_emission_maps.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: draw_emission_maps.py
+      hash: md5
+      md5: f48a915b62f36d32a8bc2c586bbe3d73
+      size: 1865
+    - path: drawing.py
+      hash: md5
+      md5: eb2123c91fc8e437ada3aea6fbbe65a6
+      size: 1960
+    - path: emission_maps.js
+      hash: md5
+      md5: 7ed325ac7b601731a9f27445eb72f7c7
+      size: 6211
+    - path: fits/emission_maps.json
+      hash: md5
+      md5: 713fcc1ab66bbde4c6d3dcec6b56306d
+      size: 650525
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    - path: world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    outs:
+    - path: ../../docs/apps/browser/data/methane-emission-maps
+      hash: md5
+      md5: 0e5f1ac7bd7f98325c290c9bd2c2f833.dir
+      size: 1575842
+      nfiles: 7
+    - path: html/emission_maps
+      hash: md5
+      md5: 0e5f1ac7bd7f98325c290c9bd2c2f833.dir
+      size: 1575842
+      nfiles: 7
+  draw_what_it_sees:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_what_it_sees.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: draw_what_it_sees.py
+      hash: md5
+      md5: 0d13ae70a1a4fdb067f5fed1c31bc88c
+      size: 1644
+    - path: drawing.py
+      hash: md5
+      md5: eb2123c91fc8e437ada3aea6fbbe65a6
+      size: 1960
+    - path: fits/seen.json
+      hash: md5
+      md5: 4fd60743e0e0e074bb327558b16998e4
+      size: 335707
+    - path: planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: pyproject.toml
+      hash: md5
+      md5: 715d0dfef82863b54a4e885eb09b8bb3
+      size: 376
+    - path: uv.lock
+      hash: md5
+      md5: 223f2a72de8f84e0e6e5157bf47329b2
+      size: 36030
+    - path: what_it_sees.js
+      hash: md5
+      md5: 851877347e03b773ad839be302ddbc4e
+      size: 6865
+    - path: world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-what-it-sees
+      hash: md5
+      md5: d9e6945e90a642468e0b5c755cdfd066.dir
+      size: 1387393
+      nfiles: 7
+    - path: html/what_it_sees
+      hash: md5
+      md5: d9e6945e90a642468e0b5c755cdfd066.dir
+      size: 1387393
+      nfiles: 7

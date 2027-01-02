@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: does the average of many days show a leak that no day shows?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-stack-the-days
+problem: parameters-and-trends
+dataset: methane-tropomi-year
+name: "Stack the days"
+report: ftm-planet-plumes
+drawn_by: draw_stack_the_days
+hidden: "The leak at 60 quiet places (none) and at eight sites that others have measured"
+seen: "The clear days of TROPOMI in 2021 within 160 km, and the wind at 10 m"
+rival: straight-line
+verdict: >-
+  At quiet places the false leak falls from 10.6 t/h with 5 days to 4.4 with 160, and stops: the ground has a pattern of its own. Without it, found by swapping the winds of the days, it falls to 1.6 t/h. Norte III in Buenos Aires gives 60 t/h (others 58 for the city), four landfills in the United States 3.6 +- 1.6 on average (others 3.3). Hail Creek mine is missed: 5 +- 7 against 26.
+# The figures of the page, by the name of their file: the stage `draw_stack_the_days` writes them for this page.
+figures:
+  turning: "Turn the days, then average"
+  noise: "What more days buy"
+  sites: "Eight places with a leak"
+next: >-
+  A grid of sources, for places with more than one.

@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-tropomi-year
+name: A year of methane from TROPOMI
+what: "The best readings over land of every orbit of 2021: methane in the whole column of air, with the misfit of the retrieval, the ground, the haze and the wind around each find and around 68 places"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "ppb of dry air"
+carrier: a picture for each orbit
+place: "The whole planet, land from 60 degrees south"
+years: "2021"
+size: "5,134 orbits, 723,269 tiles of 32 by 32 pixels"
+source: "Copernicus Sentinel-5P, processed by SRON, version 2.4 (modified Copernicus data)"
+reference: {text: "Lorente and others, Methane retrieved from TROPOMI (2021)", url: "https://doi.org/10.5194/amt-14-665-2021"}
+get: {text: "Sentinel-5P on AWS", url: "https://registry.opendata.aws/sentinel5p/"}
+used: []
+trap: >-
+  Snow and ice pass the test of quality. A third of a network's finds lie on Greenland, where nobody has a leak.

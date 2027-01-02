@@ -1,0 +1,204 @@
+# The settings of reports/ftm-planet-plumes, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_labels:  # the pictures that Schuit et al. (2023) labelled by hand
+  record: "https://zenodo.org/api/records/13903869/files/{name}/content"
+  files: {plumes: CNN_pos_trainingdata.nc, empty: CNN_neg_trainingdata.nc, second: SVC_trainingdata.nc}
+  published: "https://zenodo.org/api/records/8087134/files/Schuit_etal2023_TROPOMI_all_plume_detections_2021.csv/content"
+
+fetch_year:  # every orbit of TROPOMI in 2021, reprocessed with version 2.4, public on AWS
+  bucket: "https://meeo-s5p.s3.eu-central-1.amazonaws.com/"
+  folder: "RPRO/L2__CH4___/{day:%Y/%m/%d}/"
+  days: ["2021-01-01", "2021-12-31"]
+  broken: ["17039", "17888", "18398", "18618", "19448"]  # orbits whose file on the server is cut short
+  least: 40  # the quality that is kept on disk
+  workers: 12
+  near: 10.0  # km: a published plume belongs to the nearest reading, if there is one so close
+  orbit_minutes: 102.0
+  cell: 1.0  # degrees: squares in which readings are counted
+
+orbits:  # an orbit as a picture
+  quality: 100  # the readings that are used: the best class
+  south: -60.0  # degrees: no Antarctica
+  stripes: {rows: 200, wide: 25, least: 20, whole: 2000}  # a stripe is what a column has more than its 25 neighbours, in blocks of 200 rows
+  tile: {side: 32, step: 16, least: 0.2}  # pixels, pixels, and the share of them that must have a reading
+
+eye:  # the first network: the layout of Schuit et al. (2023), with a second picture that says where the holes are
+  room: 100.0  # ppb from the darkest to the brightest shade
+  wide: [16, 32]  # channels of the two blocks
+  dense: 64
+  forget: 0.4  # dropout
+  rate: 1.0e-3
+  steps: 1500
+  batch: 64
+  at_once: 1024  # tiles
+  nets: 3  # trainings whose answers are averaged
+  company: 8  # of 16: how much of the blur must lie on readings
+  calm: 2.0  # ppb: the least spread of a tile, for the rule without a network
+
+fit_eye:  # 34.1, on the labelled tiles
+  folds: 5
+  block: 15.0  # degrees: plumes of one square are never in two folds
+  wrong: [0.01, 0.05]  # shares of empty tiles
+  seed: 3410
+
+scan:  # 34.1, the year
+  rim: 3  # pixels at the edge of a tile where a spot isn't looked for: the next tile has it
+  same: 6  # pixels: two spots that are no farther apart are one find
+
+plant:  # 34.1, plumes of our own
+  clear: 40  # pixels from a tile's middle to a published plume in the same orbit
+  share: 0.1  # of the tiles that are kept to draw from
+  tiles: 24000
+  rates: [2.0, 200.0]  # t/h
+  winds: [1.0, 10.0]  # m/s
+  pixel: 7000.0  # m: the side of a pixel
+  ppb: 5.72e-6  # kg/m2 of methane that raise a column at 1013 hPa by 1 ppb
+  shown: 12
+  near: 16  # pixels: about a degree, the square in which looks are counted
+  seed: 3411
+  puffs:  # of geobench.worlds.referees.puff_plume: a day's wind that turns over some hours
+    every: 600.0  # s
+    slow: {strong: [0.1, 0.4], lasts: [7200.0, 28800.0]}
+    fast: {strong: [0.1, 0.3], lasts: [600.0, 3600.0]}
+    spread: {near: 0.15, bend: 1.0e-5}
+    wide: [0.6, 1.6]
+    uneven: [0.0, 0.3]
+    longer: {reach: 1.5, slowest: 0.5}
+
+cut_year:  # cuts of the raw orbits
+  workers: 4
+  far: 160.0  # km around a place
+  least: 200  # readings that make a look
+
+fetch_sharp:  # the open catalogue of Carbon Mapper, read on 2 January 2027
+  plumes: "https://api.carbonmapper.org/api/v1/catalog/plume-csv"
+  scenes: "https://api.carbonmapper.org/api/v1/catalog/scenes/annotated"
+  page: 10000
+  scenes_page: 1000
+  looks: [tan, emi]  # Tanager-1 and EMIT
+
+cue:  # 34.4: looks of sharp satellites, and TROPOMI's plumes near them
+  near: 50.0  # km
+  classes: [1, 2, 5, 15]  # the plumes of 2021 at which a new class begins
+  square: 0.25  # degrees: looks with their middle in one square are looks at one place
+  least: 3  # looks at a place
+
+fit_cue:  # 34.4
+  names: [tanager, emit]
+  rings: [5.0, 10.0, 20.0, 50.0, 100.0, 200.0]  # km to the nearest plume of TROPOMI
+  block: 10.0  # degrees
+  floor: 0.02  # the least spread of the chances in a class, as a share of the largest there can be
+  round: 50  # looks that are chosen at once
+  rounds: 60
+  repeats: 40  # hunts of each kind
+  budgets: [100, 200, 400, 800, 1600]  # looks for a count
+  few: 3  # the least looks in a class
+  draws: 1000
+  seed: 3440
+
+clues:  # 34.2: what the second model looks at
+  rim: 3  # pixels at the edge of a tile where the patch isn't looked for
+  line: 1.5  # spreads over the middle of the tile: the patch is what lies above
+  line_least: 4.0  # ppb: the least spread for that line
+  ring: 4  # pixels around the patch
+  ring_least: 8  # pixels
+  pixels: 30  # that a correlation needs
+  pixel: 3.0  # km added to the width of a patch, so that one pixel isn't a line
+  far: 10.0  # km
+
+fit_artefact:  # 34.2
+  line: 0.1  # how free the weights of the line are
+  trees: 300
+  leaf: 3  # tiles in the smallest leaf
+  clues: 0.3  # share of the clues that a question may choose from
+  folds: 5
+  block: 10.0  # degrees: tiles of one square are never in two folds
+  repeats: 4
+  wrong: [0.05, 0.1]  # shares of the tiles without a plume
+  bins: [0.1, 0.3, 0.5, 0.7, 0.9]
+  pass: 0.5
+  seed: 3420
+
+stack:  # 34.3: many days over one place
+  cell: 7.0  # km
+  along: [-63.0, 105.0]  # km, the wind blows to larger numbers
+  across: [-63.0, 63.0]
+  near: 30.0  # km: where the wind is read
+  least: 3  # readings so near
+  calm: 2.0  # m/s: looks with less wind are left out
+  strip: 21.0  # km on each side of the axis that count as the plume
+  side: 35.0  # km from the axis where the background begins
+  lines: [7.0, 56.0]  # km downwind
+  ppb: 5.72e-6  # kg/m2 of methane that raise a column at 1013 hPa by 1 ppb
+  lift: 1.4  # our assumption: the gas travels this much faster than the wind at 10 m
+  swaps: 60
+  leak: {speed: 0.3, way: 20.0, open: 0.5, pixel: 7.0}  # errors of the wind (share, degrees), m/s by which a plume opens, km
+
+sky:  # 34.1 and 34.5
+  share: 0.25  # of the readings on the best day of a square, for a clear look
+  readings: 10  # at least
+
+fit_total:  # 34.5
+  sets: {planes: [gao, ang, av3], tanager: [tan], emit: [emi]}
+  steps: [-2.5, 3.01, 0.125]  # powers of ten: the bins of the rates
+  cuts: [1.0, 2.0, 4.0, 8.0]  # times the most frequent rate: where a tail begins
+  enough: 100  # plumes in a tail
+  draws: 400
+  fewest: 3  # a square counts as seen at least so often
+  giants: [0, 10, 25, 50, 100]  # t/h
+  bands: [0.6, 0.9, 1.1, 1.3, 1.5, 1.7, 2.0]  # powers of ten: bands of rates with one chance each
+  cut: 25  # t/h: a giant
+  least: 0.1  # t/h: the smallest leak that is counted
+  exponents: [1.6, 1.8, 2.0, 2.2, 2.4]
+  known: {human: 321.0, spots: 169.0}  # Tg a year: EDGAR for 2021, of it coal, oil, gas and waste
+  seed: 3450
+
+choose_places:  # 34.3
+  sites:  # latitude and longitude of steady leaks
+    Madrid landfills: [40.29, -3.62]
+    Sampson County landfill: [34.983, -78.464]
+    Charlotte landfill: [35.341, -80.658]
+    Lee County landfill: [34.178, -80.272]
+    Springhill landfill: [30.923, -85.439]
+    Casablanca landfill: [33.45, -7.55]
+    Norte III landfill: [-34.53, -58.63]
+    Hail Creek mine: [-21.49, 148.38]
+  quiet: 60
+  looks: 60  # days with a clear look in 2021
+  around: 0.5  # share of that in the squares beside it
+  north: 55.0  # degrees
+  free: 200.0  # km to any plume
+  apart: 300.0  # km between two quiet places
+  seed: 3431
+
+fit_stack:  # 34.3
+  workers: 4
+  least: 40  # days at a quiet place
+  days: [5, 10, 20, 40, 80, 160]
+  turns: 0.5  # share of a leak that must come back, for a place whose wind turns enough
+  tons: 20.0  # t/h: the leak that we put at every quiet place
+  enough: 120  # days at the quiet place that we show
+  ring: [30.0, 60.0]  # km from the leak
+  seen: 0.2  # readings a day that a cell of a picture needs
+  edge: 35.0  # km from the axis: where a picture is set to zero
+  redraws: 20
+  sure: 0.95
+  seed: 3432
+
+fit_scan:  # 34.1
+  near: 8  # pixels from a published plume to a find that is the same
+  inner: 13  # pixels from the middle of a tile within which a plume is in it
+  winds: [2.0, 3.5, 6.0]  # m/s: the borders of four kinds of days
+  rates: [2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 200.0]  # t/h: bands of leaks
+  few: 20  # days with a clear look
+
+judge_year:  # 34.2
+  ice: {north: [60.0, 84.0], east: [-73.0, -11.0]}  # degrees: Greenland
+  bins: [0.1, 0.3, 0.5, 0.7, 0.9]
+  ground: 120  # tiles that stand for the usual one
+  full: 0.6  # share of readings in a tile that we show
+  clear: 30.0  # ppb over the middle of a tile that we show
+  step: 1.0  # spreads by which the misfit is higher under an artefact that we show
+  sure: 0.8
+  shown: 3  # of each kind
+  seed: 3421

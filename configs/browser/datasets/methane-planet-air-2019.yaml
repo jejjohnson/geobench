@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-planet-air-2019
+name: The air of 2019 and its methane
+what: "For every day of 2019 the air through the walls of each box, storms, mixing and warmth; for every month what each kind of source lets out, and OH; and what flasks, planes, balloons and TROPOMI measured"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "kg/s of air, kg/s of methane, molecules of OH in a cm³, ppb"
+carrier: GeoTensor
+place: The whole planet, boxes of 4 by 5 degrees and 29 layers
+years: "2019; flasks from 2000, HIPPO 2009 to 2011, the age of the air as a mean of many years"
+size: 365 days of 96,048 boxes
+source: "MERRA-2, EDGAR 8, GFEI 3, GRPI, WetCHARTs, LPJ-EOSIM, GFED 4, MeMo and OH fields in the open bucket of the GEOS-Chem project; NOAA GML flasks, CC0; blended TROPOMI+GOSAT; Garny and others, CC BY 4.0"
+reference: {text: "The GEOS-Chem project, input data", url: "https://geos-chem.org"}
+get: {text: "GEOS-Chem’s open bucket", url: "https://registry.opendata.aws/geoschem-input-data/"}
+used: []
+trap: >-
+  The winds are means at the middles of boxes. Averaged to the walls they don't add up with the weight of
+  the air: an evenly mixed gas is off by 81 ppb after one day. Mend them first.

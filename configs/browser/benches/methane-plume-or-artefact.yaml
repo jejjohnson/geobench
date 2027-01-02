@@ -1,0 +1,20 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: is it gas, or a trick of the ground?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-plume-or-artefact
+problem: parameters-and-trends
+dataset: methane-tropomi-labels
+name: "Real plume or artefact?"
+report: ftm-planet-plumes
+drawn_by: draw_plume_or_artefact
+hidden: "The labels of tiles in squares of 10 degrees that the model has not seen, and the list of experts for 2021"
+seen: "25 clues from the methane, the misfit of the retrieval, the ground, the haze and the wind"
+rival: straight-line
+verdict: >-
+  A random forest puts 92 % of the pairs of a real and a false plume in the right order, a weighted sum 88 %, the first network 67 %. The misfit alone has 84 %. A forest that knows only latitude and longitude has 93 % with tiles dealt at random and 88 % by squares. Of 10,318 finds of 2021 it keeps 4,811, and 89 % of those on the experts' list. On the ice of Greenland, where no find can be real, 27 % still pass.
+# The figures of the page, by the name of their file: the stage `draw_plume_or_artefact` writes them for this page.
+figures:
+  pair: "Look at what lies under the gas"
+  models: "Who can tell them apart?"
+  reasons: "Why does it say so?"
+next: >-
+  Labels from snow and ice.

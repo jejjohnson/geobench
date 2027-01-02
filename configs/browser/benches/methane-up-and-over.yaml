@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how does gas get from the ground to the jet, over the equator, and into the stratosphere?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-up-and-over
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "Up and over: mixing, storms and the stratosphere"
+report: ftm-around-the-planet
+drawn_by: draw_up_and_over
+hidden: "How much sulphur hexafluoride five stations saw in 2019, and the age of the air in 200 samples by balloon and plane"
+seen: "The winds, the storms and the mixing of 2019, and a map of where sulphur hexafluoride comes out"
+rival: straight-line
+verdict: >-
+  Five days after a puff in Texas in July 43 % of the gas is above 6 km, and 1 % without storms. The north and the south mix in 1.36 years by what the ground says, in 1.45 without storms and in 3.73 without the mixing near the ground. Alaska and the South Pole differ by 0.61 ppt, and by 0.43 in the flasks. The air of the stratosphere has 28 % of the measured age.
+# The figures of the page, by the name of their file: the stage `draw_up_and_over` writes them for this page.
+figures:
+  climb: "How much of the gas gets above six kilometres"
+  column: "Where in the column the gas is"
+  towers: "Where storms lift the air"
+  crossing: "A gas of the north, by latitude"
+  ages: "How long ago the air left the ground"
+  balloons: "The model's age against balloons and planes"
+next: >-
+  All 72 layers, and winds by the hour.
