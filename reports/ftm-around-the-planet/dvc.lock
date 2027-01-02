@@ -2583,8 +2583,8 @@ stages:
       size: 66683
     - path: draw_emission_maps.py
       hash: md5
-      md5: 3aa153c4d397120f7fcf0cfee713957a
-      size: 1821
+      md5: f48a915b62f36d32a8bc2c586bbe3d73
+      size: 1865
     - path: drawing.py
       hash: md5
       md5: eb2123c91fc8e437ada3aea6fbbe65a6
@@ -2612,13 +2612,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-emission-maps
       hash: md5
-      md5: 281a31624976a8b129508b148c429aaa.dir
-      size: 1575758
+      md5: 0e5f1ac7bd7f98325c290c9bd2c2f833.dir
+      size: 1575842
       nfiles: 7
     - path: html/emission_maps
       hash: md5
-      md5: 281a31624976a8b129508b148c429aaa.dir
-      size: 1575758
+      md5: 0e5f1ac7bd7f98325c290c9bd2c2f833.dir
+      size: 1575842
       nfiles: 7
   draw_what_it_sees:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_what_it_sees.py
