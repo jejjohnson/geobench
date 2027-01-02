@@ -2,15 +2,15 @@
 # it, and the papers that used it (`used`, empty when none is noted).
 id: methane-oil-field
 name: A leak in an oil field, from above for a year
-what: "How bright the desert around a leak of methane looks in four bands, from five weeks before the leak to three weeks after it"
+what: "How bright the desert around a leak of methane looks in four bands, from five weeks before the leak to three weeks after it; with Landsat 8, TROPOMI and the wind of ERA5 for the sum of the year"
 # No file in configs/records/: the report keeps the pictures.
 records: []
 unit: "a share of the light"
 carrier: GeoMapSeries
 place: "Beside an oil well at Hassi Messaoud, Algeria, 31.66° N 5.91° E, 4 by 4 km"
-years: "September 2019 to August 2020"
-size: "145 passes of 200 by 200 pixels of 20 m"
-source: "Copernicus Sentinel-2"
+years: "September 2019 to August 2020; TROPOMI from July 2019 to December 2020"
+size: "145 passes of 200 by 200 pixels of 20 m; 23 of Landsat 8 with pixels of 30 m; 286 looks of TROPOMI"
+source: "Copernicus Sentinel-2 and Sentinel-5P; U.S. Geological Survey, Landsat 8; ERA5"
 reference: {text: "Varon and others 2021, which found the leak", url: "https://doi.org/10.5194/amt-14-2771-2021"}
 get: {text: "Open copy at Google (L1C, what the satellite saw)", url: "https://cloud.google.com/storage/docs/public-datasets/sentinel-2"}
 used: []

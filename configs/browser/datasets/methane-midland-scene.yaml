@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-midland-scene
+name: A whole scene of oil country that nobody had picked for us
+what: "The light of the Permian Basin near Midland from 2,110 to 2,390 nm, a photo, and the wind of HRRR and two airports at that hour"
+# No file in configs/records/: the report keeps its cut of the scene.
+records: []
+unit: "mW per m², nm and steradian"
+carrier: a picture
+place: "East of Midland, Texas (31.67° N, 102.25° W), 538 km²"
+years: "28 May 2025"
+size: "one scene with pixels of 32 by 38 m, 57 channels"
+source: "Planet, Tanager-1"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Planet Tanager Open Data", url: "https://gee-community-catalog.org/projects/tanager/"}
+used: []
+trap: >-
+  A filter's finds are mostly roofs and tanks here: turned upside down, the same map has 58 finds, more than twice as many as the right way up.

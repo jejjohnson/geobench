@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: do error bars hold what a meter read?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-blind-test
+problem: parameters-and-trends
+dataset: methane-controlled-releases
+name: "Leaks with a meter on them: a blind test"
+report: ftm-capstones
+drawn_by: draw_blind_test
+hidden: "The rate on the meter of 38 passes in two tests"
+seen: "78 answers of satellite teams with their error bars, and nine passes of Sentinel-2"
+rival: straight-line
+verdict: >-
+  In the test of 2021, 90 % bars hold the meter in 93 % of 27 answers, and in 84 % with the four brackets of a further team. In 2022, with other teams and smaller leaks, they hold it in 62 % of 47 (47 to 75 when passes are drawn again), and need to be 2.2 times as long. Telling the teams the wind doesn't mend it. Our own chain sees two of nine metered leaks; its bars hold all nine, but all nine middles are too low, and the bars reach over a factor of 10 to 170. Our answer for a release seen by Tanager-1 on 21 November 2024 was fixed beforehand: 808 kg/h, 292 to 1,526.
+# The figures of the page, by the name of their file: the stage `draw_blind_test` writes them for this page.
+figures:
+  answer: "Our answer, before the meter"
+  bars: "Do the bars hold the meter?"
+  coverage: "Promised and held"
+  passes: "Our own chain over the meter"
+next: >-
+  The meter's record of 21 November 2024.
