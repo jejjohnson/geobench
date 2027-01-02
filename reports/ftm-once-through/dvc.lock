@@ -1,0 +1,2643 @@
+schema: '2.0'
+stages:
+  make_ground:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_ground.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fits/desert.npz
+      hash: md5
+      md5: 4099a4653bbd5995261dee9b709b21d7
+      size: 728283
+    - path: ../ftm-matched-filter/scene.py
+      hash: md5
+      md5: ab259eeced7c19f8f17a578a7a0ccafb
+      size: 867
+    - path: ../ftm-matched-filter/scenes/desert.nc
+      hash: md5
+      md5: 826745bdfafd2a823e488ba69997af52
+      size: 109288910
+    - path: chain.py
+      hash: md5
+      md5: 51f67f3d2bd5323737ace8cff869cf8b
+      size: 6510
+    - path: make_ground.py
+      hash: md5
+      md5: 5a871e587aede39c33d5a55bc8968cb0
+      size: 1449
+    - path: pyproject.toml
+      hash: md5
+      md5: 2dc8ec2548cc5c0833cd984b7b7b203e
+      size: 3661
+    - path: uv.lock
+      hash: md5
+      md5: 73e2715754f60fa32ecb732a9594e7da
+      size: 107487
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-once-through.yaml:
+        chain:
+          station:
+            rate: 1000.0
+            wind: 3.0
+            height: 5.0
+            letter: D
+          grid:
+            size: 39.2
+            cells:
+            - 120
+            - 150
+            source:
+            - 60
+            - 8
+            fine: 4
+            top: 600.0
+            layers: 151
+          air:
+            pressure: 101325.0
+            temperature: 288.15
+            methane: 1.9e-06
+          table:
+            most: 20.0
+            count: 4001
+            temperature: 288.0
+            pressure: 1.0
+            widths: 4
+            points: 8001
+            few: 0.001
+          rows:
+          - 30
+          - 90
+          seed: 100
+          mostly_clean: 0.95
+        make_ground:
+          methane:
+          - 2313.0
+          - 2321.5
+          beside:
+          - 2309.0
+          - 2313.0
+          scene:
+          - 2200.0
+          - 2400.0
+    outs:
+    - path: fits/ground.npz
+      hash: md5
+      md5: fe63b80112309b5fe8830463527c6e98
+      size: 1067900
+  fit_chain:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_chain.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: ../ftm-full-light/data/long_CH4.nc
+      hash: md5
+      md5: fe8ef85e472bffdf943b7aefdc20a498
+      size: 25370530
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/fits/plumes.npz
+      hash: md5
+      md5: 08a91747e983efa52e1c69bbaf46bb10
+      size: 10084878
+    - path: ../ftm-near-ground/data/airport_artesia.npz
+      hash: md5
+      md5: 4e4a5449ce9124f6ca9fdb9f59b38a0f
+      size: 75038
+    - path: ../ftm-near-ground/data/airport_carlsbad.npz
+      hash: md5
+      md5: c75f3735f147e958987777b936d59bf4
+      size: 29691
+    - path: ../ftm-near-ground/data/airport_fort_stockton.npz
+      hash: md5
+      md5: 04f3d07bd4ff66e12d77090a67f0f491
+      size: 28872
+    - path: ../ftm-near-ground/data/airport_gaines.npz
+      hash: md5
+      md5: 3b39f5ccd3607b126a6687669baecb82
+      size: 71318
+    - path: ../ftm-near-ground/data/airport_hobbs.npz
+      hash: md5
+      md5: 92c754d9c8d42e0eb58b2720b8604678
+      size: 51392
+    - path: ../ftm-near-ground/data/airport_midland.npz
+      hash: md5
+      md5: 3847a89cf320983abb6a8a85d8e66830
+      size: 28148
+    - path: ../ftm-near-ground/data/airport_odessa.npz
+      hash: md5
+      md5: 94ee370acb4ab4d24c7d6fa6ee29da3c
+      size: 25192
+    - path: ../ftm-near-ground/data/airport_pecos.npz
+      hash: md5
+      md5: 74a75862c69c7d3e7127d0692f910410
+      size: 68265
+    - path: ../ftm-near-ground/data/airport_roswell.npz
+      hash: md5
+      md5: b282a63a94fa6798a414919c1549a627
+      size: 29059
+    - path: ../ftm-near-ground/data/airport_wink.npz
+      hash: md5
+      md5: 50141332b147888f3d1f1f7c57515d2d
+      size: 27706
+    - path: ../ftm-near-ground/data/era5.npz
+      hash: md5
+      md5: 3fdca8e0bfbe1eae032a38994027ff7f
+      size: 4964802
+    - path: ../ftm-near-ground/data/hrrr.npz
+      hash: md5
+      md5: c3a79f5f6c28f969415b3098c7c990f2
+      size: 1994359
+    - path: ../ftm-near-ground/fit_winds.py
+      hash: md5
+      md5: c55eeb4e004cdcf191253b326ec92ec2
+      size: 13368
+    - path: ../ftm-near-ground/weather.py
+      hash: md5
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
+    - path: chain.py
+      hash: md5
+      md5: 51f67f3d2bd5323737ace8cff869cf8b
+      size: 6510
+    - path: fit_chain.py
+      hash: md5
+      md5: 65183bb389a682d777f193488ed76651
+      size: 5652
+    - path: fits/ground.npz
+      hash: md5
+      md5: fe63b80112309b5fe8830463527c6e98
+      size: 1067900
+    - path: pyproject.toml
+      hash: md5
+      md5: 2dc8ec2548cc5c0833cd984b7b7b203e
+      size: 3661
+    - path: uv.lock
+      hash: md5
+      md5: 73e2715754f60fa32ecb732a9594e7da
+      size: 107487
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+        weather:
+          near: 10
+          mast:
+            step: 5
+            sun: 12
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+          rounds: 40
+      ../../configs/reports/ftm-once-through.yaml:
+        chain:
+          station:
+            rate: 1000.0
+            wind: 3.0
+            height: 5.0
+            letter: D
+          grid:
+            size: 39.2
+            cells:
+            - 120
+            - 150
+            source:
+            - 60
+            - 8
+            fine: 4
+            top: 600.0
+            layers: 151
+          air:
+            pressure: 101325.0
+            temperature: 288.15
+            methane: 1.9e-06
+          table:
+            most: 20.0
+            count: 4001
+            temperature: 288.0
+            pressure: 1.0
+            widths: 4
+            points: 8001
+            few: 0.001
+          rows:
+          - 30
+          - 90
+          seed: 100
+          mostly_clean: 0.95
+        fit_chain:
+          draws: 400
+          wind:
+            torn:
+            - 2.0
+            - 4.5
+            near: 0.2
+          rates:
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 5000.0
+          - 10000.0
+          curve:
+          - 0
+          - 250
+          - 500
+          - 1000
+          - 2000
+          - 3000
+          - 5000
+          - 7500
+          - 10000
+          - 15000
+          - 20000
+          lines:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.0
+          - 2.5
+          - 3.0
+          - 4.0
+          - 5.0
+          shown:
+            ground: 7
+          seed: 101
+    outs:
+    - path: fits/chain.json
+      hash: md5
+      md5: da315340bf4be2d98b29b01f443460db
+      size: 2239844
+  fit_teams:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_teams.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: chain.py
+      hash: md5
+      md5: 51f67f3d2bd5323737ace8cff869cf8b
+      size: 6510
+    - path: data
+      hash: md5
+      md5: 6bc0daf77db9b3a453cb90ec751bd089.dir
+      size: 2886
+      nfiles: 1
+    - path: fit_teams.py
+      hash: md5
+      md5: d08150959f2041f8d817654ae94ff03e
+      size: 2585
+    - path: pyproject.toml
+      hash: md5
+      md5: 2dc8ec2548cc5c0833cd984b7b7b203e
+      size: 3661
+    - path: uv.lock
+      hash: md5
+      md5: 73e2715754f60fa32ecb732a9594e7da
+      size: 107487
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-once-through.yaml:
+        chain:
+          station:
+            rate: 1000.0
+            wind: 3.0
+            height: 5.0
+            letter: D
+          grid:
+            size: 39.2
+            cells:
+            - 120
+            - 150
+            source:
+            - 60
+            - 8
+            fine: 4
+            top: 600.0
+            layers: 151
+          air:
+            pressure: 101325.0
+            temperature: 288.15
+            methane: 1.9e-06
+          table:
+            most: 20.0
+            count: 4001
+            temperature: 288.0
+            pressure: 1.0
+            widths: 4
+            points: 8001
+            few: 0.001
+          rows:
+          - 30
+          - 90
+          seed: 100
+          mostly_clean: 0.95
+        fit_teams:
+          draws: 2000
+          seed: 102
+    outs:
+    - path: fits/teams.json
+      hash: md5
+      md5: ae6a2102cdced41c2e9c003060658d8f
+      size: 7766
+  fit_units:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_units.py
+    deps:
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-beer-lambert/gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: ../ftm-instrument/satellites.py
+      hash: md5
+      md5: 64f297e388559ef69bab2bc909f85dde
+      size: 908
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-near-ground/data/era5.npz
+      hash: md5
+      md5: 3fdca8e0bfbe1eae032a38994027ff7f
+      size: 4964802
+    - path: ../ftm-near-ground/fit_winds.py
+      hash: md5
+      md5: c55eeb4e004cdcf191253b326ec92ec2
+      size: 13368
+    - path: ../ftm-near-ground/weather.py
+      hash: md5
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
+    - path: chain.py
+      hash: md5
+      md5: 51f67f3d2bd5323737ace8cff869cf8b
+      size: 6510
+    - path: data
+      hash: md5
+      md5: 6bc0daf77db9b3a453cb90ec751bd089.dir
+      size: 2886
+      nfiles: 1
+    - path: fit_units.py
+      hash: md5
+      md5: 1ba461323c3d653adf68e64ca8602f38
+      size: 6123
+    - path: pyproject.toml
+      hash: md5
+      md5: 2dc8ec2548cc5c0833cd984b7b7b203e
+      size: 3661
+    - path: units.py
+      hash: md5
+      md5: c8242fa92ede2d91e26666b3fb690635
+      size: 1099
+    - path: uv.lock
+      hash: md5
+      md5: 73e2715754f60fa32ecb732a9594e7da
+      size: 107487
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+      ../../configs/reports/ftm-instrument.yaml:
+        fit_mappers:
+          release:
+            z50: 2.89
+            q50: 94.6
+            q90: 152.7
+            wind: 3.0
+            noise: 7.0
+            width: 27.0
+          kept:
+          - publish_ready
+          - valid
+          wind: 3.0
+          calibrated: GHGSat
+          leaks:
+          - 100
+          - 1000
+          - 10000
+          - 100000
+          field:
+            emission: 4.0
+            size: 100.0
+          curve:
+          - 10.0
+          - 100000.0
+          - 81
+          days:
+          - 0.1
+          - 100.0
+          - 61
+          clear: 0.7
+          stubborn: 0.1
+          shown:
+          - TROPOMI
+          - MethaneSAT
+          - Sentinel-2
+          - EMIT
+          - GHGSat
+          - Tanager-1
+        satellites:
+          background: 0.65
+          molar_mass: 0.01604
+          ppb: 1900.0
+          list:
+            TROPOMI:
+              family: global
+              pixel:
+              - 5500
+              - 7000
+              swath: 2600
+              back: 1
+              fwhm: 0.25
+              precision:
+              - 0.8
+              - 0.8
+              limit:
+              - 8000
+              - 25000
+              free: true
+              flies: true
+              from: 'limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023)
+                to Jacob et al.'
+            GOSAT:
+              family: global
+              pixel:
+              - 8900
+              - 8900
+              swath:
+              back: 3
+              fwhm: 0.06
+              precision:
+              - 0.7
+              - 0.7
+              limit:
+              free: true
+              flies: true
+              from: circles 10 km wide some 270 km apart
+            MethaneSAT:
+              family: area
+              pixel:
+              - 110
+              - 400
+              swath: 220
+              back: 3.5
+              fwhm: 0.24
+              precision:
+              - 1.05
+              - 1.6
+              limit:
+              - 500
+              - 500
+              wind: 1.6
+              free: false
+              flies: false
+              from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
+                Chan Miller et al. 2026
+            CO2M:
+              family: area
+              pixel:
+              - 2000
+              - 2000
+              swath: 250
+              back: 5
+              fwhm: 0.3
+              precision:
+              - 0.6
+              - 0.6
+              limit:
+              free: true
+              flies: false
+              from: ''
+            Sentinel-2:
+              family: point
+              pixel:
+              - 20
+              - 20
+              swath: 290
+              back: 5
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1050
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: the smallest release that a team found (Sherwin et al.
+                2024)'
+            Landsat 8/9:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 185
+              back: 8
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1390
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            PRISMA:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 414
+              - 2000
+              free: false
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            EnMAP:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 1000
+              - 1100
+              free: false
+              flies: true
+              from: 'Sherwin et al. 2024: the smallest release was 1,100, likely below
+                1,000'
+            EMIT:
+              family: point
+              pixel:
+              - 60
+              - 60
+              swath: 80
+              back: 3
+              fwhm: 9
+              precision:
+              - 2
+              - 6
+              limit:
+              - 700
+              - 2220
+              free: true
+              flies: true
+              from: 'Jervis 2025: half are seen at 700 where one knows where to look,
+                and at 2,220 in a survey'
+            GHGSat:
+              family: point
+              pixel:
+              - 25
+              - 25
+              swath: 12
+              back: 4
+              fwhm: 0.3
+              precision:
+              - 1.08
+              - 1.52
+              limit:
+              - 99
+              - 460
+              free: false
+              flies: true
+              from: 'Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99
+                and, in a survey, at 460'
+            Tanager-1:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 19
+              back: 7
+              fwhm: 5.5
+              precision:
+              - 0.94
+              - 1.86
+              limit:
+              - 64
+              - 126
+              free: false
+              flies: true
+              from: 'the Tanager paper (AMT 18, 6933): both ends of its modes'
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+        weather:
+          near: 10
+          mast:
+            step: 5
+            sun: 12
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+          rounds: 40
+      ../../configs/reports/ftm-once-through.yaml:
+        chain:
+          station:
+            rate: 1000.0
+            wind: 3.0
+            height: 5.0
+            letter: D
+          grid:
+            size: 39.2
+            cells:
+            - 120
+            - 150
+            source:
+            - 60
+            - 8
+            fine: 4
+            top: 600.0
+            layers: 151
+          air:
+            pressure: 101325.0
+            temperature: 288.15
+            methane: 1.9e-06
+          table:
+            most: 20.0
+            count: 4001
+            temperature: 288.0
+            pressure: 1.0
+            widths: 4
+            points: 8001
+            few: 0.001
+          rows:
+          - 30
+          - 90
+          seed: 100
+          mostly_clean: 0.95
+        fit_units:
+          volumes:
+            normal cubic metre: 0.0
+            standard cubic metre: 15.0
+            standard cubic foot: 15.5556
+          parts:
+          - 0.01
+          - 0.05
+          - 0.5
+          - 0.95
+          - 0.99
+          distances:
+          - 50
+          - 100
+          - 200
+          - 300
+          - 500
+          - 700
+          - 1000
+          - 1500
+          - 2000
+          - 3000
+          - 5000
+          nose: 1.5
+          grid:
+            across: 2001
+            top: 1500.0
+            layers: 601
+            inside: 400
+          sky:
+          - TROPOMI
+          - MethaneSAT
+          - EMIT
+          - Tanager-1
+          - GHGSat
+          ladder:
+          - name: a gas stove that is off
+            amount: 57.9
+            unit: mg/h
+            source: lebel2022
+          - name: a dairy cow
+            amount: 138.0
+            unit: kg/year
+            source: ipcc2019
+          - name: a valve controller
+            amount: 8.8
+            unit: scf/h
+            source: epa2024
+          - name: a mean compressor station
+            amount: 670.0
+            unit: t/year
+            source: zimmerle2015
+          - name: a super-emitter by law
+            amount: 100.0
+            unit: kg/h
+            source: epa_super
+          - name: our compressor station
+            amount: 1000.0
+            unit: kg/h
+            source: page
+          - name: the Aliso Canyon blowout
+            amount: 60.0
+            unit: t/h
+            source: conley2016
+          methane_in_gas: 0.94
+          days: 365.25
+          warming:
+            over 100 years: 29.8
+            over 20 years: 82.5
+          carbon:
+            methane: 16.0425
+            carbon: 12.011
+          short_ton: 0.90718474
+        units:
+          kelvin: 273.15
+          atmosphere: 101325.0
+          foot: 0.3048
+          ground: 1.9e-06
+    outs:
+    - path: fits/units.json
+      hash: md5
+      md5: 4e096b5f2ea6016cd74341909e1fb79c
+      size: 5461
+  draw_one_pass:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_pass.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-particles/gusts.js
+      hash: md5
+      md5: 49fa31a4188b46b033cfcbbbd8a35770
+      size: 790
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: chain.py
+      hash: md5
+      md5: 51f67f3d2bd5323737ace8cff869cf8b
+      size: 6510
+    - path: draw_one_pass.py
+      hash: md5
+      md5: 537e4973fdbaa4f6390025c0e944a1f3
+      size: 1645
+    - path: drawing.py
+      hash: md5
+      md5: 5d1f3278ace858310d0dab39d6e29afe
+      size: 1255
+    - path: fits/chain.json
+      hash: md5
+      md5: da315340bf4be2d98b29b01f443460db
+      size: 2239844
+    - path: fits/teams.json
+      hash: md5
+      md5: ae6a2102cdced41c2e9c003060658d8f
+      size: 7766
+    - path: one_pass.js
+      hash: md5
+      md5: 4dd0348b2ea186f05407f59ce81261b0
+      size: 7329
+    - path: pass.js
+      hash: md5
+      md5: a01424d5aab341b7752c558d42327970
+      size: 1088
+    - path: pyproject.toml
+      hash: md5
+      md5: 2dc8ec2548cc5c0833cd984b7b7b203e
+      size: 3661
+    - path: uv.lock
+      hash: md5
+      md5: 73e2715754f60fa32ecb732a9594e7da
+      size: 107487
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-once-through.yaml:
+        chain:
+          station:
+            rate: 1000.0
+            wind: 3.0
+            height: 5.0
+            letter: D
+          grid:
+            size: 39.2
+            cells:
+            - 120
+            - 150
+            source:
+            - 60
+            - 8
+            fine: 4
+            top: 600.0
+            layers: 151
+          air:
+            pressure: 101325.0
+            temperature: 288.15
+            methane: 1.9e-06
+          table:
+            most: 20.0
+            count: 4001
+            temperature: 288.0
+            pressure: 1.0
+            widths: 4
+            points: 8001
+            few: 0.001
+          rows:
+          - 30
+          - 90
+          seed: 100
+          mostly_clean: 0.95
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-pass
+      hash: md5
+      md5: b34d0d198a8b6937237d95a4ff6642ad.dir
+      size: 1474929
+      nfiles: 7
+    - path: html/one_pass
+      hash: md5
+      md5: b34d0d198a8b6937237d95a4ff6642ad.dir
+      size: 1474929
+      nfiles: 7
+  draw_units_and_sizes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_units_and_sizes.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/groups.py
+      hash: md5
+      md5: 6f6f08b726f4caefddfef7b7c8349992
+      size: 814
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/gas.py
+      hash: md5
+      md5: d9023ee07d185f417f67d06578013adc
+      size: 3166
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-instrument/satellites.py
+      hash: md5
+      md5: 64f297e388559ef69bab2bc909f85dde
+      size: 908
+    - path: ../ftm-mass-balance/balance.py
+      hash: md5
+      md5: 8468ede58e7066d82ca2b173d4a7b6ad
+      size: 8771
+    - path: ../ftm-mass-balance/mass.js
+      hash: md5
+      md5: 0a984bc56dc833f50267b8b62da03a56
+      size: 4421
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/fit_winds.py
+      hash: md5
+      md5: c55eeb4e004cdcf191253b326ec92ec2
+      size: 13368
+    - path: ../ftm-near-ground/weather.py
+      hash: md5
+      md5: 057b6475b1ec733122e910d7fba4e5bd
+      size: 4407
+    - path: ../ftm-particles/gusts.js
+      hash: md5
+      md5: 49fa31a4188b46b033cfcbbbd8a35770
+      size: 790
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: chain.py
+      hash: md5
+      md5: 51f67f3d2bd5323737ace8cff869cf8b
+      size: 6510
+    - path: draw_units_and_sizes.py
+      hash: md5
+      md5: 9c68ac5374092af996944f96e6e371b7
+      size: 1166
+    - path: drawing.py
+      hash: md5
+      md5: 5d1f3278ace858310d0dab39d6e29afe
+      size: 1255
+    - path: fit_units.py
+      hash: md5
+      md5: 1ba461323c3d653adf68e64ca8602f38
+      size: 6123
+    - path: fits/units.json
+      hash: md5
+      md5: 4e096b5f2ea6016cd74341909e1fb79c
+      size: 5461
+    - path: pass.js
+      hash: md5
+      md5: a01424d5aab341b7752c558d42327970
+      size: 1088
+    - path: pyproject.toml
+      hash: md5
+      md5: 2dc8ec2548cc5c0833cd984b7b7b203e
+      size: 3661
+    - path: units.py
+      hash: md5
+      md5: c8242fa92ede2d91e26666b3fb690635
+      size: 1099
+    - path: units_and_sizes.js
+      hash: md5
+      md5: 6463a4e8ad6aed1872de0f0363809df5
+      size: 6832
+    - path: uv.lock
+      hash: md5
+      md5: 73e2715754f60fa32ecb732a9594e7da
+      size: 107487
+    params:
+      ../../configs/reports/ftm-beer-lambert.yaml:
+        gas:
+          slab:
+            temperature: 288.0
+            pressure: 1.0
+          vmr: 1.9e-06
+          surface_pressure: 101325.0
+          band:
+            centre: 2317.0
+            width: 8.5
+          line:
+            centre: 2317.1
+            width: 0.25
+          between:
+            centre: 2314.25
+            width: 0.25
+          slant:
+            most: 4.0
+            count: 2001
+      ../../configs/reports/ftm-instrument.yaml:
+        fit_mappers:
+          release:
+            z50: 2.89
+            q50: 94.6
+            q90: 152.7
+            wind: 3.0
+            noise: 7.0
+            width: 27.0
+          kept:
+          - publish_ready
+          - valid
+          wind: 3.0
+          calibrated: GHGSat
+          leaks:
+          - 100
+          - 1000
+          - 10000
+          - 100000
+          field:
+            emission: 4.0
+            size: 100.0
+          curve:
+          - 10.0
+          - 100000.0
+          - 81
+          days:
+          - 0.1
+          - 100.0
+          - 61
+          clear: 0.7
+          stubborn: 0.1
+          shown:
+          - TROPOMI
+          - MethaneSAT
+          - Sentinel-2
+          - EMIT
+          - GHGSat
+          - Tanager-1
+        satellites:
+          background: 0.65
+          molar_mass: 0.01604
+          ppb: 1900.0
+          list:
+            TROPOMI:
+              family: global
+              pixel:
+              - 5500
+              - 7000
+              swath: 2600
+              back: 1
+              fwhm: 0.25
+              precision:
+              - 0.8
+              - 0.8
+              limit:
+              - 8000
+              - 25000
+              free: true
+              flies: true
+              from: 'limit: 5th percentile of the plumes of 2021 (Schuit et al. 2023)
+                to Jacob et al.'
+            GOSAT:
+              family: global
+              pixel:
+              - 8900
+              - 8900
+              swath:
+              back: 3
+              fwhm: 0.06
+              precision:
+              - 0.7
+              - 0.7
+              limit:
+              free: true
+              flies: true
+              from: circles 10 km wide some 270 km apart
+            MethaneSAT:
+              family: area
+              pixel:
+              - 110
+              - 400
+              swath: 220
+              back: 3.5
+              fwhm: 0.24
+              precision:
+              - 1.05
+              - 1.6
+              limit:
+              - 500
+              - 500
+              wind: 1.6
+              free: false
+              flies: false
+              from: Guanter et al. 2025 (20 to 30 ppb, 500 kg/h in low wind), 
+                Chan Miller et al. 2026
+            CO2M:
+              family: area
+              pixel:
+              - 2000
+              - 2000
+              swath: 250
+              back: 5
+              fwhm: 0.3
+              precision:
+              - 0.6
+              - 0.6
+              limit:
+              free: true
+              flies: false
+              from: ''
+            Sentinel-2:
+              family: point
+              pixel:
+              - 20
+              - 20
+              swath: 290
+              back: 5
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1050
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: the smallest release that a team found (Sherwin et al.
+                2024)'
+            Landsat 8/9:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 185
+              back: 8
+              fwhm: 200
+              precision:
+              - 30
+              - 90
+              limit:
+              - 1390
+              - 25000
+              free: true
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            PRISMA:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 414
+              - 2000
+              free: false
+              flies: true
+              from: 'low end: Sherwin et al. 2024'
+            EnMAP:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 30
+              back: 4
+              fwhm: 10
+              precision:
+              - 3
+              - 9
+              limit:
+              - 1000
+              - 1100
+              free: false
+              flies: true
+              from: 'Sherwin et al. 2024: the smallest release was 1,100, likely below
+                1,000'
+            EMIT:
+              family: point
+              pixel:
+              - 60
+              - 60
+              swath: 80
+              back: 3
+              fwhm: 9
+              precision:
+              - 2
+              - 6
+              limit:
+              - 700
+              - 2220
+              free: true
+              flies: true
+              from: 'Jervis 2025: half are seen at 700 where one knows where to look,
+                and at 2,220 in a survey'
+            GHGSat:
+              family: point
+              pixel:
+              - 25
+              - 25
+              swath: 12
+              back: 4
+              fwhm: 0.3
+              precision:
+              - 1.08
+              - 1.52
+              limit:
+              - 99
+              - 460
+              free: false
+              flies: true
+              from: 'Ramier et al. 2026: 7.0 and 9.9 mmol/m2, half are seen at 99
+                and, in a survey, at 460'
+            Tanager-1:
+              family: point
+              pixel:
+              - 30
+              - 30
+              swath: 19
+              back: 7
+              fwhm: 5.5
+              precision:
+              - 0.94
+              - 1.86
+              limit:
+              - 64
+              - 126
+              free: false
+              flies: true
+              from: 'the Tanager paper (AMT 18, 6933): both ends of its modes'
+      ../../configs/reports/ftm-mass-balance.yaml:
+        balance:
+          blur: 1.0
+          line: 2.0
+          least: 5
+          near: 4
+          blurs:
+          - 1.0
+          - 2.0
+          circle: 2500.0
+          mostly_clean: 0.95
+          leaks:
+          - 500.0
+          - 8000.0
+          seed: 192
+        make_plumes:
+          seed: 190
+          count: 400
+          size: 39.2
+          cells:
+          - 120
+          - 150
+          source:
+          - 60
+          - 8
+          worlds:
+            wind:
+            - 1.5
+            - 8.0
+            depth:
+            - 500.0
+            - 2500.0
+            strength:
+            - 0.3
+            - 1.0
+          rule:
+            step: 4.0
+            puffs: 6
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+          shown:
+            station:
+              wind: 3.0
+              depth: 1200.0
+              strength: 0.6
+              count: 24
+              seed: 191
+      ../../configs/reports/ftm-near-ground.yaml:
+        fetch_weather:
+          year: 2024
+          places:
+            stillwater:
+              at:
+              - 36.162
+              - -97.089
+              airport: '72354503965'
+            norman:
+              at:
+              - 35.181
+              - -97.438
+            stillwater_mast:
+              at:
+              - 36.118
+              - -97.091
+              mast: OK_Stillwater_2_W
+            stillwater_other:
+              at:
+              - 36.135
+              - -97.108
+              mast: OK_Stillwater_5_WNW
+            carlsbad:
+              at:
+              - 32.334
+              - -104.258
+              airport: '72268793033'
+            hobbs:
+              at:
+              - 32.693
+              - -103.213
+              airport: '72268893034'
+            midland:
+              at:
+              - 31.948
+              - -102.209
+              airport: '72265023023'
+            wink:
+              at:
+              - 31.78
+              - -103.202
+              airport: '72265623040'
+            artesia:
+              at:
+              - 32.853
+              - -104.468
+              airport: '72267603035'
+            roswell:
+              at:
+              - 33.307
+              - -104.508
+              airport: '72268023009'
+            pecos:
+              at:
+              - 31.383
+              - -103.511
+              airport: '72216903058'
+            fort_stockton:
+              at:
+              - 30.912
+              - -102.917
+              airport: '72261823091'
+            odessa:
+              at:
+              - 31.925
+              - -102.387
+              airport: '72264803031'
+            gaines:
+              at:
+              - 32.675
+              - -102.654
+              airport: '72210703056'
+            monahans:
+              at:
+              - 31.622
+              - -102.807
+              mast: TX_Monahans_6_ENE
+            muleshoe:
+              at:
+              - 33.956
+              - -102.774
+              mast: TX_Muleshoe_19_S
+            las_cruces:
+              at:
+              - 32.614
+              - -106.741
+              mast: NM_Las_Cruces_20_N
+            socorro:
+              at:
+              - 34.356
+              - -106.886
+              mast: NM_Socorro_20_N
+            goodwell:
+              at:
+              - 36.599
+              - -101.595
+              mast: OK_Goodwell_2_E
+            bronte:
+              at:
+              - 32.041
+              - -100.25
+              mast: TX_Bronte_11_NNE
+          airports: https://noaa-global-hourly-pds.s3.amazonaws.com
+          masts: https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01
+          balloons:
+            url: https://www.ncei.noaa.gov/pub/data/igra/data/data-por
+            station: USM00072357
+            top: 5000.0
+          era5:
+            store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+            variables:
+              u10: 128_165_10u
+              v10: 128_166_10v
+              u100: 228_246_100u
+              v100: 228_247_100v
+              depth: 128_159_blh
+              flux: 128_231_ishf
+              temperature: 128_167_2t
+              pressure: 128_134_sp
+          hrrr:
+            store: https://hrrrzarr.s3.amazonaws.com/sfc
+            now:
+              u10: 10m_above_ground/UGRD
+              v10: 10m_above_ground/VGRD
+              u80: 80m_above_ground/UGRD
+              v80: 80m_above_ground/VGRD
+            ahead:
+              run: 12
+              hours:
+              - 5
+              - 6
+              - 7
+              - 8
+              variables:
+              - u10
+              - v10
+        fit_winds:
+          airports:
+          - carlsbad
+          - hobbs
+          - midland
+          - wink
+          - artesia
+          - roswell
+          - pecos
+          - fort_stockton
+          - odessa
+          - gaines
+          masts:
+          - monahans
+          - muleshoe
+          - las_cruces
+          - socorro
+          - goodwell
+          - bronte
+          - stillwater_mast
+          - stillwater_other
+          hours:
+          - 17
+          - 18
+          - 19
+          - 20
+          shown:
+          - 2024-02-14T18
+          - 2024-04-20T18
+          - 2024-07-10T18
+          - 2024-10-23T18
+          grid:
+            touches: 38.5
+            middle: -97.5
+          parts:
+          - 0.1
+          - 0.25
+          - 0.5
+          - 0.75
+          - 0.9
+          usual: 0.68
+          edges:
+          - 0.0
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 5.0
+          - 6.0
+          - 8.0
+          - 10.0
+          - 20.0
+          knot: 0.514444
+          calm: 2.5
+          turning: 2.0
+          gaps:
+          - 5
+          - 10
+          - 15
+          - 20
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          - 240
+          - 360
+          weak: 3.0
+          fewest: 30
+          levels:
+          - 0.5
+          - 0.68
+          - 0.8
+          - 0.9
+          - 0.95
+          learn:
+            start:
+            - 1.0
+            - 1.0
+            - 0.2
+            floor: 1e-12
+          flat: 0.3
+          seed: 23
+          leak:
+            rate: 1000.0
+            winds:
+            - 1.0
+            - 1.5
+            - 2.0
+            - 3.0
+            - 4.0
+            - 6.0
+            - 8.0
+          days:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          - 64
+          least: 0.5
+          draws: 400
+        weather:
+          near: 10
+          mast:
+            step: 5
+            sun: 12
+          clocks:
+            oklahoma: -6
+            permian: -7
+          top: 10.0
+          low: 1.5
+          draws: 400
+          range:
+          - 0.1
+          - 0.9
+          seed: 20
+          rounds: 40
+      ../../configs/reports/ftm-once-through.yaml:
+        chain:
+          station:
+            rate: 1000.0
+            wind: 3.0
+            height: 5.0
+            letter: D
+          grid:
+            size: 39.2
+            cells:
+            - 120
+            - 150
+            source:
+            - 60
+            - 8
+            fine: 4
+            top: 600.0
+            layers: 151
+          air:
+            pressure: 101325.0
+            temperature: 288.15
+            methane: 1.9e-06
+          table:
+            most: 20.0
+            count: 4001
+            temperature: 288.0
+            pressure: 1.0
+            widths: 4
+            points: 8001
+            few: 0.001
+          rows:
+          - 30
+          - 90
+          seed: 100
+          mostly_clean: 0.95
+        fit_units:
+          volumes:
+            normal cubic metre: 0.0
+            standard cubic metre: 15.0
+            standard cubic foot: 15.5556
+          parts:
+          - 0.01
+          - 0.05
+          - 0.5
+          - 0.95
+          - 0.99
+          distances:
+          - 50
+          - 100
+          - 200
+          - 300
+          - 500
+          - 700
+          - 1000
+          - 1500
+          - 2000
+          - 3000
+          - 5000
+          nose: 1.5
+          grid:
+            across: 2001
+            top: 1500.0
+            layers: 601
+            inside: 400
+          sky:
+          - TROPOMI
+          - MethaneSAT
+          - EMIT
+          - Tanager-1
+          - GHGSat
+          ladder:
+          - name: a gas stove that is off
+            amount: 57.9
+            unit: mg/h
+            source: lebel2022
+          - name: a dairy cow
+            amount: 138.0
+            unit: kg/year
+            source: ipcc2019
+          - name: a valve controller
+            amount: 8.8
+            unit: scf/h
+            source: epa2024
+          - name: a mean compressor station
+            amount: 670.0
+            unit: t/year
+            source: zimmerle2015
+          - name: a super-emitter by law
+            amount: 100.0
+            unit: kg/h
+            source: epa_super
+          - name: our compressor station
+            amount: 1000.0
+            unit: kg/h
+            source: page
+          - name: the Aliso Canyon blowout
+            amount: 60.0
+            unit: t/h
+            source: conley2016
+          methane_in_gas: 0.94
+          days: 365.25
+          warming:
+            over 100 years: 29.8
+            over 20 years: 82.5
+          carbon:
+            methane: 16.0425
+            carbon: 12.011
+          short_ton: 0.90718474
+        units:
+          kelvin: 273.15
+          atmosphere: 101325.0
+          foot: 0.3048
+          ground: 1.9e-06
+    outs:
+    - path: ../../docs/apps/browser/data/methane-units-and-sizes
+      hash: md5
+      md5: f35e04ec27bfc84c4a4fb2fa90964b32.dir
+      size: 220051
+      nfiles: 6
+    - path: html/units_and_sizes
+      hash: md5
+      md5: f35e04ec27bfc84c4a4fb2fa90964b32.dir
+      size: 220051
+      nfiles: 6
