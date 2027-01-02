@@ -48,6 +48,10 @@ class Air(eqx.Module):
     warm: float = 300.0  # θ₀ [K]
     calm: float = eqx.field(static=True, default=0.2)  # share of the box at the top where waves are damped
     damped: float = eqx.field(static=True, default=60.0)  # s: how fast, at the very top
+    lull: float = eqx.field(static=True, default=0.1)  # m/s: the gust that is there even in still air
+    least: float = eqx.field(static=True, default=0.03)  # m/s: the smallest u* that the law of the wall is asked for
+    guess: float = eqx.field(static=True, default=0.1)  # the first u*, as a share of the wind
+    rounds: int = eqx.field(static=True, default=6)  # how often u* is corrected
 
 
 def strain(u, v, w, d):
@@ -153,16 +157,16 @@ def wall(air, u, v):
     wall in warm air, from the mean wind of the layer."""
     d = air.size
     uc, vc = (u[0] + down(u[0], X)) / 2, (v[0] + down(v[0], Y)) / 2
-    speed = jnp.sqrt(uc**2 + vc**2 + 0.01)
+    speed = jnp.sqrt(uc**2 + vc**2 + air.lull**2)
     mean, z = speed.mean(), d / 2
 
     def better(star, _):
-        ol = -KARMAN * GRAVITY * air.heat / air.warm / jnp.maximum(star, 0.03) ** 3
+        ol = -KARMAN * GRAVITY * air.heat / air.warm / jnp.maximum(star, air.least) ** 3
         q = (1 - 16 * jnp.minimum(z * ol, 0.0)) ** 0.25
         psi = 2 * jnp.log((1 + q) / 2) + jnp.log((1 + q**2) / 2) - 2 * jnp.arctan(q) + jnp.pi / 2
         return KARMAN * mean / jnp.maximum(jnp.log(z / air.roughness) - psi, 1.0), None
 
-    star, _ = jax.lax.scan(better, 0.1 * mean, None, length=6)
+    star, _ = jax.lax.scan(better, air.guess * mean, None, length=air.rounds)
     drag = star**2 / mean**2 * speed
     return -(drag + up(drag, X)) / 2 * u[0], -(drag + up(drag, Y)) / 2 * v[0], star
 

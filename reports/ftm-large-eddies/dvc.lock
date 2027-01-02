@@ -9,8 +9,8 @@ stages:
       size: 1505
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: make_eddies.py
       hash: md5
       md5: a1dc9acf17caeb5d8d11d8463205363c
@@ -35,6 +35,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -88,8 +92,8 @@ stages:
       size: 1505
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: make_eddies.py
       hash: md5
       md5: a1dc9acf17caeb5d8d11d8463205363c
@@ -114,6 +118,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -167,8 +175,8 @@ stages:
       size: 1505
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: make_eddies.py
       hash: md5
       md5: a1dc9acf17caeb5d8d11d8463205363c
@@ -193,6 +201,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -250,8 +262,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fits/moment_50.npz
       hash: md5
       md5: 06c04b8efd334c5c8be906c5c312b9ea
@@ -353,6 +365,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -747,8 +763,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fit_boxes.py
       hash: md5
       md5: 9ac20c3f26ad62a7e85ac3c895db7498
@@ -866,6 +882,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -927,8 +947,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fit_eddies.py
       hash: md5
       md5: fd139f989f0518d2b920064a9824f5d0
@@ -1114,6 +1134,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -1175,8 +1199,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fit_models.py
       hash: md5
       md5: 47413a6e7f70cd281cb95589dae30a7d
@@ -1324,6 +1348,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -2423,8 +2451,8 @@ stages:
       size: 1555
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fit_boxes.py
       hash: md5
       md5: 9ac20c3f26ad62a7e85ac3c895db7498
@@ -2616,6 +2644,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -2739,8 +2771,8 @@ stages:
       size: 1555
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fit_eddies.py
       hash: md5
       md5: fd139f989f0518d2b920064a9824f5d0
@@ -2926,6 +2958,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -3057,8 +3093,8 @@ stages:
       size: 1555
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fit_models.py
       hash: md5
       md5: 47413a6e7f70cd281cb95589dae30a7d
@@ -3210,6 +3246,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
@@ -3286,8 +3326,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9611cf6f1509606dd2209825c3666c55
-      size: 10777
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
     - path: fit_emulator.py
       hash: md5
       md5: eeb2ef8297f0cd2286f0d6ee6cb42448
@@ -3563,6 +3603,10 @@ stages:
             prandtl: 0.333
             calm: 0.2
             damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
           lid:
             height: 1300.0
             jump: 3.0
