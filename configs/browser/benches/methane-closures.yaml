@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: which recipe for the swirls inside a box holds on real releases?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-closures
+problem: parameters-and-trends
+dataset: methane-prairie-grass
+name: "What goes on inside a box"
+report: ftm-large-eddies
+drawn_by: draw_closures
+hidden: "The gas along five arcs of each seventh of the releases"
+seen: "The wind and the warmth on the mast, and the other releases where something is fitted"
+rival: straight-line
+verdict: >-
+  Monin and Obukhov's recipe puts 90 % of the samplers within a factor of two without any fit, the letter's plume 85 %, one K for the letter 72 %, and Smagorinsky's 55, 36 and 14 % for boxes of 5, 20 and 100 m. A factor on K and gas that the ground takes explain the same error: 93 % each, and 95 % together.
+# The figures of the page, by the name of their file: the stage `draw_closures` writes them for this page.
+figures:
+  recipes: "Three recipes for the mixing"
+  releases: "63 releases over a meadow"
+  ratio: "The recipe over the samplers"
+  valley: "Two numbers that we could learn"
+  inside: "What a box doesn't see"
+  uphill: "Heat that flows uphill"
+next: >-
+  Swirls on the grid itself.

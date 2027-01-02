@@ -262,6 +262,11 @@
 /methane-global-statistics
 /methane-one-pass
 /methane-units-and-sizes
+/methane-boxes
+/methane-closures
+/methane-large-eddies
+/methane-five-models
+/methane-learned-transport
 /methane-regions
 /methane-backwards
 /methane-local-filter

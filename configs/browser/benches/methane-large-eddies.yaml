@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: does a model that makes its own swirls make plumes like the real ones?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-large-eddies
+problem: parameters-and-trends
+dataset: methane-warm-afternoon
+name: "Large-eddy simulation"
+report: ftm-large-eddies
+drawn_by: draw_large_eddies
+hidden: "A law for the upward wind from aeroplanes, and the widths of 134 real plumes"
+seen: "The heat of the ground, the mean wind and the depth of the layer"
+rival: straight-line
+verdict: >-
+  Cubes of 25 m give the strength of the upward wind to 6 % between 350 and 850 m, and 18 % too little at 100 m. Swirls of about six cubes and more are there. At 1 km the gas of one picture is 155 m wide, 195 m over landfills and 57 m in the waving ribbon of tutorial 3.4. The mean plume is 327 m wide with cubes of 25 m and 257 m with 50 m, and Briggs' curve A says 210 m. One picture is 156 % off the mean.
+# The figures of the page, by the name of their file: the stage `draw_large_eddies` writes them for this page.
+figures:
+  sky: "The air on a warm afternoon"
+  pictures: "A burst pipeline, minute by minute"
+  heights: "How strong the swirls are"
+  sizes: "Swirls of every size"
+  widths: "How wide the plume is"
+  few: "How many pictures make a mean"
+next: >-
+  The same leak by all five models.

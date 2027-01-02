@@ -1,0 +1,546 @@
+# The fits and figures of chapter 6 of the methane series: `pixi run dvc repro reports/ftm-large-eddies/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The finest large-eddy run takes about an hour and a half on four cores,
+# the other runs and the four networks another hour together, and the rest a few minutes.
+stages:
+  make_eddies_100:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 100
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - eddies.py
+      - make_eddies.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - make_eddies
+    outs:
+      - fits/eddies_100.npz
+      - fits/moment_100.npz
+  make_eddies_50:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 50
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - eddies.py
+      - make_eddies.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - make_eddies
+    outs:
+      - fits/eddies_50.npz
+      - fits/moment_50.npz
+  make_eddies_25:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 25
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - eddies.py
+      - make_eddies.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - make_eddies
+    outs:
+      - fits/eddies_25.npz
+      - fits/moment_25.npz
+  make_station:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_station.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - eddies.py
+      - fits/moment_50.npz
+      - grid.py
+      - make_eddies.py
+      - make_station.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - grid
+          - make_eddies
+          - make_station
+    outs:
+      - fits/station.npz
+  fit_grid:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_grid.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_grid.py
+      - grid.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_grid
+          - grid
+    outs:
+      - fits/grid.json
+      - fits/grid_maps.npz
+  fit_closures:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_closures.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/data/grass.npz
+      - ../ftm-gaussian-plume/fit_ground.py
+      - ../ftm-gaussian-plume/fits/ground.json
+      - ../ftm-gaussian-plume/grass.py
+      - fit_closures.py
+      - grid.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_ground
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_closures
+          - grid
+    outs:
+      - fits/closures.json
+  fit_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_boxes.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - eddies.py
+      - fit_boxes.py
+      - fits/eddies_25.npz
+      - fits/moment_25.npz
+      - grid.py
+      - make_eddies.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_boxes
+          - grid
+          - make_eddies
+    outs:
+      - fits/boxes.json
+  fit_eddies:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_eddies.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/data/landfills.npz
+      - ../ftm-gaussian-plume/fits/blowout.npz
+      - ../ftm-gaussian-plume/grass.py
+      - eddies.py
+      - fit_eddies.py
+      - fits/eddies_100.npz
+      - fits/eddies_25.npz
+      - fits/eddies_50.npz
+      - grid.py
+      - make_eddies.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - grass
+          - make_blowout
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_eddies
+          - grid
+          - make_eddies
+    outs:
+      - fits/eddies.json
+      - fits/eddies_maps.npz
+  fit_models:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_models.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/puffs_on_grid.py
+      - ../ftm-gaussian-plume/grass.py
+      - eddies.py
+      - fit_models.py
+      - fits/eddies_25.npz
+      - fits/eddies_50.npz
+      - fits/station.npz
+      - grid.py
+      - make_eddies.py
+      - make_station.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_models
+          - grid
+          - make_eddies
+          - make_station
+    outs:
+      - fits/models.json
+      - fits/models_maps.npz
+  copy_values:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py values
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_emulator.py
+      - grid.py
+      - pyproject.toml
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - grid
+          - transport
+    outs:
+      - fits/copy_values.eqx
+  copy_slopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py slopes
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_emulator.py
+      - fits/copy_values.eqx
+      - grid.py
+      - pyproject.toml
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - grid
+          - transport
+    outs:
+      - fits/copy_slopes.eqx
+  copy_walls:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py walls
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_emulator.py
+      - grid.py
+      - pyproject.toml
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - grid
+          - transport
+    outs:
+      - fits/copy_walls.eqx
+  copy_shares:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py shares
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_emulator.py
+      - grid.py
+      - pyproject.toml
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - grid
+          - transport
+    outs:
+      - fits/copy_shares.eqx
+  fit_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py score
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_emulator.py
+      - fits/copy_shares.eqx
+      - fits/copy_slopes.eqx
+      - fits/copy_values.eqx
+      - fits/copy_walls.eqx
+      - grid.py
+      - pyproject.toml
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - grid
+          - transport
+    outs:
+      - fits/emulator.json
+      - fits/emulator_maps.npz
+  time_models:
+    cmd: env PYTHONPATH=../../src uv run --locked python time_models.py
+    deps:
+      - ../../src/geobench/core/timing.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/puffs_on_grid.py
+      - ../ftm-gaussian-plume/grass.py
+      - eddies.py
+      - fit_emulator.py
+      - fit_grid.py
+      - fit_models.py
+      - fits/copy_shares.eqx
+      - fits/copy_slopes.eqx
+      - fits/copy_values.eqx
+      - fits/copy_walls.eqx
+      - fits/models.json
+      - grid.py
+      - make_eddies.py
+      - make_station.py
+      - pyproject.toml
+      - time_models.py
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - fit_grid
+          - fit_models
+          - grid
+          - make_eddies
+          - make_station
+          - time_models
+          - transport
+    outs:
+      - fits/times.json
+  draw_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_boxes.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - boxes.js
+      - draw_boxes.py
+      - drawing.py
+      - fit_grid.py
+      - fits/grid.json
+      - fits/grid_maps.npz
+      - grid.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_grid
+          - grid
+    outs:
+      - html/boxes
+      - ../../docs/apps/browser/data/methane-boxes
+  draw_closures:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_closures.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/fit_ground.py
+      - ../ftm-gaussian-plume/fits/ground.json
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - closures.js
+      - draw_closures.py
+      - drawing.py
+      - eddies.py
+      - fit_boxes.py
+      - fit_closures.py
+      - fits/boxes.json
+      - fits/closures.json
+      - grid.py
+      - make_eddies.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_ground
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_boxes
+          - fit_closures
+          - grid
+          - make_eddies
+    outs:
+      - html/closures
+      - ../../docs/apps/browser/data/methane-closures
+  draw_large_eddies:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_large_eddies.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_large_eddies.py
+      - drawing.py
+      - eddies.py
+      - fit_eddies.py
+      - fits/eddies.json
+      - fits/eddies_maps.npz
+      - grid.py
+      - large_eddies.js
+      - make_eddies.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - grass
+          - make_blowout
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_eddies
+          - grid
+          - make_eddies
+    outs:
+      - html/large_eddies
+      - ../../docs/apps/browser/data/methane-large-eddies
+  draw_five_models:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_five_models.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/puffs_on_grid.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../ftm-particles/fits/plain.json
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_five_models.py
+      - drawing.py
+      - eddies.py
+      - fit_models.py
+      - fits/closures.json
+      - fits/models.json
+      - fits/models_maps.npz
+      - five_models.js
+      - grid.py
+      - make_eddies.py
+      - make_station.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_models
+          - grid
+          - make_eddies
+          - make_station
+    outs:
+      - html/five_models
+      - ../../docs/apps/browser/data/methane-five-models
+  draw_learned_transport:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_learned_transport.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-gaussian-plume/plume.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_learned_transport.py
+      - drawing.py
+      - fit_emulator.py
+      - fits/emulator.json
+      - fits/emulator_maps.npz
+      - grid.py
+      - learned_transport.js
+      - pyproject.toml
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - grid
+          - transport
+    outs:
+      - html/learned_transport
+      - ../../docs/apps/browser/data/methane-learned-transport

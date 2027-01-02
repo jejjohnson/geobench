@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: what does a grid do to a plume near its leak?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-boxes
+problem: parameters-and-trends
+dataset: methane-warm-afternoon
+name: "The plume on a grid"
+report: ftm-large-eddies
+drawn_by: draw_boxes
+hidden: "The plume's formula for the same constant mixing"
+seen: "plumax's grid in boxes of 100, 50 and 25 m"
+rival: straight-line
+verdict: >-
+  With plumax's own choice for the size of the source and boxes of 100 m, the ground 500 m away has 4 % of the gas that the formula gives, and the plume is 204 m wide instead of 54. With the leak in one box it has 94 %, and boxes of 50 and 25 m are within 10 and 5 % from 200 m on. The gas in the boxes and the gas that left add up to the leak within 0.19 of 625 kg.
+# The figures of the page, by the name of their file: the stage `draw_boxes` writes them for this page.
+figures:
+  walls: "A row of boxes"
+  budget: "Where the gas is"
+  blob: "A leak on the grid, from above"
+  near: "How much of the gas the ground gets"
+  growing: "How wide the plume is"
+  front: "Two winds that meet"
+next: >-
+  A recipe for the mixing inside a box.
