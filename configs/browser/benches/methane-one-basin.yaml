@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how much methane does one square of 40 km let out, if all instruments that saw it go into one sum?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-basin
+problem: parameters-and-trends
+dataset: methane-one-box
+name: "One basin, 40 km wide, with its total"
+report: ftm-capstones
+drawn_by: draw_one_basin
+hidden: "Each of ten readings once, and the truth of 96 made squares"
+seen: "Six campaigns of a plane, Tanager-1, MethaneSAT, TROPOMI, and teams at small sites elsewhere in the Permian"
+rival: straight-line
+verdict: >-
+  The square lets out 20 t/h (13 to 31): 15 in large leaks (9.7 to 24) and 3.9 from small sites (1.1 to 11). With each instrument at its word it would be 18.5 (16.5 to 20.9). On 96 made squares the 90 % bars hold 96 %, and at their word 36 %. The others foretell 8 of 10 hidden readings; MethaneSAT reads 5.1 where they say 7.3 to 47. Knowing which sites these are like would shorten the bar more than four more flights.
+# The figures of the page, by the name of their file: the stage `draw_one_basin` writes them for this page.
+figures:
+  square: "One square of 40 km"
+  readings: "Ten readings of the same square"
+  believe: "Whom do you believe?"
+  links: "What makes the bar long?"
+  hidden: "Foretold by the others"
+  exam: "96 made squares"
+next: >-
+  Teams at small sites inside the square.
