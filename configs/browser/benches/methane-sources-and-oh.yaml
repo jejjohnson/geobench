@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: can methane alone tell a weaker fire from more gas?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-sources-and-oh
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "Sources and OH together: what data can't separate"
+report: ftm-invert-the-planet
+drawn_by: draw_sources_and_oh
+hidden: "The sources and OH of a made-up world with 5 % less OH"
+seen: "A year of TROPOMI columns and flasks at 49 stations, the winds of 2019 and public maps of all sources"
+rival: straight-line
+verdict: >-
+  The best sources imitate 5 % less OH to 0.5 ppb, where a reading is off by 8. With OH free the range of the sum grows from 7 to 18 Tg on either side, with a correlation of -0.90. In the made-up world a wrong OH costs 24 Tg, and a free one 4. For 2019 the free answer slides to 512 Tg with 15 % less OH, which is hard to believe. To get to 10 Tg, OH has to be known to 2 %.
+# The figures of the page, by the name of their file: the stage `draw_sources_and_oh` writes them for this page.
+figures:
+  twins: "Less OH, or more gas?"
+  belts: "Where the twins differ"
+  ridge: "The ridge"
+  known: "A world with five per cent less OH"
+  knob: "What a second gas would buy"
+  directions: "What can't be seen"
+next: >-
+  Methyl chloroform in the same fit.

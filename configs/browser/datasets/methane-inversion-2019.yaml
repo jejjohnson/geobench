@@ -1,0 +1,19 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-inversion-2019
+name: Water in the wetlands, single pixels, and another group's sources
+what: "For every month of 2019 the share of each box that is a wetland with water in it, and the sources that another group found; and single pixels of TROPOMI over the Sahara, as they came and as they were corrected"
+# No file in configs/records/: the report's own script fetches them.
+records: []
+unit: "share of a box, kg a month, ppb"
+carrier: GeoTensor
+place: The whole planet, boxes of 4 by 5 degrees; Algeria and its neighbours
+years: "2019; the pixels are of 1 to 9 July"
+size: 12 maps of 46 by 72 boxes, and 38,683 pixels
+source: "WAD2M 2.0, CC BY 4.0; CarbonTracker Europe-CH4, CC BY-SA 4.0; blended TROPOMI+GOSAT, contains modified Copernicus Sentinel data [2019]"
+reference: {text: "Zhang and others (2021), the wetland map WAD2M", url: "https://doi.org/10.5194/essd-13-2001-2021"}
+get: {text: "WAD2M 2.0 on Zenodo", url: "https://zenodo.org/records/5553187"}
+used: []
+trap: >-
+  The wetland map counts land that is wet, without lakes, rivers and rice fields. So it says where a swamp is, and not how
+  deep the water stands, or how warm the mud is.

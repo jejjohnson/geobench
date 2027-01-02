@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: when do the wetlands breathe out?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-late-peak
+problem: parameters-and-trends
+dataset: methane-inversion-2019
+name: "Wetlands: water, heat, and a season that peaks late"
+report: ftm-invert-the-planet
+drawn_by: draw_late_peak
+hidden: "The season of the wetlands of a made-up world"
+seen: "A year of TROPOMI columns and flasks at 49 stations, the winds of 2019 and public maps of all sources, and a monthly map of wet ground"
+rival: straight-line
+verdict: >-
+  Seen through the air, the wetlands of the north are centred 25 days after mid-July (18 to 32), 11 days later than in WetCHARTs. Water times warmth is centred at 7 days for any sensitivity, and at 21 if the soil is half a month behind. In a made-up world the centre of the north comes back to a day, but the season of the tropics does not.
+# The figures of the page, by the name of their file: the stage `draw_late_peak` writes them for this page.
+figures:
+  recipe: "Water times warmth"
+  season: "Three seasons for the same wetlands"
+  north: "The north, asked through the air"
+  peaks: "When is the peak?"
+  delay: "What a month of delay does to the air"
+  parts: "Region by region"
+next: >-
+  A soil model with layers, and more years.

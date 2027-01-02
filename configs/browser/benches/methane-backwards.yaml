@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: can a model that runs backwards find a flux for every box?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-backwards
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "Global 4D-Var: a flux for every cell"
+report: ftm-invert-the-planet
+drawn_by: draw_backwards
+hidden: "The sources of a made-up world"
+seen: "A year of TROPOMI columns and flasks at 49 stations, the winds of 2019 and public maps of all sources"
+rival: straight-line
+verdict: >-
+  With a flux for every box and month (79,488 of them) the 24 sources add up to 581 Tg, against 580 by region, and 23 of them lie within the ranges by region. In a made-up world the box answer is typically off by 4.6 Tg a source, the one by region by 5.0 and the maps by 6.5, which may be luck. Twelve rounds of conjugate gradients were enough to move no source by more than about 2 Tg in the last two. There is no range.
+# The figures of the page, by the name of their file: the stage `draw_backwards` writes them for this page.
+figures:
+  feet: "Who could have made this reading?"
+  twice: "The same number, forwards and backwards"
+  memory: "A Tg of January, as the air forgets it"
+  rounds: "Round by round"
+  change: "What the year asks of each box"
+  against: "Boxes against regions"
+next: >-
+  Error bars, from many windows with drawn errors.
