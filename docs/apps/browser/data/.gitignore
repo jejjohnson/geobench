@@ -267,6 +267,11 @@
 /methane-large-eddies
 /methane-five-models
 /methane-learned-transport
+/methane-seen-or-not
+/methane-few-leaks
+/methane-missing-mass
+/methane-next-blowout
+/methane-trust-it
 /methane-regions
 /methane-backwards
 /methane-local-filter

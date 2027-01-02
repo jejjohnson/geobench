@@ -1,0 +1,21 @@
+# A page of a tutorial report. It asks: why does the average plume grow when the camera gets worse?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-missing-mass
+problem: parameters-and-trends
+dataset: permian-looks
+name: "The missing-mass paradox"
+report: ftm-populations
+drawn_by: draw_missing_mass
+hidden: "The true average leak, and made records with a law that we know"
+seen: "The same flights in five groups of wind, and the laser's list"
+rival: straight-line
+verdict: >-
+  From calm air to winds above 6 m/s the average reading goes from 232 to 579 kg/h and the plumes an hour from 33 to 17. One law of leaks with the camera's eye expects 269 to 482, and 43 to 14. The fit brings the truth back while the camera sees most of the leaks. If it sees one in ten and the law has the wrong shape, it is three times too high.
+# The figures of the page, by the name of their file: the stage `draw_missing_mass` writes them for this page.
+figures:
+  camera: "A camera that gets worse"
+  wind: "One camera, more and more wind"
+  sides: "Back to the leaks"
+  repair: "How far back can we go?"
+next: >-
+  Released gas at many rates in strong wind, to check the eye there.
