@@ -110,8 +110,8 @@ def copy(step, winds, q):
 
 
 def coarse_minute(k, c, u, v, q):
-    """The rival: the same scheme on the boxes, with a K for what they don't see. Two half
-    steps, or the wind would cross a box in one."""
-    for _ in range(2):
-        c = step(c, u, v, MINUTE / 2, BOX, k) + q * MINUTE / 2
+    """The rival: the same scheme on the boxes, with a K for what they don't see. A minute
+    in parts, or the wind would cross a box in one step."""
+    for _ in range(COARSE["parts"]):
+        c = step(c, u, v, MINUTE / COARSE["parts"], BOX, k) + q * MINUTE / COARSE["parts"]
     return c

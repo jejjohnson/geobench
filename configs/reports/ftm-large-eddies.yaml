@@ -50,7 +50,7 @@ fit_boxes:  # 6.2: what boxes of 50 to 800 m don't see of the finest run
 
 transport:  # 6.5: the grid model that is copied, seen from above
   fine: {cells: 96, size: 50.0, step: 6.0, k: 10.0}  # -, m, s, m2/s
-  coarse: {times: 4, steps: 10}  # fine cells in a box, fine steps in a step of the copy: 200 m and a minute
+  coarse: {times: 4, steps: 10, parts: 2}  # fine cells in a box, fine steps in a step of the copy: 200 m and a minute; parts of a minute for the same scheme on boxes
   wind: {mean: [2.0, 5.0], turn: 30.0, gust: 1.0, waves: [1, 9], turns: 2400.0, slope: -2.3}  # m/s, degrees to both sides, m/s, waves in the box, s for the swirls to change, and how the waves of the stream function fall with their number: gusts of k^(-5/3)
   rim: 3  # boxes at the edge where gas is taken out
   rate: 1500.0  # kg/h
