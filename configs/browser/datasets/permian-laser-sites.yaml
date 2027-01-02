@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: permian-laser-sites
+name: Every leak that a laser saw in the Permian Basin, 2021
+what: "The emission of each facility that leaked, and of each source on it, from a laser on a low aircraft that sees nine of ten leaks of 2 kg/h"
+# No file in configs/records/: the report keeps the two lists.
+records: []
+unit: kg/h
+carrier: table
+place: Permian Basin, Texas and New Mexico
+years: "2021"
+size: "2,727 facilities with a leak out of 7,474, and 7,176 sources"
+source: "Bridger Photonics' Gas Mapping LiDAR"
+reference: {text: "Kunkel et al. 2023, Environmental Science & Technology", url: "https://doi.org/10.1021/acs.est.3c00229"}
+get: {text: "the supplement of the paper, CC BY 4.0", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10448715/"}
+used: []
+trap: >-
+  The lists hold emissions and nothing else: no place, no day, and no row for a facility without a leak.

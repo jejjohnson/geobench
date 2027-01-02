@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: how large can the next leak be, and can one campaign tell for another?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-next-blowout
+problem: parameters-and-trends
+dataset: permian-looks
+name: "The next blowout: extremes"
+report: ftm-populations
+drawn_by: draw_next_blowout
+hidden: "The largest reading of another campaign"
+seen: "The largest readings of three campaigns over the Permian Basin: 2019, 2020 to 2021, and 2024"
+rival: straight-line
+verdict: >-
+  One half of 2019 foretells the largest reading of the other (6.9 to 37 t/h, came 17). 2019 foretells 7.0 to 36 t/h for 2020 and 2021, and 4.2 came. Behind the largest reading of 2024, 3.6 t/h, our law sees a leak of about a quarter of such a reading, which is too strict: real second looks at the largest plumes read 0.72 of the first, where it expects 0.53.
+# The figures of the page, by the name of their file: the stage `draw_next_blowout` writes them for this page.
+figures:
+  level: "Once in so many hours"
+  shapes: "Where does the tail start?"
+  carried: "One campaign foretells the next"
+  again: "Look again some minutes later"
+  record: "Behind the largest number"
+next: >-
+  A record of the same sites over several years.

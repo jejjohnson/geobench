@@ -1,0 +1,1811 @@
+schema: '2.0'
+stages:
+  fit_eye:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_eye.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/tutorials/weighted.py
+      hash: md5
+      md5: bf042615302f7ca93cf2e83d41b29042
+      size: 3131
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/drawing_lots.py
+      hash: md5
+      md5: dd4ccb7223b04f61e81dcbc24f82ce89
+      size: 1672
+    - path: ../xev-permian-looks/fit_pairs.py
+      hash: md5
+      md5: a38bac0f70a1e67eb62196a3688753d4
+      size: 13933
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: fit_eye.py
+      hash: md5
+      md5: 256a2a7dc100371302b19da922922569
+      size: 3418
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_eye:
+          priors:
+            mu:
+            - 5.0
+            - 1.5
+            spread:
+            - 0.0
+            - 0.5
+            misread:
+            - -0.7
+            - 0.5
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          rates:
+          - 10.0
+          - 10000.0
+          - 91
+          winds:
+          - 2.0
+          - 3.0
+          - 5.0
+          - 8.0
+          kept: 500
+          seed: 281
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        drawing_lots:
+          proposed:
+          - 4000
+          - 4000
+          - 4000
+          - 8000
+          draws: 2000
+          tails: 8.0
+          widen: 1.1
+          least: 300.0
+          batch: 100
+          steps: 500
+          ftol: 1e-12
+          gtol: 1e-06
+        fit_pairs:
+          priors:
+            mu:
+            - 5.0
+            - 1.5
+            spread:
+            - 0.0
+            - 0.5
+            alike:
+            - 0.7
+            - 0.7
+            half:
+            - 4.0
+            - 1.5
+            power:
+            - 1.0
+            - 1.0
+            blur:
+            - -0.7
+            - 0.7
+            ceiling:
+            - 2.0
+            - 1.0
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+            shift:
+            - 0.0
+            - 1.0
+          nodes: 40
+          newton:
+            steps: 25
+            ridge: 1e-06
+            halvings: 8
+          batch: 200
+          grid:
+          - -3.0
+          - 14.0
+          - 851
+          winds:
+          - 2.0
+          - 4.0
+          - 8.0
+          rates:
+          - 30
+          - 100
+          - 300
+          - 1000
+          sizes:
+          - 150
+          - 500
+          groups:
+          - 100
+          - 200
+          - 500
+          wind_groups:
+          - 2.0
+          - 3.0
+          - 5.0
+          shown: 60
+          made: 100
+          seed: 0
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+  fit_thinned:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_thinned.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: fit_thinned.py
+      hash: md5
+      md5: 08988af1daa3d9c23b731caae3dee724
+      size: 7599
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_thinned:
+          calm: 4.0
+          made: 1000
+          bins:
+          - 10.0
+          - 10000.0
+          - 25
+          inside: 8
+          uneven:
+            mean: 0.0
+            shape: 1.0
+          story:
+            hours: 1.0
+            seed: 7
+          seed: 282
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/thinned.json
+      hash: md5
+      md5: fbc40a3d2c412fdaad0c0c5001e875be
+      size: 24824
+  fit_flights:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_flights.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: fit_flights.py
+      hash: md5
+      md5: 3d7111cdd788d2ffe0452039a7a61f15
+      size: 1916
+    - path: fit_thinned.py
+      hash: md5
+      md5: 08988af1daa3d9c23b731caae3dee724
+      size: 7599
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_flights:
+          eyes: 200
+          copies: 20
+          seed: 288
+        fit_thinned:
+          calm: 4.0
+          made: 1000
+          bins:
+          - 10.0
+          - 10000.0
+          - 25
+          inside: 8
+          uneven:
+            mean: 0.0
+            shape: 1.0
+          story:
+            hours: 1.0
+            seed: 7
+          seed: 282
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/flights.json
+      hash: md5
+      md5: c880bdd95fa14e9339366bfaa51b4634
+      size: 3022
+  fit_few:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_few.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: data/laser_facilities.csv
+      hash: md5
+      md5: 6365be0e905423053d60fd84c50f9f5c
+      size: 20402
+    - path: fit_few.py
+      hash: md5
+      md5: c10b45440992301034d41f013b278c9e
+      size: 10370
+    - path: fit_thinned.py
+      hash: md5
+      md5: 08988af1daa3d9c23b731caae3dee724
+      size: 7599
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_few:
+          grid:
+          - 0.01
+          - 1000000.0
+          - 369
+          priors:
+            lognormal:
+              mu:
+              - 5.0
+              - 2.0
+              spread:
+              - 0.0
+              - 1.0
+            weibull:
+              scale:
+              - 5.0
+              - 2.0
+              shape:
+              - 0.0
+              - 1.0
+            power_10:
+              slope:
+              - 0.0
+              - 1.0
+            power_50:
+              slope:
+              - 0.0
+              - 1.0
+            splice:
+              mu:
+              - 5.0
+              - 2.0
+              spread:
+              - 0.0
+              - 1.0
+              joint:
+              - 7.0
+              - 1.0
+              slope:
+              - 0.7
+              - 0.7
+            mixture:
+              mu:
+              - 5.0
+              - 2.0
+              spread:
+              - 0.0
+              - 1.0
+              apart:
+              - 0.0
+              - 1.0
+              spread_too:
+              - 0.0
+              - 1.0
+              part:
+              - 0.0
+              - 1.5
+          starts:
+            power_10: 10.0
+            power_50: 50.0
+          laser:
+            table: facilities
+            smooth: 0.2
+            visited: 7474
+          laser_eye:
+            half:
+            - 5.0
+            - 1.5
+            blur:
+            - -0.7
+            - 0.7
+          redrawn: 200
+          resampled: 2000
+          shown: 400
+          parts:
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.5
+          - 0.7
+          - 0.9
+          floors:
+          - 0.01
+          - 10.0
+          - 100.0
+          sizes:
+          - 100.0
+          - 1000.0
+          ratio:
+            bins:
+            - 30.0
+            - 60.0
+            - 100.0
+            - 150.0
+            - 200.0
+            - 300.0
+            - 500.0
+            - 3000.0
+            level:
+            - 300.0
+            - 3000.0
+          seed: 283
+        fit_thinned:
+          calm: 4.0
+          made: 1000
+          bins:
+          - 10.0
+          - 10000.0
+          - 25
+          inside: 8
+          uneven:
+            mean: 0.0
+            shape: 1.0
+          story:
+            hours: 1.0
+            seed: 7
+          seed: 282
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/few.json
+      hash: md5
+      md5: 558ca89d07a12eb335271a16f5d00877
+      size: 305740
+  fit_missing:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_missing.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: data/laser_facilities.csv
+      hash: md5
+      md5: 6365be0e905423053d60fd84c50f9f5c
+      size: 20402
+    - path: fit_missing.py
+      hash: md5
+      md5: 4e9078ba5c83943b52fde7c799a98695
+      size: 6058
+    - path: fit_repair.py
+      hash: md5
+      md5: e07a76fd40c382ef893b3273c605dfc1
+      size: 3204
+    - path: fit_thinned.py
+      hash: md5
+      md5: 08988af1daa3d9c23b731caae3dee724
+      size: 7599
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+    - path: grids.py
+      hash: md5
+      md5: 5c3a773c69ddd0259f81068e3a741727
+      size: 2234
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_missing:
+          sizes:
+          - 0.001
+          - 10000000.0
+          - 2001
+          winds:
+          - 0.0
+          - 2.0
+          - 3.0
+          - 4.0
+          - 6.0
+          - 20.0
+          redrawn: 2000
+          instruments:
+            insight:
+              half: 5.3
+              slope: 4.0
+            tanager:
+              half: 177.0
+              slope: 4.0
+            sentinel2:
+              half: 4280.0
+              slope: 2.6
+          halves:
+          - 3.0
+          - 30000.0
+          - 81
+          slope: 4.0
+          kept: 40
+          eyes: 50
+          seed: 284
+        fit_repair:
+          halves:
+          - 3.0
+          - 10.0
+          - 30.0
+          - 100.0
+          - 200.0
+          - 400.0
+          - 800.0
+          plumes: 100
+          records: 80
+          pool: 3000
+          kept: 200
+          blur: 0.2
+          misread: 0.6
+          least: 0.01
+          priors:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 0.5
+          seed: 287
+        fit_thinned:
+          calm: 4.0
+          made: 1000
+          bins:
+          - 10.0
+          - 10000.0
+          - 25
+          inside: 8
+          uneven:
+            mean: 0.0
+            shape: 1.0
+          story:
+            hours: 1.0
+            seed: 7
+          seed: 282
+        grids:
+          wide:
+          - - -2.0
+            - 9.0
+            - 89
+          - - -2.0
+            - 1.2
+            - 65
+          fine:
+          - - 2.0
+            - 8.0
+            - 61
+          - - -1.4
+            - 0.8
+            - 34
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/missing.json
+      hash: md5
+      md5: 73fc8c0290870f338c20a2977ff5e27f
+      size: 19732
+  fit_repair:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_repair.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: data/laser_facilities.csv
+      hash: md5
+      md5: 6365be0e905423053d60fd84c50f9f5c
+      size: 20402
+    - path: fit_repair.py
+      hash: md5
+      md5: e07a76fd40c382ef893b3273c605dfc1
+      size: 3204
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+    - path: grids.py
+      hash: md5
+      md5: 5c3a773c69ddd0259f81068e3a741727
+      size: 2234
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_repair:
+          halves:
+          - 3.0
+          - 10.0
+          - 30.0
+          - 100.0
+          - 200.0
+          - 400.0
+          - 800.0
+          plumes: 100
+          records: 80
+          pool: 3000
+          kept: 200
+          blur: 0.2
+          misread: 0.6
+          least: 0.01
+          priors:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 0.5
+          seed: 287
+        grids:
+          wide:
+          - - -2.0
+            - 9.0
+            - 89
+          - - -2.0
+            - 1.2
+            - 65
+          fine:
+          - - 2.0
+            - 8.0
+            - 61
+          - - -1.4
+            - 0.8
+            - 34
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/repair.json
+      hash: md5
+      md5: f43afb1482853c4758a9b4aed3d7e637
+      size: 6128
+  fit_blowout:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_blowout.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../data/raw/permian_plumes/flights_2019.csv
+      hash: md5
+      md5: 1dd2cb0c643ed7b3a6183c3c1f900167
+      size: 263741
+    - path: ../../data/raw/permian_plumes/flights_2020_2021.csv
+      hash: md5
+      md5: eb8d39df524afb22dd1422ae8406db6a
+      size: 133291
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: fit_blowout.py
+      hash: md5
+      md5: ee206d82cfce96c94f910a795ecfa14f
+      size: 9160
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_blowout:
+          thresholds:
+          - 500.0
+          - 700.0
+          - 1000.0
+          - 1400.0
+          - 2000.0
+          - 2800.0
+          used:
+            '2019': 1000.0
+            '2020_2021': 700.0
+            '2024': 700.0
+          grid:
+            scale:
+            - 3.0
+            - 10.0
+            - 141
+            shape:
+            - -0.6
+            - 1.5
+            - 106
+          priors:
+            scale:
+            - 6.5
+            - 1.5
+            shape:
+            - 0.1
+            - 0.3
+          draws: 4000
+          least: 20
+          listed: 200
+          hours:
+          - 1.0
+          - 100000.0
+          - 51
+          top: 0.1
+          groups:
+          - 100.0
+          - 200.0
+          - 400.0
+          - 800.0
+          copies: 400
+          seed: 285
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/blowout.json
+      hash: md5
+      md5: ce8a4d7992321553b37c87a16c9ab0fd
+      size: 53721
+  fit_trust:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv 
+      run --locked python fit_trust.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: ../xev-permian-marks/plumes.py
+      hash: md5
+      md5: 7bccbb7bea087e366d273c3cd0e7ac12
+      size: 3848
+    - path: fit_trust.py
+      hash: md5
+      md5: fbf2e748140ff535b55c9f62f58c66e1
+      size: 8361
+    - path: fits/eye.json
+      hash: md5
+      md5: 8be50f8ed48bf798fac57ca9da9da8bf
+      size: 100351
+    - path: fits/thinned.json
+      hash: md5
+      md5: fbc40a3d2c412fdaad0c0c5001e875be
+      size: 24824
+    - path: grids.py
+      hash: md5
+      md5: 5c3a773c69ddd0259f81068e3a741727
+      size: 2234
+    - path: machine.py
+      hash: md5
+      md5: 585ceebdda438bc7ead03ec32ed4768e
+      size: 6961
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    params:
+      ../../configs/reports/ftm-populations.yaml:
+        fit_trust:
+          every: 8
+          priors:
+            mu:
+            - 5.0
+            - 0.7
+            spread:
+            - -0.3
+            - 0.3
+          pace:
+            shape: 4.0
+            mean: 50.0
+          plumes: 1200
+          records: 1000
+          draws: 99
+          bins: 20
+          wrong_line: 1.25
+          too_sure: 0.7
+          shown: 40
+          levels:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          - 0.9
+          - 0.95
+          swap:
+            draws: 4000
+            plumes:
+            - 10
+            - 30
+            - 100
+            - 300
+            - 1222
+            priors:
+              wide:
+                mu:
+                - 5.0
+                - 2.0
+                spread:
+                - 0.0
+                - 1.0
+              used:
+                mu:
+                - 5.0
+                - 0.7
+                spread:
+                - -0.3
+                - 0.3
+              laser:
+                mu:
+                - 1.8
+                - 0.7
+                spread:
+                - 0.6
+                - 0.2
+          seed: 286
+        grids:
+          wide:
+          - - -2.0
+            - 9.0
+            - 89
+          - - -2.0
+            - 1.2
+            - 65
+          fine:
+          - - 2.0
+            - 8.0
+            - 61
+          - - -1.4
+            - 0.8
+            - 34
+        machine:
+          level: 0.9
+          law:
+            mu:
+            - 5.0
+            - 2.0
+            spread:
+            - 0.0
+            - 1.0
+          newton:
+            steps: 30
+            ridge: 1e-06
+            halvings: 8
+          batch: 100
+          nodes: 80
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+      ../../configs/reports/xev-permian-marks.yaml:
+        plumes:
+          longest: 30
+          kept:
+          - publish_ready
+          - valid
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+          seed: 0
+    outs:
+    - path: fits/trust.json
+      hash: md5
+      md5: eed52a39f7be51a1e88b15b4799e9854
+      size: 67502
+  draw_seen_or_not:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_seen_or_not.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_seen_or_not.py
+      hash: md5
+      md5: db18917c443852765b6c9d7a67d71d85
+      size: 462
+    - path: figuring.py
+      hash: md5
+      md5: 559d8be060732b750068fc69db3b12c7
+      size: 1328
+    - path: fits/thinned.json
+      hash: md5
+      md5: fbc40a3d2c412fdaad0c0c5001e875be
+      size: 24824
+    - path: leaks.js
+      hash: md5
+      md5: 4f39c5d7505c798bff929d948436cf27
+      size: 2977
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: seen_or_not.js
+      hash: md5
+      md5: 8ed5b4d30c63f3db6826612838d96227
+      size: 7239
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    outs:
+    - path: ../../docs/apps/browser/data/methane-seen-or-not
+      hash: md5
+      md5: 8d8fc655fbe878a57947055f4622986b.dir
+      size: 245455
+      nfiles: 6
+    - path: html/seen_or_not
+      hash: md5
+      md5: 8d8fc655fbe878a57947055f4622986b.dir
+      size: 245455
+      nfiles: 6
+  draw_few_leaks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_few_leaks.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_few_leaks.py
+      hash: md5
+      md5: 694ed57308da0fd1e64c8d40ee96a161
+      size: 441
+    - path: few_leaks.js
+      hash: md5
+      md5: f76ced989fd53618e02830febfe815ff
+      size: 6979
+    - path: figuring.py
+      hash: md5
+      md5: 559d8be060732b750068fc69db3b12c7
+      size: 1328
+    - path: fits/few.json
+      hash: md5
+      md5: 558ca89d07a12eb335271a16f5d00877
+      size: 305740
+    - path: leaks.js
+      hash: md5
+      md5: 4f39c5d7505c798bff929d948436cf27
+      size: 2977
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    outs:
+    - path: ../../docs/apps/browser/data/methane-few-leaks
+      hash: md5
+      md5: bcad350c430fd0d7e41b6033a8b8f1a2.dir
+      size: 784972
+      nfiles: 6
+    - path: html/few_leaks
+      hash: md5
+      md5: bcad350c430fd0d7e41b6033a8b8f1a2.dir
+      size: 784972
+      nfiles: 6
+  draw_missing_mass:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_missing_mass.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_missing_mass.py
+      hash: md5
+      md5: 3ccf73608d82b3702cb001e504b287cb
+      size: 467
+    - path: figuring.py
+      hash: md5
+      md5: 559d8be060732b750068fc69db3b12c7
+      size: 1328
+    - path: fits/missing.json
+      hash: md5
+      md5: 73fc8c0290870f338c20a2977ff5e27f
+      size: 19732
+    - path: fits/repair.json
+      hash: md5
+      md5: f43afb1482853c4758a9b4aed3d7e637
+      size: 6128
+    - path: leaks.js
+      hash: md5
+      md5: 4f39c5d7505c798bff929d948436cf27
+      size: 2977
+    - path: missing_mass.js
+      hash: md5
+      md5: 0a4e39ce26f2ba3847546fca3977b3ff
+      size: 5517
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    outs:
+    - path: ../../docs/apps/browser/data/methane-missing-mass
+      hash: md5
+      md5: 859a51f56eb28707d654ec7a000ee1a8.dir
+      size: 203011
+      nfiles: 5
+    - path: html/missing_mass
+      hash: md5
+      md5: 859a51f56eb28707d654ec7a000ee1a8.dir
+      size: 203011
+      nfiles: 5
+  draw_next_blowout:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_next_blowout.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_next_blowout.py
+      hash: md5
+      md5: 765274de888bbf0c09e8525a65b15c9e
+      size: 473
+    - path: figuring.py
+      hash: md5
+      md5: 559d8be060732b750068fc69db3b12c7
+      size: 1328
+    - path: fits/blowout.json
+      hash: md5
+      md5: ce8a4d7992321553b37c87a16c9ab0fd
+      size: 53721
+    - path: leaks.js
+      hash: md5
+      md5: 4f39c5d7505c798bff929d948436cf27
+      size: 2977
+    - path: next_blowout.js
+      hash: md5
+      md5: 07466f23dcf29e10237836b33ac7bb77
+      size: 7407
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    outs:
+    - path: ../../docs/apps/browser/data/methane-next-blowout
+      hash: md5
+      md5: 16961c6a105ab94e2fdf241c28607dd7.dir
+      size: 315532
+      nfiles: 6
+    - path: html/next_blowout
+      hash: md5
+      md5: 16961c6a105ab94e2fdf241c28607dd7.dir
+      size: 315532
+      nfiles: 6
+  draw_trust_it:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_trust_it.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_trust_it.py
+      hash: md5
+      md5: 5d1fc6c426db82c9416c950386430f28
+      size: 517
+    - path: figuring.py
+      hash: md5
+      md5: 559d8be060732b750068fc69db3b12c7
+      size: 1328
+    - path: fits/flights.json
+      hash: md5
+      md5: c880bdd95fa14e9339366bfaa51b4634
+      size: 3022
+    - path: fits/trust.json
+      hash: md5
+      md5: eed52a39f7be51a1e88b15b4799e9854
+      size: 67502
+    - path: leaks.js
+      hash: md5
+      md5: 4f39c5d7505c798bff929d948436cf27
+      size: 2977
+    - path: pyproject.toml
+      hash: md5
+      md5: 74f6689dc43c194063dc6b7df5e849c6
+      size: 2711
+    - path: trust_it.js
+      hash: md5
+      md5: de11c9c5865949715927c6f82da5d08b
+      size: 8053
+    - path: uv.lock
+      hash: md5
+      md5: 0c786084a91061df0f45f01068d7178f
+      size: 107459
+    outs:
+    - path: ../../docs/apps/browser/data/methane-trust-it
+      hash: md5
+      md5: b65a04edabcfea00ed778365bb7fd1ca.dir
+      size: 336762
+      nfiles: 6
+    - path: html/trust_it
+      hash: md5
+      md5: b65a04edabcfea00ed778365bb7fd1ca.dir
+      size: 336762
+      nfiles: 6

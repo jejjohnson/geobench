@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: how many leaks are there and how big are they, when the camera misses some and misreads the rest?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-seen-or-not
+problem: parameters-and-trends
+dataset: permian-looks
+name: "When, how big, seen or not"
+report: ftm-populations
+drawn_by: draw_seen_or_not
+hidden: "The leaks that the aircraft missed, and the plumes of 49 windy strips that the fit has not seen"
+seen: "1,378 plumes on 222 strips of 13 flights over the Permian Basin in spring 2024, with their winds, and 753 pairs of looks minutes apart"
+rival: straight-line
+verdict: >-
+  The average reading is 305 kg/h. With missed and misread leaks in one likelihood the average leak is 220 (199 to 240), and 54 leaks an hour (50 to 61) pass below where 31 plumes an hour are in the table. The calm strips alone foretell 210 plumes (144 to 294) on the windy ones, and 290 came; without missed leaks the forecast is 497 (365 to 644).
+# The figures of the page, by the name of their file: the stage `draw_seen_or_not` writes them for this page.
+figures:
+  story: "An hour in the air"
+  behind: "The leak behind a reading"
+  sizes: "What we read, and what flew by"
+  parts: "One fault after the other"
+  windy: "From calm days to windy ones"
+next: >-
+  The same strips with a second camera that sees smaller leaks.

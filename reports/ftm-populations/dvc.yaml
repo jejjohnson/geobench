@@ -1,0 +1,354 @@
+# The fits and figures of chapter 28 of the methane series: `pixi run dvc repro reports/ftm-populations/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`) and borrows modules and data of `xev-permian-looks` and `xev-permian-marks`. Each takes some minutes at most.
+# `fetch_laser.py` isn't a stage: it asks a slow archive for the laser survey's tables, which `data.dvc` holds.
+stages:
+  fit_eye:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_eye.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/drawing_lots.py
+      - ../xev-permian-looks/fit_pairs.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - fit_eye.py
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_eye
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - drawing_lots
+          - fit_pairs
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/eye.json
+  fit_thinned:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_thinned.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - fit_thinned.py
+      - fits/eye.json
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_thinned
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/thinned.json
+  fit_flights:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_flights.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - fit_flights.py
+      - fit_thinned.py
+      - fits/eye.json
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_flights
+          - fit_thinned
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/flights.json
+  fit_few:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_few.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - data/laser_facilities.csv
+      - fit_few.py
+      - fit_thinned.py
+      - fits/eye.json
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_few
+          - fit_thinned
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/few.json
+  fit_missing:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_missing.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - data/laser_facilities.csv
+      - fit_missing.py
+      - fit_repair.py
+      - fit_thinned.py
+      - fits/eye.json
+      - grids.py
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_missing
+          - fit_repair
+          - fit_thinned
+          - grids
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/missing.json
+  fit_repair:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_repair.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - data/laser_facilities.csv
+      - fit_repair.py
+      - fits/eye.json
+      - grids.py
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_repair
+          - grids
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/repair.json
+  fit_blowout:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_blowout.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../data/raw/permian_plumes/flights_2019.csv
+      - ../../data/raw/permian_plumes/flights_2020_2021.csv
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - fit_blowout.py
+      - fits/eye.json
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_blowout
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/blowout.json
+  fit_trust:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks:../xev-permian-marks uv run --locked python fit_trust.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/plumes.py
+      - fit_trust.py
+      - fits/eye.json
+      - fits/thinned.json
+      - grids.py
+      - machine.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-populations.yaml:
+          - fit_trust
+          - grids
+          - machine
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+      - ../../configs/reports/xev-permian-marks.yaml:
+          - plumes
+    outs:
+      - fits/trust.json
+  draw_seen_or_not:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_seen_or_not.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_seen_or_not.py
+      - figuring.py
+      - fits/thinned.json
+      - leaks.js
+      - pyproject.toml
+      - seen_or_not.js
+      - uv.lock
+    outs:
+      - html/seen_or_not
+      - ../../docs/apps/browser/data/methane-seen-or-not
+  draw_few_leaks:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_few_leaks.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_few_leaks.py
+      - few_leaks.js
+      - figuring.py
+      - fits/few.json
+      - leaks.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/few_leaks
+      - ../../docs/apps/browser/data/methane-few-leaks
+  draw_missing_mass:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_missing_mass.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_missing_mass.py
+      - figuring.py
+      - fits/missing.json
+      - fits/repair.json
+      - leaks.js
+      - missing_mass.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/missing_mass
+      - ../../docs/apps/browser/data/methane-missing-mass
+  draw_next_blowout:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_next_blowout.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_next_blowout.py
+      - figuring.py
+      - fits/blowout.json
+      - leaks.js
+      - next_blowout.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/next_blowout
+      - ../../docs/apps/browser/data/methane-next-blowout
+  draw_trust_it:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_trust_it.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_trust_it.py
+      - figuring.py
+      - fits/flights.json
+      - fits/trust.json
+      - leaks.js
+      - pyproject.toml
+      - trust_it.js
+      - uv.lock
+    outs:
+      - html/trust_it
+      - ../../docs/apps/browser/data/methane-trust-it

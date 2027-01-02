@@ -1,0 +1,129 @@
+# The settings of reports/ftm-populations, a section for each script (geobench.tutorials.settings reads them).
+
+machine:  # what the scripts share: the flights, the eye of the camera, and the law of the leaks
+  level: 0.9  # of every range on the pages
+  law: {mu: [5.0, 2.0], spread: [0.0, 1.0]}  # normal priors, a mean and a width: the middle of ln(rate / (kg/h)), and the logarithm of its spread
+  newton: {steps: 30, ridge: 1.0e-6, halvings: 8}  # the search for the best law, for each draw of the eye
+  batch: 100
+  nodes: 80  # of a sum over the size of a leak
+
+fit_eye:
+  priors:  # normal: a mean and a width
+    mu: [5.0, 1.5]  # the middle of ln(rate / (kg/h)) of the leaks in the pairs
+    spread: [0.0, 0.5]  # the logarithm of its spread
+    misread: [-0.7, 0.5]  # the logarithm of the spread of a reading round the leak
+    half: [4.0, 1.5]  # ln(rate / (kg/h)) that is seen half of the time at the reference wind, but for the ceiling
+    power: [1.0, 1.0]  # how this rate goes up with the wind
+    blur: [-0.7, 0.7]  # the logarithm of how soft the line is
+    ceiling: [2.0, 1.0]  # the logit of the chance to see the largest leaks
+  rates: [10.0, 10000.0, 91]  # kg/h, for the curves
+  winds: [2.0, 3.0, 5.0, 8.0]  # m/s
+  kept: 500  # draws that the other scripts use
+  seed: 281
+
+fit_thinned:
+  calm: 4.0  # m/s: strips with less wind than this are calm
+  made: 1000  # forecasts
+  bins: [10.0, 10000.0, 25]  # kg/h, edges of the histograms, even in the logarithm
+  inside: 8  # points a bin, for the expected histograms
+  uneven: {mean: 0.0, shape: 1.0}  # where the search for the paces of the flights starts: two logarithms
+  story: {hours: 1.0, seed: 7}  # leaks of our own, for the first figure
+  seed: 282
+
+fetch_laser:  # not a stage: `data.dvc` holds what it wrote
+  supplement: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10448715/supplementaryFiles?includeInlineImage=false  # of Kunkel et al. 2023 (doi:10.1021/acs.est.3c00229)
+  timeout: 900  # s: it streams slowly, and sometimes answers with an error first
+  archive: si_001.zip
+  tables: {facilities: gml_permian_agg150m.csv, sources: gml_permian_locs.csv}  # all that leaks within 150 m, and every source on its own
+  column: qBarKgPerHour
+
+fit_flights:
+  eyes: 200  # draws of the eye
+  copies: 20  # forecasts for each
+  seed: 288
+
+fit_few:
+  grid: [0.01, 1.0e+6, 369]  # kg/h, for the sums over the size of a leak
+  priors:  # normal, of each law's unknowns: a mean and a width
+    lognormal: {mu: [5.0, 2.0], spread: [0.0, 1.0]}  # the middle of the logarithm, and the logarithm of its spread
+    weibull: {scale: [5.0, 2.0], shape: [0.0, 1.0]}  # the logarithms of its scale and its shape
+    power_10: {slope: [0.0, 1.0]}  # the logarithm of the slope of the share above a size
+    power_50: {slope: [0.0, 1.0]}
+    splice: {mu: [5.0, 2.0], spread: [0.0, 1.0], joint: [7.0, 1.0], slope: [0.7, 0.7]}  # log-normal up to the joint, a power law from there on
+    mixture: {mu: [5.0, 2.0], spread: [0.0, 1.0], apart: [0.0, 1.0], spread_too: [0.0, 1.0], part: [0.0, 1.5]}  # two log-normals: how far apart (a logarithm), and the logit of the part of the first
+  starts: {power_10: 10.0, power_50: 50.0}  # kg/h, where the power laws begin
+  laser: {table: facilities, smooth: 0.2, visited: 7474}  # the list of the laser survey, smoothed by so much in the logarithm, and how many facilities it flew over
+  laser_eye: {half: [5.0, 1.5], blur: [-0.7, 0.7]}  # priors of an eye that would fit the laser's list
+  redrawn: 200  # sets of flights, each with an eye of its own
+  resampled: 2000  # sets of flights, for the range of a gain
+  shown: 400  # sizes of the laser's list, for a figure
+  parts: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]  # of the leaks, the largest ones
+  floors: [0.01, 10.0, 100.0]  # kg/h: count only leaks above this
+  sizes: [100.0, 1000.0]  # kg/h: gas from leaks below the first, and above the second
+  ratio: {bins: [30.0, 60.0, 100.0, 150.0, 200.0, 300.0, 500.0, 3000.0], level: [300.0, 3000.0]}  # kg/h: plumes that came over those of the laser's list, as a share of what it is between these sizes
+  seed: 283
+
+grids:  # a posterior of the law on a grid, for many records at once. The middle of ln(rate / (kg/h)), then the logarithm of its spread: first, last, points
+  wide: [[-2.0, 9.0, 89], [-2.0, 1.2, 65]]
+  fine: [[2.0, 8.0, 61], [-1.4, 0.8, 34]]  # for the priors of `fit_trust`
+
+fit_missing:
+  sizes: [0.001, 1.0e+7, 2001]  # kg/h, for the sums over the size of a leak
+  winds: [0.0, 2.0, 3.0, 4.0, 6.0, 20.0]  # m/s, the edges of the groups of strips
+  redrawn: 2000  # sets of strips
+  instruments:  # the leak in 3 m/s that is seen half of the time, and how steep the curve is: chapter 25
+    insight: {half: 5.3, slope: 4.0}
+    tanager: {half: 177.0, slope: 4.0}
+    sentinel2: {half: 4280.0, slope: 2.6}
+  halves: [3.0, 30000.0, 81]  # kg/h, the curves over all cameras
+  slope: 4.0  # of a camera that isn't one of these
+  kept: 40  # draws of the law for each of them
+  eyes: 50  # draws of the eye, for the law from the calm or the windy strips alone
+  seed: 284
+
+fit_repair:  # records of our own, from a law that we know
+  halves: [3.0, 10.0, 30.0, 100.0, 200.0, 400.0, 800.0]  # kg/h, the leak that is seen half of the time
+  plumes: 100  # that are seen
+  records: 80  # for each
+  pool: 3000  # leaks, for our law
+  kept: 200  # draws of the law for each record
+  blur: 0.2
+  misread: 0.6
+  least: 0.01  # a plume counts for a hundred leaks at most, if each counts for the leaks like it that are missed
+  priors: {mu: [5.0, 2.0], spread: [0.0, 0.5]}  # normal: a mean and a width
+  seed: 287
+
+fit_blowout:
+  thresholds: [500.0, 700.0, 1000.0, 1400.0, 2000.0, 2800.0]  # kg/h
+  used: {"2019": 1000.0, "2020_2021": 700.0, "2024": 700.0}  # kg/h
+  grid: {scale: [3.0, 10.0, 141], shape: [-0.6, 1.5, 106]}  # the logarithm of the scale, and the shape
+  priors: {scale: [6.5, 1.5], shape: [0.1, 0.3]}  # normal: a mean and a width
+  draws: 4000
+  least: 20  # readings above a threshold, or it isn't tried
+  listed: 200  # of the largest readings, for the first figure
+  hours: [1.0, 100000.0, 51]  # in the air
+  top: 0.1  # of the pairs' first readings: which ones count as the largest
+  groups: [100.0, 200.0, 400.0, 800.0]  # kg/h, first readings
+  copies: 400  # of the pairs, made from the law
+  seed: 285
+
+fit_trust:
+  every: 8  # our made campaigns fly every eighth strip of the real ones
+  priors: {mu: [5.0, 0.7], spread: [-0.3, 0.3]}  # normal: a mean and a width
+  pace: {shape: 4.0, mean: 50.0}  # of a gamma law: leaks under an hour of flight
+  plumes: 1200  # room for so many in a record
+  records: 1000
+  draws: 99
+  bins: 20
+  wrong_line: 1.25  # the machine puts the line of its eye so many times too high
+  too_sure: 0.7  # of the width that the draws should have
+  shown: 40  # made campaigns in the first figure
+  levels: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+  swap:  # other priors, on the real flights
+    draws: 4000
+    plumes: [10, 30, 100, 300, 1222]
+    priors:
+      wide: {mu: [5.0, 2.0], spread: [0.0, 1.0]}
+      used: {mu: [5.0, 0.7], spread: [-0.3, 0.3]}
+      laser: {mu: [1.8, 0.7], spread: [0.6, 0.2]}
+  seed: 286
