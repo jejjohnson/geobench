@@ -39,7 +39,7 @@ class Layers(eqx.Module):
             for a, b, k in zip(wide[:-1], wide[1:], keys, strict=True)
         ]
         last = self.layers[-1]
-        self.layers[-1] = eqx.tree_at(lambda c: (c.weight, c.bias), last, (last.weight * 0.01, last.bias * 0))
+        self.layers[-1] = eqx.tree_at(lambda c: (c.weight, c.bias), last, (last.weight * rule["start"], last.bias * 0))
 
     def __call__(self, x):
         for layer in self.layers[:-1]:
@@ -56,7 +56,7 @@ class Plain(eqx.Module):
         self.net = Layers(4, 1, key=key)
 
     def __call__(self, c, u, v, q):
-        x = jnp.stack([c / SIZE, u / 3, v / 3, q / RATE])
+        x = jnp.stack([c / SIZE, u / CONFIG["net"]["wind"], v / CONFIG["net"]["wind"], q / RATE])
         return c + q * MINUTE + SIZE * self.net(x)[0]
 
 
@@ -71,7 +71,7 @@ class Walls(eqx.Module):
         self.net = Layers(2, 18, key=key)
 
     def __call__(self, c, u, v, q):
-        weights = self.net(jnp.stack([u / 3, v / 3])).reshape(2, 9, M, M)
+        weights = self.net(jnp.stack([u / CONFIG["net"]["wind"], v / CONFIG["net"]["wind"]])).reshape(2, 9, M, M)
         c = c + q * MINUTE / 2  # half of the new gas moves for the whole minute, half not at all
         for axis, flow, w in ((-1, u, weights[0]), (-2, v, weights[1])):
             s = flow * MINUTE / BOX
@@ -100,7 +100,7 @@ class Shares(eqx.Module):
         east, north = ((f + down(f, axis)) / 2 * MINUTE / BOX for f, axis in ((u, -1), (v, -2)))
         # without the network: a round cloud, one mean wind away. The network moves it about.
         cloud = -((dx - east) ** 2 + (dy - north) ** 2) / (2 * CONFIG["net"]["cloud"] ** 2)
-        share = jax.nn.softmax(cloud + self.net(jnp.stack([u / 3, v / 3])), 0)
+        share = jax.nn.softmax(cloud + self.net(jnp.stack([u / CONFIG["net"]["wind"], v / CONFIG["net"]["wind"]])), 0)
         out = share * (c + q * MINUTE / 2)  # half of the new gas moves for the whole minute, half not at all
         y, x = np.mgrid[:M, :M]
         return out[np.arange(len(dy))[:, None, None], (y - dy) % M, (x - dx) % M].sum(0) + q * MINUTE / 2
