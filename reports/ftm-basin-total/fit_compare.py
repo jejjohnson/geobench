@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pandas as pd
 from fit_worlds import NEW_MEXICO, PERMIAN
-from spread import NINETY, hidden_spread, ranged
+from spread import NINETY, hidden, ranged
 from wide import HERE
 
 from geobench.tutorials.settings import read_settings
@@ -43,7 +43,7 @@ def together(rows, rng):
     mean = (logs * weight).sum() / weight.sum()
     plain = np.exp(mean + np.array([-NINETY, 0, NINETY]) / np.sqrt(weight.sum()))
     misfit = float((weight * (logs - mean) ** 2).sum())
-    grid, p, middle, error = hidden_spread(logs, own)
+    grid, p, middle, error = hidden(logs, own)
     k = rng.choice(len(grid), CONFIG["draws"], p=p)
     drawn = middle[k] + rng.standard_normal(len(k)) * error[k]
     return dict(

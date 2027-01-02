@@ -4,6 +4,7 @@ draws, and how far several totals lie apart beyond the errors they state."""
 import numpy as np
 from scipy.stats import norm
 
+from geobench.tutorials.hidden import hidden_spread
 from geobench.tutorials.settings import read_settings
 
 
@@ -17,16 +18,9 @@ def ranged(values):
     return [float(v) for v in np.quantile(values, PARTS)]
 
 
-def hidden_spread(logs, errors):
-    """Several logarithms with errors, around one mean: how much more they spread than
-    their errors say. Gives a grid of this extra spread, the chance of each value (a bell
-    around zero before the data), and the mean and its error under each."""
-    grid = np.linspace(*CONFIG["grid"][:2], int(CONFIG["grid"][2]))
-    wide = grid[:, None] ** 2 + np.asarray(errors) ** 2
-    weight = (1 / wide).sum(1)
-    mean = (logs / wide).sum(1) / weight
-    score = -0.5 * (np.log(wide) + (logs - mean[:, None]) ** 2 / wide).sum(1)
-    score -= 0.5 * np.log(weight)  # the mean is unknown too
-    score -= 0.5 * (grid / CONFIG["usual"]) ** 2
-    p = np.exp(score - score.max())
-    return grid, p / p.sum(), mean, 1 / np.sqrt(weight)
+def hidden(logs, errors):
+    """`hidden_spread` on the grid and with the guess of this chapter: the grid, the chance
+    of each value, and the mean and its error under each."""
+    low, high, count = CONFIG["grid"]
+    grid = np.linspace(low, high, int(count))
+    return grid, *hidden_spread(logs, errors, grid, CONFIG["usual"])

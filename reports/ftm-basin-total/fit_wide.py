@@ -212,8 +212,10 @@ def main():
     )
     out["quick"] = quick(table, fit)
 
-    # each look alone: one number that stretches the whole map
-    h, g = fit.by_look((PERMIAN * x)[:, None])
+    # each look alone: one number that stretches the basin, with the gas from outside it
+    # taken out as the whole fit has it
+    inner = fit.y - fit.slope @ ((1 - PERMIAN) * x)
+    h, g = fit.by_look((PERMIAN * x)[:, None], inner)
     h, g = h[:, 0, 0], g[:, 0]
     out["alone"] = dict(
         day=fit.month.tolist(),

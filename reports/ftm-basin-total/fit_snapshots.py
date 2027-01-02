@@ -16,7 +16,7 @@ from flights import (
     read_flights,
     spot,
 )
-from spread import NINETY, hidden_spread, ranged
+from spread import NINETY, hidden, ranged
 from wide import HERE
 
 from geobench.tutorials.settings import read_settings
@@ -173,7 +173,7 @@ def main():
     # six snapshots: what moves beyond the days that happened to be flown
     logs = np.log([c["rate"] for c in out["campaigns"]])
     errors = np.array([c["spread"] for c in out["campaigns"]])
-    grid, p, mean, _ = hidden_spread(logs, errors)
+    grid, p, mean, _ = hidden(logs, errors)
     drawn = rng.choice(grid, CONFIG["games"], p=p)
     own = rng.choice(errors, CONFIG["games"])
     out["moves"] = dict(
