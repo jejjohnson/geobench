@@ -6,7 +6,7 @@ import jax.numpy as jnp
 import numpy as np
 from fit_repair import CONFIG as REPAIR
 from fit_thinned import CONFIG as THINNED
-from grids import cells, draw, log_prior, log_seen, log_sizes
+from grids import cells, draw, log_seen, log_sizes
 from machine import (
     REFERENCE,
     between,
@@ -14,6 +14,7 @@ from machine import (
     flights,
     laser,
     laws,
+    log_prior,
     save,
     share,
 )
@@ -92,7 +93,7 @@ def one_side(record, eye, key):
     logs, wind = (
         jnp.asarray(v) for v in (record.logs[rated], record.wind[record.strip[rated]])
     )
-    prior = log_prior(GRID, REPAIR["priors"])
+    prior = log_prior(GRID._asdict(), REPAIR["priors"])
 
     windy, count = (
         jnp.asarray(v, float) for v in np.unique(np.asarray(wind), return_counts=True)

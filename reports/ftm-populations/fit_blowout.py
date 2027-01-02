@@ -8,7 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 from jax.scipy.stats import norm
 from looks import all_looks, close_pairs
-from machine import HERE, REFERENCE, between, eyes, flights, laws, line, save
+from machine import HERE, REFERENCE, between, campaign, eyes, flights, laws, line, save
 from plumes import flights_of, windy_flights
 from pyrox_xtreme import gpd_log_prob, gpd_return_level
 from scipy.special import expit, ndtr
@@ -52,6 +52,7 @@ def tail(rates, hours, threshold, key):
     return dict(
         threshold=threshold,
         over=len(over),
+        # Jeffreys' prior for a pace
         pace=np.asarray(jax.random.gamma(k3, len(over) + 0.5, (n,))) / hours,
         scale=np.exp(np.asarray(SCALE[cell] + shift[0])),
         shape=np.asarray(SHAPE[cell] + shift[1]),
@@ -127,15 +128,7 @@ def behind(record, eye, law, rng):
     largest leak that flew under the camera."""
     out = []
     for j in rng.integers(len(law["mu"]), size=CONFIG["draws"]):
-        mine = {k: float(v[j]) for k, v in eye.items()}
-        leaks = rng.poisson(law["pace"][j] * record.hours)
-        wind = np.repeat(record.wind, leaks)
-        z = rng.normal(law["mu"][j], np.exp(law["spread"][j]), len(wind))
-        chance = expit(mine["ceiling"]) * ndtr(
-            (z - line(mine, wind)) / np.exp(mine["blur"])
-        )
-        seen = rng.random(len(z)) < chance
-        x = z[seen] + np.exp(mine["misread"]) * rng.normal(size=seen.sum())
+        z, seen, x = campaign(law, eye, j, record, rng)
         k = x.argmax()
         out.append([np.exp(x[k]), np.exp(z[seen][k]), np.exp(z.max())])
     reading, leak, largest = np.array(out).T
@@ -201,15 +194,14 @@ if __name__ == "__main__":
             range=between(largest_in(tails[a], campaigns[b]["hours"], rng)),
             came=campaigns[b]["rate"].max(),
         )
-        for a, b in (
-            ("2019_even", "2019_odd"),
-            ("2019_odd", "2019_even"),
-            ("2019", "2020_2021"),
-            ("2019", "2024"),
-            ("2020_2021", "2024"),
-            ("2024", "2020_2021"),
-        )
+        for a, b in CONFIG["forecasts"]
     ]
+    c = campaigns["2020_2021"]
+    higher = tail(c["rate"], c["hours"], CONFIG["higher"], next(keys))
+    out["higher"] = dict(
+        tail=words(higher),
+        range=between(largest_in(higher, campaigns["2024"]["hours"], rng)),
+    )
     pairs = close_pairs(all_looks())
     # a look without a rate counts as a look that we know nothing of
     sized = pairs[
@@ -248,6 +240,7 @@ if __name__ == "__main__":
             )
     for f in out["forecasts"]:
         print({k: r(v) if not isinstance(v, str) else v for k, v in f.items()})
+    print("higher", {k: r(v) for k, v in out["higher"]["tail"].items()}, out["higher"])
     for name in ("looks", "made_looks"):
         for g in (*out[name]["groups"], out[name]["top"]):
             print(name, {k: r(v) for k, v in g.items()})

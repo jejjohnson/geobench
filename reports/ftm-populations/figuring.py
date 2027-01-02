@@ -43,5 +43,5 @@ def draw(name, bench, figures, data):
             HERE / "leaks.js",
             HERE / f"{name}.js",
         ],
-        borrowed=BORROWED,
+        borrowed=BORROWED | {REPORTS / "xev-permian-looks/shared.js": ("phi",)},
     )

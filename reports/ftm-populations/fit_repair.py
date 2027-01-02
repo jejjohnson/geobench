@@ -4,8 +4,8 @@ records that we make ourselves."""
 import jax
 import jax.numpy as jnp
 import numpy as np
-from grids import cells, draw, log_prior, log_seen, log_sizes
-from machine import RANGE, between, chance, eyes, flights, laser, laws, save
+from grids import cells, draw, log_seen, log_sizes
+from machine import RANGE, between, chance, eyes, flights, laser, laws, log_prior, save
 from scipy.stats import norm
 
 from geobench.tutorials.settings import read_settings
@@ -20,7 +20,7 @@ def repair(pool, key):
     the fit then says about the average leak, over the true one. Also what you get if you
     just average the readings, and if each counts for all the leaks like it that are missed."""
     n = CONFIG["plumes"]
-    prior = log_prior(GRID, CONFIG["priors"])
+    prior = log_prior(GRID._asdict(), CONFIG["priors"])
     z = jnp.log(pool)
     true = pool.mean()
     out = []

@@ -14,8 +14,9 @@ The data and figures of chapter 28 of the methane series in plumax (`docs/methan
 
 ## The truth, and what stands in for it
 
-- Nobody measured the leaks on the ground. What the camera sees and how it misreads comes from 753 pairs of looks at one source some minutes apart (`fit_eye.py`). Both looks of a pair use the same wind and the same method, so what they get wrong together is not in it.
-- The laser survey flew in 2021 and the aircraft in 2024, over other parts of the basin. They are two samples of leaks, not two looks at the same ones.
+- Nobody measured the leaks on the ground. What the camera sees and how it misreads comes from 753 pairs of looks at one source some minutes apart (`fit_eye.py`). Both looks of a pair use the same wind and the same method, so what they get wrong together is not in it. A test that hides strips or flights has an eye that hasn't seen their looks either.
+- The list of strips comes from the plumes, so a strip without any plume is missing, or its time counts for the strip before it.
+- The laser survey is from some years before the flights of 2024 (its paper gives no dates), over other parts of the basin. They are two samples of leaks, not two looks at the same ones.
 
 | File | What it is |
 |---|---|

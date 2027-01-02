@@ -1,5 +1,4 @@
 // ---- what the figures of chapter 28 share: the camera's eye, histograms of leaks, and rates on an axis in powers of ten
-const phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), p = 0.3989422804 * Math.exp(-0.5 * z * z) * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z > 0 ? 1 - p : p; };
 const bell = (x, m, s) => Math.exp(-0.5 * ((x - m) / s) ** 2) / s;
 const kgh = (v) => `${v >= 1000 ? count(Number(v.toPrecision(3))) : v >= 100 ? num(Number(v.toPrecision(3)), 0) : short(v)} kg/h`;
 const ends = (r, show = short) => `${show(r[0])} to ${show(r[2])}`;

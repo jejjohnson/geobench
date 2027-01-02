@@ -16,9 +16,10 @@ import numpy as np
 from jax.flatten_util import ravel_pytree
 from jax.scipy.special import log_ndtr, ndtr
 from jax.scipy.stats import norm
-from looks import CONFIG as LOOKS
-from looks import kept_plumes
+from looks import CONFIG as LOOKS, kept_plumes
 from plumes import windy_flights
+from scipy.special import expit
+from scipy.stats import norm as normal
 
 from geobench.tutorials.settings import read_settings
 
@@ -69,14 +70,19 @@ def flights():
     )
 
 
-def laser(table="facilities"):
-    """What the laser survey of 2018 to 2020 found in the same basin: kg/h, the largest first."""
-    return np.loadtxt(HERE / f"data/laser_{table}.csv", skiprows=1)
+def laser():
+    """What the laser survey found in the same basin: kg/h, the largest first."""
+    return np.loadtxt(HERE / f"data/laser_{CONFIG['laser']}.csv", skiprows=1)
 
 
 def between(values):
     """The low end, the middle and the high end of a range, over the first axis."""
     return np.quantile(values, RANGE, axis=0).T
+
+
+def log_prior(q, priors):
+    """Of some unknowns, each with a normal prior: a mean and a width."""
+    return sum(norm.logpdf(q[k], *v) for k, v in priors.items())
 
 
 def line(eye, wind):
@@ -136,11 +142,7 @@ def log_law(q, eye, record):
         jnp.log(share(eye, mu, sigma, wind)),
     )
     looked = (share(eye, mu, sigma, record.wind) * record.hours).sum()
-    return (
-        seen.sum()
-        - len(record.logs) * jnp.log(looked)
-        + sum(norm.logpdf(q[k], *v) for k, v in CONFIG["law"].items())
-    )
+    return seen.sum() - len(record.logs) * jnp.log(looked) + log_prior(q, CONFIG["law"])
 
 
 def newton(loss, x0):
@@ -183,10 +185,24 @@ def laws(eyes, record, key):
     return {k: np.asarray(v) for k, v in out.items()}
 
 
-def eyes():
-    """The draws of the eye that `fit_eye.py` saved."""
-    saved = json.loads((HERE / "fits/eye.json").read_text())["draws"]
-    return {k: jnp.asarray(v) for k, v in saved.items()}
+def eyes(without=None):
+    """The draws of the eye that `fit_eye.py` saved. `without` names what the eye hasn't seen:
+    `windy` strips, or a flight."""
+    saved = json.loads((HERE / "fits/eye.json").read_text())
+    draws = saved["draws"] if without is None else saved["without"][str(without)]
+    return {k: jnp.asarray(v) for k, v in draws.items()}
+
+
+def campaign(law, eye, j, record, rng, own=1.0):
+    """One made campaign over the strips of `record`, from draw `j` of the law and the eye:
+    ln(size) of all leaks, which of them are seen, and their readings. `own` is the pace of
+    each strip as a share of the pace of the law."""
+    mine = {k: float(v[j]) for k, v in eye.items()}
+    leaks = rng.poisson(law["pace"][j] * record.hours * own)
+    z = rng.normal(law["mu"][j], np.exp(law["spread"][j]), leaks.sum())
+    far = (z - line(mine, np.repeat(record.wind, leaks))) / np.exp(mine["blur"])
+    seen = rng.random(len(z)) < expit(mine["ceiling"]) * normal.cdf(far)
+    return z, seen, z[seen] + np.exp(mine["misread"]) * rng.normal(size=seen.sum())
 
 
 def save(name, values):

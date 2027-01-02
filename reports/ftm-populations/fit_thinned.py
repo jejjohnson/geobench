@@ -4,21 +4,20 @@ changes, and a forecast of the windy flights from the calm ones."""
 import jax
 import jax.numpy as jnp
 import numpy as np
+from fit_marks import alike_paces
+from jax.scipy.stats import norm
 from machine import (
     REFERENCE,
     between,
+    campaign,
     eyes,
     flights,
     laws,
-    line,
     log_read,
     machine,
     save,
     share,
 )
-from jax.scipy.stats import norm
-from scipy.optimize import minimize
-from scipy.special import expit, gammaln, ndtr
 
 from geobench.tutorials.settings import read_settings
 
@@ -61,16 +60,7 @@ def uneven(law, eye, record):
     expected = np.stack([hours[:, record.flight == f].sum(1) for f in names], 1).mean(0)
     came = np.array([(record.flight[record.strip] == f).sum() for f in names])
 
-    def loss(p):  # a gamma law of paces with mean e^{p₀} and shape e^{p₁}
-        a, m = np.exp(p[1]), np.exp(p[0]) * expected
-        return -(
-            gammaln(came + a)
-            - gammaln(a)
-            + a * np.log(a / (a + m))
-            + came * np.log(m / (a + m))
-        ).sum()
-
-    best = minimize(loss, list(CONFIG["uneven"].values()), method="Nelder-Mead")
+    shape, _ = alike_paces(came, expected)
     return dict(
         expected=expected,
         came=came,
@@ -79,7 +69,7 @@ def uneven(law, eye, record):
             np.exp(np.median(record.wind[record.flight == f])) * REFERENCE
             for f in names
         ],
-        shape=float(np.exp(best.x[1])),
+        shape=float(shape),
     )
 
 
@@ -98,13 +88,7 @@ def forecast(law, eye, record, rng, read, shape=None):
     names, flight = np.unique(record.flight, return_inverse=True)
     for j in rng.integers(n, size=CONFIG["made"]):
         own = rng.gamma(shape, 1 / shape, len(names)) if shape else np.ones(len(names))
-        leaks = rng.poisson(law["pace"][j] * record.hours * own[flight])
-        wind = np.repeat(record.wind, leaks)
-        z = rng.normal(law["mu"][j], np.exp(law["spread"][j]), len(wind))
-        mine = {k: float(v[j]) for k, v in eye.items()}
-        far = (z - line(mine, wind)) / np.exp(mine["blur"])
-        seen = rng.random(len(z)) < ndtr(far) * expit(mine["ceiling"])
-        x = z[seen] + np.exp(mine["misread"]) * rng.normal(size=seen.sum())
+        x = campaign(law, eye, j, record, rng, own[flight])[2]
         out["plumes"].append(len(x))
         out["median"].append(np.exp(np.median(x)))
         out["mean"].append(np.exp(x).mean())
@@ -180,7 +164,7 @@ if __name__ == "__main__":
     for learn, test in (("calm", "windy"),):
         tests[test] = dict(came=came(sides[test]))
         for name in ("all", "sees_all"):
-            view = machine(eye, **PARTS[name])
+            view = machine(eyes(without=test), **PARTS[name])
             law = laws(view, sides[learn], next(keys))
             shape = uneven(law, view, sides[learn])["shape"]
             read = part_read(sides[learn])
@@ -201,4 +185,11 @@ if __name__ == "__main__":
     out["came"] = came(everything)
     out["sizes"] = sizes(law, eye, everything)
     out["story"] = story(law, eye, np.random.default_rng(CONFIG["story"]["seed"]))
+    # the same forecast, if the eye has seen the windy looks too
+    law = laws(eye, sides["calm"], next(keys))
+    shape = uneven(law, eye, sides["calm"])["shape"]
+    read = part_read(sides["calm"])
+    tests["windy"]["eye_knows"] = dict(
+        own_pace=forecast(law, eye, sides["windy"], rng, read, shape)
+    )
     save("thinned", out)

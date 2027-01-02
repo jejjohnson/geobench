@@ -6,8 +6,8 @@ import json
 import jax
 import jax.numpy as jnp
 import numpy as np
-from grids import cells, draw, log_prior, log_seen, log_sizes, looked
-from jax.scipy.special import log_ndtr
+from fit_pairs import log_seen as log_looks
+from grids import cells, draw, log_seen, log_sizes, looked
 from jax.scipy.stats import norm
 from machine import (
     HERE,
@@ -16,12 +16,12 @@ from machine import (
     chance,
     eyes,
     flights,
-    line,
+    log_prior,
     log_read,
     machine,
     save,
 )
-from scipy.stats import chi2
+from scipy.stats import chisquare
 
 from geobench.tutorials.settings import read_settings
 
@@ -34,12 +34,13 @@ NAMES = ("middle", "spread", "pace", "average", "flow")
 def log_read_by_reading(eye, mu, sigma, x, wind):
     """The wrong story that the camera sees a leak by its reading and not by its size."""
     wide = jnp.hypot(sigma, jnp.exp(eye["misread"]))
-    far = (x - line(eye, wind)) / jnp.exp(eye["blur"])
-    return norm.logpdf(x, mu, wide) + jax.nn.log_sigmoid(eye["ceiling"]) + log_ndtr(far)
+    sees = log_looks(eye, x, wind)
+    return norm.logpdf(x, mu, wide) + sees
 
 
-def campaign(key, eye, sky):
-    """One made campaign: leaks from a law out of the prior, seen and misread."""
+def campaign(key, eye, sky, room):
+    """One made campaign: leaks from a law out of the prior, seen and misread. Its table has
+    room for so many leaks."""
     k = jax.random.split(key, 7)
     pace = CONFIG["pace"]
     mu = CONFIG["priors"]["mu"][0] + CONFIG["priors"]["mu"][1] * jax.random.normal(k[0])
@@ -48,7 +49,6 @@ def campaign(key, eye, sky):
     ] * jax.random.normal(k[1])
     each = pace["mean"] * jax.random.gamma(k[2], pace["shape"]) / pace["shape"]
     # leaks on a clock that runs while the aircraft flies, until all the room is taken
-    room = CONFIG["plumes"]
     own = sky["own"](jax.random.fold_in(key, 1))
     until = jnp.cumsum(each * own * sky["hours"])
     when = jnp.cumsum(jax.random.exponential(k[3], (room,)))
@@ -66,17 +66,19 @@ def numbers(mu, spread, pace):
     return jnp.stack([mu, spread, jnp.log(pace), average, average + jnp.log(pace)])
 
 
-def judge(key, world, eye, sky, read=log_read, width=1.0):
+def judge(key, world, eye, sky, read=log_read, width=1.0, room=None):
     """The ranks of the true numbers among the machine's draws, a row for each made campaign.
     `world` draws the eye with which the campaign is flown, `eye` is what the machine
     believes."""
-    prior = log_prior(FINE, CONFIG["priors"])
+    prior = log_prior(FINE._asdict(), CONFIG["priors"])
     a, b = CONFIG["pace"]["shape"], CONFIG["pace"]["shape"] / CONFIG["pace"]["mean"]
     exposure = b + looked(FINE, eye, sky["wind"], sky["hours"])
 
     def one(key):
         k1, k2, k3, k4 = jax.random.split(key, 4)
-        truth, x, wind, seen, full = campaign(k1, world(k4), sky)
+        truth, x, wind, seen, full = campaign(
+            k1, world(k4), sky, room or CONFIG["room"]
+        )
         n = seen.sum()
         # the pace is summed over its gamma law
         fit = (
@@ -95,23 +97,23 @@ def judge(key, world, eye, sky, read=log_read, width=1.0):
 
     keys = jax.random.split(key, CONFIG["records"])
     found = jax.jit(lambda k: jax.lax.map(one, k, batch_size=8))(keys)
-    assert not found[3].any(), "a made campaign had no room for all its leaks"
+    assert room or not found[3].any(), "a made campaign had no room for all its leaks"
     return [np.asarray(v) for v in found]
 
 
 def report(found):
     """Bars of the ranks, how uneven they are, and how often ranges hold the truth."""
-    ranks, off, n, _, ends, true = found
-    draws, bins, records = CONFIG["draws"], CONFIG["bins"], len(ranks)
-    out = dict(plumes=between(n), numbers={})
+    ranks, off, n, full, ends, true = found
+    draws, bins = CONFIG["draws"], CONFIG["bins"]
+    out = dict(plumes=between(n), full=int(full.sum()), numbers={})
     for i, name in enumerate(NAMES):
         bars = np.histogram(ranks[:, i], bins, (-0.5, draws + 0.5))[0]
-        uneven = ((bars - records / bins) ** 2 / (records / bins)).sum()
+        uneven, p = chisquare(bars)
         place = (ranks[:, i] + 0.5) / (draws + 1)
         out["numbers"][name] = dict(
             bars=bars,
             chi2=uneven,
-            p=chi2.sf(uneven, bins - 1),
+            p=p,
             off=float(np.exp(np.median(off[:, i]))),
             holds=[
                 float((np.abs(place - 0.5) < v / 2).mean()) for v in CONFIG["levels"]
@@ -135,7 +137,7 @@ def swap(record, eye, key):
     order = np.random.default_rng(CONFIG["seed"]).permutation(len(logs))
     out = {}
     for name, priors in CONFIG["swap"]["priors"].items():
-        prior = log_prior(GRID, priors)
+        prior = log_prior(GRID._asdict(), priors)
         mu, s, _ = draw(GRID, key, prior, CONFIG["swap"]["draws"])
         out[name] = [
             dict(
@@ -191,6 +193,7 @@ if __name__ == "__main__":
         too_sure=dict(world=same, eye=middle, sky=sky, width=CONFIG["too_sure"]),
         eye_unknown=dict(world=drawn, eye=middle, sky=sky),
         flights_differ=dict(world=same, eye=middle, sky=restless),
+        short_table=dict(world=same, eye=middle, sky=sky, room=CONFIG["short_table"]),
     )
     keys = jax.random.split(jax.random.key(CONFIG["seed"]), len(runs) + 1)
     out = dict(
@@ -206,7 +209,7 @@ if __name__ == "__main__":
     )
     save("trust", out)
     for k, v in out["runs"].items():
-        print(k, v["plumes"])
+        print(k, v["plumes"], "full", v["full"])
         for n, a in v["numbers"].items():
             print(
                 "   ",

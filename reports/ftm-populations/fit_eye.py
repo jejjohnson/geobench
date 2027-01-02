@@ -1,13 +1,14 @@
 """What the camera sees and how it misreads, from two looks at one leak some minutes apart."""
 
+import fit_pairs as by_reading  # of xev-permian-looks
 import jax
 import jax.numpy as jnp
-import fit_pairs as by_reading  # of xev-permian-looks
 import numpy as np
 from drawing_lots import posterior
 from jax.scipy.stats import norm
 from looks import all_looks
-from machine import NODES, REFERENCE, WEIGHTS, between, chance, save
+from machine import NODES, REFERENCE, WEIGHTS, between, chance, log_prior, save
+from plumes import windy_flights
 
 from geobench.tutorials.settings import read_settings
 
@@ -35,8 +36,42 @@ def log_pairs(q, pairs):
     return (jnp.log(both) - jnp.log(at_least_once)).sum()
 
 
-def prior(q, priors):
-    return sum(norm.logpdf(q[k], *v) for k, v in priors.items())
+def fit(pairs, rng):
+    """Draws of the eye and of the law of these leaks, the best one, and what they're worth."""
+    pairs = jax.tree.map(jnp.asarray, pairs)
+    priors = CONFIG["priors"]
+    start = {k: jnp.asarray(float(v[0])) for k, v in priors.items()}
+    return posterior(lambda q: log_pairs(q, pairs) + log_prior(q, priors), start, rng)
+
+
+def of_the_eye(draws):
+    """The first draws, without the law of the leaks in the pairs."""
+    return {
+        k: v[: CONFIG["kept"]] for k, v in draws.items() if k not in ("mu", "spread")
+    }
+
+
+def blind_to(pairs, used, rng):
+    """Eyes that haven't seen what a test will hide: the windy strips, or one flight."""
+    _, strips = windy_flights()
+    numbers = strips.drop_duplicates("flight").set_index("flight").flight_id
+    mine = pairs[pairs.seen | pairs.seen_next]  # the rows of `used`
+    flight = mine.scene.str[:11].map(numbers).to_numpy()
+    calm = (mine[["wind", "wind_next"]] < CONFIG["calm"]).all(axis=1).to_numpy()
+    keep = {"windy": calm} | {str(f): flight != f for f in numbers}
+    return {k: of_the_eye(patient(used, m, rng)) for k, m in keep.items()}
+
+
+def patient(used, mine, rng):
+    """Draws from some of the pairs. Now and then one far point gets most of the weight, and
+    `posterior` refuses: then the points are drawn again."""
+    some = jax.tree.map(lambda v: v[mine], used)
+    for _ in range(CONFIG["tries"] - 1):
+        try:
+            return fit(some, rng)[0]
+        except ValueError as error:
+            print("drawn again:", error)
+    return fit(some, rng)[0]
 
 
 if __name__ == "__main__":
@@ -44,13 +79,9 @@ if __name__ == "__main__":
     rng = np.random.default_rng(CONFIG["seed"])
     table = all_looks()
     pairs, used = by_reading.pair_table(table)
+    without = blind_to(pairs, used, np.random.default_rng(CONFIG["seed"] + 1))
+    draws, best, worth = fit(used, rng)
     used = jax.tree.map(jnp.asarray, used)
-    priors = CONFIG["priors"]
-    draws, best, worth = posterior(
-        lambda q: log_pairs(q, used) + prior(q, priors),
-        {k: jnp.asarray(float(v[0])) for k, v in priors.items()},
-        rng,
-    )
     _, rival, _ = posterior(
         lambda q: by_reading.pairs_logp(q, used), by_reading.START, rng
     )
@@ -83,13 +114,10 @@ if __name__ == "__main__":
             nats=dict(
                 by_leak=float(log_pairs(best, used)),
                 by_reading=float(
-                    by_reading.pairs_logp(rival, used) - prior(rival, old)
+                    by_reading.pairs_logp(rival, used) - log_prior(rival, old)
                 ),
             ),
-            draws={
-                k: v[: CONFIG["kept"]]
-                for k, v in draws.items()
-                if k not in ("mu", "spread")
-            },
+            draws=of_the_eye(draws),
+            without=without,
         ),
     )

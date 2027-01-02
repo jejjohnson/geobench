@@ -39,6 +39,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/observers/looks.py
       - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/fit_marks.py
       - ../xev-permian-marks/plumes.py
       - fit_thinned.py
       - fits/eye.json
@@ -52,6 +53,7 @@ stages:
       - ../../configs/reports/xev-permian-looks.yaml:
           - looks
       - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_marks
           - plumes
     outs:
       - fits/thinned.json
@@ -63,6 +65,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/observers/looks.py
       - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/fit_marks.py
       - ../xev-permian-marks/plumes.py
       - fit_flights.py
       - fit_thinned.py
@@ -78,6 +81,7 @@ stages:
       - ../../configs/reports/xev-permian-looks.yaml:
           - looks
       - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_marks
           - plumes
     outs:
       - fits/flights.json
@@ -89,6 +93,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/observers/looks.py
       - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/fit_marks.py
       - ../xev-permian-marks/plumes.py
       - data/laser_facilities.csv
       - fit_few.py
@@ -105,6 +110,7 @@ stages:
       - ../../configs/reports/xev-permian-looks.yaml:
           - looks
       - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_marks
           - plumes
     outs:
       - fits/few.json
@@ -116,6 +122,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/observers/looks.py
       - ../xev-permian-looks/looks.py
+      - ../xev-permian-marks/fit_marks.py
       - ../xev-permian-marks/plumes.py
       - data/laser_facilities.csv
       - fit_missing.py
@@ -136,6 +143,7 @@ stages:
       - ../../configs/reports/xev-permian-looks.yaml:
           - looks
       - ../../configs/reports/xev-permian-marks.yaml:
+          - fit_marks
           - plumes
     outs:
       - fits/missing.json
@@ -199,7 +207,10 @@ stages:
       - ../../data/raw/permian_looks/plume_download_1.csv
       - ../../data/raw/permian_looks/plume_download_2.csv
       - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/tutorials/weighted.py
       - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/drawing_lots.py
+      - ../xev-permian-looks/fit_pairs.py
       - ../xev-permian-looks/looks.py
       - ../xev-permian-marks/plumes.py
       - fit_trust.py
@@ -215,6 +226,8 @@ stages:
           - grids
           - machine
       - ../../configs/reports/xev-permian-looks.yaml:
+          - drawing_lots
+          - fit_pairs
           - looks
       - ../../configs/reports/xev-permian-marks.yaml:
           - plumes
@@ -235,6 +248,7 @@ stages:
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
       - ../xev-seville-hottest-day/seville.js
       - draw_seen_or_not.py
       - figuring.py
@@ -261,6 +275,7 @@ stages:
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
       - ../xev-seville-hottest-day/seville.js
       - draw_few_leaks.py
       - few_leaks.js
@@ -287,6 +302,7 @@ stages:
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
       - ../xev-seville-hottest-day/seville.js
       - draw_missing_mass.py
       - figuring.py
@@ -314,6 +330,7 @@ stages:
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
       - ../xev-seville-hottest-day/seville.js
       - draw_next_blowout.py
       - figuring.py
@@ -340,6 +357,7 @@ stages:
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
       - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/shared.js
       - ../xev-seville-hottest-day/seville.js
       - draw_trust_it.py
       - figuring.py

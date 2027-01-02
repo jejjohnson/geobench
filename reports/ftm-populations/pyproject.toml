@@ -8,7 +8,6 @@ dependencies = [
     "pandas",
     "plumax[population] @ git+https://github.com/jejjohnson/plumax@54810f7b52cfde5c52c53f5cba77f98fbb26b529",
     "pyyaml==6.0.3",
-    "requests",
     "scipy==1.17.1",
 ]
 

@@ -4,10 +4,12 @@ machine:  # what the scripts share: the flights, the eye of the camera, and the 
   level: 0.9  # of every range on the pages
   law: {mu: [5.0, 2.0], spread: [0.0, 1.0]}  # normal priors, a mean and a width: the middle of ln(rate / (kg/h)), and the logarithm of its spread
   newton: {steps: 30, ridge: 1.0e-6, halvings: 8}  # the search for the best law, for each draw of the eye
+  laser: facilities  # the table of the laser survey that all scripts use
   batch: 100
   nodes: 80  # of a sum over the size of a leak
 
 fit_eye:
+  calm: 4.0  # m/s: one more fit has only the pairs with less wind than this in both looks
   priors:  # normal: a mean and a width
     mu: [5.0, 1.5]  # the middle of ln(rate / (kg/h)) of the leaks in the pairs
     spread: [0.0, 0.5]  # the logarithm of its spread
@@ -18,6 +20,7 @@ fit_eye:
     ceiling: [2.0, 1.0]  # the logit of the chance to see the largest leaks
   rates: [10.0, 10000.0, 91]  # kg/h, for the curves
   winds: [2.0, 3.0, 5.0, 8.0]  # m/s
+  tries: 4  # for each of the eyes that haven't seen everything
   kept: 500  # draws that the other scripts use
   seed: 281
 
@@ -26,13 +29,11 @@ fit_thinned:
   made: 1000  # forecasts
   bins: [10.0, 10000.0, 25]  # kg/h, edges of the histograms, even in the logarithm
   inside: 8  # points a bin, for the expected histograms
-  uneven: {mean: 0.0, shape: 1.0}  # where the search for the paces of the flights starts: two logarithms
   story: {hours: 1.0, seed: 7}  # leaks of our own, for the first figure
   seed: 282
 
 fetch_laser:  # not a stage: `data.dvc` holds what it wrote
   supplement: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10448715/supplementaryFiles?includeInlineImage=false  # of Kunkel et al. 2023 (doi:10.1021/acs.est.3c00229)
-  timeout: 900  # s: it streams slowly, and sometimes answers with an error first
   archive: si_001.zip
   tables: {facilities: gml_permian_agg150m.csv, sources: gml_permian_locs.csv}  # all that leaks within 150 m, and every source on its own
   column: qBarKgPerHour
@@ -52,7 +53,7 @@ fit_few:
     splice: {mu: [5.0, 2.0], spread: [0.0, 1.0], joint: [7.0, 1.0], slope: [0.7, 0.7]}  # log-normal up to the joint, a power law from there on
     mixture: {mu: [5.0, 2.0], spread: [0.0, 1.0], apart: [0.0, 1.0], spread_too: [0.0, 1.0], part: [0.0, 1.5]}  # two log-normals: how far apart (a logarithm), and the logit of the part of the first
   starts: {power_10: 10.0, power_50: 50.0}  # kg/h, where the power laws begin
-  laser: {table: facilities, smooth: 0.2, visited: 7474}  # the list of the laser survey, smoothed by so much in the logarithm, and how many facilities it flew over
+  laser: {smooth: 0.2, visited: 7474}  # the list of the laser survey, smoothed by so much in the logarithm, and how many facilities it flew over
   laser_eye: {half: [5.0, 1.5], blur: [-0.7, 0.7]}  # priors of an eye that would fit the laser's list
   redrawn: 200  # sets of flights, each with an eye of its own
   resampled: 2000  # sets of flights, for the range of a gain
@@ -96,6 +97,8 @@ fit_repair:  # records of our own, from a law that we know
 fit_blowout:
   thresholds: [500.0, 700.0, 1000.0, 1400.0, 2000.0, 2800.0]  # kg/h
   used: {"2019": 1000.0, "2020_2021": 700.0, "2024": 700.0}  # kg/h
+  higher: 1000.0  # kg/h, another line for 2020 and 2021
+  forecasts: [[2019_even, 2019_odd], [2019_odd, 2019_even], ["2019", "2020_2021"], ["2019", "2024"], ["2020_2021", "2024"], ["2024", "2020_2021"]]  # learn, test
   grid: {scale: [3.0, 10.0, 141], shape: [-0.6, 1.5, 106]}  # the logarithm of the scale, and the shape
   priors: {scale: [6.5, 1.5], shape: [0.1, 0.3]}  # normal: a mean and a width
   draws: 4000
@@ -111,7 +114,8 @@ fit_trust:
   every: 8  # our made campaigns fly every eighth strip of the real ones
   priors: {mu: [5.0, 0.7], spread: [-0.3, 0.3]}  # normal: a mean and a width
   pace: {shape: 4.0, mean: 50.0}  # of a gamma law: leaks under an hour of flight
-  plumes: 1200  # room for so many in a record
+  room: 1200  # for so many leaks in a made campaign
+  short_table: 300  # room for too few: the mistake of our first exam
   records: 1000
   draws: 99
   bins: 20
@@ -125,5 +129,5 @@ fit_trust:
     priors:
       wide: {mu: [5.0, 2.0], spread: [0.0, 1.0]}
       used: {mu: [5.0, 0.7], spread: [-0.3, 0.3]}
-      laser: {mu: [1.8, 0.7], spread: [0.6, 0.2]}
+      laser: {mu: [2.3, 0.7], spread: [0.4, 0.2]}  # the middle and the spread of the laser's list, a median of 9.7 kg/h and 1.47
   seed: 286

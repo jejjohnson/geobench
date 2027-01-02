@@ -6,7 +6,6 @@ from typing import NamedTuple
 import jax
 import jax.numpy as jnp
 import numpy as np
-from jax.scipy.stats import norm
 from machine import log_read, log_share, share
 
 from geobench.tutorials.settings import read_settings
@@ -37,12 +36,6 @@ def log_sizes(grid, eye, logs, wind, real, read=log_read):
         return jnp.where(real, each, 0.0).sum()
 
     return jax.lax.map(one, (grid.mu, grid.spread), batch_size=256)
-
-
-def log_prior(grid, priors):
-    return norm.logpdf(grid.mu, *priors["mu"]) + norm.logpdf(
-        grid.spread, *priors["spread"]
-    )
 
 
 def looked(grid, eye, wind, hours):

@@ -7,9 +7,19 @@ import numpy as np
 from fit_thinned import CONFIG as THINNED
 from jax.flatten_util import ravel_pytree
 from jax.scipy.stats import norm
-from machine import RANGE, Record, between, chance, eyes, flights, laser, newton, save
-from scipy.stats import beta
-from scipy.stats import norm as normal
+from machine import (
+    RANGE,
+    Record,
+    between,
+    chance,
+    eyes,
+    flights,
+    laser,
+    log_prior,
+    newton,
+    save,
+)
+from scipy.stats import beta, norm as normal
 
 from geobench.tutorials.settings import read_settings
 
@@ -25,7 +35,7 @@ def power(begins):
     """A share above q that falls as q^(−α), from a smallest leak on."""
 
     def law(q):
-        return jnp.where(GRID >= np.log(begins), -jnp.exp(q["slope"]) * GRID, -1e9)
+        return jnp.where(np.log(begins) <= GRID, -jnp.exp(q["slope"]) * GRID, -1e9)
 
     return law
 
@@ -36,7 +46,7 @@ def splice(q):
     tail = norm.logpdf(q["joint"], q["mu"], sigma) - jnp.exp(q["slope"]) * (
         GRID - q["joint"]
     )
-    return jnp.where(GRID < q["joint"], body, tail)
+    return jnp.where(q["joint"] > GRID, body, tail)
 
 
 def mixture(q):
@@ -53,7 +63,9 @@ def weibull(q):
     return t - jnp.exp(t)
 
 
-LAWS = dict(  # ln of the density of ln(rate), up to a constant
+# ln of the density of ln(rate) on the grid, up to a constant: `pieces` norms them all in the
+# same way. The marks of `plumax.population` are laws of the rate and bring norms of their own.
+LAWS = dict(
     lognormal=lambda q: norm.logpdf(GRID, q["mu"], jnp.exp(q["spread"])),
     weibull=weibull,
     power_10=power(CONFIG["starts"]["power_10"]),
@@ -77,10 +89,6 @@ def seen_sizes(f, eye, record):
     return jnp.log((sees * reads) @ f) - jnp.log(sees @ f)
 
 
-def prior(q, priors):
-    return sum(norm.logpdf(q[k], *v) for k, v in priors.items())
-
-
 def fits(name, eyes, record, weights):
     """The best law for each eye and each set of weights of the plumes, and how well it then
     fits every plume."""
@@ -99,7 +107,7 @@ def fits(name, eyes, record, weights):
             f = pieces(LAWS[name](by_name(x)))
             return jnp.log(both @ f) - jnp.log(sees @ f)[of]
 
-        x = newton(lambda x: -(weight @ each(x)) - prior(by_name(x), priors), x0)
+        x = newton(lambda x: -(weight @ each(x)) - log_prior(by_name(x), priors), x0)
         return pieces(LAWS[name](by_name(x))), each(x), by_name(x)
 
     return jax.jit(lambda a: jax.lax.map(one, a, batch_size=10))((eyes, weights))
@@ -139,6 +147,17 @@ def expected_bars(f, eye, record):
     spread = np.exp(float(eye["misread"]))
     up = normal.cdf((EDGES[:, None] - GRID) / spread)
     return (part @ np.diff(up, axis=0).T).sum(0)
+
+
+def readings_from(sizes, eye, record):
+    """How many readings of each size the camera should have, for leaks of these sizes: some
+    are missed, and the others misread."""
+    z = np.log(sizes)
+    sees = np.asarray(chance(eye, z, record.wind[:, None])).T @ record.hours
+    up = normal.cdf(
+        (np.log(CONFIG["ratio"]["bins"])[:, None] - z) / np.exp(eye["misread"])
+    )
+    return np.diff(up, axis=0) @ sees
 
 
 if __name__ == "__main__":
@@ -182,7 +201,7 @@ if __name__ == "__main__":
             band=between(f[1 + len(names) :] / STEP),
             bars=expected_bars(f[0], middle, record),
         )
-    found = laser(CONFIG["laser"]["table"])
+    found = laser()
     f = normal.pdf(GRID[:, None], np.log(found), CONFIG["laser"]["smooth"]).sum(1)
     f = f / f.sum()
     each = np.asarray(seen_sizes(f, middle, data))
@@ -200,7 +219,7 @@ if __name__ == "__main__":
     x0, by_name = ravel_pytree({k: float(v[0]) for k, v in priors.items()})
     loss = lambda x: (
         -seen_sizes(f, dict(middle, **by_name(x)), data).sum()
-        - prior(by_name(x), priors)
+        - log_prior(by_name(x), priors)
     )
     other = by_name(jax.jit(lambda x: newton(loss, x))(x0))
     worse = dict(middle, **other)
@@ -220,7 +239,15 @@ if __name__ == "__main__":
     low, high = CONFIG["ratio"]["level"]
     flat = (edges[:-1] >= low) & (edges[1:] <= high)
     level = came[flat].sum() / there[flat].sum()
+    # a part of two counts, with Jeffreys' prior
     drawn = [beta.ppf(t, came + 0.5, there + 0.5) for t in (RANGE[0], RANGE[-1])]
+    should = np.array(
+        [
+            readings_from(found, {k: float(v[j]) for k, v in draws.items()}, record)
+            for j in range(len(draws["half"]))
+        ]
+    )
+    should = should / there / (should[:, flat].sum(1) / there[flat].sum())[:, None]
     middle_eye = np.asarray(chance(middle, GRID, record.wind[:, None]))
     largest = lambda v, p: np.sort(v)[::-1][: round(p * len(v))].sum() / v.sum()
     save(
@@ -252,6 +279,7 @@ if __name__ == "__main__":
                 plane=came,
                 laser=there,
                 ratio=came / there / level,
+                should=between(should),
                 # of two counts, and with the level held fixed
                 low=drawn[0] / (1 - drawn[0]) / level,
                 high=drawn[1] / (1 - drawn[1]) / level,

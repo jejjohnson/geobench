@@ -7,9 +7,9 @@ import csv
 import io
 import zipfile
 
-import requests
 from machine import HERE
 
+from geobench.core.download import download
 from geobench.tutorials.settings import read_settings
 
 
@@ -23,9 +23,7 @@ def inside(archive, name):
 
 
 if __name__ == "__main__":
-    answer = requests.get(CONFIG["supplement"], timeout=CONFIG["timeout"])
-    answer.raise_for_status()
-    tables = inside(answer.content, CONFIG["archive"])
+    tables = inside(download(CONFIG["supplement"]), CONFIG["archive"])
     (HERE / "data").mkdir(exist_ok=True)
     for name, file in CONFIG["tables"].items():
         rows = csv.DictReader(io.StringIO(inside(tables, file).decode()))

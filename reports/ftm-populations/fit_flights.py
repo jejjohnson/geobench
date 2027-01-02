@@ -15,14 +15,14 @@ CONFIG = read_settings(__file__)
 if __name__ == "__main__":
     jax.config.update("jax_enable_x64", True)
     rng = np.random.default_rng(CONFIG["seed"])
-    record, eye = flights(), eyes()
-    some = {k: v[: CONFIG["eyes"]] for k, v in eye.items()}
+    record = flights()
     names = np.unique(record.flight)
     keys = jax.random.split(jax.random.key(CONFIG["seed"]), len(names))
     out = []
     for key, name in zip(keys, names, strict=True):
         here = record.flight == name
         mine, rest = record.only(here), record.only(~here)
+        some = {k: v[: CONFIG["eyes"]] for k, v in eyes(without=name).items()}
         law = laws(some, rest, key)
         shape = uneven(law, some, rest)["shape"]
         seen = share(
