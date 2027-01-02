@@ -35,6 +35,8 @@ paths:
 | `src/geobench/tutorials/benches.py` | How a report puts methods to a bench of the browser: `as_belief`, `period_of`, `score` (errors by part and by split), `judge` (which gains count as a win), `write_bench` |
 | `src/geobench/tutorials/sea.py` | Carbon and plankton in sea water: `carbon_constants` and `carbonate_system`, `growth_per_chlorophyll`, `column_production`, `lit_depth`, `daylight` |
 | `src/geobench/tutorials/figures.py` | The figure files of a tutorial page: `pack` and `rounded` (numbers), `figure_module` (the drawing code with the shared tools), `with_data`, `write_figures` (the module and a page per figure) |
+| `src/geobench/tutorials/inversions.py` | `closed_answer`: mean and covariance of a linear Gaussian inversion |
+| `src/geobench/tutorials/ensembles.py` | `member_weights`: the update of an ensemble Kalman filter in the space of its members |
 | `src/geobench/tutorials/kernels.py` | Kernels and regression as the tutorials write them, dense and in NumPy: `rbf`, `matern`, `KERNELS`, `kernel_ridge`, `KernelRidge`, `GaussianProcess`, `KernelComponents` (kernel PCA), `typical_distance`, `yearly_waves` |
 | `src/geobench/tutorials/grids.py` | `GridPosterior` (the posterior of a law with two or three unknowns, in every cell of a grid), `weighted_quantiles` |
 | `src/geobench/tutorials/climate.py` | `SimulatedClimate`: made-up years like those of a daily record, with its season and its memory, whose extremes are known |
