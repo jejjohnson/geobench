@@ -66,8 +66,8 @@ stages:
       size: 8869
     - path: fit_views.py
       hash: md5
-      md5: 063007eeef34253a223b19b48d4130c3
-      size: 8614
+      md5: ba7963be1c132e348616b97f5a303546
+      size: 8741
     - path: pyproject.toml
       hash: md5
       md5: c25f589565fa9121ba2dda9da24929e7
@@ -1423,12 +1423,12 @@ stages:
       size: 13228
     - path: fit_joint.py
       hash: md5
-      md5: dda708147624bd8144355787ffdb8f71
-      size: 17239
+      md5: fd2efaeabe0de7ae7d56ef9eed3207d0
+      size: 17403
     - path: fit_views.py
       hash: md5
-      md5: 063007eeef34253a223b19b48d4130c3
-      size: 8614
+      md5: ba7963be1c132e348616b97f5a303546
+      size: 8741
     - path: fits/views.json
       hash: md5
       md5: 530e6aa8bef526ba03b1b8dbf5c7ff07
@@ -1731,8 +1731,8 @@ stages:
     outs:
     - path: fits/joint.json
       hash: md5
-      md5: a47991ae91db84330541a33301b70b5f
-      size: 26423
+      md5: a69968f5c77f613162686bfefb1f41f4
+      size: 26416
   draw_three_eyes:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_three_eyes.py
     deps:
@@ -2264,8 +2264,8 @@ stages:
       size: 8869
     - path: fits/joint.json
       hash: md5
-      md5: a47991ae91db84330541a33301b70b5f
-      size: 26423
+      md5: a69968f5c77f613162686bfefb1f41f4
+      size: 26416
     - path: pyproject.toml
       hash: md5
       md5: c25f589565fa9121ba2dda9da24929e7
@@ -2421,13 +2421,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-all-at-once
       hash: md5
-      md5: bb169910c7ba721bd4977b657961580d.dir
-      size: 266806
+      md5: 86e295762750e98b6209f1bef4d25a48.dir
+      size: 266740
       nfiles: 6
     - path: html/all_at_once
       hash: md5
-      md5: bb169910c7ba721bd4977b657961580d.dir
-      size: 266806
+      md5: 86e295762750e98b6209f1bef4d25a48.dir
+      size: 266740
       nfiles: 6
   draw_plume_in_a_cell:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_plume_in_a_cell.py

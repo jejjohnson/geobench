@@ -349,8 +349,10 @@ def real():
     t = tanager()
     rng = np.random.default_rng(CONFIG["seed"])
     (speeds, _), _ = winds(rng, CONFIG["afternoons"])
-    read = on_squares(t["at"], t["rate"]) / t["looks"]
-    data = dict(point=named(read, speeds, t["looks"], prior[0][:N]))
+    # each leak over the looks at its place: some corners were seen more often than others
+    read = on_squares(t["at"], t["rate"] / t["n"])
+    assert t["each"].min() > 0, "a square that was never seen has no reading"
+    data = dict(point=named(read, speeds, t["each"], prior[0][:N]))
     # MethaneSAT's maps: the mean of its pictures in wide squares, which scatter
     m = GIVEN["methanesat"]
     total = np.array(m["totals"])

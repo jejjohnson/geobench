@@ -31,7 +31,7 @@ Contains modified Copernicus Sentinel-5P data of 2024, processed by SRON, and ER
 ## What it says
 
 - On made fields, all satellites at once with an offset each give the total to 14 %, where each of them alone gives it to 18 to 23 %. Without the offsets the 90 % range holds the truth in 65 % of the fields.
-- The real box has 55 t/h (30 to 80). To agree, Tanager-1 has to read 2.4 times the joint map's large leaks, MethaneSAT 0.26 times and TROPOMI 0.79 times its gas.
+- The real box has 52 t/h (27 to 77). To agree, Tanager-1 has to read 1.5 times the joint map's large leaks, MethaneSAT 0.31 times and TROPOMI 0.85 times its gas.
 - Within a square of 28 km, a map of sites places the gas no better than no map at all. Finds of other days do.
 - Hand a puff to the grid when it's as wide as a cell.
 - One picture of 1,000 sites is worth years of looks at one, if the sites don't have bad seasons together.

@@ -63,8 +63,10 @@ def tanager():
     at = km(d["latitude"][mine], d["longitude"][mine])
     n = np.maximum(looks.ravel()[square(at, step)], 1)
     rate = np.where(known, rate, np.nanmean(rate))
+    fine = square(km(lat, lon).reshape(-1, 2))
+    each = np.bincount(fine, looks.ravel()) / np.bincount(fine)
     return dict(
-        at=at, rate=rate, looks=float(looks.mean()), unsized=int((~known).sum()),
+        at=at, rate=rate, n=n, each=each, looks=float(looks.mean()), unsized=int((~known).sum()),
         gas=float((rate / n).sum()), days=sorted(str(t)[:10] for t in d["time"][mine]),
     )  # fmt: skip
 

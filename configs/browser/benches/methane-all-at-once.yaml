@@ -10,7 +10,7 @@ hidden: "The emission of 60 made fields, seen by three satellites that are each 
 seen: "The readings of all three, and a belief about the field"
 rival: straight-line
 verdict: >-
-  One fit with an offset for each satellite gives the total to 14 %, each satellite alone to 18 to 23 %. Its 90 % range holds the truth in 87 % of the fields, without the offsets in 65 %. Finds added on top of the global map are 29 % too high. If the offset multiplies the map that is being fitted, the total comes out 33 % too low. The real box has 55 t/h (30 to 80), and the satellites only fit together if Tanager-1 reads 2.4 times the joint map's large leaks and MethaneSAT 0.26 times its gas.
+  One fit with an offset for each satellite gives the total to 14 %, each satellite alone to 18 to 23 %. Its 90 % range holds the truth in 87 % of the fields, without the offsets in 65 %. Finds added on top of the global map are 29 % too high. If the offset multiplies the map that is being fitted, the total comes out 33 % too low. The real box has 52 t/h (27 to 77), and the satellites only fit together if Tanager-1 reads 1.5 times the joint map's large leaks and MethaneSAT 0.31 times its gas.
 # The figures of the page, by the name of their file: the stage `draw_all_at_once` writes them for this page.
 figures:
   ways: "Nine ways to get a total"
