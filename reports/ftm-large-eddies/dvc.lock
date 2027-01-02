@@ -1,0 +1,4169 @@
+schema: '2.0'
+stages:
+  make_eddies_100:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 100
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-large-eddies.yaml:
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+    outs:
+    - path: fits/eddies_100.npz
+      hash: md5
+      md5: 09d1845da2b97fc168987d59b7f26d91
+      size: 8483939
+    - path: fits/moment_100.npz
+      hash: md5
+      md5: 66aa4bfad93bb44f9ca74b04b7b1436f
+      size: 408764
+  make_eddies_50:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 50
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-large-eddies.yaml:
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+    outs:
+    - path: fits/eddies_50.npz
+      hash: md5
+      md5: dbf45343631e869a05b1bf6592262fbc
+      size: 33456261
+    - path: fits/moment_50.npz
+      hash: md5
+      md5: 06c04b8efd334c5c8be906c5c312b9ea
+      size: 2960724
+  make_eddies_25:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 25
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-large-eddies.yaml:
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+    outs:
+    - path: fits/eddies_25.npz
+      hash: md5
+      md5: e8604aafe085aa240a6335be3a01a0b0
+      size: 123669064
+    - path: fits/moment_25.npz
+      hash: md5
+      md5: 9df42962fb0a6116866d56f17c9053aa
+      size: 21915338
+  make_station:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_station.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fits/moment_50.npz
+      hash: md5
+      md5: 06c04b8efd334c5c8be906c5c312b9ea
+      size: 2960724
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: make_station.py
+      hash: md5
+      md5: 9af4af33e73163c85f494dc065612b8b
+      size: 2506
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+        make_station:
+          cube: '50'
+          places:
+          - 4
+          - 3
+          leak: 1800.0
+          last: 5400.0
+          every: 60.0
+          mast: 10.0
+    outs:
+    - path: fits/station.npz
+      hash: md5
+      md5: 76ec0128d280cfcda14383c11a80ba65
+      size: 34040130
+  fit_grid:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_grid.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: fit_grid.py
+      hash: md5
+      md5: 0922d218e74f907294478040daf20a87
+      size: 8710
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_grid:
+          calibrated: 1000.0
+          box:
+            west: -300.0
+            east: 3000.0
+            side: 1200.0
+            high: 300.0
+          runs:
+            '100':
+            - 100.0
+            - 25.0
+            '50':
+            - 50.0
+            - 12.5
+            '25':
+            - 25.0
+            - 10.0
+          blobs:
+            usual: 2.0
+            one: 0.24
+          seconds: 1500.0
+          step: 1.0
+          every: 25.0
+          changing:
+            size: 25.0
+            upright: 10.0
+            side: 1800.0
+            second: 1500.0
+            beyond: 500.0
+          at:
+          - 200.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          front:
+            wide: 2000.0
+            side: 600.0
+            high: 1000.0
+            flat: 50.0
+            upright: 25.0
+            west: 3.0
+            east: -2.0
+            thick: 500.0
+            leak: -1000.0
+            k: 10.0
+            seconds: 7200.0
+            every: 600.0
+            even: 600.0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+    outs:
+    - path: fits/grid.json
+      hash: md5
+      md5: 6eb31e55ed22f177835b0c6a0dc08f7d
+      size: 120755
+    - path: fits/grid_maps.npz
+      hash: md5
+      md5: 6310ba8d6491c6b5cc7567a887137f0a
+      size: 229627
+  fit_closures:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_closures.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/data/grass.npz
+      hash: md5
+      md5: 7fd1e77624e76ef5444a0097067f278a
+      size: 37529
+    - path: ../ftm-gaussian-plume/fit_ground.py
+      hash: md5
+      md5: aeaf0ff16dd81e48bb5ab56bfcf10574
+      size: 8995
+    - path: ../ftm-gaussian-plume/fits/ground.json
+      hash: md5
+      md5: abffff345c26b82cf3e92cd63a1227cb
+      size: 106720
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: fit_closures.py
+      hash: md5
+      md5: 3d6385c6763832f615802c76fc003804
+      size: 6856
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fit_ground:
+          windy: 6.0
+          roughness:
+          - 0.001
+          - 0.05
+          - 79
+          felt:
+            to: 4.0
+            points: 400
+          tall:
+          - 0.5
+          - 2000.0
+          - 800
+          high: 10.0
+          vertical:
+            to: 3.0
+            points: 61
+            over: 0.05
+            start:
+            - 1.0
+            - 4.0
+            - 1.5
+          far: 400.0
+          curve:
+          - 30.0
+          - 10000.0
+          - 60
+          lid:
+            height: 500.0
+            from: 100.0
+            far: 30000.0
+            points: 60
+            mirrors: 20
+            letters:
+            - B
+            - C
+            - D
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_closures:
+          source: 0.46
+          sampler: 1.5
+          kappa: 0.4
+          heights:
+          - 0.02
+          - 600.0
+          - 90
+          steps:
+          - 0.2
+          - 220
+          calmest: 0.05
+          constant: 200.0
+          smagorinsky:
+            share: 0.2
+            boxes:
+            - 5.0
+            - 20.0
+            - 100.0
+          stretch:
+          - 0.5
+          - 2.5
+          - 41
+          loss:
+          - 0.0
+          - 0.03
+          - 13
+          folds: 7
+          seed: 621
+          shown:
+          - day
+          - windy
+          - night
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+    outs:
+    - path: fits/closures.json
+      hash: md5
+      md5: 05592f90e505a7f0bab3e7ae6a8e68da
+      size: 132590
+  fit_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_boxes.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fit_boxes.py
+      hash: md5
+      md5: 9ac20c3f26ad62a7e85ac3c895db7498
+      size: 5128
+    - path: fits/eddies_25.npz
+      hash: md5
+      md5: e8604aafe085aa240a6335be3a01a0b0
+      size: 123669064
+    - path: fits/moment_25.npz
+      hash: md5
+      md5: 9df42962fb0a6116866d56f17c9053aa
+      size: 21915338
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_boxes:
+          cube: '25'
+          boxes:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          high: 50.0
+          below: 1200.0
+          moments: 8
+          apart: 300.0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+    outs:
+    - path: fits/boxes.json
+      hash: md5
+      md5: 04dbb7449dcace56b0f4356e1bdce3e7
+      size: 14698
+  fit_eddies:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_eddies.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/data/landfills.npz
+      hash: md5
+      md5: 7adfcf27de17b9566f38903335a2c20c
+      size: 1200505
+    - path: ../ftm-gaussian-plume/fits/blowout.npz
+      hash: md5
+      md5: 03510f03ea9e43b556735669a8e3a374
+      size: 16873349
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fit_eddies.py
+      hash: md5
+      md5: fd139f989f0518d2b920064a9824f5d0
+      size: 7109
+    - path: fits/eddies_100.npz
+      hash: md5
+      md5: 09d1845da2b97fc168987d59b7f26d91
+      size: 8483939
+    - path: fits/eddies_25.npz
+      hash: md5
+      md5: e8604aafe085aa240a6335be3a01a0b0
+      size: 123669064
+    - path: fits/eddies_50.npz
+      hash: md5
+      md5: dbf45343631e869a05b1bf6592262fbc
+      size: 33456261
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fetch_landfills:
+          from: https://zenodo.org/api/records/16641834/files
+          table: 0e3ba8fae21d6f888413148a76edc5de
+          pictures: 73dfac1de3e17b8e1eab7cc7f3ce6cf7
+          steps:
+          - -500.0
+          - 5001.0
+          - 50.0
+          fewest: 3
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+        make_blowout:
+          rate: 10000.0
+          wind: 3.0
+          depth: 1200.0
+          strength: 0.6
+          size: 30.0
+          cells:
+          - 120
+          - 200
+          source:
+          - 59.5
+          - 10.0
+          count: 400
+          seed: 301
+          rule:
+            step: 4.0
+            puffs: 12
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_eddies:
+          cubes:
+          - '100'
+          - '50'
+          - '25'
+          at:
+          - 300.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          letters:
+          - A
+          - B
+          lenschow:
+          - 1.8
+          - 0.8
+          shown: 30
+          rows:
+          - -1200.0
+          - 1200.0
+          real:
+            speed:
+            - 2.0
+            - 6.0
+            least: 20
+          few:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          apart: 10
+          draws: 50
+          zone:
+          - 300.0
+          - 3000.0
+          seed: 0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+    outs:
+    - path: fits/eddies.json
+      hash: md5
+      md5: a3499914597dc38464c9050119c2b64d
+      size: 96034
+    - path: fits/eddies_maps.npz
+      hash: md5
+      md5: a596f00a90da54234dd05c20cf0c181b
+      size: 3300974
+  fit_models:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_models.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/puffs_on_grid.py
+      hash: md5
+      md5: ff040e4388ad34ef82cb57de93df5f99
+      size: 1814
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fit_models.py
+      hash: md5
+      md5: b0a5c5ca908095b665acc79cbbf7e3f5
+      size: 12017
+    - path: fits/eddies_25.npz
+      hash: md5
+      md5: e8604aafe085aa240a6335be3a01a0b0
+      size: 123669064
+    - path: fits/eddies_50.npz
+      hash: md5
+      md5: dbf45343631e869a05b1bf6592262fbc
+      size: 33456261
+    - path: fits/station.npz
+      hash: md5
+      md5: 76ec0128d280cfcda14383c11a80ba65
+      size: 34040130
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: make_station.py
+      hash: md5
+      md5: 9af4af33e73163c85f494dc065612b8b
+      size: 2506
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_models:
+          cube: '25'
+          second: '50'
+          cell: 50.0
+          band:
+          - 200.0
+          - 3500.0
+          line: 2000.0
+          at:
+          - 300.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          steady:
+          - 24
+          - 30
+          puffs: 10.0
+          looks: 300
+          settled: 2400
+          particles:
+            count: 10000
+            step: 2.0
+            seed: 641
+            tall: 20.0
+          grid:
+            flat: 50.0
+            upright: 40.0
+            side: 3000.0
+            west: -500.0
+            east: 4300.0
+            blob: 0.24
+            step: 1.2
+            low: 0.1
+          blur: 200.0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+        make_station:
+          cube: '50'
+          places:
+          - 4
+          - 3
+          leak: 1800.0
+          last: 5400.0
+          every: 60.0
+          mast: 10.0
+    outs:
+    - path: fits/models.json
+      hash: md5
+      md5: e5a47bd88c617f24601504c6008824eb
+      size: 87433
+    - path: fits/models_maps.npz
+      hash: md5
+      md5: 75eac358678a36a21a41cbb46c60f524
+      size: 898063
+  copy_values:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py values
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: fit_emulator.py
+      hash: md5
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: transport.py
+      hash: md5
+      md5: 9d0b1a6dfc04c9d19ad90737792c7226
+      size: 4493
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_emulator:
+          train:
+            winds: 256
+            steps: 12
+            sensors: 4
+            leaks: 2
+            seed: 651
+          tune:
+            winds: 12
+            steps: 30
+            sensors: 1
+            seed: 655
+          leak:
+          - 0.3
+          - 1.5
+          test:
+            winds: 24
+            steps: 30
+            sensors: 12
+            seed: 652
+          net:
+            wide: 16
+            deep: 3
+            look: 3
+            reach: 3
+            cloud: 0.5
+            start: 0.01
+            wind: 3.0
+          fit:
+            rounds: 2000
+            batch: 8
+            rate: 0.003
+            last: 0.02
+            clip: 1.0
+            seed: 653
+          more:
+            rounds: 600
+            rate: 0.001
+          slope: 1.0
+          hard: 2.0
+          sites:
+            count: 9
+            apart: 3
+            spread: 0.8
+            minutes:
+            - 10
+            - 20
+            - 30
+            noise: 0.05
+            seed: 654
+          rival:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          steps: 8
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        transport:
+          fine:
+            cells: 96
+            size: 50.0
+            step: 6.0
+            k: 10.0
+          coarse:
+            times: 4
+            steps: 10
+            parts: 2
+          wind:
+            mean:
+            - 2.0
+            - 5.0
+            turn: 30.0
+            gust: 1.0
+            waves:
+            - 1
+            - 9
+            turns: 2400.0
+            slope: -2.3
+          rim: 3
+          rate: 1500.0
+    outs:
+    - path: fits/copy_values.eqx
+      hash: md5
+      md5: 548a04fd7509031d515b657aad6cf72e
+      size: 22532
+  copy_slopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py slopes
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: fit_emulator.py
+      hash: md5
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
+    - path: fits/copy_values.eqx
+      hash: md5
+      md5: 548a04fd7509031d515b657aad6cf72e
+      size: 22532
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: transport.py
+      hash: md5
+      md5: 9d0b1a6dfc04c9d19ad90737792c7226
+      size: 4493
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_emulator:
+          train:
+            winds: 256
+            steps: 12
+            sensors: 4
+            leaks: 2
+            seed: 651
+          tune:
+            winds: 12
+            steps: 30
+            sensors: 1
+            seed: 655
+          leak:
+          - 0.3
+          - 1.5
+          test:
+            winds: 24
+            steps: 30
+            sensors: 12
+            seed: 652
+          net:
+            wide: 16
+            deep: 3
+            look: 3
+            reach: 3
+            cloud: 0.5
+            start: 0.01
+            wind: 3.0
+          fit:
+            rounds: 2000
+            batch: 8
+            rate: 0.003
+            last: 0.02
+            clip: 1.0
+            seed: 653
+          more:
+            rounds: 600
+            rate: 0.001
+          slope: 1.0
+          hard: 2.0
+          sites:
+            count: 9
+            apart: 3
+            spread: 0.8
+            minutes:
+            - 10
+            - 20
+            - 30
+            noise: 0.05
+            seed: 654
+          rival:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          steps: 8
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        transport:
+          fine:
+            cells: 96
+            size: 50.0
+            step: 6.0
+            k: 10.0
+          coarse:
+            times: 4
+            steps: 10
+            parts: 2
+          wind:
+            mean:
+            - 2.0
+            - 5.0
+            turn: 30.0
+            gust: 1.0
+            waves:
+            - 1
+            - 9
+            turns: 2400.0
+            slope: -2.3
+          rim: 3
+          rate: 1500.0
+    outs:
+    - path: fits/copy_slopes.eqx
+      hash: md5
+      md5: c6d0b314169bda033b2c86a25f963676
+      size: 22532
+  copy_walls:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py walls
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: fit_emulator.py
+      hash: md5
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: transport.py
+      hash: md5
+      md5: 9d0b1a6dfc04c9d19ad90737792c7226
+      size: 4493
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_emulator:
+          train:
+            winds: 256
+            steps: 12
+            sensors: 4
+            leaks: 2
+            seed: 651
+          tune:
+            winds: 12
+            steps: 30
+            sensors: 1
+            seed: 655
+          leak:
+          - 0.3
+          - 1.5
+          test:
+            winds: 24
+            steps: 30
+            sensors: 12
+            seed: 652
+          net:
+            wide: 16
+            deep: 3
+            look: 3
+            reach: 3
+            cloud: 0.5
+            start: 0.01
+            wind: 3.0
+          fit:
+            rounds: 2000
+            batch: 8
+            rate: 0.003
+            last: 0.02
+            clip: 1.0
+            seed: 653
+          more:
+            rounds: 600
+            rate: 0.001
+          slope: 1.0
+          hard: 2.0
+          sites:
+            count: 9
+            apart: 3
+            spread: 0.8
+            minutes:
+            - 10
+            - 20
+            - 30
+            noise: 0.05
+            seed: 654
+          rival:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          steps: 8
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        transport:
+          fine:
+            cells: 96
+            size: 50.0
+            step: 6.0
+            k: 10.0
+          coarse:
+            times: 4
+            steps: 10
+            parts: 2
+          wind:
+            mean:
+            - 2.0
+            - 5.0
+            turn: 30.0
+            gust: 1.0
+            waves:
+            - 1
+            - 9
+            turns: 2400.0
+            slope: -2.3
+          rim: 3
+          rate: 1500.0
+    outs:
+    - path: fits/copy_walls.eqx
+      hash: md5
+      md5: c96cd04a3112c22745cdf777b9b48549
+      size: 31240
+  copy_shares:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py shares
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: fit_emulator.py
+      hash: md5
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: transport.py
+      hash: md5
+      md5: 9d0b1a6dfc04c9d19ad90737792c7226
+      size: 4493
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_emulator:
+          train:
+            winds: 256
+            steps: 12
+            sensors: 4
+            leaks: 2
+            seed: 651
+          tune:
+            winds: 12
+            steps: 30
+            sensors: 1
+            seed: 655
+          leak:
+          - 0.3
+          - 1.5
+          test:
+            winds: 24
+            steps: 30
+            sensors: 12
+            seed: 652
+          net:
+            wide: 16
+            deep: 3
+            look: 3
+            reach: 3
+            cloud: 0.5
+            start: 0.01
+            wind: 3.0
+          fit:
+            rounds: 2000
+            batch: 8
+            rate: 0.003
+            last: 0.02
+            clip: 1.0
+            seed: 653
+          more:
+            rounds: 600
+            rate: 0.001
+          slope: 1.0
+          hard: 2.0
+          sites:
+            count: 9
+            apart: 3
+            spread: 0.8
+            minutes:
+            - 10
+            - 20
+            - 30
+            noise: 0.05
+            seed: 654
+          rival:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          steps: 8
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        transport:
+          fine:
+            cells: 96
+            size: 50.0
+            step: 6.0
+            k: 10.0
+          coarse:
+            times: 4
+            steps: 10
+            parts: 2
+          wind:
+            mean:
+            - 2.0
+            - 5.0
+            turn: 30.0
+            gust: 1.0
+            waves:
+            - 1
+            - 9
+            turns: 2400.0
+            slope: -2.3
+          rim: 3
+          rate: 1500.0
+    outs:
+    - path: fits/copy_shares.eqx
+      hash: md5
+      md5: 50f436ecf87ec13a2cb14452f9ca1579
+      size: 49220
+  draw_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_boxes.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: ../ftm-gaussian-plume/plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: boxes.js
+      hash: md5
+      md5: e030bbface9ff41f32b26ae651697e88
+      size: 8215
+    - path: draw_boxes.py
+      hash: md5
+      md5: 3fb9c56461878a19ba144c1b17afd0e3
+      size: 1839
+    - path: drawing.py
+      hash: md5
+      md5: 26d739b9ab9351995e2263b5889c955c
+      size: 1555
+    - path: fit_grid.py
+      hash: md5
+      md5: 0922d218e74f907294478040daf20a87
+      size: 8710
+    - path: fits/grid.json
+      hash: md5
+      md5: 6eb31e55ed22f177835b0c6a0dc08f7d
+      size: 120755
+    - path: fits/grid_maps.npz
+      hash: md5
+      md5: 6310ba8d6491c6b5cc7567a887137f0a
+      size: 229627
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_grid:
+          calibrated: 1000.0
+          box:
+            west: -300.0
+            east: 3000.0
+            side: 1200.0
+            high: 300.0
+          runs:
+            '100':
+            - 100.0
+            - 25.0
+            '50':
+            - 50.0
+            - 12.5
+            '25':
+            - 25.0
+            - 10.0
+          blobs:
+            usual: 2.0
+            one: 0.24
+          seconds: 1500.0
+          step: 1.0
+          every: 25.0
+          changing:
+            size: 25.0
+            upright: 10.0
+            side: 1800.0
+            second: 1500.0
+            beyond: 500.0
+          at:
+          - 200.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          front:
+            wide: 2000.0
+            side: 600.0
+            high: 1000.0
+            flat: 50.0
+            upright: 25.0
+            west: 3.0
+            east: -2.0
+            thick: 500.0
+            leak: -1000.0
+            k: 10.0
+            seconds: 7200.0
+            every: 600.0
+            even: 600.0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-boxes
+      hash: md5
+      md5: 99fdb1f6cfa4ba9be8021222536910a3.dir
+      size: 1479805
+      nfiles: 7
+    - path: html/boxes
+      hash: md5
+      md5: 99fdb1f6cfa4ba9be8021222536910a3.dir
+      size: 1479805
+      nfiles: 7
+  draw_closures:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_closures.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-gaussian-plume/fit_ground.py
+      hash: md5
+      md5: aeaf0ff16dd81e48bb5ab56bfcf10574
+      size: 8995
+    - path: ../ftm-gaussian-plume/fits/ground.json
+      hash: md5
+      md5: abffff345c26b82cf3e92cd63a1227cb
+      size: 106720
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: ../ftm-gaussian-plume/plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: closures.js
+      hash: md5
+      md5: ea42f6d4d9dc5fe44e711b7e52baed57
+      size: 7823
+    - path: draw_closures.py
+      hash: md5
+      md5: 717019415badc05fdbcdcacefabdce16
+      size: 2524
+    - path: drawing.py
+      hash: md5
+      md5: 26d739b9ab9351995e2263b5889c955c
+      size: 1555
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fit_boxes.py
+      hash: md5
+      md5: 9ac20c3f26ad62a7e85ac3c895db7498
+      size: 5128
+    - path: fit_closures.py
+      hash: md5
+      md5: 3d6385c6763832f615802c76fc003804
+      size: 6856
+    - path: fits/boxes.json
+      hash: md5
+      md5: 04dbb7449dcace56b0f4356e1bdce3e7
+      size: 14698
+    - path: fits/closures.json
+      hash: md5
+      md5: 05592f90e505a7f0bab3e7ae6a8e68da
+      size: 132590
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fit_ground:
+          windy: 6.0
+          roughness:
+          - 0.001
+          - 0.05
+          - 79
+          felt:
+            to: 4.0
+            points: 400
+          tall:
+          - 0.5
+          - 2000.0
+          - 800
+          high: 10.0
+          vertical:
+            to: 3.0
+            points: 61
+            over: 0.05
+            start:
+            - 1.0
+            - 4.0
+            - 1.5
+          far: 400.0
+          curve:
+          - 30.0
+          - 10000.0
+          - 60
+          lid:
+            height: 500.0
+            from: 100.0
+            far: 30000.0
+            points: 60
+            mirrors: 20
+            letters:
+            - B
+            - C
+            - D
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_boxes:
+          cube: '25'
+          boxes:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          high: 50.0
+          below: 1200.0
+          moments: 8
+          apart: 300.0
+        fit_closures:
+          source: 0.46
+          sampler: 1.5
+          kappa: 0.4
+          heights:
+          - 0.02
+          - 600.0
+          - 90
+          steps:
+          - 0.2
+          - 220
+          calmest: 0.05
+          constant: 200.0
+          smagorinsky:
+            share: 0.2
+            boxes:
+            - 5.0
+            - 20.0
+            - 100.0
+          stretch:
+          - 0.5
+          - 2.5
+          - 41
+          loss:
+          - 0.0
+          - 0.03
+          - 13
+          folds: 7
+          seed: 621
+          shown:
+          - day
+          - windy
+          - night
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-closures
+      hash: md5
+      md5: b4f909aecade6b76f87d9e82ddc38e60.dir
+      size: 514393
+      nfiles: 7
+    - path: html/closures
+      hash: md5
+      md5: b4f909aecade6b76f87d9e82ddc38e60.dir
+      size: 514393
+      nfiles: 7
+  draw_large_eddies:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_large_eddies.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: ../ftm-gaussian-plume/plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_large_eddies.py
+      hash: md5
+      md5: 596389c4247113cf941f15831112810d
+      size: 1924
+    - path: drawing.py
+      hash: md5
+      md5: 26d739b9ab9351995e2263b5889c955c
+      size: 1555
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fit_eddies.py
+      hash: md5
+      md5: fd139f989f0518d2b920064a9824f5d0
+      size: 7109
+    - path: fits/eddies.json
+      hash: md5
+      md5: a3499914597dc38464c9050119c2b64d
+      size: 96034
+    - path: fits/eddies_maps.npz
+      hash: md5
+      md5: a596f00a90da54234dd05c20cf0c181b
+      size: 3300974
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: large_eddies.js
+      hash: md5
+      md5: f634069859ad02aba77bc1b832ee431c
+      size: 8498
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        fetch_landfills:
+          from: https://zenodo.org/api/records/16641834/files
+          table: 0e3ba8fae21d6f888413148a76edc5de
+          pictures: 73dfac1de3e17b8e1eab7cc7f3ce6cf7
+          steps:
+          - -500.0
+          - 5001.0
+          - 50.0
+          fewest: 3
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+        make_blowout:
+          rate: 10000.0
+          wind: 3.0
+          depth: 1200.0
+          strength: 0.6
+          size: 30.0
+          cells:
+          - 120
+          - 200
+          source:
+          - 59.5
+          - 10.0
+          count: 400
+          seed: 301
+          rule:
+            step: 4.0
+            puffs: 12
+            roughness: 0.01
+            surface_share: 0.05
+            mixing: 1.0
+            start: 8.0
+            longer: 1.3
+            waves: 96
+            smallest: 16
+            flat:
+            - 0.5
+            - 2.0
+            turns: 1.0
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_eddies:
+          cubes:
+          - '100'
+          - '50'
+          - '25'
+          at:
+          - 300.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          letters:
+          - A
+          - B
+          lenschow:
+          - 1.8
+          - 0.8
+          shown: 30
+          rows:
+          - -1200.0
+          - 1200.0
+          real:
+            speed:
+            - 2.0
+            - 6.0
+            least: 20
+          few:
+          - 1
+          - 2
+          - 4
+          - 8
+          - 16
+          - 32
+          apart: 10
+          draws: 50
+          zone:
+          - 300.0
+          - 3000.0
+          seed: 0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-large-eddies
+      hash: md5
+      md5: 8b7a42eae6b154335f2ad5ac317ca88f.dir
+      size: 14535968
+      nfiles: 7
+    - path: html/large_eddies
+      hash: md5
+      md5: 8b7a42eae6b154335f2ad5ac317ca88f.dir
+      size: 14535968
+      nfiles: 7
+  draw_five_models:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_five_models.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/puffs_on_grid.py
+      hash: md5
+      md5: ff040e4388ad34ef82cb57de93df5f99
+      size: 1814
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: ../ftm-gaussian-plume/plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../ftm-particles/fits/plain.json
+      hash: md5
+      md5: 2d5586eb22e935850baf96d18df805e1
+      size: 77158
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_five_models.py
+      hash: md5
+      md5: 0f256fab2dc6f1f9c46de19d5dd7dc6d
+      size: 2089
+    - path: drawing.py
+      hash: md5
+      md5: 26d739b9ab9351995e2263b5889c955c
+      size: 1555
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fit_models.py
+      hash: md5
+      md5: b0a5c5ca908095b665acc79cbbf7e3f5
+      size: 12017
+    - path: fits/closures.json
+      hash: md5
+      md5: 05592f90e505a7f0bab3e7ae6a8e68da
+      size: 132590
+    - path: fits/models.json
+      hash: md5
+      md5: e5a47bd88c617f24601504c6008824eb
+      size: 87433
+    - path: fits/models_maps.npz
+      hash: md5
+      md5: 75eac358678a36a21a41cbb46c60f524
+      size: 898063
+    - path: five_models.js
+      hash: md5
+      md5: db5f9a2a2b0b3e1cf8a20739ac54dd3c
+      size: 6722
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: make_station.py
+      hash: md5
+      md5: 9af4af33e73163c85f494dc065612b8b
+      size: 2506
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_models:
+          cube: '25'
+          second: '50'
+          cell: 50.0
+          band:
+          - 200.0
+          - 3500.0
+          line: 2000.0
+          at:
+          - 300.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          steady:
+          - 24
+          - 30
+          puffs: 10.0
+          looks: 300
+          settled: 2400
+          particles:
+            count: 10000
+            step: 2.0
+            seed: 641
+            tall: 20.0
+          grid:
+            flat: 50.0
+            upright: 40.0
+            side: 3000.0
+            west: -500.0
+            east: 4300.0
+            blob: 0.24
+            step: 1.2
+            low: 0.1
+          blur: 200.0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+        make_station:
+          cube: '50'
+          places:
+          - 4
+          - 3
+          leak: 1800.0
+          last: 5400.0
+          every: 60.0
+          mast: 10.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-five-models
+      hash: md5
+      md5: 50311f132b514581eb49599834caa517.dir
+      size: 2579573
+      nfiles: 6
+    - path: html/five_models
+      hash: md5
+      md5: 50311f132b514581eb49599834caa517.dir
+      size: 2579573
+      nfiles: 6
+  time_models:
+    cmd: env PYTHONPATH=../../src uv run --locked python time_models.py
+    deps:
+    - path: ../../src/geobench/core/timing.py
+      hash: md5
+      md5: 8ec270723e7a8ef83657b60e06c884ab
+      size: 8115
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/referees/puffs_on_grid.py
+      hash: md5
+      md5: ff040e4388ad34ef82cb57de93df5f99
+      size: 1814
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: eddies.py
+      hash: md5
+      md5: 63d3fb6b651f8a47bdd13cd7e5f3af5c
+      size: 11201
+    - path: fit_emulator.py
+      hash: md5
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
+    - path: fit_grid.py
+      hash: md5
+      md5: 0922d218e74f907294478040daf20a87
+      size: 8710
+    - path: fit_models.py
+      hash: md5
+      md5: b0a5c5ca908095b665acc79cbbf7e3f5
+      size: 12017
+    - path: fits/copy_shares.eqx
+      hash: md5
+      md5: 50f436ecf87ec13a2cb14452f9ca1579
+      size: 49220
+    - path: fits/copy_slopes.eqx
+      hash: md5
+      md5: c6d0b314169bda033b2c86a25f963676
+      size: 22532
+    - path: fits/copy_values.eqx
+      hash: md5
+      md5: 548a04fd7509031d515b657aad6cf72e
+      size: 22532
+    - path: fits/copy_walls.eqx
+      hash: md5
+      md5: c96cd04a3112c22745cdf777b9b48549
+      size: 31240
+    - path: fits/models.json
+      hash: md5
+      md5: e5a47bd88c617f24601504c6008824eb
+      size: 87433
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: make_eddies.py
+      hash: md5
+      md5: bd445fc9be10bae29d42f8f3dd4eb2e9
+      size: 7021
+    - path: make_station.py
+      hash: md5
+      md5: 9af4af33e73163c85f494dc065612b8b
+      size: 2506
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: time_models.py
+      hash: md5
+      md5: 285ff65d691b17b17c4abe74816f11f1
+      size: 4321
+    - path: transport.py
+      hash: md5
+      md5: 9d0b1a6dfc04c9d19ad90737792c7226
+      size: 4493
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_emulator:
+          train:
+            winds: 256
+            steps: 12
+            sensors: 4
+            leaks: 2
+            seed: 651
+          tune:
+            winds: 12
+            steps: 30
+            sensors: 1
+            seed: 655
+          leak:
+          - 0.3
+          - 1.5
+          test:
+            winds: 24
+            steps: 30
+            sensors: 12
+            seed: 652
+          net:
+            wide: 16
+            deep: 3
+            look: 3
+            reach: 3
+            cloud: 0.5
+            start: 0.01
+            wind: 3.0
+          fit:
+            rounds: 2000
+            batch: 8
+            rate: 0.003
+            last: 0.02
+            clip: 1.0
+            seed: 653
+          more:
+            rounds: 600
+            rate: 0.001
+          slope: 1.0
+          hard: 2.0
+          sites:
+            count: 9
+            apart: 3
+            spread: 0.8
+            minutes:
+            - 10
+            - 20
+            - 30
+            noise: 0.05
+            seed: 654
+          rival:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          steps: 8
+        fit_grid:
+          calibrated: 1000.0
+          box:
+            west: -300.0
+            east: 3000.0
+            side: 1200.0
+            high: 300.0
+          runs:
+            '100':
+            - 100.0
+            - 25.0
+            '50':
+            - 50.0
+            - 12.5
+            '25':
+            - 25.0
+            - 10.0
+          blobs:
+            usual: 2.0
+            one: 0.24
+          seconds: 1500.0
+          step: 1.0
+          every: 25.0
+          changing:
+            size: 25.0
+            upright: 10.0
+            side: 1800.0
+            second: 1500.0
+            beyond: 500.0
+          at:
+          - 200.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          front:
+            wide: 2000.0
+            side: 600.0
+            high: 1000.0
+            flat: 50.0
+            upright: 25.0
+            west: 3.0
+            east: -2.0
+            thick: 500.0
+            leak: -1000.0
+            k: 10.0
+            seconds: 7200.0
+            every: 600.0
+            even: 600.0
+        fit_models:
+          cube: '25'
+          second: '50'
+          cell: 50.0
+          band:
+          - 200.0
+          - 3500.0
+          line: 2000.0
+          at:
+          - 300.0
+          - 500.0
+          - 1000.0
+          - 2000.0
+          - 3000.0
+          steady:
+          - 24
+          - 30
+          puffs: 10.0
+          looks: 300
+          settled: 2400
+          particles:
+            count: 10000
+            step: 2.0
+            seed: 641
+            tall: 20.0
+          grid:
+            flat: 50.0
+            upright: 40.0
+            side: 3000.0
+            west: -500.0
+            east: 4300.0
+            blob: 0.24
+            step: 1.2
+            low: 0.1
+          blur: 200.0
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        make_eddies:
+          air:
+            heat: 0.19
+            roughness: 0.05
+            wind: 3.6
+            warm: 299.0
+            constant: 0.18
+            prandtl: 0.333
+            calm: 0.2
+            damped: 60.0
+            lull: 0.1
+            least: 0.03
+            guess: 0.1
+            rounds: 6
+          lid:
+            height: 1300.0
+            jump: 3.0
+            above: 0.006
+          box:
+            wide: 4800.0
+            high: 2000.0
+          start:
+            size: 100.0
+            step: 8.0
+            seconds: 3600.0
+            kick: 0.1
+            seed: 601
+          settle: 1500.0
+          runs:
+            '100': 8.0
+            '50': 5.0
+            '25': 2.5
+          gas:
+            rate: 10000.0
+            sources:
+            - - 0.1
+              - 0.1
+            - - 0.35
+              - 0.6
+            - - 0.6
+              - 0.35
+            - - 0.85
+              - 0.85
+            fill: 1500.0
+            last: 6000.0
+            every: 60.0
+            taken:
+            - 200.0
+            - 500.0
+        make_station:
+          cube: '50'
+          places:
+          - 4
+          - 3
+          leak: 1800.0
+          last: 5400.0
+          every: 60.0
+          mast: 10.0
+        time_models:
+          repeats: 3
+          steps: 20
+          gases: 1
+        transport:
+          fine:
+            cells: 96
+            size: 50.0
+            step: 6.0
+            k: 10.0
+          coarse:
+            times: 4
+            steps: 10
+            parts: 2
+          wind:
+            mean:
+            - 2.0
+            - 5.0
+            turn: 30.0
+            gust: 1.0
+            waves:
+            - 1
+            - 9
+            turns: 2400.0
+            slope: -2.3
+          rim: 3
+          rate: 1500.0
+    outs:
+    - path: fits/times.json
+      hash: md5
+      md5: 09dac6c0f0b15b39a906bdd4b5f54c48
+      size: 1210
+  fit_emulator:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py score
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: fit_emulator.py
+      hash: md5
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
+    - path: fits/copy_shares.eqx
+      hash: md5
+      md5: 50f436ecf87ec13a2cb14452f9ca1579
+      size: 49220
+    - path: fits/copy_slopes.eqx
+      hash: md5
+      md5: c6d0b314169bda033b2c86a25f963676
+      size: 22532
+    - path: fits/copy_values.eqx
+      hash: md5
+      md5: 548a04fd7509031d515b657aad6cf72e
+      size: 22532
+    - path: fits/copy_walls.eqx
+      hash: md5
+      md5: c96cd04a3112c22745cdf777b9b48549
+      size: 31240
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: transport.py
+      hash: md5
+      md5: 9d0b1a6dfc04c9d19ad90737792c7226
+      size: 4493
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_emulator:
+          train:
+            winds: 256
+            steps: 12
+            sensors: 4
+            leaks: 2
+            seed: 651
+          tune:
+            winds: 12
+            steps: 30
+            sensors: 1
+            seed: 655
+          leak:
+          - 0.3
+          - 1.5
+          test:
+            winds: 24
+            steps: 30
+            sensors: 12
+            seed: 652
+          net:
+            wide: 16
+            deep: 3
+            look: 3
+            reach: 3
+            cloud: 0.5
+            start: 0.01
+            wind: 3.0
+          fit:
+            rounds: 2000
+            batch: 8
+            rate: 0.003
+            last: 0.02
+            clip: 1.0
+            seed: 653
+          more:
+            rounds: 600
+            rate: 0.001
+          slope: 1.0
+          hard: 2.0
+          sites:
+            count: 9
+            apart: 3
+            spread: 0.8
+            minutes:
+            - 10
+            - 20
+            - 30
+            noise: 0.05
+            seed: 654
+          rival:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          steps: 8
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        transport:
+          fine:
+            cells: 96
+            size: 50.0
+            step: 6.0
+            k: 10.0
+          coarse:
+            times: 4
+            steps: 10
+            parts: 2
+          wind:
+            mean:
+            - 2.0
+            - 5.0
+            turn: 30.0
+            gust: 1.0
+            waves:
+            - 1
+            - 9
+            turns: 2400.0
+            slope: -2.3
+          rim: 3
+          rate: 1500.0
+    outs:
+    - path: fits/emulator.json
+      hash: md5
+      md5: eaf866e5fb1c5f9f37051a3cb3dcc0db
+      size: 76638
+    - path: fits/emulator_maps.npz
+      hash: md5
+      md5: 19aad0ec7d7312b4d224646da836af27
+      size: 3646528
+  draw_learned_transport:
+    cmd: env PYTHONPATH=../../src uv run --locked python 
+      draw_learned_transport.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-gaussian-plume/grass.py
+      hash: md5
+      md5: 3059a85776530efe17f22e937af48417
+      size: 5245
+    - path: ../ftm-gaussian-plume/plume.js
+      hash: md5
+      md5: a4f5d876d100589ad35a0ac650e8966e
+      size: 1778
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-near-ground/air.js
+      hash: md5
+      md5: 38e2f62d1096bc420cd03723ad61aad5
+      size: 3497
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_learned_transport.py
+      hash: md5
+      md5: bb694beeac6c2f6c3fc26e2d35a1d2ac
+      size: 2200
+    - path: drawing.py
+      hash: md5
+      md5: 26d739b9ab9351995e2263b5889c955c
+      size: 1555
+    - path: fit_emulator.py
+      hash: md5
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
+    - path: fits/emulator.json
+      hash: md5
+      md5: eaf866e5fb1c5f9f37051a3cb3dcc0db
+      size: 76638
+    - path: fits/emulator_maps.npz
+      hash: md5
+      md5: 19aad0ec7d7312b4d224646da836af27
+      size: 3646528
+    - path: grid.py
+      hash: md5
+      md5: 9b5e8d97d86511b6f7a2601294ead813
+      size: 1157
+    - path: learned_transport.js
+      hash: md5
+      md5: fb893fbf057ea3edaa980268948de4a6
+      size: 6837
+    - path: pyproject.toml
+      hash: md5
+      md5: 60a9efdf84fb6c1e41d0c9cbfd685520
+      size: 3614
+    - path: transport.py
+      hash: md5
+      md5: 9d0b1a6dfc04c9d19ad90737792c7226
+      size: 4493
+    - path: uv.lock
+      hash: md5
+      md5: 5a9164f9056d8872d5fb091e421f5a45
+      size: 107437
+    params:
+      ../../configs/reports/ftm-gaussian-plume.yaml:
+        fetch_grass:
+          from: https://github.com/anderzzz/prairie-grass-ocr
+          commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+          arcs:
+          - 50
+          - 100
+          - 200
+          - 400
+          - 800
+          tower_heights:
+          - 0.5
+          - 1.0
+          - 1.5
+          - 2.5
+          - 4.5
+          - 7.5
+          - 10.5
+          - 13.5
+          - 17.5
+          mast_heights:
+          - 0.12
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+        grass:
+          steps:
+          - 2
+          - 2
+          - 2
+          - 2
+          - 1
+          sampler: 1.5
+          source: 0.46
+          low: 2.0
+          day:
+          - 7
+          - 18
+          towers:
+            fewest: 45
+            faint: 0.05
+          likely:
+          - 0.1
+          - 0.9
+          edge: 0.01
+          mast:
+            from: 0.5
+            to: 8.0
+            lapse: 0.0098
+            gravity: 9.81
+            kappa: 0.4
+            inverse:
+            - -1.0
+            - 1.0
+            - 4001
+      ../../configs/reports/ftm-large-eddies.yaml:
+        fit_emulator:
+          train:
+            winds: 256
+            steps: 12
+            sensors: 4
+            leaks: 2
+            seed: 651
+          tune:
+            winds: 12
+            steps: 30
+            sensors: 1
+            seed: 655
+          leak:
+          - 0.3
+          - 1.5
+          test:
+            winds: 24
+            steps: 30
+            sensors: 12
+            seed: 652
+          net:
+            wide: 16
+            deep: 3
+            look: 3
+            reach: 3
+            cloud: 0.5
+            start: 0.01
+            wind: 3.0
+          fit:
+            rounds: 2000
+            batch: 8
+            rate: 0.003
+            last: 0.02
+            clip: 1.0
+            seed: 653
+          more:
+            rounds: 600
+            rate: 0.001
+          slope: 1.0
+          hard: 2.0
+          sites:
+            count: 9
+            apart: 3
+            spread: 0.8
+            minutes:
+            - 10
+            - 20
+            - 30
+            noise: 0.05
+            seed: 654
+          rival:
+          - 0.0
+          - 5.0
+          - 10.0
+          - 20.0
+          - 40.0
+          steps: 8
+        grid:
+          station:
+            rate: 1500.0
+            wind: 3.0
+            letter: D
+          ppm: 1503759.0
+        transport:
+          fine:
+            cells: 96
+            size: 50.0
+            step: 6.0
+            k: 10.0
+          coarse:
+            times: 4
+            steps: 10
+            parts: 2
+          wind:
+            mean:
+            - 2.0
+            - 5.0
+            turn: 30.0
+            gust: 1.0
+            waves:
+            - 1
+            - 9
+            turns: 2400.0
+            slope: -2.3
+          rim: 3
+          rate: 1500.0
+    outs:
+    - path: ../../docs/apps/browser/data/methane-learned-transport
+      hash: md5
+      md5: 051e6b0f305c33149a5ef069e7e9c8eb.dir
+      size: 2073558
+      nfiles: 6
+    - path: html/learned_transport
+      hash: md5
+      md5: 051e6b0f305c33149a5ef069e7e9c8eb.dir
+      size: 2073558
+      nfiles: 6

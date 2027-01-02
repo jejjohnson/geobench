@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-warm-afternoon
+name: A warm afternoon made by a large-eddy run
+what: "The gas of four leaks seen from above and in the lowest cubes, a picture a minute, and the strength of the wind's swirls at each height"
+# No file in configs/records/: the report computes the run itself.
+records: []
+unit: "kg/m2 of methane, and m/s"
+carrier: GeoDataCube
+place: "No place: a box of 4.8 by 4.8 by 2 km with the weather of Midland, Texas, around noon"
+years: "None: 100 minutes of a made-up afternoon"
+size: "100 pictures of 4 leaks in cubes of 25, 50 and 100 m, and 12 leaks of half an hour"
+source: "GeoBench's own run, make_eddies.py and make_station.py of the report"
+reference: {text: "The report", url: "https://github.com/jejjohnson/geobench/tree/main/reports/ftm-large-eddies"}
+get: {text: "The report's make_eddies.py", url: "https://github.com/jejjohnson/geobench/blob/main/reports/ftm-large-eddies/make_eddies.py"}
+used: []
+trap: >-
+  100 minutes hold only a few of the largest swirls. The mean plume is 327 m wide at 1 km with cubes of 25 m and 257 m with 50 m, and most of that is luck. Near the ground the upward wind is too weak.

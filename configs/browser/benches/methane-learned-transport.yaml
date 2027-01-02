@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: does a network that copies the gas also know where it came from?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-learned-transport
+problem: parameters-and-trends
+dataset: methane-warm-afternoon
+name: "Teach a network to carry the gas"
+report: ftm-large-eddies
+drawn_by: draw_learned_transport
+hidden: "The gas and the footprints of a fine grid in winds that no network has seen"
+seen: "The wind through the walls of boxes of 200 m, and the leak"
+rival: straight-line
+verdict: >-
+  The copy that was trained on gas alone has the best gas, 14 % off where the same scheme on boxes is 30 % off, and the worst slopes, 39 % against 31 %. Trained on slopes too, or built so that it only moves gas through walls, a copy has 19 %. A single one of nine sites is off by 640 kg/h with the first, 350 with walls, 490 with the old scheme and 110 with the fine grid. In gusts twice as strong the walls go wrong by more than 100 % in 5 of 24 winds, and the old scheme in none.
+# The figures of the page, by the name of their file: the stage `draw_learned_transport` writes them for this page.
+figures:
+  copies: "The same leak by teacher and copies"
+  minutes: "How the copies drift"
+  prints: "Where a sensor looks"
+  both: "Right gas, wrong slopes"
+  sites: "Nine sites and twelve sensors"
+next: >-
+  A teacher that is expensive enough to need a copy.
