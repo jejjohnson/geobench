@@ -5,6 +5,7 @@ stages:
   fit_worlds:
     cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python fit_worlds.py
     deps:
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - data/ground.npz
       - data/tropomi.npz
@@ -24,6 +25,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_wide.py
     deps:
       - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - data/ground.npz
       - data/layers.npz
@@ -47,6 +49,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_snapshots.py
     deps:
       - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-permian-looks/fits/pairs.json
       - data/flights.json
@@ -69,6 +72,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_account.py
     deps:
       - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - ../xev-permian-looks/fits/pairs.json
       - data/flights.json
@@ -91,6 +95,7 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_compare.py
     deps:
       - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/settings.py
       - data/ground.npz
       - data/weekly.csv
@@ -172,6 +177,7 @@ stages:
     deps:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-advanced-filters/figures.py
@@ -206,6 +212,7 @@ stages:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/hidden.py
+      - ../../src/geobench/tutorials/inversions.py
       - ../../src/geobench/tutorials/pages.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-advanced-filters/figures.py

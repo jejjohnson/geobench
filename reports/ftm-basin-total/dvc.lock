@@ -4,6 +4,10 @@ stages:
     cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python 
       fit_worlds.py
     deps:
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -34,8 +38,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: 66839fc02ad735fc7043e58c4e6c99e6
-      size: 10684
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_wide:
@@ -146,8 +150,8 @@ stages:
     outs:
     - path: fits/footprints.npz
       hash: md5
-      md5: 3cb70fdeb9d3234b18c6ec1c79a7accc
-      size: 21679135
+      md5: cbe99f04f8b6a89c42a5221cb63d2a3c
+      size: 21679121
   fit_wide:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_wide.py
     deps:
@@ -155,6 +159,10 @@ stages:
       hash: md5
       md5: f8591b8560bb86f832505b3faf860ace
       size: 1731
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -181,8 +189,8 @@ stages:
       size: 4300
     - path: fits/footprints.npz
       hash: md5
-      md5: 3cb70fdeb9d3234b18c6ec1c79a7accc
-      size: 21679135
+      md5: cbe99f04f8b6a89c42a5221cb63d2a3c
+      size: 21679121
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
@@ -197,8 +205,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: 66839fc02ad735fc7043e58c4e6c99e6
-      size: 10684
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_wide:
@@ -315,8 +323,8 @@ stages:
     outs:
     - path: fits/wide.json
       hash: md5
-      md5: 74f26379ed10123f533a15586fea3509
-      size: 86665
+      md5: f94be610a17dbe403fb86f72feb4d570
+      size: 86671
   fit_snapshots:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_snapshots.py
     deps:
@@ -324,6 +332,10 @@ stages:
       hash: md5
       md5: f8591b8560bb86f832505b3faf860ace
       size: 1731
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -362,8 +374,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: 66839fc02ad735fc7043e58c4e6c99e6
-      size: 10684
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_snapshots:
@@ -476,6 +488,10 @@ stages:
       hash: md5
       md5: f8591b8560bb86f832505b3faf860ace
       size: 1731
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -514,8 +530,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: 66839fc02ad735fc7043e58c4e6c99e6
-      size: 10684
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_account:
@@ -622,6 +638,10 @@ stages:
       hash: md5
       md5: f8591b8560bb86f832505b3faf860ace
       size: 1731
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -648,8 +668,8 @@ stages:
       size: 51152
     - path: fits/wide.json
       hash: md5
-      md5: 74f26379ed10123f533a15586fea3509
-      size: 86665
+      md5: f94be610a17dbe403fb86f72feb4d570
+      size: 86671
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
@@ -664,8 +684,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: 66839fc02ad735fc7043e58c4e6c99e6
-      size: 10684
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_compare:
@@ -1032,6 +1052,10 @@ stages:
       hash: md5
       md5: 114ed18332c50315718a2e22e12ad78a
       size: 6811
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/pages.py
       hash: md5
       md5: f54403b528d628be18533429e11d2309
@@ -1102,8 +1126,8 @@ stages:
       size: 1278
     - path: fits/wide.json
       hash: md5
-      md5: 74f26379ed10123f533a15586fea3509
-      size: 86665
+      md5: f94be610a17dbe403fb86f72feb4d570
+      size: 86671
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
@@ -1114,8 +1138,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: 66839fc02ad735fc7043e58c4e6c99e6
-      size: 10684
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
     - path: wide_pixels.js
       hash: md5
       md5: c338a51fbe48aee94a099e886e759723
@@ -1207,6 +1231,10 @@ stages:
       hash: md5
       md5: f8591b8560bb86f832505b3faf860ace
       size: 1731
+    - path: ../../src/geobench/tutorials/inversions.py
+      hash: md5
+      md5: c99db80badd4a8bcb7c2465dc750068a
+      size: 1129
     - path: ../../src/geobench/tutorials/pages.py
       hash: md5
       md5: f54403b528d628be18533429e11d2309
@@ -1313,8 +1341,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: 66839fc02ad735fc7043e58c4e6c99e6
-      size: 10684
+      md5: 372f0324cbaebb28c857c8df05f87667
+      size: 10760
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_compare:

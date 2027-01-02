@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from geobench.tutorials.inversions import closed_answer
 from geobench.tutorials.settings import read_settings
 
 
@@ -264,6 +265,6 @@ class Fit:
         m = slice(None) if looks is None else np.isin(self.look, looks)
         s, y, infl = self.slope[m], y[m], CONFIG["noise"]["alike"]
         # the readings of neighbouring cells miss alike, so they count for fewer
-        normal = s.T @ s / infl
-        solid = np.linalg.inv(normal + np.diag(1 / loose**2))
-        return prior + solid @ (s.T @ (y - s @ prior)) / infl, solid @ normal
+        noise = np.full(len(y), float(infl))
+        more, solid = closed_answer(s, y - s @ prior, noise, np.diag(loose**2))
+        return prior + more, np.eye(len(solid)) - solid / loose**2
