@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: can 32 worlds replace the backward model?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-local-filter
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "The ensemble way: a localised filter"
+report: ftm-invert-the-planet
+drawn_by: draw_local_filter
+hidden: "The sources of a made-up world, and the flasks of 2019"
+seen: "A year of TROPOMI columns, the winds of 2019 and public maps of all sources"
+rival: straight-line
+verdict: >-
+  «VL»
+# The figures of the page, by the name of their file: the stage `draw_local_filter` writes them for this page.
+figures:
+  ties: "Ties that aren't there"
+  sweep: "How many worlds, and how far may they look?"
+  lag: "How long to wait for late news"
+  change: "What the crowd asks of each box"
+  against: "The crowd against the closed answer"
+next: >-
+  One number for the whole world that hears every reading.

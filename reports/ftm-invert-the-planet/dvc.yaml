@@ -1,0 +1,1094 @@
+# The long runs, the fits and the figures of chapter 33 of the methane series: `pixi run dvc repro reports/ftm-invert-the-planet/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). The long runs take about three hours on four cores, the rest five minutes.
+stages:
+  eyes:
+    cmd: env PYTHONPATH=../../src uv run --locked python eyes.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/satellite.npz
+      - ../ftm-around-the-planet/data/stations.csv
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - pyproject.toml
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - world
+    outs:
+      - fits/eyes.npz
+  run_responses_0:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 0
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_0.npz
+  run_responses_1:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 1
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_1.npz
+  run_responses_2:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 2
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_2.npz
+  run_responses_3:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 3
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_3.npz
+  run_responses_4:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 4
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_4.npz
+  run_responses_5:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 5
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_5.npz
+  run_responses_6:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 6
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_6.npz
+  run_responses_7:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 7
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_7.npz
+  run_responses_8:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 8
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_8.npz
+  run_responses_9:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 9
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_9.npz
+  run_responses_10:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 10
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_10.npz
+  run_responses_11:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 11
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_11.npz
+  run_responses_others:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py others
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/fits/whole.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_responses
+          - world
+    outs:
+      - fits/responses_others.npz
+  run_footprints:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_footprints.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - eyes.py
+      - fits/eyes.npz
+      - pyproject.toml
+      - run_footprints.py
+      - straight.py
+      - uv.lock
+      - window.py
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - eyes
+          - run_footprints
+          - window
+          - world
+    outs:
+      - fits/footprints.npz
+  run_window:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_window.py all known satellite
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - eyes.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_responses.py
+      - run_window.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - window.py
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - run_responses
+          - trust
+          - truth
+          - window
+          - world
+    outs:
+      - fits/window_all_known_satellite.npz
+  run_filter_local:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py local
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/fits/whole.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - eyes.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_filter.py
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - run_filter
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/filter_local.npz
+  run_filter_everywhere:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py everywhere
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/fits/whole.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - eyes.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_filter.py
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - run_filter
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/filter_everywhere.npz
+  run_filter_small:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py small
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/fits/whole.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - eyes.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_filter.py
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - run_filter
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/filter_small.npz
+  fit_regions:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_regions.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - data/others.npz
+      - eyes.py
+      - fit_regions.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - fit_regions
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/regions.json
+  fit_backwards:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - eyes.py
+      - fit_backwards.py
+      - fit_regions.py
+      - fits/eyes.npz
+      - fits/footprints.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - fits/window_all_known_satellite.npz
+      - inverse.py
+      - pyproject.toml
+      - run_footprints.py
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - window.py
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - fit_backwards
+          - fit_regions
+          - run_footprints
+          - run_responses
+          - trust
+          - truth
+          - window
+          - world
+    outs:
+      - fits/backwards.json
+  fit_local_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_local_filter.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - eyes.py
+      - fit_local_filter.py
+      - fit_regions.py
+      - fits/eyes.npz
+      - fits/filter_everywhere.npz
+      - fits/filter_local.npz
+      - fits/filter_small.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_filter.py
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - fit_local_filter
+          - fit_regions
+          - run_filter
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/local_filter.json
+  fit_sources_and_oh:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_sources_and_oh.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/fits/whole.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - eyes.py
+      - fit_regions.py
+      - fit_sources_and_oh.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - fit_regions
+          - fit_sources_and_oh
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/sources_and_oh.json
+  fit_bright_deserts:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_bright_deserts.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - data/pixels.npz
+      - eyes.py
+      - fit_bright_deserts.py
+      - fit_regions.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - fit_bright_deserts
+          - fit_regions
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/bright_deserts.json
+  fit_late_peak:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_late_peak.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-around-the-planet/air.py
+      - ../ftm-around-the-planet/burn.py
+      - ../ftm-around-the-planet/data/maps.npz
+      - ../ftm-around-the-planet/data/winds.npz
+      - ../ftm-around-the-planet/planet.py
+      - beliefs.py
+      - data/others.npz
+      - data/water.npz
+      - eyes.py
+      - fit_late_peak.py
+      - fit_regions.py
+      - fits/eyes.npz
+      - fits/responses_0.npz
+      - fits/responses_1.npz
+      - fits/responses_10.npz
+      - fits/responses_11.npz
+      - fits/responses_2.npz
+      - fits/responses_3.npz
+      - fits/responses_4.npz
+      - fits/responses_5.npz
+      - fits/responses_6.npz
+      - fits/responses_7.npz
+      - fits/responses_8.npz
+      - fits/responses_9.npz
+      - fits/responses_others.npz
+      - inverse.py
+      - pyproject.toml
+      - run_responses.py
+      - straight.py
+      - trust.py
+      - truth.py
+      - uv.lock
+      - world.py
+    params:
+      - ../../configs/reports/ftm-around-the-planet.yaml:
+          - air
+          - burn
+          - planet
+      - ../../configs/reports/ftm-invert-the-planet.yaml:
+          - beliefs
+          - eyes
+          - fit_late_peak
+          - fit_regions
+          - run_responses
+          - trust
+          - truth
+          - world
+    outs:
+      - fits/late_peak.json
+  draw_regions:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_regions.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-around-the-planet/data/coast.json
+      - ../ftm-around-the-planet/world.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_regions.py
+      - drawing.py
+      - fits/regions.json
+      - pyproject.toml
+      - regions.js
+      - shared.js
+      - uv.lock
+    outs:
+      - html/regions
+      - ../../docs/apps/browser/data/methane-regions
+  draw_backwards:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_backwards.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-around-the-planet/data/coast.json
+      - ../ftm-around-the-planet/world.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - backwards.js
+      - draw_backwards.py
+      - drawing.py
+      - fits/backwards.json
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    outs:
+      - html/backwards
+      - ../../docs/apps/browser/data/methane-backwards
+  draw_local_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_local_filter.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-around-the-planet/data/coast.json
+      - ../ftm-around-the-planet/world.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_local_filter.py
+      - drawing.py
+      - fits/local_filter.json
+      - local_filter.js
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    outs:
+      - html/local_filter
+      - ../../docs/apps/browser/data/methane-local-filter
+  draw_sources_and_oh:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_sources_and_oh.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-around-the-planet/data/coast.json
+      - ../ftm-around-the-planet/world.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_sources_and_oh.py
+      - drawing.py
+      - fits/sources_and_oh.json
+      - pyproject.toml
+      - shared.js
+      - sources_and_oh.js
+      - uv.lock
+    outs:
+      - html/sources_and_oh
+      - ../../docs/apps/browser/data/methane-sources-and-oh
+  draw_bright_deserts:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_bright_deserts.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-around-the-planet/data/coast.json
+      - ../ftm-around-the-planet/world.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - bright_deserts.js
+      - draw_bright_deserts.py
+      - drawing.py
+      - fits/bright_deserts.json
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    outs:
+      - html/bright_deserts
+      - ../../docs/apps/browser/data/methane-bright-deserts
+  draw_late_peak:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_late_peak.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-around-the-planet/data/coast.json
+      - ../ftm-around-the-planet/world.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-planet-boxes/planet.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_late_peak.py
+      - drawing.py
+      - fits/late_peak.json
+      - late_peak.js
+      - pyproject.toml
+      - shared.js
+      - uv.lock
+    outs:
+      - html/late_peak
+      - ../../docs/apps/browser/data/methane-late-peak

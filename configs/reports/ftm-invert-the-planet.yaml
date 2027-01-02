@@ -1,0 +1,128 @@
+# The settings of reports/ftm-invert-the-planet, a section for each script (geobench.tutorials.settings reads them).
+
+world:  # what the pages share
+  regions:  # [south, north, west, east] in degrees; a box belongs to the first rectangle that holds its middle
+    boreal_america: [[50, 90, -170, -12]]
+    north_america: [[14, 50, -140, -50]]
+    tropical_america: [[-20, 14, -100, -30]]
+    south_america: [[-60, -20, -100, -30]]
+    europe: [[36, 74, -25, 38]]
+    russia: [[50, 90, 38, 180], [50, 90, -180, -170]]
+    south_asia: [[4, 36, 62, 91]]
+    middle_east: [[12, 50, 38, 74], [12, 36, 33, 38]]
+    north_africa: [[14, 36, -25, 33]]
+    tropical_africa: [[-10, 14, -25, 55]]
+    southern_africa: [[-40, -10, 0, 55]]
+    east_asia: [[20, 50, 74, 150]]
+    southeast_asia: [[-12, 20, 91, 165]]
+    australia: [[-50, -12, 105, 180]]
+  taps: [cattle, rice, waste, coal, oil_gas, other, fires, termites, seeps, reservoirs]  # everything but wetlands; the soils stay as they are
+  smallest: 2.0  # Tg a year, below which the wetlands of a region aren't a source of their own
+
+eyes:  # what the satellite and the flasks see, as sums over the model's boxes
+  fewest: 20  # good pixels in a box and day
+  top: 2  # of the satellite's twelve layers, everything above about 165 hPa: there the model is wrong, so the satellite's own guess stands in
+  year: 2019
+
+run_responses:  # what each unknown does to every measurement
+  belts: [-90, -50, -25, 0, 25, 50, 90]  # degrees, for corrections of the air on 1 January
+  start: 10.0  # ppb, the size of such a correction
+  fire: [-90, -30, 0, 30, 90]  # degrees, belts in which OH may be wrong
+  weaker: 0.1  # by how much OH is less there
+  seasons: [[11, 0, 1], [2, 3, 4], [5, 6, 7], [8, 9, 10]]  # the months of each
+  rivals:  # [more of these, less of those]: another map of the same source
+    coal: [[coal_gfei], [coal]]
+    oil_gas: [[oil_gfei, gas_gfei], [oil_gas]]
+    rice: [[rice_grpi], [rice]]
+    wetlands: [[wetlands_lpj], [wetlands]]
+
+beliefs:  # how wrong the maps, the first air and the measurements may be
+  rest: {size: 0.5, km: 500, months: 24}  # one sigma as a share of what a box lets out in a mean month; how far errors reach, in space and time
+  wetlands: {size: 1.0, km: 1000, months: 2}
+  start: 1.0  # of the corrections of 10 ppb on 1 January
+  offset: 10.0  # ppb, the satellite less the model, in each belt of latitude
+  belts: [-60, -30, 0, 30, 60]  # degrees, with a straight line between them
+  within: 60  # degrees of latitude: nearer to the poles the top of the model spoils the column
+
+window:  # 33.2: a flux for every box and month
+  rounds: 12
+
+run_footprints:  # 33.2: who could have made this reading?
+  flasks: {mhd: 8, mlo: 8, cgo: 8}  # [station: month, 0 for January]
+  looks: {sahel: [14.0, 15.0, 8]}  # [latitude, longitude, month] of the satellite
+
+truth:
+  seed: 331
+
+run_filter:  # 33.3
+  seed: 333
+  usual: {members: 32, radius: 1500.0, lag: 4, spread: 0.0}  # km at which the bell is down to a fifth; half months; share of the lost spread that is put back
+  runs:
+    local: {}
+    everywhere: {radius: 0}  # no bell
+    small: {members: 12}
+
+fetch_more:
+  water:  # WAD2M 2.0, the share of each box that is a wetland with water in it (Zhang and others 2021, CC BY 4.0)
+    url: "https://zenodo.org/api/records/5553187/files/WAD2M_wetlands_2000-2020_05deg_Ver2.0.nc.zip/content"
+    file: "WAD2M_wetlands_2000-2020_05deg_Ver2.0.nc"
+    since: "1992-01-01"  # day 0 of its clock
+    year: 2019
+  others:  # CarbonTracker Europe-CH4, monthly emissions 2000 to 2021 (Erkkila, Tenkanen, Tsuruta and others, CC BY-SA 4.0)
+    url: "https://zenodo.org/api/records/11366635/files/CarbonTrackerEuropeMethane_CH4_emissions_2000_2021_monthly_global_1x1.nc/content"
+    since: "2000-01-01"
+    year: 2019
+  pixels:  # single pixels of TROPOMI over Algeria, as the operational product has them and corrected with GOSAT (Balasus and others 2023)
+    bucket: "https://blended-tropomi-gosat-methane.s3.amazonaws.com/"
+    days: "data/2019-07/S5P_BLND_L2__CH4____2019070"  # 1 to 9 July 2019
+    hours: [11, 12]  # UTC at which an orbit begins
+    within: [22.0, 32.0, -5.0, 12.0]  # degrees: south, north, west, east
+    fewest: 5000  # good pixels
+
+trust:  # of the measurements
+  leave_out: [amy, tap, dsi, sgp]  # stations next to big sources, which the model misses by more than 60 ppb (32.4)
+  ground: 1.0  # ppb, the smallest error of a flask's month
+  rounds: 4  # of fitting and looking at what is left
+  crowd: 40.0  # so many readings of the satellite count as one, since neighbours are wrong together (`alike` measures it)
+  walls: [0, 1, 300, 600, 1000, 1500, 2000]  # km, for how alike the misses of two boxes are
+  months: 2.0  # the same for the months of a station
+
+fit_regions:  # 33.1
+  try: [1, 4, 10, 40, 160, 640]  # other values of `crowd`
+  puffs: [[rest, east_asia], [rest, europe], [rest, south_america], [wetlands, tropical_africa]]  # a Tg of January, on the map
+  worlds: 200  # drawn from the beliefs, to see how often a range holds the truth
+
+fit_sources_and_oh:  # 33.4
+  shared: 5.0  # %, one sigma of what OH has wrong everywhere alike (31.3: methyl chloroform)
+  own: 5.0  # %, and of what a belt and season have wrong on their own
+  weaker: 5.0  # %, OH in the made-up world, less than in ours
+  tries: [0.01, 1, 2, 3, 4, 5, 7, 10, 15]  # %, other values of `shared`
+
+fit_bright_deserts:  # 33.5
+  bright: 0.35  # of the sunlight that the ground throws back at 2.3 micrometres
+  push: 10.0  # ppb, an error to try over one region at a time
+  knots: [0.02, 0.1, 0.2, 0.3, 0.4, 0.55]  # of brightness, where the learned error may bend
+  learn: 10.0  # ppb, one sigma of the learned error at each knot
+  stripe: 5.0  # km, the width of a strip
+  smooth: 21  # strips of the running median that is taken off
+  fewest: 40  # pixels in a strip
+  turns: [0, 30.5, 0.5]  # degrees at which the flight is looked for
+  wide: [1, 2, 4, 8, 16, 32, 64]  # strips that are put together
+
+fit_late_peak:  # 33.6
+  q10: 2.0  # how much more gas at ten degrees more
+  late: [0, 1, 2]  # months by which the soil is behind the air
+  warmth: [0, 40]  # degrees Celsius, in steps of one
+  shift: 1  # month, the delay that we ask the satellite about
+
+fit_backwards:  # 33.2
+  follow: [[rest, east_asia], [rest, europe], [wetlands, tropical_africa], [wetlands, tropical_america]]  # a Tg of January and the months after it
+
+fit_local_filter:  # 33.3
+  seed: 3
+  members: [8, 16, 32, 64, 128]
+  radius: [500, 1000, 1500, 3000, 6000, 0]  # km, 0 for no bell
+  repeats: 8
+  lags: [0, 1, 2, 3, 4, 6, 11]  # months
+  watch: [rest, europe]  # the source whose ties to far places are drawn
+  month: 6  # July
