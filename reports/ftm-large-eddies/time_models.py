@@ -2,6 +2,7 @@
 when the machine does nothing else."""
 
 import json
+import math
 import os
 
 import jax
@@ -60,6 +61,7 @@ if __name__ == "__main__":
         print("grid", name, out["grid"][name], flush=True)
     for name, step in RUN["runs"].items():
         size = float(name)
+        step = RUN["gas"]["every"] / math.ceil(RUN["gas"]["every"] / step)  # as the run takes it between two pictures
         state = begin()
         if size < RUN["start"]["size"]:
             state = finer(state, round(RUN["start"]["size"] / size))

@@ -1419,8 +1419,8 @@ stages:
       size: 5245
     - path: fit_emulator.py
       hash: md5
-      md5: eeb2ef8297f0cd2286f0d6ee6cb42448
-      size: 13400
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
     - path: grid.py
       hash: md5
       md5: 9b5e8d97d86511b6f7a2601294ead813
@@ -1521,6 +1521,7 @@ stages:
           net:
             wide: 16
             deep: 3
+            look: 3
             reach: 3
             cloud: 0.5
             start: 0.01
@@ -1600,8 +1601,8 @@ stages:
       size: 5245
     - path: fit_emulator.py
       hash: md5
-      md5: eeb2ef8297f0cd2286f0d6ee6cb42448
-      size: 13400
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
     - path: fits/copy_values.eqx
       hash: md5
       md5: 548a04fd7509031d515b657aad6cf72e
@@ -1706,6 +1707,7 @@ stages:
           net:
             wide: 16
             deep: 3
+            look: 3
             reach: 3
             cloud: 0.5
             start: 0.01
@@ -1785,8 +1787,8 @@ stages:
       size: 5245
     - path: fit_emulator.py
       hash: md5
-      md5: eeb2ef8297f0cd2286f0d6ee6cb42448
-      size: 13400
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
     - path: grid.py
       hash: md5
       md5: 9b5e8d97d86511b6f7a2601294ead813
@@ -1887,6 +1889,7 @@ stages:
           net:
             wide: 16
             deep: 3
+            look: 3
             reach: 3
             cloud: 0.5
             start: 0.01
@@ -1966,8 +1969,8 @@ stages:
       size: 5245
     - path: fit_emulator.py
       hash: md5
-      md5: eeb2ef8297f0cd2286f0d6ee6cb42448
-      size: 13400
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
     - path: grid.py
       hash: md5
       md5: 9b5e8d97d86511b6f7a2601294ead813
@@ -2068,6 +2071,7 @@ stages:
           net:
             wide: 16
             deep: 3
+            look: 3
             reach: 3
             cloud: 0.5
             start: 0.01
@@ -3332,8 +3336,8 @@ stages:
       size: 11201
     - path: fit_emulator.py
       hash: md5
-      md5: eeb2ef8297f0cd2286f0d6ee6cb42448
-      size: 13400
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
     - path: fit_grid.py
       hash: md5
       md5: 0922d218e74f907294478040daf20a87
@@ -3380,8 +3384,8 @@ stages:
       size: 3614
     - path: time_models.py
       hash: md5
-      md5: a50d64acaa66877d9ae10852205caa09
-      size: 4190
+      md5: 285ff65d691b17b17c4abe74816f11f1
+      size: 4321
     - path: transport.py
       hash: md5
       md5: 82e5f0ee4914553101a4391faaf63edf
@@ -3474,6 +3478,7 @@ stages:
           net:
             wide: 16
             deep: 3
+            look: 3
             reach: 3
             cloud: 0.5
             start: 0.01
@@ -3683,8 +3688,8 @@ stages:
     outs:
     - path: fits/times.json
       hash: md5
-      md5: ef02d1cf2ef65f56b69a94e526d9514f
-      size: 1211
+      md5: 09dac6c0f0b15b39a906bdd4b5f54c48
+      size: 1210
   fit_emulator:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py score
     deps:
@@ -3698,8 +3703,8 @@ stages:
       size: 5245
     - path: fit_emulator.py
       hash: md5
-      md5: eeb2ef8297f0cd2286f0d6ee6cb42448
-      size: 13400
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
     - path: fits/copy_shares.eqx
       hash: md5
       md5: 50f436ecf87ec13a2cb14452f9ca1579
@@ -3816,6 +3821,7 @@ stages:
           net:
             wide: 16
             deep: 3
+            look: 3
             reach: 3
             cloud: 0.5
             start: 0.01
@@ -3964,8 +3970,8 @@ stages:
       size: 1555
     - path: fit_emulator.py
       hash: md5
-      md5: eeb2ef8297f0cd2286f0d6ee6cb42448
-      size: 13400
+      md5: f844875b11da411f4b6cf55d685ee024
+      size: 13427
     - path: fits/emulator.json
       hash: md5
       md5: eaf866e5fb1c5f9f37051a3cb3dcc0db
@@ -4078,6 +4084,7 @@ stages:
           net:
             wide: 16
             deep: 3
+            look: 3
             reach: 3
             cloud: 0.5
             start: 0.01

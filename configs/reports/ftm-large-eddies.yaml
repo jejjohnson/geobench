@@ -60,7 +60,7 @@ fit_emulator:  # 6.5
   tune: {winds: 12, steps: 30, sensors: 1, seed: 655}  # winds on which the old scheme's K is picked, and how wrong each model usually is
   leak: [0.3, 1.5]  # a leak's rate, as a share of the station's
   test: {winds: 24, steps: 30, sensors: 12, seed: 652}
-  net: {wide: 16, deep: 3, reach: 3, cloud: 0.5, start: 0.01, wind: 3.0}  # channels, hidden layers, how many boxes the gas may go in a minute, σ of the cloud that the shares start from, in boxes, the last layer's first weights as a share of the usual, and m/s by which winds are divided
+  net: {wide: 16, deep: 3, look: 3, reach: 3, cloud: 0.5, start: 0.01, wind: 3.0}  # channels, hidden layers, boxes that a layer looks at along each side, how many boxes the gas may go in a minute, σ of the cloud that the shares start from, in boxes, the last layer's first weights as a share of the usual, and m/s by which winds are divided
   fit: {rounds: 2000, batch: 8, rate: 0.003, last: 0.02, clip: 1.0, seed: 653}  # last: the final rate as a share of the first; clip: the longest gradient
   more: {rounds: 600, rate: 0.001}  # the copy of gas and slopes starts from the copy of the gas
   slope: 1.0  # weight of the gradients' loss

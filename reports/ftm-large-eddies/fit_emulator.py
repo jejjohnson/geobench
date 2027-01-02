@@ -35,7 +35,7 @@ class Layers(eqx.Module):
         wide = [into] + [rule["wide"]] * rule["deep"] + [out]
         keys = jax.random.split(key, len(wide) - 1)
         self.layers = [
-            eqx.nn.Conv2d(a, b, 3, padding=1, padding_mode="CIRCULAR", key=k)
+            eqx.nn.Conv2d(a, b, rule["look"], padding=rule["look"] // 2, padding_mode="CIRCULAR", key=k)
             for a, b, k in zip(wide[:-1], wide[1:], keys, strict=True)
         ]
         last = self.layers[-1]
