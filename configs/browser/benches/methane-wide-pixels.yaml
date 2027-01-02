@@ -10,7 +10,7 @@ hidden: "The emission of 1,200 basins that we made, seen through a wrong wind"
 seen: "163 looks of TROPOMI at the Permian in 2024 and the winds of ERA5"
 rival: straight-line
 verdict: >-
-  A quick formula gives 340 t/h for the Permian. A fit of a map gives 326 (302 to 355 by chance alone), but on made basins it returns only 0.83 of the truth, since its winds are wrong. Corrected, it is 383 t/h (301 to 491), and 55 (42 to 76) for New Mexico's part, of whose haze only 3.1 of 7.6 ppb is its own. New Mexico's part has 64 t/h in the first half of the year and 33 in the second; no random split of the looks is that far apart.
+  A quick formula gives 340 t/h for the Permian. A fit of a map gives 326 (302 to 355 by chance alone), but on made basins it returns only 0.87 of the truth, since its winds are wrong and it loses a tenth even with the right ones. Corrected, it is 362 t/h (287 to 473), and 53 (40 to 69) for New Mexico's part, of whose haze only 3.1 of 7.6 ppb is its own. New Mexico's part has 64 t/h in the first half of the year and 33 in the second; no random split of the looks is that far apart.
 # The figures of the page, by the name of their file: the stage `draw_wide_pixels` writes them for this page.
 figures:
   air: "One look and a year"

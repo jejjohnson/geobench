@@ -40,10 +40,10 @@ function overlap(box, alt) {
 
 // ---- one error at a time, and the cloud of seen against missed
 function errors(box, alt) {
-  const W = { wind: "the wind of the plane's rates", scale: "how many of the small sites are here", days: "which days were flown", curve: "the chance to see a leak", readings: "each reading on its own", sites: "the ground teams' own error" };
+  const W = { days: "which days were flown", wind: "the wind of the plane's rates", scale: "how many of the small sites are here", curve: "the chance to see a leak", readings: "each reading on its own", sites: "the ground teams' own error" };
   views(box, ["one error at a time", "two lines that share them"], 0, [
     (h) => rowsOf(h, alt, [{ words: "all of them together", half: L.total[1], likely: [L.total[0], L.total[2]], colour: "f1" }, ...Object.entries(W).map(([k, w]) => ({ words: w, half: D.alone[k].total[1], likely: [D.alone[k].total[0], D.alone[k].total[2]] }))], { x: [100, 205], ticks: step(100, 200, 25), xlab: "total, t/h", tell: (r) => [big(r.words) + ": the total lies between ", [spanned([r.likely[0], 0, r.likely[1]])], " in 9 of 10 draws."] }),
-    (h) => dots(h, alt, { x: [40, 130], y: [0, 70], xticks: step(50, 125, 25), yticks: step(0, 60, 20), xlab: "seen by the plane, t/h", ylab: "missed, t/h", r: 3, opacity: 0.45, points: () => D.cloud.map(([a, b]) => ({ x: a, y: b, colour: "f2" })), lines: () => [], tell: (q) => ["In this draw the plane saw ", [th(q.x)], " and missed ", [th(q.y)], `. The two go up together (correlation ${num(D.alike, 2)}), so the total moves by ${num(D.joint, 0)} t/h, and not by ${num(D.apart, 0)}.`] }),
+    (h) => dots(h, alt, { x: [40, 130], y: [0, 70], xticks: step(50, 125, 25), yticks: step(0, 60, 20), xlab: "seen by the plane, t/h", ylab: "missed, t/h", r: 3, opacity: 0.45, points: () => D.cloud.map(([a, b]) => ({ x: a, y: b, colour: "f2" })), lines: () => [], tell: (q) => ["In this draw the plane saw ", [th(q.x)], " and missed ", [th(q.y)], `. The two go up together (their ranks have a correlation of ${num(D.alike, 2)}), so the spread of the total is ${num(D.joint, 0)} t/h, and not ${num(D.apart, 0)}.`] }),
   ]);
 }
 

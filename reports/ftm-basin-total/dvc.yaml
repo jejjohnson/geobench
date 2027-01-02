@@ -1,5 +1,5 @@
 # The fits and figures of chapter 29 of the methane series: `pixi run dvc repro reports/ftm-basin-total/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`). Together they take about ten minutes on four cores, and need 12 GB of memory.
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about twenty minutes on four cores, and need 12 GB of memory.
 # The `fetch_*.py` aren't stages: they read archives that are large or grow, and write `data/`, which `data.dvc` holds.
 stages:
   fit_worlds:
@@ -31,12 +31,14 @@ stages:
       - fit_worlds.py
       - fits/footprints.npz
       - pyproject.toml
+      - spread.py
       - uv.lock
       - wide.py
     params:
       - ../../configs/reports/ftm-basin-total.yaml:
           - fit_wide
           - fit_worlds
+          - spread
           - wide
     outs:
       - fits/wide.json
@@ -50,12 +52,14 @@ stages:
       - fit_snapshots.py
       - flights.py
       - pyproject.toml
+      - spread.py
       - uv.lock
       - wide.py
     params:
       - ../../configs/reports/ftm-basin-total.yaml:
           - fit_snapshots
           - flights
+          - spread
           - wide
     outs:
       - fits/snapshots.json
@@ -69,12 +73,14 @@ stages:
       - fit_account.py
       - flights.py
       - pyproject.toml
+      - spread.py
       - uv.lock
       - wide.py
     params:
       - ../../configs/reports/ftm-basin-total.yaml:
           - fit_account
           - flights
+          - spread
           - wide
     outs:
       - fits/account.json
@@ -89,6 +95,7 @@ stages:
       - fits/account.json
       - fits/wide.json
       - pyproject.toml
+      - spread.py
       - uv.lock
       - wide.py
     params:
@@ -96,6 +103,7 @@ stages:
           - fit_compare
           - fit_wide
           - fit_worlds
+          - spread
           - wide
     outs:
       - fits/compare.json
@@ -217,6 +225,7 @@ stages:
       - fits/account.json
       - fits/compare.json
       - pyproject.toml
+      - spread.py
       - uv.lock
       - wide.py
     params:
@@ -224,6 +233,7 @@ stages:
           - fit_compare
           - fit_wide
           - fit_worlds
+          - spread
           - wide
     outs:
       - html/bottom_up_top_down

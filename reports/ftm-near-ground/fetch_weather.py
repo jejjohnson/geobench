@@ -1,13 +1,12 @@
 """Writes `data/`: a year of weather near the ground, from open archives. Not a stage:
 `data.dvc` holds what it wrote. It takes about six minutes, and needs
-`uv run --with numcodecs --with aiohttp --with fsspec --with requests`."""
+`uv run --with numcodecs --with aiohttp --with fsspec`."""
 
 import asyncio
 import csv
 import io
 import sys
 import zipfile
-import zlib
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
@@ -16,10 +15,10 @@ import fsspec
 import h5py
 import numcodecs
 import numpy as np
-import requests
 from pyproj import Proj
 
 from geobench.core.download import download
+from geobench.tutorials.chunks import read_chunk
 from geobench.tutorials.settings import read_settings
 
 
@@ -113,19 +112,6 @@ def balloons():
 
 
 # ---- ERA5
-def _bytes(url, start, size):
-    for _ in range(4):
-        try:
-            got = requests.get(
-                url, headers={"Range": f"bytes={start}-{start + size - 1}"}, timeout=60
-            )
-            got.raise_for_status()
-            return got.content
-        except requests.RequestException:
-            continue
-    raise OSError(url)
-
-
 def era5_month(job):
     """One variable of one month at every place, between the four cells around it."""
     name, month = job
@@ -154,14 +140,13 @@ def era5_month(job):
         ]
         shuffled = field.shuffle
     with ThreadPoolExecutor(8) as pool:
-        raw = list(pool.map(lambda c: _bytes(url, c.byte_offset, c.size), where))
-    parts = []
-    for block in raw:
-        block = zlib.decompress(block)
-        if shuffled:
-            block = np.frombuffer(block, "u1").reshape(4, -1).T.tobytes()
-        parts.append(np.frombuffer(block, "<f4").reshape(t, h, w))
-    field = np.concatenate(parts)[:hours]
+        parts = pool.map(
+            lambda info: read_chunk(
+                url, info.byte_offset, info.size, (t, h, w), shuffled=shuffled
+            ),
+            where,
+        )
+    field = np.concatenate(list(parts))[:hours]
     i, j = row.astype(int), column.astype(int)
     f, g = row - i, column - j
     at = lambda a, b: field[:, i + a - r0, j + b - c0]

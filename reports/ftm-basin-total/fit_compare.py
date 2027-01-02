@@ -6,14 +6,13 @@ import json
 import numpy as np
 import pandas as pd
 from fit_worlds import NEW_MEXICO, PERMIAN
+from spread import NINETY, hidden_spread, ranged
 from wide import HERE
 
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-PARTS = (0.05, 0.5, 0.95)
-NINETY = 1.645  # from a spread to half of a 90 % range
 KINDS = ("oil_gas", "cows", "waste", "other")
 
 
@@ -37,28 +36,21 @@ def pull(a, b):
 
 def together(rows, rng):
     """One number from several that don't agree: their errors as stated, and with one more
-    spread that each of them has and did not tell (flat prior on a grid)."""
+    spread that each of them has and did not tell."""
     logs = np.log([r["rate"] for r in rows])
     own = np.array([spread(r) for r in rows])
     weight = 1 / own**2
     mean = (logs * weight).sum() / weight.sum()
     plain = np.exp(mean + np.array([-NINETY, 0, NINETY]) / np.sqrt(weight.sum()))
     misfit = float((weight * (logs - mean) ** 2).sum())
-    grid = np.linspace(0, 1.5, 301)
-    wide = grid[:, None] ** 2 + own**2
-    middle = (logs / wide).sum(1) / (1 / wide).sum(1)
-    score = -0.5 * (np.log(wide) + (logs - middle[:, None]) ** 2 / wide).sum(
-        1
-    ) - 0.5 * np.log((1 / wide).sum(1))
-    p = np.exp(score - score.max())
-    p /= p.sum()
+    grid, p, middle, error = hidden_spread(logs, own)
     k = rng.choice(len(grid), CONFIG["draws"], p=p)
-    drawn = middle[k] + rng.standard_normal(len(k)) / np.sqrt((1 / wide).sum(1)[k])
+    drawn = middle[k] + rng.standard_normal(len(k)) * error[k]
     return dict(
         stated=plain.tolist(),
         misfit=misfit,
-        honest=np.exp(np.quantile(drawn, PARTS)).tolist(),
-        hidden=np.quantile(grid[k], PARTS).tolist(),
+        honest=ranged(np.exp(drawn)),
+        hidden=ranged(grid[k]),
     )
 
 
@@ -86,13 +78,7 @@ def main():
     weeks = weekly[(weekly.region == "new_mexico") & (weekly.kind == "all")]
     off = np.exp(NINETY * fitted["error"] / fitted["rate"])
     worlds = wide["worlds"]["new_mexico"]
-    ours = wide["weeks"]["new_mexico"]
-    chance = wide["redrawn"]["new_mexico"]
-    # what made worlds lost to a wrong wind, and the chance of having fewer looks
-    few = np.sqrt(wide["looks"] / wide["weeks"]["looks"])
-    noise = np.log(chance[2] / chance[0]) / 2 * few
-    half = np.hypot(np.log(worlds["share"][2] / worlds["share"][0]) / 2, noise)
-    spring = ours / worlds["share"][1]
+    spring = wide["weeks"]["worlds"]["new_mexico"]["range"]
     small = [v * account["teams"]["whole"] for v in account["teams"]["shares"]]
     teams = float(np.mean(small)) + lines["cows"]
     rows = [
@@ -101,7 +87,7 @@ def main():
         row("Ground teams, scaled", "ground", "2021", small[0] + lines["cows"], teams, small[1] + lines["cows"]),
         row("Seen by the plane", "sky", "spring 2024", *lines["seen"], part=True),
         row("The plane's account", "sky", "spring 2024", *lines["total"]),
-        row("TROPOMI, our fit", "sky", "spring 2024", spring * np.exp(-half), spring, spring * np.exp(half)),
+        row("TROPOMI, our fit", "sky", "spring 2024", *spring),
         row("TROPOMI, published", "sky", "spring 2024", weeks.rate.mean() / off, weeks.rate.mean(), weeks.rate.mean() * off),
         row("TROPOMI, our fit, the year", "sky", "2024", *worlds["range"]),
         row("MethaneSAT", "sky", "2024 to 2025", None, CONFIG["methanesat_west"] * CONFIG["others"]["MethaneSAT, 2024 to 2025"][0], None),
@@ -121,7 +107,7 @@ def main():
     made = drawn_up * CONFIG["methane"]["weight"] * CONFIG["methane"]["share"] / 8784e3
     basin = [
         row("The EPA's list", "list", "2020", None, sum(listed["permian"][2020].values()), None),
-        row("Ground teams", "ground", "2021", *np.quantile(g["team_gas"].sum(1), PARTS)),
+        row("Ground teams", "ground", "2021", *ranged(g["team_gas"].sum(1))),
         *(row(k, "sky", k.split(", ")[1], v[1], v[0], v[2]) for k, v in CONFIG["others"].items()),
         row("TROPOMI, our fit", "sky", "2024", *wide["worlds"]["permian"]["range"]),
         row("TROPOMI, published weeks", "sky", "spring 2024", None, weekly[(weekly.region == "permian") & (weekly.kind == "all")].rate.mean(), None),
@@ -143,6 +129,8 @@ def main():
             list_satellite=pull(here, sat),
             satellite_plane=pull(sat, plane),
             published_plane=pull(told, plane),
+            list_published=pull(here, told),
+            list_seen=pull(here, by["Seen by the plane"]),
             ours_published=pull(sat, told),
         ),
         # to bring the plane's seen leaks down to the whole list, every wind would have to

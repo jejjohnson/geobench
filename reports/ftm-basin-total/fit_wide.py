@@ -5,6 +5,7 @@ import json
 
 import numpy as np
 from fit_worlds import NEW_MEXICO, PERMIAN, sources, start
+from spread import ranged
 from wide import (
     AREA,
     COLUMNS,
@@ -24,14 +25,7 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-PARTS = (0.05, 0.5, 0.95)
 REGIONS = dict(new_mexico=NEW_MEXICO, permian=PERMIAN)
-
-
-def ranged(values):
-    """The middle and the 90 % range."""
-    low, middle, high = np.quantile(values, PARTS)
-    return [float(low), float(middle), float(high)]
 
 
 def grid(values):
@@ -46,6 +40,7 @@ def totals(x):
 def mixed_wind():
     """The mean wind of the mixed layer over the wind at 100 m, from the days whose layers
     we have: a stretch, a turn to the left (degrees) and what is left, by hour (UTC)."""
+    c = CONFIG["mixed"]
     with np.load(HERE / "data/layers.npz") as held:
         u, v, height = held["u"], held["v"], held["height"] / 9.80665
         level, time = held["level"], held["time"]
@@ -57,20 +52,22 @@ def mixed_wind():
         depth = held["depth"][hour].astype(float)
         on = np.ix_(
             range(len(hour)),
-            np.flatnonzero(abs(held["lat"] - 32.5) <= 2.5),
-            np.flatnonzero(abs(held["lon"] + 103) <= 3),
+            np.flatnonzero(abs(held["lat"] - c["at"][0]) <= c["around"][0]),
+            np.flatnonzero(abs(held["lon"] - c["at"][1]) <= c["around"][1]),
         )
     k = np.clip(np.searchsorted(level, ground) - 1, 0, len(level) - 2)
     part = np.log(ground / level[k]) / np.log(level[k + 1] / level[k])
     low, high = (np.take_along_axis(height, i[:, None], 1)[:, 0] for i in (k, k + 1))
     floor = low + part * (high - low)
-    within = (height > floor[:, None] + 50) & (height < (floor + depth)[:, None])
+    within = (height > floor[:, None] + c["lowest"]) & (
+        height < (floor + depth)[:, None]
+    )
     heavy = within * np.gradient(level)[None, :, None, None]
     count = within.sum(1)
     mean = (heavy * (u + 1j * v)).sum(1) / np.where(count > 0, heavy.sum(1), np.nan)
     out = []
     for h in np.unique(hour % 24):
-        m = (hour % 24 == h)[:, None, None] & (count >= 2)
+        m = (hour % 24 == h)[:, None, None] & (count >= c["levels"])
         a, b = near[on][m[on]], mean[on][m[on]]
         ratio = (np.conj(a) * b).sum() / (abs(a) ** 2).sum()
         out.append(
@@ -90,11 +87,11 @@ def quick(table, fit):
     """The quick formula: the mean extra over an area against a ring around it, times the
     area's length, the wind and a constant. By region, and its parts."""
     wind, lat, lon = read_wind()
-    out = {}
+    out, c = {}, CONFIG["quick"]
     for name in REGIONS:
         south, north, west, east = WIDE["regions"][name]
         m = inside((south, north, west, east), table["lat"], table["lon"])
-        r = CONFIG["ring"]
+        r = c["ring"]
         around = ~m & inside(
             (south - r, north + r, west - r, east + r), table["lat"], table["lon"]
         )
@@ -102,13 +99,13 @@ def quick(table, fit):
         high = table["methane"] - height_slope(table) * table["height"] / 1e3
         for k in range(fit.look.max() + 1):
             here = fit.look == k
-            if (here & m).sum() >= 6 and (here & around).sum() >= 20:
+            if (here & m).sum() >= c["inside"] and (here & around).sum() >= c["around"]:
                 extra.append(high[here & m].mean() - high[here & around].mean())
                 at = round(table["hour"][here][0])
                 i = (lat >= south) & (lat <= north)
                 j = (lon >= west) & (lon <= east)
                 # the air of the last hours counts, not the moment of the look
-                speed.append(abs(wind[at - 6 : at + 1][:, i][:, :, j].mean()))
+                speed.append(abs(wind[at - c["hours"] : at + 1][:, i][:, :, j].mean()))
         tall, mid = north - south, np.cos(np.radians((south + north) / 2))
         area = (DEGREE * 1e3) ** 2 * tall * (east - west) * mid
         extra, speed = np.mean(extra), np.mean(speed)
@@ -119,7 +116,7 @@ def quick(table, fit):
             speed=speed,
             air=air,
             length=np.sqrt(area) / 1e3,
-            rate=mass * np.sqrt(area) * speed * 3.6 * CONFIG["quick"],
+            rate=mass * np.sqrt(area) * speed * 3.6 * c["constant"],
         )
     return out
 
@@ -161,7 +158,8 @@ def main():
     rng = np.random.default_rng(CONFIG["seed"])
     with np.load(HERE / "fits/footprints.npz") as held:
         table = {k: held[k] for k in COLUMNS}
-        half, day, worlds = (held[k].astype("f4") for k in ("half", "day", "worlds"))
+        half, day, two = (held[k].astype("f4") for k in ("half", "day", "two"))
+        worlds = held["worlds"]
     maps, other = sources()
     prior, loose = start(maps, other)
     slope = slopes(table, day)
@@ -237,6 +235,7 @@ def main():
         plane=again(fit=Fit(table, slope, "plane")),
         bent=again(fit=Fit(table, slope, "bent")),
         half_day=again(fit=Fit(table, slopes(table, half))),
+        two_days=again(fit=Fit(table, slopes(table, two))),
         low=again(start=start(maps, other, CONFIG["totals"][0])),
         high=again(start=start(maps, other, CONFIG["totals"][1])),
         epa=again(
@@ -270,6 +269,7 @@ def main():
         [again_on(rng.multinomial(looks, chance)) for _ in range(CONFIG["redraws"])]
     )
     out["redrawn"] = dict(new_mexico=ranged(drawn[:, 0]), permian=ranged(drawn[:, 1]))
+    right, worlds = (worlds[(worlds[:, 0] > 0) == k] for k in (False, True))
     out["worlds"] = dict(count=len(worlds), winds=len(np.unique(worlds[:, 0])))
     for i, name in enumerate(REGIONS):
         truth, back = worlds[:, 1 + i], worlds[:, 3 + i]
@@ -279,6 +279,14 @@ def main():
             back=np.round(back, 1).tolist(),
             near=int(near.sum()),
             share=ranged(back / truth),
+            # the same with a wind that the fit knows, and by wind
+            right=ranged(right[:, 3 + i] / right[:, 1 + i]),
+            by_wind=ranged(
+                [
+                    np.median((back / truth)[worlds[:, 0] == k])
+                    for k in np.unique(worlds[:, 0])
+                ]
+            ),
             range=ranged(truth[near]),
         )
     shares = worlds[:, 1] / worlds[:, 2], worlds[:, 3] / worlds[:, 4]
@@ -311,7 +319,13 @@ def main():
     )
     first, last = CONFIG["weeks"]
     weeks = np.flatnonzero((fit.month >= first) & (fit.month < last))
-    out["weeks"] = dict(looks=len(weeks), **again(looks=weeks))
+    out["weeks"] = dict(looks=len(weeks), **again(looks=weeks), worlds={})
+    for i, name in enumerate(REGIONS):
+        truth, back = worlds[:, 1 + i], worlds[:, 5 + i]
+        near = abs(back / out["weeks"][name] - 1) < CONFIG["near"]
+        out["weeks"]["worlds"][name] = dict(
+            share=ranged(back / truth), near=int(near.sum()), range=ranged(truth[near])
+        )
 
     # one clear look, as it was seen
     clear = np.bincount(fit.look)

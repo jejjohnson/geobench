@@ -1,6 +1,6 @@
 """Writes `data/ground.npz` and `data/weekly.csv`: what stands on the ground of the basin
 and what others say it gives off, cut from files that were downloaded by hand into one
-folder (`uv run ... python fetch_ground.py FOLDER`). Not a stage: the wells' file alone is
+folder. Not a stage: the wells' file alone is
 3.8 GB.
 
 - `ogim.gpkg`: the Oil and Gas Infrastructure Mapping database v3.1, zenodo.org/records/24505991
@@ -8,6 +8,9 @@ folder (`uv run ... python fetch_ground.py FOLDER`). Not a stage: the wells' fil
 - `Gridded_GHGI_Methane_v2_2018.nc`, `Express_Extension_Gridded_GHGI_Methane_v2_2020.nc`:
   the EPA's list on a map, zenodo.org/records/8367082
 - `tropomi_ch4_22.p` to `_25.p`: weekly fits to TROPOMI, zenodo.org/records/17862304
+
+Run it in this folder with `PYTHONPATH=../../src uv run --locked --with pyarrow python
+fetch_ground.py FOLDER`.
 """
 
 import pickle
@@ -19,10 +22,9 @@ import h5py
 import numpy as np
 import pandas as pd
 import pyarrow.csv
-from scipy.sparse.csgraph import connected_components
-from scipy.spatial import cKDTree
 from wide import AREA, CONFIG as WIDE, DEGREE, HERE, cell_of, inside
 
+from geobench.kb.backends.numpy.clustering import density_clustering
 from geobench.tutorials.settings import read_settings
 
 
@@ -71,8 +73,7 @@ def on_map(lat, lon, values):
 def sites(lat, lon):
     """Which site each well belongs to: wells within some metres of each other are one."""
     at = np.c_[lat, lon * np.cos(np.radians(np.mean(lat)))] * DEGREE
-    near = cKDTree(at).sparse_distance_matrix(cKDTree(at), CONFIG["apart"] / 1e3)
-    return connected_components(near + near.T, directed=False)[1]
+    return density_clustering(at, CONFIG["apart"] / 1e3, 1)
 
 
 def wells(folder):

@@ -22,8 +22,8 @@ stages:
       size: 163133441
     - path: fit_worlds.py
       hash: md5
-      md5: c4de5a0c13f948d28d8066439b4b259e
-      size: 3808
+      md5: f1b4a275bc3c3f8f27ca395d89c097f7
+      size: 4300
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
@@ -34,8 +34,8 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: e0a38a6bff8fc93f43ab8726abe4f085
-      size: 10633
+      md5: 66839fc02ad735fc7043e58c4e6c99e6
+      size: 10684
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_wide:
@@ -52,12 +52,25 @@ stages:
           weeks:
           - 115
           - 143
-          ring: 1.5
-          quick: 2.0
+          quick:
+            constant: 2.0
+            ring: 1.5
+            inside: 6
+            around: 20
+            hours: 6
+          mixed:
+            at:
+            - 32.5
+            - -103.0
+            around:
+            - 2.5
+            - 3.0
+            lowest: 50.0
+            levels: 2
         fit_worlds:
           seed: 29
-          winds: 12
-          each: 100
+          winds: 24
+          each: 50
           scatter:
           - 1.0
           - 2.0
@@ -121,6 +134,10 @@ stages:
             step: 0.33333333
             gust: 1.0
             memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
           noise:
             cell: 6.0
             reading: 12.0
@@ -129,8 +146,8 @@ stages:
     outs:
     - path: fits/footprints.npz
       hash: md5
-      md5: 30a5aa3991af1a702dd2af34029195fb
-      size: 12605013
+      md5: 3cb70fdeb9d3234b18c6ec1c79a7accc
+      size: 21679135
   fit_wide:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_wide.py
     deps:
@@ -152,28 +169,32 @@ stages:
       size: 163133441
     - path: fit_wide.py
       hash: md5
-      md5: 21d38176400f0b94c1aea60203a9267f
-      size: 13185
+      md5: eb9e261ae2fe004b6eac12629a07a71f
+      size: 13959
     - path: fit_worlds.py
       hash: md5
-      md5: c4de5a0c13f948d28d8066439b4b259e
-      size: 3808
+      md5: f1b4a275bc3c3f8f27ca395d89c097f7
+      size: 4300
     - path: fits/footprints.npz
       hash: md5
-      md5: 30a5aa3991af1a702dd2af34029195fb
-      size: 12605013
+      md5: 3cb70fdeb9d3234b18c6ec1c79a7accc
+      size: 21679135
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
       size: 2737
+    - path: spread.py
+      hash: md5
+      md5: 7c8a95fe4b938585d29e0f21c979cec0
+      size: 1293
     - path: uv.lock
       hash: md5
       md5: adf01d58afe096e3c2342cfeddb83b33
       size: 97396
     - path: wide.py
       hash: md5
-      md5: e0a38a6bff8fc93f43ab8726abe4f085
-      size: 10633
+      md5: 66839fc02ad735fc7043e58c4e6c99e6
+      size: 10684
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_wide:
@@ -190,12 +211,25 @@ stages:
           weeks:
           - 115
           - 143
-          ring: 1.5
-          quick: 2.0
+          quick:
+            constant: 2.0
+            ring: 1.5
+            inside: 6
+            around: 20
+            hours: 6
+          mixed:
+            at:
+            - 32.5
+            - -103.0
+            around:
+            - 2.5
+            - 3.0
+            lowest: 50.0
+            levels: 2
         fit_worlds:
           seed: 29
-          winds: 12
-          each: 100
+          winds: 24
+          each: 50
           scatter:
           - 1.0
           - 2.0
@@ -210,6 +244,12 @@ stages:
           - 0.5
           - 2.0
           lumps: 0.7
+        spread:
+          grid:
+          - 0.0
+          - 3.0
+          - 601
+          usual: 0.5
         wide:
           grid:
             box:
@@ -259,6 +299,10 @@ stages:
             step: 0.33333333
             gust: 1.0
             memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
           noise:
             cell: 6.0
             reading: 12.0
@@ -267,8 +311,8 @@ stages:
     outs:
     - path: fits/wide.json
       hash: md5
-      md5: bde20d31f64091dd1da13907986d88a4
-      size: 135062
+      md5: 30ea64fc54ef1d719c1ff0f81e23aa22
+      size: 86666
   fit_snapshots:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_snapshots.py
     deps:
@@ -290,8 +334,8 @@ stages:
       size: 566358
     - path: fit_snapshots.py
       hash: md5
-      md5: 192b84c98b4b4d0642d5ecabdbc8d92a
-      size: 8879
+      md5: c2441ee14a5802e2e73e04508e8fb085
+      size: 8101
     - path: flights.py
       hash: md5
       md5: b974237673ee85d2f23fa6f7657a8379
@@ -300,14 +344,18 @@ stages:
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
       size: 2737
+    - path: spread.py
+      hash: md5
+      md5: 7c8a95fe4b938585d29e0f21c979cec0
+      size: 1293
     - path: uv.lock
       hash: md5
       md5: adf01d58afe096e3c2342cfeddb83b33
       size: 97396
     - path: wide.py
       hash: md5
-      md5: e0a38a6bff8fc93f43ab8726abe4f085
-      size: 10633
+      md5: 66839fc02ad735fc7043e58c4e6c99e6
+      size: 10684
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_snapshots:
@@ -325,13 +373,11 @@ stages:
           top: 0.05
           bins: 30
           games: 20000
+          whole: 100
+          fewest: 1000
           example: May 2024
           worst: 1000.0
           least: 0.1
-          spreads:
-          - 0.0
-          - 1.0
-          - 201
           more:
           - 1
           - 2
@@ -346,6 +392,12 @@ stages:
           - blur
           - ceiling
           cut: 100.0
+        spread:
+          grid:
+          - 0.0
+          - 3.0
+          - 601
+          usual: 0.5
         wide:
           grid:
             box:
@@ -395,6 +447,10 @@ stages:
             step: 0.33333333
             gust: 1.0
             memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
           noise:
             cell: 6.0
             reading: 12.0
@@ -403,8 +459,8 @@ stages:
     outs:
     - path: fits/snapshots.json
       hash: md5
-      md5: 341d3f81098c964f92d75d55f50ae3eb
-      size: 13694
+      md5: 560a34c849c66e5a61be587620ce20bb
+      size: 13708
   fit_account:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_account.py
     deps:
@@ -426,8 +482,8 @@ stages:
       size: 566358
     - path: fit_account.py
       hash: md5
-      md5: 88d0756fbc3b787a7de9ebf9fc6b278b
-      size: 10822
+      md5: 60ba43492e672bbab07cfdd05b896ea3
+      size: 11941
     - path: flights.py
       hash: md5
       md5: b974237673ee85d2f23fa6f7657a8379
@@ -436,14 +492,18 @@ stages:
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
       size: 2737
+    - path: spread.py
+      hash: md5
+      md5: 7c8a95fe4b938585d29e0f21c979cec0
+      size: 1293
     - path: uv.lock
       hash: md5
       md5: adf01d58afe096e3c2342cfeddb83b33
       size: 97396
     - path: wide.py
       hash: md5
-      md5: e0a38a6bff8fc93f43ab8726abe4f085
-      size: 10633
+      md5: 66839fc02ad735fc7043e58c4e6c99e6
+      size: 10684
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_account:
@@ -460,6 +520,11 @@ stages:
             mean: 5.0
             spread: 0.9
             looks: 3
+          other:
+            half: 81.0
+            power: 1.3
+            best: 0.8
+            misread: 1.83
         flights:
           step: 0.01
           wind: 3.0
@@ -469,6 +534,12 @@ stages:
           - blur
           - ceiling
           cut: 100.0
+        spread:
+          grid:
+          - 0.0
+          - 3.0
+          - 601
+          usual: 0.5
         wide:
           grid:
             box:
@@ -518,6 +589,10 @@ stages:
             step: 0.33333333
             gust: 1.0
             memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
           noise:
             cell: 6.0
             reading: 12.0
@@ -526,8 +601,8 @@ stages:
     outs:
     - path: fits/account.json
       hash: md5
-      md5: c9be8eb81248bdba9ac1017f2c77a25c
-      size: 51010
+      md5: 740e32291082bf39d2d8ae21a8011e6d
+      size: 51152
   fit_compare:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_compare.py
     deps:
@@ -545,32 +620,36 @@ stages:
       size: 699
     - path: fit_compare.py
       hash: md5
-      md5: 59f1a165c461a93d9e9d8aeb116eff13
-      size: 7340
+      md5: b686aa2547bdb68b0ce641e2ac410caa
+      size: 6678
     - path: fit_worlds.py
       hash: md5
-      md5: c4de5a0c13f948d28d8066439b4b259e
-      size: 3808
+      md5: f1b4a275bc3c3f8f27ca395d89c097f7
+      size: 4300
     - path: fits/account.json
       hash: md5
-      md5: c9be8eb81248bdba9ac1017f2c77a25c
-      size: 51010
+      md5: 740e32291082bf39d2d8ae21a8011e6d
+      size: 51152
     - path: fits/wide.json
       hash: md5
-      md5: bde20d31f64091dd1da13907986d88a4
-      size: 135062
+      md5: 30ea64fc54ef1d719c1ff0f81e23aa22
+      size: 86666
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
       size: 2737
+    - path: spread.py
+      hash: md5
+      md5: 7c8a95fe4b938585d29e0f21c979cec0
+      size: 1293
     - path: uv.lock
       hash: md5
       md5: adf01d58afe096e3c2342cfeddb83b33
       size: 97396
     - path: wide.py
       hash: md5
-      md5: e0a38a6bff8fc93f43ab8726abe4f085
-      size: 10633
+      md5: 66839fc02ad735fc7043e58c4e6c99e6
+      size: 10684
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_compare:
@@ -619,12 +698,25 @@ stages:
           weeks:
           - 115
           - 143
-          ring: 1.5
-          quick: 2.0
+          quick:
+            constant: 2.0
+            ring: 1.5
+            inside: 6
+            around: 20
+            hours: 6
+          mixed:
+            at:
+            - 32.5
+            - -103.0
+            around:
+            - 2.5
+            - 3.0
+            lowest: 50.0
+            levels: 2
         fit_worlds:
           seed: 29
-          winds: 12
-          each: 100
+          winds: 24
+          each: 50
           scatter:
           - 1.0
           - 2.0
@@ -639,6 +731,12 @@ stages:
           - 0.5
           - 2.0
           lumps: 0.7
+        spread:
+          grid:
+          - 0.0
+          - 3.0
+          - 601
+          usual: 0.5
         wide:
           grid:
             box:
@@ -688,6 +786,10 @@ stages:
             step: 0.33333333
             gust: 1.0
             memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
           noise:
             cell: 6.0
             reading: 12.0
@@ -696,8 +798,8 @@ stages:
     outs:
     - path: fits/compare.json
       hash: md5
-      md5: c5e68d8c37dc76d134a0e678cdbfcf43
-      size: 4896
+      md5: 4b476b01facfdcde9aec5a91fb669f98
+      size: 4934
   draw_seen_missed_diffuse:
     cmd: env PYTHONPATH=../../src uv run --locked python 
       draw_seen_missed_diffuse.py
@@ -776,16 +878,16 @@ stages:
       size: 1278
     - path: fits/account.json
       hash: md5
-      md5: c9be8eb81248bdba9ac1017f2c77a25c
-      size: 51010
+      md5: 740e32291082bf39d2d8ae21a8011e6d
+      size: 51152
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
       size: 2737
     - path: seen_missed_diffuse.js
       hash: md5
-      md5: aafce7346005c66e92bfde5b5fcdb590
-      size: 7976
+      md5: c2b66f2f43026d24d7f6f3f75feea94b
+      size: 8003
     - path: uv.lock
       hash: md5
       md5: adf01d58afe096e3c2342cfeddb83b33
@@ -793,13 +895,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-seen-missed-diffuse
       hash: md5
-      md5: a29a72b245c5912ed83bd8ba6cd6ed82.dir
-      size: 471684
+      md5: df74b73f77e3f778dd1f19d6b6b55994.dir
+      size: 472332
       nfiles: 6
     - path: html/seen_missed_diffuse
       hash: md5
-      md5: a29a72b245c5912ed83bd8ba6cd6ed82.dir
-      size: 471684
+      md5: df74b73f77e3f778dd1f19d6b6b55994.dir
+      size: 472332
       nfiles: 6
   draw_annual_totals:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_annual_totals.py
@@ -866,7 +968,7 @@ stages:
       size: 15234
     - path: annual_totals.js
       hash: md5
-      md5: 1dd11de2ab1e03705a9f2bfe8050d661
+      md5: 62a5216421248e5a07b105ef047f2c25
       size: 4346
     - path: basin.js
       hash: md5
@@ -882,8 +984,8 @@ stages:
       size: 1278
     - path: fits/snapshots.json
       hash: md5
-      md5: 341d3f81098c964f92d75d55f50ae3eb
-      size: 13694
+      md5: 560a34c849c66e5a61be587620ce20bb
+      size: 13708
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
@@ -895,13 +997,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-annual-totals
       hash: md5
-      md5: b2c1f6d9423cb4ee70c6ccbf326d88c0.dir
-      size: 205473
+      md5: f5bba05f68f0e198061e6f099a0837ef.dir
+      size: 205503
       nfiles: 5
     - path: html/annual_totals
       hash: md5
-      md5: b2c1f6d9423cb4ee70c6ccbf326d88c0.dir
-      size: 205473
+      md5: f5bba05f68f0e198061e6f099a0837ef.dir
+      size: 205503
       nfiles: 5
   draw_wide_pixels:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_wide_pixels.py
@@ -984,8 +1086,8 @@ stages:
       size: 1278
     - path: fits/wide.json
       hash: md5
-      md5: bde20d31f64091dd1da13907986d88a4
-      size: 135062
+      md5: 30ea64fc54ef1d719c1ff0f81e23aa22
+      size: 86666
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
@@ -996,12 +1098,12 @@ stages:
       size: 97396
     - path: wide.py
       hash: md5
-      md5: e0a38a6bff8fc93f43ab8726abe4f085
-      size: 10633
+      md5: 66839fc02ad735fc7043e58c4e6c99e6
+      size: 10684
     - path: wide_pixels.js
       hash: md5
-      md5: 73fc91ae6062755e52a468e77d599b8f
-      size: 6993
+      md5: c338a51fbe48aee94a099e886e759723
+      size: 7036
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         wide:
@@ -1053,6 +1155,10 @@ stages:
             step: 0.33333333
             gust: 1.0
             memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
           noise:
             cell: 6.0
             reading: 12.0
@@ -1061,13 +1167,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-wide-pixels
       hash: md5
-      md5: fc2fa8004096a6920d72a0a4ed2a575c.dir
-      size: 496265
+      md5: de4dd7bcf330fc010ae5eb6b4047b349.dir
+      size: 500025
       nfiles: 8
     - path: html/wide_pixels
       hash: md5
-      md5: fc2fa8004096a6920d72a0a4ed2a575c.dir
-      size: 496265
+      md5: de4dd7bcf330fc010ae5eb6b4047b349.dir
+      size: 500025
       nfiles: 8
   draw_bottom_up_top_down:
     cmd: env PYTHONPATH=../../src uv run --locked python 
@@ -1155,36 +1261,40 @@ stages:
       size: 1278
     - path: fit_compare.py
       hash: md5
-      md5: 59f1a165c461a93d9e9d8aeb116eff13
-      size: 7340
+      md5: b686aa2547bdb68b0ce641e2ac410caa
+      size: 6678
     - path: fit_wide.py
       hash: md5
-      md5: 21d38176400f0b94c1aea60203a9267f
-      size: 13185
+      md5: eb9e261ae2fe004b6eac12629a07a71f
+      size: 13959
     - path: fit_worlds.py
       hash: md5
-      md5: c4de5a0c13f948d28d8066439b4b259e
-      size: 3808
+      md5: f1b4a275bc3c3f8f27ca395d89c097f7
+      size: 4300
     - path: fits/account.json
       hash: md5
-      md5: c9be8eb81248bdba9ac1017f2c77a25c
-      size: 51010
+      md5: 740e32291082bf39d2d8ae21a8011e6d
+      size: 51152
     - path: fits/compare.json
       hash: md5
-      md5: c5e68d8c37dc76d134a0e678cdbfcf43
-      size: 4896
+      md5: 4b476b01facfdcde9aec5a91fb669f98
+      size: 4934
     - path: pyproject.toml
       hash: md5
       md5: f24c7e05bd7d1c4fce2b20f60ddf080e
       size: 2737
+    - path: spread.py
+      hash: md5
+      md5: 7c8a95fe4b938585d29e0f21c979cec0
+      size: 1293
     - path: uv.lock
       hash: md5
       md5: adf01d58afe096e3c2342cfeddb83b33
       size: 97396
     - path: wide.py
       hash: md5
-      md5: e0a38a6bff8fc93f43ab8726abe4f085
-      size: 10633
+      md5: 66839fc02ad735fc7043e58c4e6c99e6
+      size: 10684
     params:
       ../../configs/reports/ftm-basin-total.yaml:
         fit_compare:
@@ -1233,12 +1343,25 @@ stages:
           weeks:
           - 115
           - 143
-          ring: 1.5
-          quick: 2.0
+          quick:
+            constant: 2.0
+            ring: 1.5
+            inside: 6
+            around: 20
+            hours: 6
+          mixed:
+            at:
+            - 32.5
+            - -103.0
+            around:
+            - 2.5
+            - 3.0
+            lowest: 50.0
+            levels: 2
         fit_worlds:
           seed: 29
-          winds: 12
-          each: 100
+          winds: 24
+          each: 50
           scatter:
           - 1.0
           - 2.0
@@ -1253,6 +1376,12 @@ stages:
           - 0.5
           - 2.0
           lumps: 0.7
+        spread:
+          grid:
+          - 0.0
+          - 3.0
+          - 601
+          usual: 0.5
         wide:
           grid:
             box:
@@ -1302,6 +1431,10 @@ stages:
             step: 0.33333333
             gust: 1.0
             memory: 3.0
+            hours:
+            - 12
+            - 24
+            - 48
           noise:
             cell: 6.0
             reading: 12.0
@@ -1310,11 +1443,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-bottom-up-top-down
       hash: md5
-      md5: 6be64ea66d7bf6108ef769dac30ade58.dir
-      size: 223969
+      md5: 649818472ee306b3fad6daba67d245f0.dir
+      size: 224203
       nfiles: 6
     - path: html/bottom_up_top_down
       hash: md5
-      md5: 6be64ea66d7bf6108ef769dac30ade58.dir
-      size: 223969
+      md5: 649818472ee306b3fad6daba67d245f0.dir
+      size: 224203
       nfiles: 6

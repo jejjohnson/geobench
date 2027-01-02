@@ -18,7 +18,20 @@ SHAPE = (len(LATS), len(LONS))
 DEGREE = 111.2  # km in a degree of latitude
 AREA = (DEGREE * 1e3 * STEP) ** 2 * np.cos(np.radians(LATS))[:, None] * np.ones(SHAPE)
 START = np.datetime64("2024-01-01T00", "h").astype("i8")
-COLUMNS = ["look", "hour", "cell", "methane", "count", "height", "pressure", "kernel", "lat", "lon", "albedo", "time_of_day"]
+COLUMNS = [
+    "look",
+    "hour",
+    "cell",
+    "methane",
+    "count",
+    "height",
+    "pressure",
+    "kernel",
+    "lat",
+    "lon",
+    "albedo",
+    "time_of_day",
+]
 
 
 def inside(box, lat, lon):

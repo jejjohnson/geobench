@@ -22,21 +22,22 @@ from plumax.population.fitting import TMTPPPosterior
 from plumax.population.marks import LognormalMark
 from plumax.population.totals import total_emission
 from scipy.optimize import minimize
-from scipy.special import expit
-from scipy.stats import norm as bell
+from scipy.special import expit, logit
+from scipy.stats import norm as bell, spearmanr
+from spread import NINETY, ranged
 from wide import HERE
 
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-PARTS = (0.05, 0.5, 0.95)
 CUT = FLIGHTS["cut"]
 
 
-def ranged(values):
-    """The middle and the 90 % range."""
-    return [float(v) for v in np.quantile(values, PARTS)]
+def half(values):
+    """A spread from the 90 % range, which a few wild draws don't move."""
+    low, _, high = ranged(values)
+    return (high - low) / 2 / NINETY
 
 
 def survey():
@@ -60,20 +61,22 @@ def survey():
     )
 
 
-def lines(s, rate, wind, line, drawn=None):
+def lines(s, told, line, drawn=None, off=1.0):
     """What was seen above the cut, what was missed there, t/h, and the number of leaks
-    above it that are on at one moment. `drawn` says how often each day counts: the
-    places that the drawn days saw then tell by how much all places go up or down."""
+    above it that are on at one moment. `told` is the rate that the plane reports, which
+    the curve of the chance was learned with, and `off` the truth over it. `drawn` says
+    how often each day counts: what those days saw then stands for the whole box, by the
+    area that they covered."""
+    rate = told * off
     use = rate >= CUT
-    shut = 1 / chance(rate[use], wind[use], line) - 1
-    each = 1 / s["at"].sum(0)[use]
-    part = np.stack([rate[use] / 1e3, rate[use] / 1e3 * shut, 1 + shut]) * each
+    shut = 1 / chance(told[use], s["wind"][use], line) - 1
+    part = np.stack([rate[use] / 1e3, rate[use] / 1e3 * shut, 1 + shut])
     if drawn is None:
-        return part.sum(1)
-    n = drawn @ s["at"][:, use]
-    on = n > 0
-    again = part[:, on] / each[on] * drawn[s["day"][use]][on] / n[on]
-    return part.sum(1) * again.sum(1) / part[:, on].sum(1)
+        return (part / s["at"].sum(0)[use]).sum(1)
+    n = np.maximum(drawn @ s["at"][:, use], 1)
+    covered = CELL[np.tensordot(drawn, s["looks"], 1) > 0].sum()
+    whole = CELL[s["looks"].sum(0) > 0].sum()
+    return (part * drawn[s["day"][use]] / n).sum(1) * whole / covered
 
 
 def account(s, rng, which=("days", "wind", "curve", "readings", "sites", "scale")):
@@ -90,11 +93,15 @@ def account(s, rng, which=("days", "wind", "curve", "readings", "sites", "scale"
     lines_of, middle, many = curves(), middle_line(), len(s["days"])
     known = s["rate"][s["known"]]
     doubt = np.nan_to_num(s["doubt"] / s["rate"], nan=0.0)
-    out = []
-    for _ in range(CONFIG["draws"]):
-        drawn = None
-        if "days" in which:
-            drawn = rng.multinomial(many, np.ones(many) / many).astype(float)
+    out, days = [], [None] * CONFIG["draws"]
+    lean = np.ones(3)
+    if "days" in which:
+        days = rng.multinomial(many, np.ones(many) / many, CONFIG["draws"]) * 1.0
+        # fewer days see mostly the places that were looked at often, which hold more
+        # leaks than others: only the scatter of the days counts, not this lean
+        again = [lines(s, s["rate"], middle, d) for d in days]
+        lean = lines(s, s["rate"], middle) / np.median(again, axis=0)
+    for drawn in days:
         factor = np.ones(many)
         if "wind" in which:
             shared, own = CONFIG["shared_wind"], CONFIG["day_wind"]
@@ -103,17 +110,16 @@ def account(s, rng, which=("days", "wind", "curve", "readings", "sites", "scale"
                 - shared**2 / 2
                 + rng.normal(-(own**2) / 2, own, many)
             )
-        rate = s["rate"].copy()
+        # a stronger wind makes every leak larger, seen or missed
+        told, off = s["rate"].copy(), factor[s["day"]]
         if "readings" in which:
-            rate[~s["known"]] = rng.choice(known, (~s["known"]).sum())
-            rate = rate * np.exp(rng.normal(-doubt / 2, 1) * doubt)
+            told[~s["known"]] = rng.choice(known, (~s["known"]).sum())
+            off = off * np.exp(rng.normal(-doubt / 2, 1) * doubt)
         line = middle
         if "curve" in which:
             k = rng.integers(len(lines_of["half"]))
             line = {n: v[k] for n, v in lines_of.items()}
-        # a stronger wind makes every reading larger, and every leak harder to see
-        blow = factor[s["day"]]
-        seen, missed, count = lines(s, rate * blow, s["wind"] * blow, line, drawn)
+        seen, missed, count = lean * lines(s, told, line, drawn, off)
         share = rng.uniform(*shares) if "scale" in which else np.mean(shares)
         sites = rng.choice(small) if "sites" in which else small.mean()
         out.append([seen, missed, sites * share, cows, count])
@@ -124,7 +130,7 @@ def fitted(s):
     """The same plumes through plumax's `total_emission`: a lognormal law of sizes above
     the cut, and the leaks that are on at one moment as events of an hour."""
     line = middle_line()
-    _, _, count = lines(s, s["rate"], s["wind"], line)
+    _, _, count = lines(s, s["rate"], line)
     use = s["rate"] >= CUT
     weight = 1 / s["at"].sum(0)[use] / chance(s["rate"][use], s["wind"][use], line)
     logs = np.log(s["rate"][use])
@@ -172,6 +178,18 @@ def fitted(s):
     )
 
 
+def other(s, seen):
+    """The large leaks with the curve of chapter 28, which is for the real size of a leak
+    and takes the readings as right in the middle, not on average."""
+    c, line = CONFIG["other"], middle_line()
+    line |= dict(half=np.log(c["half"]), power=c["power"], ceiling=logit(c["best"]))
+    _, missed, _ = lines(s, s["rate"], line)
+    high = np.exp(np.log(c["misread"]) ** 2 / 2)
+    return dict(
+        missed=float(missed), high=float(high), total=float((seen + missed) / high)
+    )
+
+
 def misread(rng):
     """A made field whose readings are off: the chance goes with the leak itself, and we
     count with its reading. The account over the truth, above the cut."""
@@ -195,7 +213,7 @@ def main():
     rng = np.random.default_rng(CONFIG["seed"])
     s = survey()
     draws, shares, small, g = account(s, rng)
-    plain = lines(s, s["rate"], s["wind"], middle_line())
+    plain = lines(s, s["rate"], middle_line())
     whole = draws[:, :4].sum(1)
     n = s["at"].sum(0)
     edges = [0, 50, 100, 200, 500, 1000, 1e9]
@@ -206,7 +224,7 @@ def main():
     for name in ("days", "wind", "curve", "readings", "sites", "scale"):
         lone = account(s, rng, (name,))[0]
         alone[name] = dict(
-            total=ranged(lone[:, :4].sum(1)), spread=float(lone[:, :4].sum(1).std())
+            total=ranged(lone[:, :4].sum(1)), spread=half(lone[:, :4].sum(1))
         )
     first = int(np.flatnonzero(g["team_edges"] == CUT)[0])
     teams = g["team_gas"].sum(1).mean()
@@ -215,6 +233,7 @@ def main():
     out = dict(
         plumes=len(s["rate"]),
         unsized=int((~s["known"]).sum()),
+        filled=float(part[~s["known"] & (s["rate"] >= CUT)].sum()),
         days=len(s["days"]),
         looks=float((s["looks"].sum(0) * CELL).sum() / CELL.sum()),
         covered=float(CELL[s["looks"].sum(0) > 0].sum() / CELL.sum()),
@@ -241,11 +260,11 @@ def main():
             total=ranged(whole),
         ),
         mean=[float(v) for v in draws[:, :4].mean(0)],
-        spreads=[float(v) for v in draws[:, :3].std(0)],
+        spreads=[half(v) for v in draws[:, :3].T],
         # adding the errors as if the lines had nothing in common
-        joint=float(whole.std()),
-        apart=float(np.sqrt((draws[:, :3].std(0) ** 2).sum())),
-        alike=float(np.corrcoef(draws[:, 0], draws[:, 1])[0, 1]),
+        joint=half(whole),
+        apart=half(sum(rng.permutation(v) for v in draws[:, :4].T)),
+        alike=float(spearmanr(draws[:, 0], draws[:, 1]).statistic),
         cloud=np.round(draws[:400, :3], 1).tolist(),
         histogram=dict(
             edges=[0, 300, 60],
@@ -273,6 +292,7 @@ def main():
         ),
         fitted=fitted(s),
         misread=misread(rng),
+        other=other(s, plain[0]),
         map=dict(
             lat=np.round(s["lat"], 3).tolist(),
             lon=np.round(s["lon"], 3).tolist(),

@@ -10,7 +10,7 @@ hidden: "The true total, which nobody knows"
 seen: "The EPA's list on a map, the plane's account, two fits of TROPOMI, ground teams and MethaneSAT"
 rival: straight-line
 verdict: >-
-  The list has 22 t/h for 2020 and 39 with the gas output of 2024. The plane's account (151) is 2.3 of their common errors away, and the leaks it saw are already twice the list. But the plane and the published fit of TROPOMI (87) are 2.0 apart too. Together the numbers from the sky say 128 t/h (106 to 153) if every error bar is believed, and 117 (62 to 200) with an error that nobody told.
+  The list has 22 t/h for 2020 and 39 with the gas output of 2024. The plane's account (151) is 2.3 of their common errors away, and the leaks it saw are already twice the list. But the plane and the published fit of TROPOMI (87) are 1.9 apart too. Together the numbers from the sky say 124 t/h (102 to 150) for that spring if every error bar is believed, and 112 (68 to 166) with an error that nobody told.
 # The figures of the page, by the name of their file: the stage `draw_bottom_up_top_down` writes them for this page.
 figures:
   totals: "Every total we have"

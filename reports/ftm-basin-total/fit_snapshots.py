@@ -16,20 +16,14 @@ from flights import (
     read_flights,
     spot,
 )
-from scipy.stats import norm
+from spread import NINETY, hidden_spread, ranged
 from wide import HERE
 
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-PARTS = (0.05, 0.5, 0.95)
 LINE = middle_line()
-
-
-def ranged(values):
-    """The middle and the 90 % range."""
-    return [float(v) for v in np.quantile(values, PARTS)]
 
 
 def read(campaign):
@@ -57,8 +51,8 @@ def read(campaign):
 
 def total(c, square, drawn=None, rate=None, count=None, weight=None):
     """t/h from a square: each plume's rate over its chance and over the looks at its
-    place. With `drawn`, how often each day counts, the places that those days saw tell
-    by how much the whole square goes up or down."""
+    place. With `drawn`, how often each day counts, what those days saw stands for the
+    whole square by the area that they covered."""
     at = c["there"] & square[c["row"], c["column"]]
     rate = c["rate"] if rate is None else rate
     weight = c["weight"] if weight is None else weight
@@ -67,9 +61,9 @@ def total(c, square, drawn=None, rate=None, count=None, weight=None):
     if drawn is None:
         return each.sum()
     n = drawn @ c["at"][:, at]
-    on = n > 0
-    again = part[on] * drawn[c["day"]][at][on] / n[on]
-    return each.sum() * again.sum() / each[on].sum() if each[on].sum() > 0 else np.nan
+    covered = CELL[square & (np.tensordot(drawn, c["looks"], 1) > 0)].sum()
+    again = part * drawn[c["day"]][at] / np.maximum(n, 1)
+    return again.sum() * CELL[square].sum() / covered
 
 
 def one_day(c, square, k):
@@ -80,25 +74,6 @@ def one_day(c, square, k):
         return share, None
     part = (c["rate"] * c["weight"] / 1e3)[at] / c["at"][k, at]
     return share, part.sum() / share
-
-
-def moves(logs, errors):
-    """How much the emission itself moves between campaigns: a spread of the logarithms,
-    beyond each campaign's own error, with a flat prior on a grid."""
-    grid = np.linspace(*CONFIG["spreads"][:2], int(CONFIG["spreads"][2]))
-    wide = grid[:, None] ** 2 + errors**2
-    mean = (logs / wide).sum(1) / (1 / wide).sum(1)
-    score = -0.5 * (np.log(wide) + (logs - mean[:, None]) ** 2 / wide).sum(1)
-    score -= 0.5 * np.log((1 / wide).sum(1))  # the mean is unknown too
-    p = np.exp(score - score.max())
-    p /= p.sum()
-    cumulative = np.cumsum(p)
-    return (
-        grid,
-        p,
-        [float(grid[np.searchsorted(cumulative, q)]) for q in PARTS],
-        float(mean @ p),
-    )
 
 
 def game(rate, weight, rng):
@@ -117,7 +92,9 @@ def game(rate, weight, rng):
         draws=[],
     )
     for k in CONFIG["numbers"]:
-        games = max(int(CONFIG["games"] * min(1, 100 / k)), 1000)
+        games = max(
+            int(CONFIG["games"] * min(1, CONFIG["whole"] / k)), CONFIG["fewest"]
+        )
         drawn = rng.choice(len(rate), (games, k), p=weight)
         means = rate[drawn].mean(1) / true
         bins = np.histogram(means, np.linspace(0, 3, CONFIG["bins"] + 1))[0]
@@ -196,12 +173,12 @@ def main():
     # six snapshots: what moves beyond the days that happened to be flown
     logs = np.log([c["rate"] for c in out["campaigns"]])
     errors = np.array([c["spread"] for c in out["campaigns"]])
-    grid, p, spread, mean = moves(logs, errors)
+    grid, p, mean, _ = hidden_spread(logs, errors)
     drawn = rng.choice(grid, CONFIG["games"], p=p)
     own = rng.choice(errors, CONFIG["games"])
     out["moves"] = dict(
-        spread=spread,
-        middle=float(np.exp(mean)),
+        spread=ranged(drawn),
+        middle=float(np.exp(mean @ p)),
         ratio=float(np.exp(logs.max() - logs.min())),
         # truth over what so many snapshots say, if each campaign is like these six
         factor=[
@@ -217,7 +194,7 @@ def main():
             for k in CONFIG["more"]
         ],
         # without what moves between campaigns
-        alone=float(np.exp(norm.ppf(PARTS[-1]) * np.median(errors))),
+        alone=float(np.exp(NINETY * np.median(errors))),
     )
     logs_in = [np.log(c["rate"]) for c in out["campaigns"] if "2021" in c["name"]]
     out["same_year"] = float(np.exp(abs(logs_in[0] - logs_in[1])))

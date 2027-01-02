@@ -4,7 +4,7 @@ const D = DATA, C = D.campaigns;
 // ---- six campaigns and three error bars for each
 function six(box, alt) {
   const K = [["readings", "errors of the readings"], ["leaks", "other leaks"], ["days", "other days"]];
-  swap(box, K.map(([, w]) => w), 0, (host, k) => { const [n] = K[k]; rowsOf(host, alt, C.map((c) => ({ words: c.name, half: c.rate, likely: [c[n][0], c[n][2]], c, colour: "f1" })), { first: 3, x: [0, 40], ticks: step(0, 40, 10), xlab: "t/h from the square, leaks above 100 kg/h", tell: (r) => [`${r.words}: `, [th(r.half)], `, ${from(r.c[n])} if ${["only the readings are off", "other leaks had been on", "other days had been flown"][k]}. ${r.c.plumes} plumes, ${num(r.c.looks, 1)} looks at each place.`] }); });
+  swap(box, K.map(([, w]) => w), 0, (host, k) => { const [n] = K[k]; rowsOf(host, alt, C.map((c) => ({ words: c.name, half: c.rate, likely: [c[n][0], c[n][2]], c, colour: "f1" })), { first: 3, x: [0, 44], ticks: step(0, 40, 10), xlab: "t/h from the square, leaks above 100 kg/h", tell: (r) => [`${r.words}: `, [th(r.half)], `, ${from(r.c[n])} if ${["only the readings are off", "other leaks had been on", "other days had been flown"][k]}. ${r.c.plumes} plumes, ${num(r.c.looks, 1)} looks at each place.`] }); });
 }
 
 // ---- the days of one campaign

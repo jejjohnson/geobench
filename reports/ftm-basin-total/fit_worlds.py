@@ -7,6 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from wide import (
     AREA,
+    CONFIG as MAP,
     HERE,
     SHAPE,
     Fit,
@@ -22,7 +23,9 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-PRIOR = read_settings(HERE / "fit_wide.py")["prior"]
+WIDE = read_settings(HERE / "fit_wide.py")
+PRIOR = WIDE["prior"]
+HOURS = MAP["footprint"]["hours"]  # how long air is followed: some, ours, more
 NEW_MEXICO, PERMIAN = (region(r).ravel() for r in ("new_mexico", "permian"))
 
 
@@ -61,13 +64,17 @@ def world(maps, other, rng):
 
 
 def one_wind(job):
-    """Worlds under one wrong wind: the truth and the fit's answer for both regions."""
+    """Worlds under one wrong wind: the truth and the fit's answer for both regions, with
+    all looks and with those of some weeks. Their gas is older than what the fit follows.
+    Worlds of wind 0 are blown about exactly as the fit believes."""
     k, table, time = job
     rng = np.random.default_rng([CONFIG["seed"], k])
-    wind, lat, lon = read_wind(1 + CONFIG["scale"] * rng.standard_normal())
-    size = rng.uniform(*CONFIG["scatter"])
-    wrong = wrong_wind(wind, lat, lon, size, rng)
-    (blown,) = footprints(table, wrong, lat, lon, rng, [24])
+    if k:
+        wind, lat, lon = read_wind(1 + CONFIG["scale"] * rng.standard_normal())
+        wrong = wrong_wind(wind, lat, lon, rng.uniform(*CONFIG["scatter"]), rng)
+        (blown,) = footprints(table, wrong, lat, lon, rng, HOURS[-1:])
+    else:
+        blown = time
     maps, other = sources()
     prior, loose = start(maps, other)
     fit = Fit(table, slopes(table, time))
@@ -78,9 +85,11 @@ def one_wind(job):
     sign = rng.choice([-1, 1], (fit.look.max() + 1, CONFIG["each"]))[fit.look]
     seen = seen + left[:, None] * sign
     out = []
-    answers, _ = fit.field(prior[:, None], loose, seen)
-    for a, b in zip(truth.T, answers.T, strict=True):
-        out.append([size, *(m @ x for x in (a, b) for m in (NEW_MEXICO, PERMIAN))])
+    first, last = WIDE["weeks"]
+    weeks = np.flatnonzero((fit.month >= first) & (fit.month < last))
+    maps = [fit.field(prior[:, None], loose, seen, looks=w)[0] for w in (None, weeks)]
+    for three in zip(truth.T, *(m.T for m in maps), strict=True):
+        out.append([k, *(m @ x for x in three for m in (NEW_MEXICO, PERMIAN))])
     return out
 
 
@@ -88,16 +97,17 @@ if __name__ == "__main__":
     table = read_cells()
     wind, lat, lon = read_wind()
     rng = np.random.default_rng(CONFIG["seed"])
-    half, day = footprints(table, wind, lat, lon, rng, [12, 24])
+    half, day, two = footprints(table, wind, lat, lon, rng, HOURS)
     os.environ["OMP_NUM_THREADS"] = "1"
     with ProcessPoolExecutor(os.cpu_count()) as pool:
-        jobs = [(k, table, day) for k in range(CONFIG["winds"])]
+        jobs = [(k, table, day) for k in range(CONFIG["winds"] + 1)]
         rows = np.concatenate([np.array(r) for r in pool.map(one_wind, jobs)])
     np.savez_compressed(
         HERE / "fits/footprints.npz",
         **table,
         half=half.astype("f2"),
         day=day.astype("f2"),
+        two=two.astype("f2"),
         worlds=rows,
         shape=SHAPE,
     )

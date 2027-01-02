@@ -1,42 +1,22 @@
 """Writes `data/winds.npz` and `data/layers.npz`: hourly winds of 2024 around the basin
 from ERA5, near the ground for each hour, and on all low levels for a few days. Not a
-stage: it takes some minutes, and needs `--with fsspec --with aiohttp`."""
+stage: it takes some minutes. Run it in this folder with
+`PYTHONPATH=../../src uv run --locked --with fsspec --with aiohttp python fetch_winds.py`."""
 
-import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import fsspec
 import h5py
 import numpy as np
-import requests
 
+from geobench.tutorials.chunks import read_chunk
 from geobench.tutorials.settings import read_settings
 
 
 HERE = Path(__file__).resolve().parent
 CONFIG = read_settings(__file__)
 YEAR = CONFIG["year"]
-
-
-def _bytes(url, start, size):
-    for _ in range(5):
-        try:
-            got = requests.get(
-                url, headers={"Range": f"bytes={start}-{start + size - 1}"}, timeout=90
-            )
-            got.raise_for_status()
-            return got.content
-        except requests.RequestException:
-            continue
-    raise OSError(url)
-
-
-def _block(url, info, shape, shuffled):
-    block = zlib.decompress(_bytes(url, info.byte_offset, info.size))
-    if shuffled:
-        block = np.frombuffer(block, "u1").reshape(4, -1).T.tobytes()
-    return np.frombuffer(block, "<f4").reshape(shape)
 
 
 def window():
@@ -76,7 +56,9 @@ def month(job):
             for r, c in corners
         }
     for (t, r, c), info in where.items():
-        block = _block(url, info, chunk, shuffled)[: hours - t]
+        block = read_chunk(url, info.byte_offset, info.size, chunk, shuffled=shuffled)[
+            : hours - t
+        ]
         i = (rows >= r) & (rows < r + h)
         j = (columns >= c) & (columns < c + w)
         out[
@@ -106,7 +88,7 @@ def moment(job):
         info = field.id.get_chunk_info_by_coord((hour, 0, 0, 0))
         chunk, shuffled = field.chunks, field.shuffle
     low = levels >= CONFIG["some"]["lowest"]
-    block = _block(url, info, chunk, shuffled)[0]
+    block = read_chunk(url, info.byte_offset, info.size, chunk, shuffled=shuffled)[0]
     return levels[low], block[low][:, rows][:, :, columns]
 
 
