@@ -1,0 +1,145 @@
+# The settings of reports/ftm-planet-boxes, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_planet:  # every file at a fixed commit, all of them public
+  concentrations:  # the planet's mean of each gas, 1750 to 2025: Indicators of Global Climate Change 2025, CC BY 4.0
+    url: "https://raw.githubusercontent.com/ClimateIndicator/data/d9726573dccd9381652432b58b38f670af493c1c/data/CDS/csv/ghg-concentration_global_igcc-assessment_synthesis_annual-mean-timeseries_IGCC-2025a.csv"
+  forcing:  # the same source: the forcing of each gas, with its 5 to 95 % range
+    url: "https://raw.githubusercontent.com/ClimateIndicator/data/d9726573dccd9381652432b58b38f670af493c1c/data/CDS/csv/effective-radiative-forcing_global_igcc-assessment_synthesis_annual-mean-timeseries_IGCC-2025a.csv"
+  inventories:  # emissions by sector: PRIMAP-hist 2.7, EDGAR 2025 and GFED 5.1, as IGCC gathers them, CC0
+    url: "https://raw.githubusercontent.com/ClimateIndicator/GHG-Emissions-Assessment/e81bb760b66ab182f9052d8d4218d42a97acbd75/results/data/data_sectors_2026.RData"
+  everyone: M.0.EL  # the sector of PRIMAP-hist that adds up what people let out, without land use
+  halves:  # NOAA's flasks by hemisphere, methane and its carbon, 2000 to 2025 (Michel and others 2026, CC0), as S. Pandey averaged them
+    url: "https://raw.githubusercontent.com/sudshu/methane-2-box-model/a36794cd6c5f4190f5cfcb98eb805c88f8764f77/twobox_methane_210721/input/data_fit_noaa_2000_2025/"
+  oh:  # methane's loss to OH in CAMS EAC4, 2003 to 2025, worked out by the same author
+    url: "https://raw.githubusercontent.com/sudshu/methane-2-box-model/a36794cd6c5f4190f5cfcb98eb805c88f8764f77/twobox_methane_210721/input/ch4/eac4_oh/eac4_ch4_loss_annual.csv"
+  sf6:  # sulphur hexafluoride by hemisphere, 1994 to 2021: NOAA GML, a copy of the file of May 2021
+    url: "https://raw.githubusercontent.com/nthiros/NobleGas_RTD_MCMC/e0e7791dfec5a8d8e282ab7a1fdcf2bd0371a16d/Input_Series/NOAA_cfc_sf6/HATS_global_SF6.txt"
+  older:  # methane, its carbon and methyl chloroform by hemisphere, 1983 to 2015: Turner and others (2017), MIT
+    url: "https://raw.githubusercontent.com/alexjturner/BoxModel_PNAS_20161223/56443493dfada5ab4f2fb84e5d5260e8390ccc60/data/obs/StoredData/InputData_1980-2016_year-year.mat"
+  fewest: 9  # months that a year needs
+
+planet:  # what every page shares
+  tg_per_ppb: 2.75  # Tg of methane for one ppb in the whole air, as the Global Methane Budget has it
+  lifetime: {middle: 9.1, error: 0.55}  # years: AR6 gives 9.1 with a range of 0.9 either way, 90 %
+  steps: 4  # a year
+  solver: {rtol: 1.0e-8, atol: 1.0e-8, max_steps: 200}
+
+fit_one_box:  # 31.1
+  seed: 311
+  draws: 20000
+  first: 1984  # the first year that NOAA's flasks cover the planet
+  smooth: 5  # years either side, for the tap since 1750: ice cores are blurred
+  spells: {plateau: [2000, 2006], decade: [2010, 2019], covid: [2020, 2022], last: [2020, 2024]}
+  change: [plateau, last]
+  forecast: {learn: [1984, 1997], calm: 2006, late: 5}  # the years that are learned from, the last calm year, and how many years the second line sees
+  backtest: {window: 14, ahead: [3, 5, 10]}  # years
+  feedback: {at: 1866.0, lifetime_of_a_puff: 11.8, puff: 100.0, years: 60, nature: 206.0, after: 60}  # ppb (2019); years, AR6; Tg; years; Tg/yr, the Global Methane Budget's total less its human part; years
+
+fit_two_boxes:  # 31.2
+  seed: 312
+  draws: 4000
+  lifetime_error: 0.55  # years, as above
+  scale: 100.0  # Tg/yr, for the solver
+  clock: {years: [1995, 2020], north: [0.94, 0.015], error: 0.02, wander: 0.1}  # SF6; the share let out in the north and our error of it; ppt; how much its logarithm moves from one year to the next
+  puff: {years: 30.0, points: 121}
+  methane: {oh_share: 0.89, ratios: [1.0, 1.26], error: 2.0, wander: 10.0, tries: 200, early: [2000, 2006], late: [2020, 2024]}  # OH north over south; ppb; Tg from one year to the next
+  parity:  # methyl chloroform
+    years: [1998, 2014]
+    ratios: [0.5, 1.7, 121]
+    oh_share: 0.8  # of its drain: 6.0 years against OH, 4.8 in all, WMO 2022
+    models: 1.26  # what chemistry models say
+    lifetime: [4.8, 0.1]  # years, WMO 2022, and our error of its logarithm
+    leftover: [1.0, 1.0]  # ppt a year let out in the first year, and the error of its logarithm
+    fading: [0.15, 0.7]  # a year
+    error: 0.01  # of each level, shared by both halves
+    between: 0.005  # of the gap between the halves, in each year
+    stations: 0.01  # of the same gap, in all years alike: few stations stand for a half
+
+fit_isotopes:  # 31.3
+  seed: 313
+  draws: 4000
+  signatures:  # permil, and our error of the planet's mean of each: Michel and others (2024); Schwietzke and others (2016)
+    microbes: [-61.7, 0.7]
+    fossil: [-44.8, 0.9]
+    fire: [-24.3, 2.0]
+  drain: [6.3, 0.8]  # permil: how much the drain prefers light carbon, Schwietzke and others (2016)
+  lifetime_error: 0.55  # years
+  biofuel: 10.0  # Tg/yr, on top of the fires that GFED sees
+  fire_error: 0.2  # of the fires, all years alike
+  error: {level: 2.0, carbon: 0.03}  # ppb, permil
+  wander: 12.0  # Tg from one year to the next, each of microbes and fossil gas
+  first: [0.3, 0.3]  # permil, and a share: how well we know the air of the first year
+  scale: 100.0
+  early: [2001, 2006]
+  late: [2020, 2024]
+  rounds: 3  # of Newton's method
+  tries: 300  # sets of signatures, lifetimes and drains
+  guess: [350.0, 150.0]  # Tg/yr, where the search starts
+  step: {more: 30.0, years: 60, taps: [355.0, 155.0, 30.0]}  # Tg/yr; microbes, fossil gas and fires before the step
+  stay: {after: 2022, mean: 3}  # the taps of these years, kept from then on
+  worlds: {count: 100, tries: 40, each: 4, seed: 331, taps: [355.0, 155.0]}  # draws of each try; Tg/yr in the first year
+
+fit_stories:  # 31.4; the marks, the fires and the lifetime as in fit_isotopes
+  seed: 314
+  draws: 3000
+  cloud: 400  # draws in the figure
+  years: [2000, 2025]
+  early: [2000, 2006]
+  late: [2020, 2024]
+  oh_share: 0.89  # of the drain: 563 of 633 Tg, Global Methane Budget
+  methyl_chloroform:
+    fast: 0.1667  # a year: 6.0 years against OH, WMO 2022
+    slow: 0.0417  # a year: the rest of 4.8 years in all
+    fast_error: 0.06  # of its logarithm
+    gigagrams: 23.6  # for one ppt in the whole air
+    left: [2.4, 0.4]  # Gg/yr still let out in the year `at`, and the error of its logarithm: WMO 2022 has 2.2 to 2.9
+    at: 2018
+    fading: [0.08, 0.06]  # a year
+  start:
+    {level: 3.0, carbon: 0.1, other: 0.02, microbes: [300.0, 60.0], fossil: [200.0, 60.0]}  # ppb, permil, share, Tg/yr
+  wobble: 8.0  # Tg/yr: what a warm or a wet year does to the swamps, in every story
+  stories:  # how far the taps (Tg, each) and the OH (share) may walk from one year to the next
+    taps: [10.0, 0.0]
+    drain: [0.0, 0.015]
+    both: [10.0, 0.015]
+  records:  # the level, its carbon, methyl chloroform: used or not
+    level: [1, 0, 0]
+    carbon: [1, 1, 0]
+    chloroform: [1, 0, 1]
+    all: [1, 1, 1]
+  error: {level: 2.0, carbon: 0.03, other: [0.01, 0.02]}  # ppb, permil, share and ppt
+  clock_from: 1998  # the first year of methyl chloroform in the figure
+  twins: {level: 1820.0, carbon: -47.2, more: 0.04, years: 40, fire: 30.0}  # ppb, permil, share, years, Tg/yr
+  cams: [2003, 2006]  # the years that the OH of CAMS is held against
+
+fit_cut:  # 31.5
+  seed: 315
+  tries: 1000
+  dt: 0.1  # years
+  until: 200  # years
+  horizons: [20, 50, 100]
+  air: {mass: 5.1352e+18, mole: 0.02897}  # kg, kg/mol
+  co2: {push: 1.33e-5, mole: 0.04401, shares: [0.2173, 0.2240, 0.2824, 0.2763], times: [394.4, 36.54, 4.304]}  # W/m2/ppb, AR6; what stays of a puff and its years, Joos and others (2013)
+  methane:
+    push: {itself: 3.89e-4, ozone: 1.4e-4, water: 0.4e-4}  # W/m2/ppb, AR6
+    mole: 0.01604
+  warming: {sizes: [0.443768, 0.313998], times: [3.4241, 285.003]}  # degC for a W/m2, and years: AR6's response of the climate
+  ipcc:  # AR6, table 7.15, methane that isn't fossil; fossil methane also leaves new CO2
+    gwp: [79.7, 27.0]  # 20 and 100 years
+    gwp_fossil: [82.5, 29.8]
+    gtp: [10.4, 4.7]  # 50 and 100 years
+  tap: {open: 100, scale: 1.0}  # years
+  cut:
+    until: 2100
+    by: 2030  # a straight line from 2025
+    now: [2020, 2024]  # the tap of these years goes on
+    human: 369.0  # Tg/yr, Global Methane Budget, from the air
+    human_error: 13.0
+    worlds: {hold: 0.0, pledge: 0.3, half: 0.5}  # the share of the human tap that goes
+    rise: {rate: 0.01, until: 2050}  # a year, as in EDGAR from 2000 to 2024: what the human tap does without a pledge
+    lifetime_error: 0.55  # years
+    power_error: 0.05
+    push_error: 0.15  # of the forcing: AR6 has 20 % as its 90 % range for methane, and more for the ozone
+    warming_error: 0.25
+  seen: {ahead: 12, sure: 2.0}  # years, and how many of a forecast's usual errors count as seen
+  leak: {rate: 1500.0, car: 4.6}  # kg/h, the station of this series; tonnes of CO2 a car and year, US EPA
