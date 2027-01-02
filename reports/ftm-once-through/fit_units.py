@@ -6,7 +6,12 @@ import sys
 import numpy as np
 import pandas as pd
 from chain import AIR, HERE, HOUR, PPM_M, REPORTS, STATION, save
-from plumax.gauss_plume import simulate_plume
+from plumax.gauss_plume import (
+    calculate_briggs_dispersion,
+    get_dispersion_params,
+    simulate_plume,
+)
+from scipy.special import erf
 from units import (
     AIR_COLUMN,
     CONFIG as UNITS,
@@ -71,10 +76,17 @@ def a_year():
     )
 
 
-def middles(side):
-    """Places across a pixel, m from its middle."""
+def on_pixel(way, side):
+    """The extra column in a pixel with its middle `way` m downwind of the leak and the
+    plume through that middle, kg/m2. The part of the pixel upwind of the leak is clean,
+    and at each distance some of the gas blows past its sides."""
     count = CONFIG["grid"]["inside"]
-    return ((np.arange(count) + 0.5) / count - 0.5) * side
+    along = way + ((np.arange(count) + 0.5) / count - 0.5) * side
+    wide = calculate_briggs_dispersion(
+        np.maximum(along, 1e-3), get_dispersion_params(STATION["letter"])
+    )[0]
+    inside = np.where(along > 0, erf(side / 2 / (np.sqrt(2) * np.asarray(wide))), 0.0)
+    return in_pixel(STATION["rate"], STATION["wind"], side) * inside.mean()
 
 
 def views():
@@ -84,7 +96,6 @@ def views():
         density(AIR["temperature"] - UNITS["kelvin"]),
     )  # kg of methane in a m3 of pure gas
     grid, up = CONFIG["grid"], CONFIG["nose"]
-    half = max(width(name) for name in CONFIG["sky"]) / 2
     for way in CONFIG["distances"]:
         made = simulate_plume(
             STATION["rate"] / HOUR,
@@ -93,24 +104,18 @@ def views():
             270.0,
             STATION["letter"],
             (way, way + 1.0, 2),
-            (-half, half, grid["across"]),
+            (-grid["across"], grid["across"], 3),
             (0.0, grid["top"], grid["layers"]),
         )
-        line = made.isel(x=0).sel(y=0.0, method="nearest")
-        across = made.column_concentration.isel(x=0)
+        line = made.isel(x=0, y=1)
         rows.append(
             dict(
                 way=way,
                 nose=float(line.concentration.interp(z=up)) / air * 1e6,
                 column=float(line.column_concentration) / PPM_M,
                 whole=float(column_to_ppb(float(line.column_concentration))),
-                # pixels with the plume through their middle
                 pixels={
-                    name: float(
-                        column_to_ppb(
-                            float(across.interp(y=middles(width(name))).mean())
-                        )
-                    )
+                    name: float(column_to_ppb(on_pixel(way, width(name))))
                     for name in CONFIG["sky"]
                 },
             )

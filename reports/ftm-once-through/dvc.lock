@@ -33,8 +33,8 @@ stages:
       size: 109288910
     - path: chain.py
       hash: md5
-      md5: 51f67f3d2bd5323737ace8cff869cf8b
-      size: 6510
+      md5: 0b265acde0c5881f32ba440ca1fa97ac
+      size: 6482
     - path: make_ground.py
       hash: md5
       md5: 5a871e587aede39c33d5a55bc8968cb0
@@ -258,8 +258,8 @@ stages:
       size: 4407
     - path: chain.py
       hash: md5
-      md5: 51f67f3d2bd5323737ace8cff869cf8b
-      size: 6510
+      md5: 0b265acde0c5881f32ba440ca1fa97ac
+      size: 6482
     - path: fit_chain.py
       hash: md5
       md5: 65183bb389a682d777f193488ed76651
@@ -707,8 +707,8 @@ stages:
       size: 8771
     - path: chain.py
       hash: md5
-      md5: 51f67f3d2bd5323737ace8cff869cf8b
-      size: 6510
+      md5: 0b265acde0c5881f32ba440ca1fa97ac
+      size: 6482
     - path: data
       hash: md5
       md5: 6bc0daf77db9b3a453cb90ec751bd089.dir
@@ -882,8 +882,8 @@ stages:
       size: 4407
     - path: chain.py
       hash: md5
-      md5: 51f67f3d2bd5323737ace8cff869cf8b
-      size: 6510
+      md5: 0b265acde0c5881f32ba440ca1fa97ac
+      size: 6482
     - path: data
       hash: md5
       md5: 6bc0daf77db9b3a453cb90ec751bd089.dir
@@ -891,8 +891,8 @@ stages:
       nfiles: 1
     - path: fit_units.py
       hash: md5
-      md5: 1ba461323c3d653adf68e64ca8602f38
-      size: 6123
+      md5: b0372e74cec445c533c42caf6316a110
+      size: 6398
     - path: pyproject.toml
       hash: md5
       md5: 2dc8ec2548cc5c0833cd984b7b7b203e
@@ -1532,10 +1532,10 @@ stages:
           - 5000
           nose: 1.5
           grid:
-            across: 2001
+            across: 1.0
             top: 1500.0
-            layers: 601
-            inside: 400
+            layers: 3001
+            inside: 4000
           sky:
           - TROPOMI
           - MethaneSAT
@@ -1588,8 +1588,8 @@ stages:
     outs:
     - path: fits/units.json
       hash: md5
-      md5: 4e096b5f2ea6016cd74341909e1fb79c
-      size: 5461
+      md5: 3fb313f5bda3a264c28c4bd13b1d735e
+      size: 5472
   draw_one_pass:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_one_pass.py
     deps:
@@ -1667,8 +1667,8 @@ stages:
       size: 15234
     - path: chain.py
       hash: md5
-      md5: 51f67f3d2bd5323737ace8cff869cf8b
-      size: 6510
+      md5: 0b265acde0c5881f32ba440ca1fa97ac
+      size: 6482
     - path: draw_one_pass.py
       hash: md5
       md5: 537e4973fdbaa4f6390025c0e944a1f3
@@ -1912,8 +1912,8 @@ stages:
       size: 15234
     - path: chain.py
       hash: md5
-      md5: 51f67f3d2bd5323737ace8cff869cf8b
-      size: 6510
+      md5: 0b265acde0c5881f32ba440ca1fa97ac
+      size: 6482
     - path: draw_units_and_sizes.py
       hash: md5
       md5: 9c68ac5374092af996944f96e6e371b7
@@ -1924,12 +1924,12 @@ stages:
       size: 1255
     - path: fit_units.py
       hash: md5
-      md5: 1ba461323c3d653adf68e64ca8602f38
-      size: 6123
+      md5: b0372e74cec445c533c42caf6316a110
+      size: 6398
     - path: fits/units.json
       hash: md5
-      md5: 4e096b5f2ea6016cd74341909e1fb79c
-      size: 5461
+      md5: 3fb313f5bda3a264c28c4bd13b1d735e
+      size: 5472
     - path: pass.js
       hash: md5
       md5: a01424d5aab341b7752c558d42327970
@@ -2577,10 +2577,10 @@ stages:
           - 5000
           nose: 1.5
           grid:
-            across: 2001
+            across: 1.0
             top: 1500.0
-            layers: 601
-            inside: 400
+            layers: 3001
+            inside: 4000
           sky:
           - TROPOMI
           - MethaneSAT
@@ -2633,11 +2633,11 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-units-and-sizes
       hash: md5
-      md5: f35e04ec27bfc84c4a4fb2fa90964b32.dir
+      md5: ff036fd391d892bb2382eb3111521816.dir
       size: 220051
       nfiles: 6
     - path: html/units_and_sizes
       hash: md5
-      md5: f35e04ec27bfc84c4a4fb2fa90964b32.dir
+      md5: ff036fd391d892bb2382eb3111521816.dir
       size: 220051
       nfiles: 6

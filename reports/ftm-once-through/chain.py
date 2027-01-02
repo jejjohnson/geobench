@@ -3,7 +3,6 @@ the picture, and the way back to kilograms an hour."""
 
 import json
 import sys
-from functools import cache
 from pathlib import Path
 
 import jax
