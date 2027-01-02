@@ -1,5 +1,5 @@
 // ---- tutorial 4.2: a wind and a leak that change
-const D = DATA, CLOCKS = ["18:36:29", "18:36:43", "18:36:58"], minutes = (s) => num(s / 60, 1), sliding = (q, act) => q.forEach((v) => v.input.addEventListener("input", () => { v.put(); act(); }));
+const D = DATA, CLOCKS = D.clocks, minutes = (s) => num(s / 60, 1), sliding = (q, act) => q.forEach((v) => v.input.addEventListener("input", () => { v.put(); act(); }));
 const metres = (a, b, s) => range(a, b, s).map((v) => [v, num(v, 0)]), WINDS = { 10: "mast, 10 m", 11: "lidar, 11 m" };
 
 // ---- three pictures of one plume

@@ -3,6 +3,7 @@ and which of them waves as real plumes do."""
 
 import numpy as np
 from puffs import HERE, PLUME, quantiles, save
+from plumax.gauss_puff import OUTurbulence, sample_ou_offsets
 from scipy.linalg import solve_triangular
 from scipy.optimize import curve_fit, minimize
 from scipy.special import ndtr
@@ -12,10 +13,26 @@ from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-BURST = chapter3.BURST
+BURST, CHAPTER3 = chapter3.BURST, read_settings(PLUME / "fit_axis.py")
 
 
 # ---- how long a gust lasts
+def within_an_hour(span, hour):
+    """What an hour says of a gust that lasts for `span` minutes, once the hour's mean is taken
+    out: the minute at which 1/e is left, and the strength over the real one."""
+    lag = np.arange(hour)
+    table = np.exp(-np.abs(lag[:, None] - lag) / span)
+    table = table - table.mean(0) - table.mean(1)[:, None] + table.mean()
+    kept = np.array([np.diag(table, k).mean() for k in range(hour // 2)])
+    return left_at(kept / kept[0]), np.sqrt(kept[0])
+
+
+def left_at(kept):
+    """Where a falling curve has 1/e left, by a straight line between two steps."""
+    k = int(np.argmax(kept < np.exp(-1)))
+    return k - 1 + (kept[k - 1] - np.exp(-1)) / (kept[k - 1] - kept[k])
+
+
 def remembered():
     """How alike the wind across the mean is, one minute and a few later, in the hours at
     METEC with some wind; and how strong it is, over the mean wind."""
@@ -32,10 +49,22 @@ def remembered():
     lags = np.arange(rule["lags"])
     kept = [(cross[:, : rule["hour"] - k] * cross[:, k:]).mean() for k in lags]
     kept = np.array(kept) / kept[0]
-    after = int(np.argmax(kept < np.exp(-1)))  # the minute at which 1/e is left, by a straight line
-    minutes = after - 1 + (kept[after - 1] - np.exp(-1)) / (kept[after - 1] - kept[after])
+    minutes = left_at(kept)
     strong = cross.std(1) / mean
-    return dict(hours=len(mean), lags=lags, kept=kept, strong=quantiles(strong), minutes=minutes)
+    # taking out the mean of an hour makes a gust look shorter and weaker than it is
+    spans = np.linspace(*rule["spans"])  # minutes
+    seen = np.array([within_an_hour(s, rule["hour"]) for s in spans])
+    real = np.interp(minutes, seen[:, 0], spans)
+    weaker = np.interp(real, spans, seen[:, 1])
+    return dict(
+        hours=len(mean),
+        lags=lags,
+        kept=kept,
+        strong=quantiles(strong),
+        minutes=minutes,
+        real=real,
+        weaker=weaker,
+    )
 
 
 # ---- how three kinds of gusts make the middle of a plume wave, over the distance x
@@ -63,9 +92,10 @@ WAVES = {
 
 
 def mast_waves(strong, minutes):
-    """The gusts that a mast measured, shared by every puff: nothing is learned from plumes."""
+    """The gusts that a mast measured, shared by every puff: nothing is learned from plumes, or only the strength."""
     keeps = minutes * 60 * CONFIG["made"]["wind"]
     WAVES["mast"] = ((), lambda x: strong**2 * drift(x, keeps))
+    WAVES["slow"] = (("gust",), lambda x, g: g**2 * drift(x, keeps))
     return keeps
 
 
@@ -79,7 +109,7 @@ def covariance(x, kind, p):
 def surprise(series, kind, p):
     """−log p of every plume, in nats: the factor of the longest one holds all others."""
     far = max(series, key=lambda s: len(s["x"]))["x"]
-    low = np.linalg.cholesky(covariance(far, kind, p) + 1e-6 * np.eye(len(far)))
+    low = np.linalg.cholesky(covariance(far, kind, p) + CONFIG["jitter"] * np.eye(len(far)))
     count = np.array([len(s["x"]) for s in series])
     there = np.arange(len(far)) < count[:, None]
     y = np.zeros(there.shape)
@@ -93,7 +123,7 @@ def learn(series, kind):
     start = np.log([CONFIG["start"][k] for k in ("pin", "step", *WAVES[kind][0])])
 
     def miss(q):
-        if np.any(np.abs(q) > 12):
+        if np.any(np.abs(q) > CONFIG["bound"]):
             return 1e9
         try:
             return surprise(series, kind, np.exp(q)).mean()
@@ -125,12 +155,10 @@ def ahead(one, other, place):
 
 # ---- pictures made of puffs with random gusts
 def gusts(rng, strong, keeps, times, count):
-    """Ornstein and Uhlenbeck's process at even times, by its exact step."""
-    decay = np.exp(-(times[1] - times[0]) / keeps)
-    out = rng.normal(size=(count, 2, len(times)))
-    for k in range(1, len(times)):
-        out[..., k] = decay * out[..., k - 1] + np.sqrt(1 - decay**2) * out[..., k]
-    return strong * out
+    """Gusts along and across the wind   [m/s], from plumax's exact step of Ornstein and
+    Uhlenbeck's process: shape (count, 2, times)."""
+    rule = OUTurbulence(strong * np.sqrt(2 / keeps), keeps)
+    return np.array([sample_ou_offsets(rule, times, rng) for _ in range(count)])
 
 
 def made(kind, gust, keeps, width, count, rng):
@@ -176,7 +204,7 @@ def told(gas, x):
     flat = gas.reshape(len(gas), -1)
     rng = np.random.default_rng(CONFIG["mean"]["seed"])
     off = []
-    there = slice(at - 2, at + 3)
+    there = slice(at - CONFIG["mean"]["beside"], at + CONFIG["mean"]["beside"] + 1)
     full = mean[:, there].mean(1)
     for n in CONFIG["mean"]["counts"]:
         few = np.array(
@@ -185,7 +213,9 @@ def told(gas, x):
                 for _ in range(CONFIG["mean"]["tries"])
             ]
         )
-        off.append(np.sqrt(((few - full) ** 2).sum(1) / (full**2).sum()))
+        # the few are among the pictures of the mean: the same for a mean of endless pictures
+        shared = np.sqrt(1 - n / len(gas))
+        off.append(np.sqrt(((few - full) ** 2).sum(1) / (full**2).sum()) / shared)
     return dict(
         picture=burst["picture"],
         sway=burst["sway"],
@@ -226,17 +256,16 @@ if __name__ == "__main__":
         law(np.array([500.0, 1000, 2000, 4000])),
     )
 
+    every = CONFIG["every"]
     mass, middle, wide = chapter3.across(burst[:, :, start + 1 :])
     world = chapter3.waves(
-        mass[:, ::2], middle[:, ::2], wide[:, ::2], x[::2], chapter3.CONFIG["real"]
+        mass[:, ::every], middle[:, ::every], wide[:, ::every], x[::every], CHAPTER3["real"]
     )
     d = np.load(PLUME / "data/landfills.npz")
     steps = (chapter3.STEPS[:-1] + chapter3.STEPS[1:]) / 2
     use, one = steps > 0, d["pins"] == 1
     part = lambda name: d[name][one][:, use]
-    real = chapter3.waves(
-        part("gas"), part("middle"), part("wide"), steps[use], chapter3.CONFIG["real"]
-    )
+    real = chapter3.waves(part("gas"), part("middle"), part("wide"), steps[use], CHAPTER3["real"])
     place = np.array([d["site"][one][s["who"]] for s in real])
     half = [np.flatnonzero(place % 2 == w) for w in (0, 1)]
     pick = lambda w: [real[k] for k in half[w]]
@@ -258,9 +287,46 @@ if __name__ == "__main__":
         print({a: {n: round(float(v), 2) for n, v in b.items()} for a, b in k.items()})
     print("real ahead", real_ahead, "\nworld ahead", world_ahead)
 
+    # how alike the plume's middle is some minutes later, if all puffs share the gusts
+    span, until = memory["real"], CONFIG["mean"]["at"] / CONFIG["made"]["wind"] / 60
+    t = np.arange(CONFIG["again"]["every"] / 2, until, CONFIG["again"]["every"])
+    still = lambda lag: np.exp(-np.abs(t[:, None] - t + lag) / span).mean()
+    again = [[lag, still(lag) / still(0)] for lag in CONFIG["again"]["minutes"]]
+    print("again", again)
+
+    # how much depends on the memory, and on how far a plume can be followed
+    ladder = []
+    for far in CONFIG["memories"]:
+        WAVES["fixed"] = (("gust",), lambda x, g, far=far: g**2 * drift(x, far))
+        back = [surprise(pick(1 - w), "fixed", learn(pick(w), "fixed")) for w in (0, 1)]
+        ladder.append(dict(memory=far, **ahead(nats["shared"], np.concatenate(back), everyone)))
+    del WAVES["fixed"]
+    print("ladder", [(q["memory"], round(q["mean"], 2)) for q in ladder])
+    cut = []
+    for far in CONFIG["cuts"]:
+        short = [
+            {k: v[s["x"] <= far] if k in ("x", "y") else v for k, v in s.items()} for s in world
+        ]
+        loss = [surprise(short[1::2], k, learn(short[::2], k)).mean() for k in ("shared", "offset")]
+        cut.append(dict(far=far, behind=loss[1] - loss[0]))
+    print("cut", cut)
+    best = learned[2]["shared"]
+    marks = np.array(CONFIG["marks"])
+    swings = dict(
+        at=marks,
+        law=law(marks),
+        corrected=gust
+        / memory["weaker"]
+        * np.sqrt(np.diag(drift(marks, keeps * memory["real"] / memory["minutes"]))),
+        winner=best["gust"] * np.sqrt(np.diag(drift(marks, best["keeps"]))),
+        sway=np.interp(marks, x, eddies["sway"]),
+        mean=np.interp(marks, x, eddies["mean"]),
+    )
+    print({k: np.round(v).tolist() for k, v in swings.items()}, memory["real"], memory["weaker"])
+
     rule = CONFIG["made"]
-    low, high, degree = rule["width"]
-    fit = np.polyfit(np.log(x[: int(high)]), np.log(eddies["picture"][: int(high)]), int(degree))
+    near, degree = rule["width"]
+    fit = np.polyfit(np.log(x[:near]), np.log(eddies["picture"][:near]), degree)
     width = lambda v: np.exp(np.polyval(fit, np.log(np.clip(v, x[0], x[-1]))))
     rng = np.random.default_rng(rule["seed"])
     pictures = {k: made(k, gust, keeps, width, rule["count"], rng) for k in ("shared", "own")}
@@ -285,10 +351,11 @@ if __name__ == "__main__":
     line = {k: g[:, :, start + 1 :].sum(1) for k, g in ({"eddies": burst} | pictures).items()}
     rough = {k: quantiles(clumps(v, x)) for k, v in line.items()}
     rough["real"] = quantiles(clumps(part("gas"), steps[use]))
+    pairs = burst[:, :, start + 1 :].sum(1)
+    pairs = pairs[:, : pairs.shape[1] // 2 * 2].reshape(len(pairs), -1, 2).mean(2)
+    rough["coarse"] = quantiles(clumps(pairs, x[: 2 * pairs.shape[1] : 2] + size / 2))
     print("clumps", rough)
-    default = CONFIG["default"]
     at = CONFIG["mean"]["at"]
-    every = CONFIG["every"]
     thin = lambda w: {k: np.asarray(w[k])[::every] for k in ("picture", "sway", "mean", "peak")}
     shown = CONFIG["made"]["shown"]
     save(
@@ -298,7 +365,11 @@ if __name__ == "__main__":
             keeps=keeps,
             x=x[::every],
             law=law(x[::every]),
-            default=default["sigma_fluctuations"] * np.sqrt(default["correlation_time"] / 2),
+            default=OUTurbulence().stationary_std,
+            again=again,
+            swings=swings,
+            ladder=ladder,
+            cut=cut,
             ways={k: thin(w) | dict(alike=w["alike"], off=w["off"]) for k, w in ways.items()},
             learned=kept,
             plumes=[len(everyone), len(np.unique(everyone))],

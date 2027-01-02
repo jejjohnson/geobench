@@ -12,12 +12,11 @@ fetch_film:  # three pictures of one metered leak, 29 s apart from first to last
 puffs:  # what every page reads the same way
   station: {rate: 1500.0, wind: 3.0}  # kg/h, m/s at the height of the gas: the compressor station of the series
   ppm_m: 1503759.0  # ppm m of methane in a kg/m2, at 0.665 kg/m3
-  likely: [0.1, 0.5, 0.9]
 
 fit_rows:  # 4.1
   letters: [A, B, C, D, E, F]
   shown: [B, D, F]
-  gaps: {over: [0.5, 5.0, 46], tried: [5, 10, 20, 40, 80], at: [100.0, 300.0, 1000.0], phases: 24}  # widths between two puffs; s between two puffs; m; places of the row
+  gaps: {over: [0.5, 5.0, 46], tried: [1.5, 2.0, 2.5, 3.0], beats: [20, 60], at: [100.0, 300.0, 1000.0], phases: 24}  # widths between two puffs, for the formula and for real rows; s between two puffs; m; places of the row
   rule: 2.0  # widths between two puffs
   over: [50.0, 5000.0, 60]  # m from the leak, in the figure and for the test of the dense row
   steps: 2000  # of the sum that counts the puffs
@@ -40,6 +39,9 @@ fit_film:  # 4.2
   match: {bands: [[150, 350], [300, 500], [700, 1200]], ahead: 45, behind: 5, aside: 15, blur: 1.5, west: -200.0, east: 450.0}  # m; cells that a piece may move; cells; m
   winds: ["10", "2", "11", "40"]  # m: the anemometers and the lidar
   full: 600.0  # ppm m, in the maps
+  clocks: ["18:36:29", "18:36:43", "18:36:58"]  # UTC: the pictures
+  masked: [C, D]  # the curves that are put through the same outline
+  rounds: 20  # until a masked plume has the gas of the picture
   shown: {north: [-50.0, 1250.0], east: [-150.0, 400.0], winds: ["10", "11"]}  # m from the source, in the maps; the winds of the figures
 
 fit_turns:  # 4.2, the wind at METEC
@@ -49,28 +51,34 @@ fit_turns:  # 4.2, the wind at METEC
   means: [1, 10, 60]  # minutes of wind before the look
   at: [300.0, 1000.0, 3000.0]  # m from the leak
   letters: [C, D]
+  outside: 2.0  # widths beside the line: more is outside the plume
   long: 60  # minutes in the figure
   mean: 10  # minutes: the wind that tells a calm look
   hours: {usual: [2.5, 4.0], calm: [0.6, 1.0]}  # m/s: the mean wind of the hours that the figure may show
   turn: 90.0  # degrees between the two halves of the hour that turns
 
 fit_paths:  # 4.3
-  memory: {calm: 1.5, hour: 60, lags: 31}  # m/s, minutes, minutes: the gusts at METEC
+  memory: {calm: 1.5, hour: 60, lags: 31, spans: [1.0, 20.0, 77]}  # m/s, minutes, minutes, minutes: the gusts at METEC, and the real memories that are tried
   every: 2  # one step of the curves in so many is saved
   turn: 0.3  # the prior slope of the line of a plume, as in chapter 3
   start: {pin: 50.0, step: 30.0, gust: 0.3, swing: 100.0, keeps: 1000.0}  # m, m, of the wind, m, m: where the search starts
   search: {maxiter: 500, xatol: 0.01, fatol: 0.001}
   redraws: {count: 2000, seed: 401}  # of landfills
-  default: {sigma_fluctuations: 0.5, correlation_time: 60.0}  # plumax's OUTurbulence
+  jitter: 1.0e-6  # m2, on the diagonal
+  bound: 12.0  # of the logarithms in the search
+  memories: [50.0, 100.0, 200.0, 400.0]  # m: shared gusts with a memory that is given
+  again: {minutes: [2, 5, 10, 15, 30], every: 0.05}  # minutes between two pictures; minutes, a step of the integral
+  cuts: [1200.0, 2400.0]  # m: the simulated plumes, followed only so far
+  marks: [500.0, 1000.0, 2000.0, 4000.0]  # m: the swings in the table
   made:  # our own pictures of the burst pipeline
     count: 400
     seed: 402
     wind: 3.5  # m/s at the height of the gas
     every: 8.0  # s between two puffs
     before: 1.4  # how long the leak has lasted, in times that the wind needs for the box
-    width: [20.0, 200.0, 3]  # the first column, the last column, the degree of the curve in log-log that gives a puff its width
+    width: [200, 3]  # the last column, and the degree of the curve in log-log that gives a puff its width
     shown: 4  # pictures on the page
     rows: 55  # cells to each side of the leak, in the maps
     full: 2000.0  # ppm m, in the maps
-  mean: {counts: [1, 2, 4, 8, 16, 32, 64, 128], tries: 300, at: 1000.0, seed: 403}  # pictures, redraws, m
+  mean: {counts: [1, 2, 4, 8, 16, 32, 64, 128], tries: 300, at: 1000.0, beside: 2, seed: 403}  # pictures, redraws, m, columns to each side
   clumps: {from: 200.0, to: 1200.0, fewest: 10}  # m, steps

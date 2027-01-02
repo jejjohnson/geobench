@@ -8,9 +8,9 @@ report: ftm-gaussian-puff
 drawn_by: draw_one_puff
 hidden: "The gas of the steady plume's formula"
 seen: "Rows of puffs, from one every 5 s to one every 80 s"
-rival: steady-plume
+rival: straight-line
 verdict: >-
-  Two puffs may be two widths apart: equal puffs then swing by 1.4 % around the plume, growing ones by 3 to 9 %. At three widths it's 22 %. From 100 m on, in 3 m/s and under clouds, that's a puff every 5.3 s.
+  Two puffs may be two widths apart: equal puffs then swing by 1.4 % around the plume, growing ones by 2 % (letter F) to 11 % (B). At 1.5 widths even B stays below 3 %. From 100 m on, in 3 m/s and under clouds, that's a puff every 5.3 s.
 # The figures of the page, by the name of their file: the stage `draw_one_puff` writes them for this page.
 figures:
   puff: "One puff goes by"

@@ -21,8 +21,9 @@ The fits and figures of chapter 4 of the methane series in plumax (`docs/methane
 
 ## What it says
 
-- Equal puffs two widths apart swing by 1.4 % around the plume's formula, three widths apart by 22 %. Puffs that grow swing by 3 to 9 % at 1.9 widths. A dense row is the formula to within 0.2 %, for all letters from 50 m to 5 km.
-- The film has 9 to 13 g of gas a metre near the pipe and 33 to 41 g around 900 m. Puffs in the mast's wind miss the gas per metre by a factor of 1.60, a steady plume by 1.81 (one scale for each, 19 steps of 150 m). The puffs need a scale of 1.46, and we don't know why.
+- Equal puffs two widths apart swing by 1.4 % around the plume's formula, three widths apart by 22 %. Puffs that grow swing by 2 % (F), 4 % (D), 11 % (B) and 20 % (A) at two widths, and by 3 % (B) and 7 % (A) at 1.5. A dense row is the formula to within 0.2 %, for all letters from 50 m to 5 km.
+- The film has 9 to 13 g of gas a metre near the pipe and 33 and 41 g at 825 and 975 m. Puffs in the mast's wind miss the gas per metre by a factor of 1.60, a steady plume by 1.81 (one scale for each, 19 steps of 150 m). On the 13 steps that every wind record reaches, near the pipe, the steady plume is as good or better: 1.61 against 1.71, and 1.87 with the wind at 2 m. The puffs need a scale of 1.46, and we don't know why.
+- A plume as wide as Briggs' curve for D, cut off at 130 ppm m as the picture is, looks as narrow as the real ribbon. So the film can't say how wide a puff is.
 - The gas 700 to 1,200 m away went at 3.2 m/s while the mast had 6.6 m/s.
 
 | Gas beside a straight plume, middle case of 8,793 looks, m | Last minute's wind | Mean of 10 minutes | Mean of an hour |
@@ -31,9 +32,9 @@ The fits and figures of chapter 4 of the methane series in plumax (`docs/methane
 | at 1 km | 93 | 39 | 173 |
 | at 3 km | 422 | 141 | 345 |
 
-- Gusts at METEC are 25 % of the wind and last 4.8 minutes. With Taylor's law that gives a swing of 212 m at 1 km, and the 400 simulated pictures have 215 m. At 4 km it's 605 against 412 m.
-- On 545 real plumes, gusts that all puffs share are ahead of one push at the start by 0.6 nats a plume, of a gust that each puff keeps by 5.2, of the mast's own numbers by 23 and of a straight line by 59.
-- One picture is 142 % off the mean of 400 at 1 km, the mean of 16 is 53 % off.
+- Gusts at METEC are 25 % of the wind and last 4.8 minutes. With Taylor's law that gives a swing of 211 m at 1 km, and the 400 simulated pictures have 214 m. At 4 km it's 604 against 412 m. Without the loss from taking out each hour's mean the gusts last for 7 minutes, and the law says 248 and 769 m.
+- On 545 real plumes, gusts that all puffs share are ahead of one push at the start by 0.6 nats a plume, of a gust that each puff keeps by 5.2, of METEC's own numbers by 23 and of a straight line by 59. But the learned gust is 2.2 times the wind and lasts for 8 to 10 m: a plain random walk. Held at METEC's memory of 1,000 m it is 5.4 behind.
+- One picture is 142 % off the mean of 400 at 1 km, the mean of 16 is 54 % off.
 
 | File | What it is |
 |---|---|

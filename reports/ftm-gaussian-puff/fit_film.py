@@ -48,6 +48,25 @@ def slices(gas, over):
     return total * SIZE / SHARED["ppm_m"], middle, wide
 
 
+def through_the_mask(letter, line):
+    """How wide a plume with Briggs' curves looks after `slices`, if the camera saw it without
+    noise, with as much gas left in each step as the picture has   [m]."""
+    usual, edges = CONFIG["over"][1], np.arange(*CONFIG["bins"])
+    wide = widths(letter, np.maximum(NORTH, SIZE))[0]
+    bell = np.exp(-0.5 * (EAST / wide[:, None]) ** 2) / (np.sqrt(2 * np.pi) * wide[:, None])
+    middle = (edges[1:] + edges[:-1]) / 2
+    mass = line.copy()
+    for _ in range(CONFIG["rounds"]):
+        gas = np.interp(NORTH, middle, mass)[:, None] * bell * SHARED["ppm_m"]
+        kept, _, seen = slices(np.where(NORTH[:, None] > 0, gas, 0), usual)
+        mass = mass * line / np.maximum(in_bins(kept, NORTH, edges), line / 10)
+    good = lambda a, b: (a <= NORTH) & (b > NORTH) & np.isfinite(seen)
+    return dict(
+        wide=[float(np.median(seen[good(a, b)])) for a, b in zip(edges, edges[1:], strict=False)],
+        gas=mass,
+    )
+
+
 def wind_of(film, name):
     """A function that gives one instrument's wind at a time   [m/s]."""
     k = list(read_settings(HERE / "fetch_film.py")["lidar"])
@@ -129,6 +148,9 @@ if __name__ == "__main__":
                     for a, b in zip(edges, edges[1:], strict=False)
                 ],
                 mass=[e[0].sum() * SIZE for e in each],
+                masked={
+                    m: through_the_mask(m, in_bins(line, NORTH, edges)) for m in CONFIG["masked"]
+                },
             )
         )
     for name in CONFIG["winds"]:
@@ -173,8 +195,31 @@ if __name__ == "__main__":
         print(
             name,
             {k: np.round(v, 2) for k, v in out["winds"][name].items() if k != "rows"},
-            [round(r["reach"]) for r in rows], "alone", [round(r["alone"]) for r in rows],
+            [round(r["reach"]) for r in rows],
+            "alone",
+            [round(r["alone"]) for r in rows],
         )
+    # the same on the steps that every record reaches, and picture by picture
+    both = [
+        np.all([[v is not None for v in w["rows"][k]["says"]] for w in out["winds"].values()], 0)
+        for k in range(len(now))
+    ]
+    def scatter(ratio):  # as `miss`, around the best scale for these steps alone
+        log = np.log(ratio)
+        return float(np.exp(np.sqrt(np.mean((log - np.median(log)) ** 2))))
+
+    for name, w in out["winds"].items():
+        per = [
+            (f["line_bins"], np.array(q["says"], float), ok)
+            for f, q, ok in zip(out["frames"], w["rows"], both, strict=True)
+        ]
+        ratio = np.concatenate([(a / b)[ok] for a, b, ok in per])
+        plain = np.concatenate([a[ok] for a, _, ok in per])
+        w["common"] = dict(puffs=scatter(ratio), flat=scatter(plain), n=len(ratio))
+        w["each"] = [
+            [scatter((a / b)[np.isfinite(b)]), scatter(a[np.isfinite(b)])] for a, b, _ in per
+        ]
+        print(name, "common", w["common"], "each", np.round(w["each"], 2).tolist())
     moves = []
     for a, b in ((0, 1), (1, 2), (0, 2)):
         for low, high in CONFIG["match"]["bands"]:
@@ -207,6 +252,8 @@ if __name__ == "__main__":
             np.round([w[1] for w in f["wide"]]),
             np.round(f["mass"], 1),
         )
+    for f in out["frames"]:
+        print({m: np.round(v["wide"]).tolist() for m, v in f["masked"].items()})
     print("Briggs", {m: np.round(widths(m, middles)[0]).tolist() for m in "BCDE"})
     for name in ("10", "11"):
         for r in out["winds"][name]["rows"]:

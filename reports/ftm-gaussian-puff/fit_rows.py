@@ -81,14 +81,15 @@ if __name__ == "__main__":
         ripple=ripple(over),
         tried={
             m: [
-                [dict(gap=WIND * s / widths(m, a)[0], rough=rough(m, a, s)) for s in gaps["tried"]]
+                [dict(gap=g, rough=rough(m, a, g * widths(m, a)[0] / WIND)) for g in gaps["tried"]]
                 for a in gaps["at"]
             ]
-            for m in CONFIG["shown"]
+            for m in letters
         },
         x=x,
         same={m: np.array([endless(m, a) for a in x]) for m in letters},
         many={m: how_many(m) for m in letters},
+        beat={str(s): [rough("D", a, s) for a in gaps["at"]] for s in gaps["beats"]},
         front={m: [front(m, a) for a in CONFIG["front"]["at"]] for m in CONFIG["shown"]},
     )
     for m in letters:
@@ -97,7 +98,7 @@ if __name__ == "__main__":
             {k: round(float(v), 1) for k, v in out["many"][m].items()},
             np.round(out["same"][m][[0, 14, 38, 59]], 3),
         )
-    for m in CONFIG["shown"]:
+    for m in letters:
         print(
             m,
             [
@@ -112,6 +113,6 @@ if __name__ == "__main__":
                 for r in out["tried"][m]
             ],
         )
-        print("front", np.round(out["front"][m], 0).tolist())
     print([round(float(ripple(g)), 4) for g in (1, 1.5, 2, 2.5, 3, 4)])
+    print("beat", out["beat"])
     save("rows", out)

@@ -37,6 +37,7 @@ if __name__ == "__main__":
         dict(
             station=SHARED["station"],
             maps={f"g{k}": reading(g) for k, g in enumerate(turned)},
+            clocks=FILM["clocks"],
             full=FILM["full"],
             size=BOX["size"],
             south=float(NORTH[r0]),

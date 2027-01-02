@@ -1,6 +1,7 @@
 """The figures of tutorial 4.1, from the saved numbers. Nothing is computed here."""
 
 from drawing import draw, fit
+from fit_film import CONFIG as FILM
 from fit_rows import CONFIG as ROWS
 from puffs import CONFIG as SHARED
 
@@ -20,10 +21,11 @@ FIGURES = {
 if __name__ == "__main__":
     f, film = fit("rows"), fit("film")
     tried = [
-        [q["gap"], q["rough"], letter, at, seconds]
+        [q["gap"], q["rough"], letter, at]
         for letter, rows in f["tried"].items()
+        if letter in ROWS["shown"]
         for at, row in zip(ROWS["gaps"]["at"], rows, strict=True)
-        for seconds, q in zip(ROWS["gaps"]["tried"], row, strict=True)
+        for q in row
     ]
     draw(
         "one_puff",
@@ -36,6 +38,8 @@ if __name__ == "__main__":
             tried=thin(tried),
             many=thin(f["many"]),
             bins=film["bins"],
+            clocks=FILM["clocks"],
+            masked=thin([frame["masked"]["D"]["wide"] for frame in film["frames"]]),
             ribbon=thin([frame["wide"] for frame in film["frames"]]),
         ),
     )

@@ -7,10 +7,10 @@ name: "A wind and a leak that change"
 report: ftm-gaussian-puff
 drawn_by: draw_film
 hidden: "The rate on the meter, 150 kg/h"
-seen: "One picture of the plume, and the wind of the five minutes before"
-rival: steady-plume
+seen: "Three pictures of the plume within 29 s, and the wind of the five minutes before"
+rival: straight-line
 verdict: >-
-  With the wind of the moment the picture says 800 kg/h three minutes ago. With the record of the mast it says about 220 kg/h all along, still 1.5 times the meter. Puffs miss the gas per metre by a factor of 1.60, a steady plume by 1.81.
+  With the wind of the moment the picture says 800 kg/h three minutes ago. With the record of the mast it says about 220 kg/h on average, 40 to 340 by step, with no clear burst, and still 1.5 times the meter. Puffs miss the gas per metre by a factor of 1.60 and a steady plume by 1.81 (19 steps); on the 13 steps that all winds reach they are equal.
 # The figures of the page, by the name of their file: the stage `draw_film` writes them for this page.
 figures:
   film: "Three pictures in half a minute"

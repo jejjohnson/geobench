@@ -2,6 +2,7 @@
 far the gas is from where a straight plume has it."""
 
 import numpy as np
+from geophysix.wind import wind_components
 from puffs import HERE, quantiles, save, widths
 
 from geobench.tutorials.settings import read_settings
@@ -11,15 +12,10 @@ CONFIG = read_settings(__file__)
 MINUTE = 60.0
 
 
-def blowing(speed, way):
-    """Eastward and northward wind from the direction that it comes from   [degrees]."""
-    return -speed * np.sin(np.radians(way)), -speed * np.cos(np.radians(way))
-
-
 def looks(speed, way):
     """For each look: where the gas of every minute before is   [m], and what wind a person
     would take, as the mean arrow of the last minutes."""
-    u, v = blowing(speed, way)
+    u, v = wind_components(speed, way)
     back = CONFIG["back"]
     now = np.arange(back, len(u), CONFIG["every"])
     before = now[:, None] - np.arange(back)  # the minute itself first
@@ -73,7 +69,9 @@ if __name__ == "__main__":
         row = dict(age=quantiles(minutes), got=got, off={}, outside={})
         for n, v in off.items():
             row["off"][n] = quantiles(v)
-            row["outside"][n] = {m: np.mean(v > 2 * widths(m, at)[0]) for m in CONFIG["letters"]}
+            row["outside"][n] = {
+                m: np.mean(v > CONFIG["outside"] * widths(m, at)[0]) for m in CONFIG["letters"]
+            }
         out["at"][str(int(at))] = row
         print(
             at,
@@ -84,7 +82,7 @@ if __name__ == "__main__":
         )
     # three hours for the figure: with a usual wind, the steadiest and the one that turns the most; and a calm one
     hours = np.arange(0, len(speed) - CONFIG["long"] - 1, CONFIG["long"])
-    u, v = blowing(speed, way)
+    u, v = wind_components(speed, way)
     block = lambda s: np.array([s[h : h + CONFIG["long"]] for h in hours])
     U, V, S = block(u), block(v), block(speed).mean(1)
     still = np.hypot(U.mean(1), V.mean(1)) / S

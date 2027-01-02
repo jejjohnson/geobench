@@ -5,11 +5,15 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_rows.py
     deps:
       - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
       - fit_rows.py
       - puffs.py
       - pyproject.toml
       - uv.lock
     params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
       - ../../configs/reports/ftm-gaussian-puff.yaml:
           - fit_rows
           - puffs
@@ -19,12 +23,16 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_film.py
     deps:
       - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
       - data/film.npz
       - fit_film.py
       - puffs.py
       - pyproject.toml
       - uv.lock
     params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
       - ../../configs/reports/ftm-gaussian-puff.yaml:
           - fetch_film
           - fit_film
@@ -35,12 +43,16 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_turns.py
     deps:
       - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
       - data/winds.npz
       - fit_turns.py
       - puffs.py
       - pyproject.toml
       - uv.lock
     params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
       - ../../configs/reports/ftm-gaussian-puff.yaml:
           - fit_turns
           - puffs
@@ -82,6 +94,7 @@ stages:
       - ../ftm-advanced-filters/figures.py
       - ../ftm-advanced-filters/kit.js
       - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
       - ../ftm-gaussian-plume/plume.js
       - ../ftm-matched-filter/maps.js
       - ../ftm-near-ground/air.js
@@ -92,6 +105,7 @@ stages:
       - ../xev-seville-hottest-day/seville.js
       - draw_one_puff.py
       - drawing.py
+      - fit_film.py
       - fit_rows.py
       - fits/film.json
       - fits/rows.json
@@ -100,7 +114,12 @@ stages:
       - pyproject.toml
       - uv.lock
     params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
       - ../../configs/reports/ftm-gaussian-puff.yaml:
+          - fetch_film
+          - fit_film
           - fit_rows
           - puffs
     outs:
@@ -116,6 +135,7 @@ stages:
       - ../ftm-advanced-filters/figures.py
       - ../ftm-advanced-filters/kit.js
       - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
       - ../ftm-gaussian-plume/plume.js
       - ../ftm-matched-filter/maps.js
       - ../ftm-near-ground/air.js
@@ -135,6 +155,9 @@ stages:
       - pyproject.toml
       - uv.lock
     params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
       - ../../configs/reports/ftm-gaussian-puff.yaml:
           - fetch_film
           - fit_film
