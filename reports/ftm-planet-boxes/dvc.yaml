@@ -1,0 +1,207 @@
+# The fits and figures of chapter 31 of the methane series: `pixi run dvc repro reports/ftm-planet-boxes/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about four minutes, half of it for the made-up worlds of the isotopes.
+stages:
+  fit_one_box:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_one_box.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/planet.csv
+      - fit_one_box.py
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-boxes.yaml:
+          - fit_one_box
+          - planet
+    outs:
+      - fits/one_box.json
+  fit_two_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_two_boxes.py
+    deps:
+      - ../../src/geobench/tutorials/grids.py
+      - ../../src/geobench/tutorials/settings.py
+      - data/planet.csv
+      - fit_two_boxes.py
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-boxes.yaml:
+          - fit_two_boxes
+          - planet
+    outs:
+      - fits/two_boxes.json
+  fit_isotopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_isotopes.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/planet.csv
+      - fit_isotopes.py
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-boxes.yaml:
+          - fit_isotopes
+          - planet
+    outs:
+      - fits/isotopes.json
+  fit_stories:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_stories.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/planet.csv
+      - fit_stories.py
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-boxes.yaml:
+          - fit_isotopes
+          - fit_stories
+          - planet
+    outs:
+      - fits/stories.json
+  fit_cut:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_cut.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/planet.csv
+      - fit_cut.py
+      - fit_one_box.py
+      - planet.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-planet-boxes.yaml:
+          - fit_cut
+          - fit_one_box
+          - planet
+    outs:
+      - fits/cut.json
+  draw_one_box:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_box.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_box.py
+      - drawing.py
+      - fits/one_box.json
+      - one_box.js
+      - planet.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/one_box
+      - ../../docs/apps/browser/data/methane-one-box
+  draw_two_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_two_boxes.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_two_boxes.py
+      - drawing.py
+      - fits/two_boxes.json
+      - planet.js
+      - pyproject.toml
+      - two_boxes.js
+      - uv.lock
+    outs:
+      - html/two_boxes
+      - ../../docs/apps/browser/data/methane-two-boxes
+  draw_isotopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_isotopes.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_isotopes.py
+      - drawing.py
+      - fits/isotopes.json
+      - isotopes.js
+      - planet.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/isotopes
+      - ../../docs/apps/browser/data/methane-isotopes
+  draw_leaks_or_oh:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_leaks_or_oh.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_leaks_or_oh.py
+      - drawing.py
+      - fits/stories.json
+      - leaks_or_oh.js
+      - planet.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/leaks_or_oh
+      - ../../docs/apps/browser/data/methane-leaks-or-oh
+  draw_what_a_cut_buys:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_what_a_cut_buys.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_what_a_cut_buys.py
+      - drawing.py
+      - fits/cut.json
+      - planet.js
+      - pyproject.toml
+      - uv.lock
+      - what_a_cut_buys.js
+    outs:
+      - html/what_a_cut_buys
+      - ../../docs/apps/browser/data/methane-what-a-cut-buys

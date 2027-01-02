@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: who lets out more, the north or the south, and which half cleans better?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-two-boxes
+problem: parameters-and-trends
+dataset: methane-planet-years
+name: "Two boxes: north, south, and the OH between them"
+report: ftm-planet-boxes
+drawn_by: draw_two_boxes
+hidden: "Nothing: no one has measured the tap of a hemisphere"
+seen: "Methane, sulphur hexafluoride and methyl chloroform in both halves"
+rival: straight-line
+verdict: >-
+  Air needs 1.3 years to mix across the equator. The north has 71 % of the taps if OH is the same in both halves, and 76 % if the north has 26 % more. Methyl chloroform says 0.92 (0.75 to 1.25) times the south's.
+# The figures of the page, by the name of their file: the stage `draw_two_boxes` writes them for this page.
+figures:
+  halves: "The north and the south"
+  clock: "A gas that only people make"
+  puff: "A puff in the north"
+  taps: "A tap for each half"
+  guess: "Your own planet"
+  parity: "Which half cleans better"
+next: >-
+  Real winds instead of one number for the equator: chapter 32.

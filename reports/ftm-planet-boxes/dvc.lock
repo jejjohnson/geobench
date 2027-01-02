@@ -1,0 +1,1094 @@
+schema: '2.0'
+stages:
+  fit_one_box:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_one_box.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/planet.csv
+      hash: md5
+      md5: 87ccd86e6ebcfb0d11605db92cca586b
+      size: 31249
+    - path: fit_one_box.py
+      hash: md5
+      md5: b4fbb2e2b2abfc4dc029650b89003158
+      size: 9377
+    - path: planet.py
+      hash: md5
+      md5: 5aac7d55c46b0877ec9186728e571ca5
+      size: 2877
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    params:
+      ../../configs/reports/ftm-planet-boxes.yaml:
+        fit_one_box:
+          seed: 311
+          draws: 20000
+          before: 1750
+          first: 1984
+          last: 2025
+          smooth: 5
+          spells:
+            plateau:
+            - 2000
+            - 2006
+            decade:
+            - 2010
+            - 2019
+            covid:
+            - 2020
+            - 2022
+            last:
+            - 2020
+            - 2024
+          change:
+          - plateau
+          - last
+          forecast:
+            learn:
+            - 1984
+            - 1997
+            calm: 2006
+            late: 5
+          backtest:
+            window: 14
+            ahead:
+            - 3
+            - 5
+            - 10
+          feedback:
+            at: 1866.0
+            lifetime_of_a_puff: 11.8
+            puff: 100.0
+            years: 60
+            nature: 206.0
+            after: 60
+        planet:
+          tg_per_ppb: 2.75
+          lifetime:
+            middle: 9.1
+            error: 0.55
+          steps: 4
+          solver:
+            rtol: 1e-08
+            atol: 1e-08
+            max_steps: 200
+    outs:
+    - path: fits/one_box.json
+      hash: md5
+      md5: 39df57eaa2bae5b459ebc70e930989f7
+      size: 38867
+  fit_stories:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_stories.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/planet.csv
+      hash: md5
+      md5: 87ccd86e6ebcfb0d11605db92cca586b
+      size: 31249
+    - path: fit_stories.py
+      hash: md5
+      md5: e9c3c2d2bc1dd8decc80a51add4c0351
+      size: 9742
+    - path: planet.py
+      hash: md5
+      md5: 5aac7d55c46b0877ec9186728e571ca5
+      size: 2877
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    params:
+      ../../configs/reports/ftm-planet-boxes.yaml:
+        fit_isotopes:
+          seed: 313
+          years:
+          - 2000
+          - 2025
+          draws: 4000
+          signatures:
+            microbes:
+            - -61.7
+            - 0.7
+            fossil:
+            - -44.8
+            - 0.9
+            fire:
+            - -24.3
+            - 2.0
+          drain:
+          - 6.3
+          - 0.8
+          lifetime_error: 0.55
+          biofuel: 10.0
+          fire_error: 0.2
+          error:
+            level: 2.0
+            carbon: 0.03
+          wander: 12.0
+          first:
+          - 0.3
+          - 0.3
+          scale: 100.0
+          early:
+          - 2001
+          - 2006
+          late:
+          - 2020
+          - 2024
+          rounds: 3
+          tries: 300
+          guess:
+          - 350.0
+          - 150.0
+          step:
+            more: 30.0
+            years: 60
+            taps:
+            - 355.0
+            - 155.0
+            - 30.0
+          stay:
+            after: 2022
+            mean: 3
+          worlds:
+            count: 100
+            tries: 40
+            each: 4
+            seed: 331
+            taps:
+            - 355.0
+            - 155.0
+        fit_stories:
+          seed: 314
+          draws: 3000
+          cloud: 400
+          years:
+          - 2000
+          - 2025
+          early:
+          - 2000
+          - 2006
+          late:
+          - 2020
+          - 2024
+          oh_share: 0.89
+          methyl_chloroform:
+            fast: 0.1667
+            slow: 0.0417
+            fast_error: 0.06
+            gigagrams: 23.6
+            left:
+            - 2.4
+            - 0.4
+            at: 2018
+            fading:
+            - 0.08
+            - 0.06
+          start:
+            level: 3.0
+            carbon: 0.1
+            other: 0.02
+            microbes:
+            - 300.0
+            - 60.0
+            fossil:
+            - 200.0
+            - 60.0
+          wobble: 8.0
+          stories:
+            taps:
+            - 10.0
+            - 0.0
+            drain:
+            - 0.0
+            - 0.015
+            both:
+            - 10.0
+            - 0.015
+          records:
+            level:
+            - 1
+            - 0
+            - 0
+            carbon:
+            - 1
+            - 1
+            - 0
+            chloroform:
+            - 1
+            - 0
+            - 1
+            all:
+            - 1
+            - 1
+            - 1
+          error:
+            level: 2.0
+            carbon: 0.03
+            other:
+            - 0.01
+            - 0.02
+          clock_from: 1998
+          twins:
+            level: 1820.0
+            carbon: -47.2
+            more: 0.04
+            years: 40
+            fire: 30.0
+          cams:
+          - 2003
+          - 2006
+        planet:
+          tg_per_ppb: 2.75
+          lifetime:
+            middle: 9.1
+            error: 0.55
+          steps: 4
+          solver:
+            rtol: 1e-08
+            atol: 1e-08
+            max_steps: 200
+    outs:
+    - path: fits/stories.json
+      hash: md5
+      md5: d26bec17d89a79db28daa23d16489376
+      size: 266817
+  draw_leaks_or_oh:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_leaks_or_oh.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_leaks_or_oh.py
+      hash: md5
+      md5: cdf3597f689a4ae04809b54725522db2
+      size: 485
+    - path: drawing.py
+      hash: md5
+      md5: 3a4ba19788b3b4161bb44ef2a15b0512
+      size: 1123
+    - path: fits/stories.json
+      hash: md5
+      md5: d26bec17d89a79db28daa23d16489376
+      size: 266817
+    - path: leaks_or_oh.js
+      hash: md5
+      md5: e0469822fa3388fe0ed4b980f511c472
+      size: 8959
+    - path: planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    outs:
+    - path: ../../docs/apps/browser/data/methane-leaks-or-oh
+      hash: md5
+      md5: f9b78843f887b6ead1c62f6e10158289.dir
+      size: 1006527
+      nfiles: 6
+    - path: html/leaks_or_oh
+      hash: md5
+      md5: f9b78843f887b6ead1c62f6e10158289.dir
+      size: 1006527
+      nfiles: 6
+  fit_cut:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_cut.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/planet.csv
+      hash: md5
+      md5: 87ccd86e6ebcfb0d11605db92cca586b
+      size: 31249
+    - path: fit_cut.py
+      hash: md5
+      md5: 746241683a7108a5ad9f9d361ccbeb4b
+      size: 9067
+    - path: fit_one_box.py
+      hash: md5
+      md5: b4fbb2e2b2abfc4dc029650b89003158
+      size: 9377
+    - path: planet.py
+      hash: md5
+      md5: 5aac7d55c46b0877ec9186728e571ca5
+      size: 2877
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    params:
+      ../../configs/reports/ftm-planet-boxes.yaml:
+        fit_cut:
+          seed: 315
+          tries: 1000
+          dt: 0.1
+          until: 200
+          horizons:
+          - 20
+          - 50
+          - 100
+          air:
+            mass: 5.1352e+18
+            mole: 0.02897
+          co2:
+            push: 1.33e-05
+            mole: 0.04401
+            shares:
+            - 0.2173
+            - 0.224
+            - 0.2824
+            - 0.2763
+            times:
+            - 394.4
+            - 36.54
+            - 4.304
+          methane:
+            push:
+              itself: 0.000389
+              ozone: 0.00014
+              water: 4e-05
+            mole: 0.01604
+          warming:
+            sizes:
+            - 0.443768
+            - 0.313998
+            times:
+            - 3.4241
+            - 285.003
+          ipcc:
+            gwp:
+            - 79.7
+            - 27.0
+            gwp_fossil:
+            - 82.5
+            - 29.8
+            gtp:
+            - 10.4
+            - 4.7
+          tap:
+            open: 100
+            scale: 1.0
+          cut:
+            until: 2100
+            from: 2025
+            by: 2030
+            now:
+            - 2020
+            - 2024
+            human: 369.0
+            human_error: 13.0
+            worlds:
+              hold: 0.0
+              pledge: 0.3
+              half: 0.5
+            rise:
+              rate: 0.01
+              until: 2050
+            lifetime_error: 0.55
+            power_error: 0.05
+            push_error: 0.15
+            warming_error: 0.25
+          seen:
+            ahead: 12
+            sure: 2.0
+          leak:
+            rate: 1500.0
+            car: 4.6
+        fit_one_box:
+          seed: 311
+          draws: 20000
+          before: 1750
+          first: 1984
+          last: 2025
+          smooth: 5
+          spells:
+            plateau:
+            - 2000
+            - 2006
+            decade:
+            - 2010
+            - 2019
+            covid:
+            - 2020
+            - 2022
+            last:
+            - 2020
+            - 2024
+          change:
+          - plateau
+          - last
+          forecast:
+            learn:
+            - 1984
+            - 1997
+            calm: 2006
+            late: 5
+          backtest:
+            window: 14
+            ahead:
+            - 3
+            - 5
+            - 10
+          feedback:
+            at: 1866.0
+            lifetime_of_a_puff: 11.8
+            puff: 100.0
+            years: 60
+            nature: 206.0
+            after: 60
+        planet:
+          tg_per_ppb: 2.75
+          lifetime:
+            middle: 9.1
+            error: 0.55
+          steps: 4
+          solver:
+            rtol: 1e-08
+            atol: 1e-08
+            max_steps: 200
+    outs:
+    - path: fits/cut.json
+      hash: md5
+      md5: f737b7cc7ecba0801a8ca790cd4d8a85
+      size: 113607
+  draw_one_box:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_box.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_one_box.py
+      hash: md5
+      md5: 31ef90b55f9a8ca937014686316909b4
+      size: 562
+    - path: drawing.py
+      hash: md5
+      md5: 3a4ba19788b3b4161bb44ef2a15b0512
+      size: 1123
+    - path: fits/one_box.json
+      hash: md5
+      md5: 39df57eaa2bae5b459ebc70e930989f7
+      size: 38867
+    - path: one_box.js
+      hash: md5
+      md5: ea3cb12c902cf8c56a73d9be6a4578c3
+      size: 7420
+    - path: planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-box
+      hash: md5
+      md5: d9927fa05e7dffcfa66657663c1c2b37.dir
+      size: 334360
+      nfiles: 7
+    - path: html/one_box
+      hash: md5
+      md5: d9927fa05e7dffcfa66657663c1c2b37.dir
+      size: 334360
+      nfiles: 7
+  fit_two_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_two_boxes.py
+    deps:
+    - path: ../../src/geobench/tutorials/grids.py
+      hash: md5
+      md5: 83c338e8e76471f9dbe2ddd7771fc360
+      size: 2542
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/planet.csv
+      hash: md5
+      md5: 87ccd86e6ebcfb0d11605db92cca586b
+      size: 31249
+    - path: fit_two_boxes.py
+      hash: md5
+      md5: d6d8a615fe0ce304f7fd4f27370f940f
+      size: 9709
+    - path: planet.py
+      hash: md5
+      md5: 5aac7d55c46b0877ec9186728e571ca5
+      size: 2877
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    params:
+      ../../configs/reports/ftm-planet-boxes.yaml:
+        fit_two_boxes:
+          seed: 312
+          draws: 4000
+          lifetime_error: 0.55
+          scale: 100.0
+          clock:
+            years:
+            - 1995
+            - 2020
+            north:
+            - 0.94
+            - 0.015
+            error: 0.02
+            wander: 0.1
+          puff:
+            years: 30.0
+            points: 121
+          methane:
+            years:
+            - 2000
+            - 2025
+            oh_share: 0.89
+            ratios:
+            - 1.0
+            - 1.26
+            error: 2.0
+            wander: 10.0
+            tries: 200
+            early:
+            - 2000
+            - 2006
+            late:
+            - 2020
+            - 2024
+          parity:
+            years:
+            - 1998
+            - 2014
+            ratios:
+            - 0.5
+            - 1.7
+            - 121
+            oh_share: 0.8
+            models: 1.26
+            lifetime:
+            - 4.8
+            - 0.1
+            leftover:
+            - 1.0
+            - 1.0
+            fading:
+            - 0.15
+            - 0.7
+            error: 0.01
+            between: 0.005
+            stations: 0.01
+        planet:
+          tg_per_ppb: 2.75
+          lifetime:
+            middle: 9.1
+            error: 0.55
+          steps: 4
+          solver:
+            rtol: 1e-08
+            atol: 1e-08
+            max_steps: 200
+    outs:
+    - path: fits/two_boxes.json
+      hash: md5
+      md5: 519dc8d6217b8bf69595c3ee0b75ea0f
+      size: 23864
+  fit_isotopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_isotopes.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/planet.csv
+      hash: md5
+      md5: 87ccd86e6ebcfb0d11605db92cca586b
+      size: 31249
+    - path: fit_isotopes.py
+      hash: md5
+      md5: c070358775973260a33143ed0675fea2
+      size: 11507
+    - path: planet.py
+      hash: md5
+      md5: 5aac7d55c46b0877ec9186728e571ca5
+      size: 2877
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    params:
+      ../../configs/reports/ftm-planet-boxes.yaml:
+        fit_isotopes:
+          seed: 313
+          years:
+          - 2000
+          - 2025
+          draws: 4000
+          signatures:
+            microbes:
+            - -61.7
+            - 0.7
+            fossil:
+            - -44.8
+            - 0.9
+            fire:
+            - -24.3
+            - 2.0
+          drain:
+          - 6.3
+          - 0.8
+          lifetime_error: 0.55
+          biofuel: 10.0
+          fire_error: 0.2
+          error:
+            level: 2.0
+            carbon: 0.03
+          wander: 12.0
+          first:
+          - 0.3
+          - 0.3
+          scale: 100.0
+          early:
+          - 2001
+          - 2006
+          late:
+          - 2020
+          - 2024
+          rounds: 3
+          tries: 300
+          guess:
+          - 350.0
+          - 150.0
+          step:
+            more: 30.0
+            years: 60
+            taps:
+            - 355.0
+            - 155.0
+            - 30.0
+          stay:
+            after: 2022
+            mean: 3
+          worlds:
+            count: 100
+            tries: 40
+            each: 4
+            seed: 331
+            taps:
+            - 355.0
+            - 155.0
+        planet:
+          tg_per_ppb: 2.75
+          lifetime:
+            middle: 9.1
+            error: 0.55
+          steps: 4
+          solver:
+            rtol: 1e-08
+            atol: 1e-08
+            max_steps: 200
+    outs:
+    - path: fits/isotopes.json
+      hash: md5
+      md5: fdc01a941427e73d93659e372f9198f1
+      size: 17403
+  draw_isotopes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_isotopes.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_isotopes.py
+      hash: md5
+      md5: 0639a180e509c6f142b1fef14f59d170
+      size: 506
+    - path: drawing.py
+      hash: md5
+      md5: 3a4ba19788b3b4161bb44ef2a15b0512
+      size: 1123
+    - path: fits/isotopes.json
+      hash: md5
+      md5: fdc01a941427e73d93659e372f9198f1
+      size: 17403
+    - path: isotopes.js
+      hash: md5
+      md5: 9e43ec713982de6603669388a13324e0
+      size: 9183
+    - path: planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    outs:
+    - path: ../../docs/apps/browser/data/methane-isotopes
+      hash: md5
+      md5: abdb4bc0e7653ff3d1a7fa9b85cb9102.dir
+      size: 271827
+      nfiles: 7
+    - path: html/isotopes
+      hash: md5
+      md5: abdb4bc0e7653ff3d1a7fa9b85cb9102.dir
+      size: 271827
+      nfiles: 7
+  draw_what_a_cut_buys:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_what_a_cut_buys.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_what_a_cut_buys.py
+      hash: md5
+      md5: 57268cb9656af014042cca19a411c37a
+      size: 611
+    - path: drawing.py
+      hash: md5
+      md5: 3a4ba19788b3b4161bb44ef2a15b0512
+      size: 1123
+    - path: fits/cut.json
+      hash: md5
+      md5: f737b7cc7ecba0801a8ca790cd4d8a85
+      size: 113607
+    - path: planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    - path: what_a_cut_buys.js
+      hash: md5
+      md5: a3340810696673d16a73767dd35c01e6
+      size: 7321
+    outs:
+    - path: ../../docs/apps/browser/data/methane-what-a-cut-buys
+      hash: md5
+      md5: c538c6378339ddb65c58507a8829a3bb.dir
+      size: 544292
+      nfiles: 7
+    - path: html/what_a_cut_buys
+      hash: md5
+      md5: c538c6378339ddb65c58507a8829a3bb.dir
+      size: 544292
+      nfiles: 7
+  draw_two_boxes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_two_boxes.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_two_boxes.py
+      hash: md5
+      md5: ec8f64f9c9db193ce1484541ab0e4794
+      size: 524
+    - path: drawing.py
+      hash: md5
+      md5: 3a4ba19788b3b4161bb44ef2a15b0512
+      size: 1123
+    - path: fits/two_boxes.json
+      hash: md5
+      md5: 519dc8d6217b8bf69595c3ee0b75ea0f
+      size: 23864
+    - path: planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: pyproject.toml
+      hash: md5
+      md5: 04d3fb192eaff5a67c12be2f3264eae6
+      size: 398
+    - path: two_boxes.js
+      hash: md5
+      md5: d506483f169ce3dded27d5f8dd6e9384
+      size: 7320
+    - path: uv.lock
+      hash: md5
+      md5: 6d33e5ecbc0b31e75d5715e6b1bcbe19
+      size: 37622
+    outs:
+    - path: ../../docs/apps/browser/data/methane-two-boxes
+      hash: md5
+      md5: a6db8314bd1b5817f92abd041872a83a.dir
+      size: 281520
+      nfiles: 7
+    - path: html/two_boxes
+      hash: md5
+      md5: a6db8314bd1b5817f92abd041872a83a.dir
+      size: 281520
+      nfiles: 7

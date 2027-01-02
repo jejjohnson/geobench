@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how soon does a cut pay, and how much?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-what-a-cut-buys
+problem: parameters-and-trends
+dataset: methane-planet-years
+name: "What a cut buys: forcing, GWP and the delay"
+report: ftm-planet-boxes
+drawn_by: draw_what_a_cut_buys
+hidden: "The years until 2100"
+seen: "The level of 2025, a lifetime, and the climate's response of AR6"
+rival: straight-line
+verdict: >-
+  A tonne counts as 79 tonnes of CO₂ over 20 years and 26 over 100. A cut of 30 % by 2030 lowers the level by 309 ppb in 2040 and cools by 0.10 °C in 2050 (0.06 to 0.16) against a tap that stays as it is.
+# The figures of the page, by the name of their file: the stage `draw_what_a_cut_buys` writes them for this page.
+figures:
+  tonne: "One tonne of each gas"
+  price: "What a tonne counts for"
+  flows: "Two taps, open for a century"
+  paths: "Four futures"
+  seen: "When the air shows it"
+  leak: "Your own leak"
+next: >-
+  The cost of each cut.
