@@ -103,7 +103,7 @@ fit_models:  # 6.4
   looks: 300  # s between two looks at the particles
   settled: 2400  # s: by then the slowest particles have left
   particles: {count: 10000, step: 2.0, seed: 641, tall: 20.0}  # -, s, -, m: the lowest boxes in which they're counted
-  grid: {flat: 50.0, upright: 40.0, side: 3000.0, west: -500.0, east: 4300.0, blob: 0.24, step: 1.2}  # m, m, m, m, m, sides of a box, s
+  grid: {flat: 50.0, upright: 40.0, side: 3000.0, west: -500.0, east: 4300.0, blob: 0.24, step: 1.2, low: 0.1}  # m, m, m, m, m, sides of a box, s, the share of the layer in which the law of the ground holds
   blur: 200.0  # m: the second look at a picture
 
 

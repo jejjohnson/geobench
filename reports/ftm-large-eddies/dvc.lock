@@ -1204,8 +1204,8 @@ stages:
       size: 11201
     - path: fit_models.py
       hash: md5
-      md5: 47413a6e7f70cd281cb95589dae30a7d
-      size: 12009
+      md5: b0a5c5ca908095b665acc79cbbf7e3f5
+      size: 12017
     - path: fits/eddies_25.npz
       hash: md5
       md5: e8604aafe085aa240a6335be3a01a0b0
@@ -1332,6 +1332,7 @@ stages:
             east: 4300.0
             blob: 0.24
             step: 1.2
+            low: 0.1
           blur: 200.0
         grid:
           station:
@@ -3103,8 +3104,8 @@ stages:
       size: 11201
     - path: fit_models.py
       hash: md5
-      md5: 47413a6e7f70cd281cb95589dae30a7d
-      size: 12009
+      md5: b0a5c5ca908095b665acc79cbbf7e3f5
+      size: 12017
     - path: fits/closures.json
       hash: md5
       md5: 05592f90e505a7f0bab3e7ae6a8e68da
@@ -3235,6 +3236,7 @@ stages:
             east: 4300.0
             blob: 0.24
             step: 1.2
+            low: 0.1
           blur: 200.0
         grid:
           station:
@@ -3344,8 +3346,8 @@ stages:
       size: 8710
     - path: fit_models.py
       hash: md5
-      md5: 47413a6e7f70cd281cb95589dae30a7d
-      size: 12009
+      md5: b0a5c5ca908095b665acc79cbbf7e3f5
+      size: 12017
     - path: fits/copy_shares.eqx
       hash: md5
       md5: 50f436ecf87ec13a2cb14452f9ca1579
@@ -3594,6 +3596,7 @@ stages:
             east: 4300.0
             blob: 0.24
             step: 1.2
+            low: 0.1
           blur: 200.0
         grid:
           station:

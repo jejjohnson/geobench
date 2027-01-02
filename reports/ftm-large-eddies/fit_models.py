@@ -77,7 +77,7 @@ def grid_maps(sky, last):
     tall = sky["lid"] / layers  # whole layers up to the lid, as the grid makes them
     z = (np.arange(layers) + 0.5) * tall
     # the law holds in the lowest tenth of the layer; above it the swirls get no faster (Troen and Mahrt 1986)
-    low = np.minimum(z, 0.1 * sky["lid"])
+    low = np.minimum(z, rule["low"] * sky["lid"])
     swap = np.asarray(phi_h(np.asarray(low * sky["inverse"], "float32")), float)
     rising = 0.4 * sky["star"] * z * (1 - z / sky["lid"]) ** 2 / swap
     gust, memory = hanna_profiles(jnp.asarray(z), u_star=sky["star"], pbl_height=sky["lid"], obukhov_length=1 / sky["inverse"], w_star=sky["lively"])
