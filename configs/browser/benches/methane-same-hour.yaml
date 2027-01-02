@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: what does a satellite miss that always passes at the same hour?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-same-hour
+problem: parameters-and-trends
+dataset: methane-gas-site
+name: "Day and season: satellites that pass at one hour"
+report: ftm-memory
+drawn_by: draw_same_hour
+hidden: "All the hours at which the satellite does not pass"
+seen: "71 days of a gas site by the minute, and 705 plumes at 104 landfills"
+rival: straight-line
+verdict: >-
+  A leak is on 39 % of the time, and a perfect satellite that comes at 10:30 each day would say 32 % (25 to 40 %). Part of the daily wave is the air, which hides small leaks in the afternoon. Leaks of 1 kg/h and more have a wave of their own, and there the same satellite sees twice the daily mean. At landfills the plumes that were seen are 13 % larger than the mean in winter and 13 % smaller in summer (7 to 19 %).
+# The figures of the page, by the name of their file: the stage `draw_same_hour` writes them for this page.
+figures:
+  clock: "A perfect satellite that comes at one hour"
+  air: "The same leak at every hour"
+  strong: "Only the leaks above a limit"
+  pairs: "One pass a day, and two unknowns"
+  season: "Landfills through the year"
+next: >-
+  A site that is watched for a year, and two satellites at the same hour.

@@ -1,0 +1,21 @@
+# A page of a tutorial report. It asks: what do sources with one to four visits each learn from the others?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-many-sites
+problem: parameters-and-trends
+dataset: permian-looks
+name: "Many sites: share what you know, keep them apart"
+report: ftm-memory
+drawn_by: draw_many_sites
+hidden: "697 later visits to 246 sources"
+seen: "706 visits to 332 sources on the first eight flight days"
+rival: straight-line
+verdict: >-
+  Sources that learn from each other forecast 355 plumes where 352 came, each on its own 423 and all alike 474. Ignoring that the list holds only sources with a plume gives 474. Ranking by the shared numbers finds no better top twenty, but its promise is honest: 385 kg/h promised and 355 found, against 1,080 and 364.
+# The figures of the page, by the name of their file: the stage `draw_many_sites` writes them for this page.
+figures:
+  borrow: "Your site, and what it borrows"
+  sizes: "How large is it, really?"
+  later: "Seven more days of flights"
+  top: "The twenty worst"
+next: >-
+  Families of sources: tanks, compressors, wells.

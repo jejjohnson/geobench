@@ -1,0 +1,21 @@
+# A page of a tutorial report. It asks: how often does a site leak that got on the list because it leaked?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-found-leaking
+problem: parameters-and-trends
+dataset: permian-looks
+name: "Found because it leaked: discovery bias"
+report: ftm-memory
+drawn_by: draw_found_leaking
+hidden: "The later days of a campaign, and made sites with a known share"
+seen: "3,048 looks at 497 sources of the Permian, and 71 days of a gas site"
+rival: straight-line
+verdict: >-
+  Made sites that leak 10 % of the time seem to leak 15.4 % if the look that found them counts, 5.9 % if only that look is left out, and 10.0 % if only later looks count. Lists of the Permian after 5, 8 and 11 flight days promise 71, 63 and 54 % and the days after bring 48, 47 and 40 %. Counting after the find removes 41 and 63 % of the gap in the first two and next to none in the third.
+# The figures of the page, by the name of their file: the stage `draw_found_leaking` writes them for this page.
+figures:
+  game: "Ten looks at every site"
+  mixed: "Who gets onto the list"
+  gas: "The days after the find"
+  permian: "What the list promised"
+next: >-
+  The sites that were flown over and never leaked.

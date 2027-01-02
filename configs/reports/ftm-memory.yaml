@@ -1,0 +1,159 @@
+# The settings of reports/ftm-memory, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_data:  # not a stage: `data.dvc` holds what it wrote
+  site:  # Daniels, Jia and Hammerling 2024, doi:10.1021/acs.estlett.4c00687. MIT licence
+    clone: https://github.com/wsdaniels/CMS-durations
+    commit: 763e8c6ca8bd3d44fc267f546e486e5b3a2c71f9
+    events: output_data/case_study_duration_estimates.RData
+    week: input_data/case_study_forward_model_output_SAMPLE.RData
+  landfills:  # GHGSat's looks at landfills, doi:10.5281/zenodo.16641834. CC BY-NC-SA 4.0
+    table: https://zenodo.org/api/records/16641834/files/GHGSat_detected_plumes.csv/content
+
+site_record:  # the gas site that sensors watched from 21 August to 31 October 2023
+  behind: 4  # hours that its clock is behind UTC
+  hidden: 5  # minutes in which a leak could be seen, at most, in a pause that we don't trust: the wind may have cut one leak in two
+  rest: 30  # minutes after a leak in which no new one can be told from it. The data's owners join spikes that are closer
+  level: 0.9  # of every range on the pages
+
+fit_hour:
+  seed: 271
+  draws: 2000  # redraws of the days, or of the landfills
+  bins: 24  # of a day
+  strong: [0.0, 0.1, 0.3, 1.0]  # kg/h: only leaks of at least so much
+  shown: 0.3  # kg/h, for the curve on the page
+  morning: [8, 10]  # hours, in which the strongest leaks peak
+  passes:  # hours of the clock at which a satellite could look
+    one: [10.5]
+    two: [10.5, 13.5]
+    half_a_day: [10.5, 22.5]
+  sun: 10.5  # hour of the Sun of a real pass
+  near: 0.5  # hours around it
+  east: -80.0  # degrees, the longitude of the Appalachian Basin. The record does not say more
+  halves: {night: [0, 6], afternoon: [12, 18]}  # hours of the clock
+  amplitudes: 99  # points of the line of pairs that fit one hour
+  landfills:
+    noon: 11.5  # hours of the Sun: a pass before it or after it
+    tropics: 23.5  # degrees: nearer to the equator there is no winter
+    hemisphere: 0.5  # years between the winters of north and south
+    wind: 3.0  # m/s, the reference
+    months: 12
+
+fit_memory:
+  seed: 272
+  draws: 400  # redraws of the pauses
+  ages: [0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0]  # hours since the last leak, the steps of the life table
+  blocks: 10  # of the record, each hidden in turn
+  shapes: [0.2, 6.0]  # between which the best one is sought
+  least: 0.0167  # hours: a pause shorter than a minute counts as one
+  quiet: [0.0, 1.0, 6.0, 24.0, 72.0]  # hours without a leak
+  shift: 8.0  # hours
+  fewest: 3  # pauses in a redraw that is fitted
+  points: 60  # of a drawn curve
+  looks:  # can a satellite tell a memory?
+    shapes: [0.5, 1.0, 3.0]
+    pause: 20.0  # hours, the mean of all three
+    spell: 4.0  # hours that a leak lasts
+    gaps: [1.0, 2.0, 4.0, 8.0, 16.0, 24.0, 48.0, 120.0]  # hours between two looks
+    step: 0.05  # hours, of the made records
+    cycles: 20000  # leaks in each
+    sure: 20  # times as likely as a pause without memory
+
+fit_switch:
+  seed: 273
+  lags: [0.0167, 0.25, 0.5, 1.0, 2.0, 4.0, 6.0, 8.0, 12.0, 18.0, 24.0, 36.0, 48.0, 72.0]  # hours between two looks
+  blocks: 2.0  # days: the record is redrawn in pieces of so much
+  draws: 1000
+  begin: 0.37  # switches an hour, where the search starts
+  day: 25.0  # hours from one day of looks to the next. An hour later each day, so that the hour of the clock averages out
+  plans:  # of twenty looks each, after the one that found the site: days, looks a day, and hours between them
+    once: [20, 1, 0.0]
+    four: [5, 4, 2.0]
+    crowd: [5, 4, 0.15]
+  records: 200  # of each plan, cut from the long record at random
+  fit:  # of each record, by plumax
+    warmup: 300
+    samples: 300
+    begins: 2.5  # a day, the middle of what we believe about switching on. Ten times more or less is in our range
+    stops: 4.0
+    wide: 1.4  # of the logarithm
+    sure: 0.999  # chance of a look to see what is there
+  effective: {looks: 20, gaps: [0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 24.0, 48.0]}
+
+fit_after:
+  seed: 274
+  step: 10  # minutes of a cell
+  fades: [0.25, 120.0, 25]  # hours that the after-effect lasts, a grid that is even in its logarithm
+  effects: [0.01, 10.0, 61]  # leaks that one leak sets off, the same
+  begin: 0.3  # leaks that one leak sets off, where the search starts
+  rounds: {free: 300, fixed: 40}  # of the search for the best rates, if the effect is free or fixed
+  blocks: 10  # of the record, each hidden in turn
+  made:  # sites whose leaks don't know of each other, watched through the real wind
+    sites: 40
+    busier: 2.0  # times the real number of leaks, since the wind hides about half
+    fewest: 4  # leaks at a machine for a shape
+    effects: [0.0, 0.5]  # leaks that one leak sets off
+    fade: 3.0  # hours that this takes
+    spell: 5.0  # hours that a leak lasts
+  after: [0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0]  # hours since the end of a leak, the steps of the curve
+
+fit_drift:
+  seed: 275
+  step: 60  # minutes over which the curve stands still
+  states: {reach: 3.5, points: 101}  # the curve in units of its spread, on a grid that is finer than an hour's step of the slowest curve
+  lasts: [0.125, 32.0, 9]  # days that the curve remembers, even in the logarithm
+  spreads: [0.25, 4.0, 9]  # of the logarithm of the rate
+  drifting:  # the tries with a curve
+    levels: [-5.0, 0.6, 0.25]  # of the logarithm of the usual rate, around that of a constant one: from, to, step
+    effects: {low: 0.25, high: 3.0, many: 6}  # leaks that one leak sets off, even in the logarithm
+    fades: [1.0, 3.0, 9.0, 27.0, 81.0]  # hours in which that fades
+  steady:  # the tries without one
+    levels: [-3.0, 0.55, 0.1]
+    effects: {low: 0.05, high: 3.0, many: 20}
+    fades: {low: 0.5, high: 120.0, many: 14}
+  blocks: 10  # of the record, each hidden in turn
+  windows: [0.25, 0.5, 1.0, 2.0, 4.0, 7.0, 14.0]  # days, for how unevenly the leaks come
+  ahead: {hours: 24, back: 7, more: 0.5}  # of a forecast, the days that a simple count looks back, and what it adds to its leaks so that it never says never
+  drawn: 6  # hours between two points of the curve
+  made: 200  # records for each of our answers
+  fewest: 10  # leaks in one
+  alike: [0.6, 1.6]  # times the leaks of the real record
+  contests: 40  # records with so many leaks, in which echo and drift are both fitted
+  without: 40  # made machines at a constant rate
+
+fit_between:
+  seed: 276
+  site: 4  # of the table: Norte III near Buenos Aires, the landfill with the most looks
+  lasts: [0.5, 512.0, 21]  # days that the emission remembers, even in the logarithm
+  spreads: [0.05, 1.6, 21]  # of the logarithm of the emission
+  faults: [0.5, 2.0, 13]  # times the reported error
+  others: {plumes: 10, seen: 0.8}  # landfills for a common answer: looks with a plume, and their share of all looks, at least
+  ahead: [0.5, 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180]  # days since the last pass
+  draws: 1000  # of the curve
+  step: 1.0  # days, of a drawn curve
+  shown: 3  # every so many days, in the figure
+  few: {passes: [6, 12, 24, 48], years: 400, span: 365, bunch: 60, draws: 200}  # of a made year, its days, those of a bunch of passes, and the curves drawn for each
+  loose: 10000.0  # variance of a mean that we know nothing of
+  still: 0.000001  # spread of an emission that never changes
+
+fit_found:
+  seed: 277
+  sites: 200000
+  looks: 10
+  share: 0.1  # of its time that a site leaks
+  counts: [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100]  # looks at each site
+  mixed: [0.5, 4.5]  # the Beta law of sites that differ: the same mean share
+  likelihood: {sites: 4000, shares: [0.02, 0.3, 141], fast: 50.0}  # switches a day: two looks on different days are then news
+  gas_site: {gap: 25.0, lags: [0.25, 0.5, 1, 2, 4, 8, 12, 24, 48, 72, 120, 168, 240]}  # hours
+  permian: {cuts: [5, 8, 11], lags: [0.0, 0.05, 1.5, 5.0, 10.0, 18.0]}  # days of flights after which we stop and forecast the rest, and days since the first sighting
+  draws: 1000  # of the sources
+
+fit_many:
+  seed: 278
+  cut: 8  # days of flights that we learn from. We forecast the seven others
+  apart: 0.0417  # days: looks within an hour of each other are one visit
+  usual: [0.02, 0.9, 89]  # the mean share of all sources, a grid
+  alike: [0.3, 3000.0, 96]  # a + b of the Beta law: how many visits the others are worth
+  spreads: [0.05, 2.0, 79]  # of the logarithm of the rate, between sources
+  top: 20  # sources that a repair team could visit
+  draws: 2000  # of the sources, and of each source's numbers
+  made: {sources: 300, visits: 3, repeats: 300}  # of a list with a known answer
