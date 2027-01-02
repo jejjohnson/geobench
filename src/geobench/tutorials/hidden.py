@@ -5,7 +5,8 @@ from __future__ import annotations
 from typing import NamedTuple
 
 import numpy as np
-from jaxtyping import ArrayLike, Float
+from jaxtyping import Float
+from numpy.typing import ArrayLike
 
 
 class Hidden(NamedTuple):
@@ -17,9 +18,9 @@ class Hidden(NamedTuple):
 
 
 def hidden_spread(
-    values: Float[ArrayLike, " study"],
-    errors: Float[ArrayLike, " study"],
-    grid: Float[ArrayLike, " grid"],
+    values: ArrayLike,
+    errors: ArrayLike,
+    grid: ArrayLike,
     usual: float,
 ) -> Hidden:
     """p(τ | x), and μ given τ, for x_k ~ N(μ, s_k² + τ²) (random effects).
@@ -28,9 +29,9 @@ def hidden_spread(
     p(τ) ∝ exp(−τ² / 2c²).
 
     Args:
-        values: x_k, one number of each study.
-        errors: s_k, the error that each study states.
-        grid: The τ that are tried, evenly spaced.
+        values: x_k, one number of each study   [study].
+        errors: s_k, the error that each study states   [study].
+        grid: The τ that are tried, evenly spaced   [grid].
         usual: c, how large τ may well be before the data.
 
     Returns:

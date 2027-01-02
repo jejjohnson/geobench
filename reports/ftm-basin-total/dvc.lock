@@ -153,8 +153,8 @@ stages:
     deps:
     - path: ../../src/geobench/tutorials/hidden.py
       hash: md5
-      md5: 24354f000a35bd7d567764ead1785701
-      size: 1728
+      md5: f8591b8560bb86f832505b3faf860ace
+      size: 1731
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -322,8 +322,8 @@ stages:
     deps:
     - path: ../../src/geobench/tutorials/hidden.py
       hash: md5
-      md5: 24354f000a35bd7d567764ead1785701
-      size: 1728
+      md5: f8591b8560bb86f832505b3faf860ace
+      size: 1731
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -472,6 +472,10 @@ stages:
   fit_account:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_account.py
     deps:
+    - path: ../../src/geobench/tutorials/hidden.py
+      hash: md5
+      md5: f8591b8560bb86f832505b3faf860ace
+      size: 1731
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -502,8 +506,8 @@ stages:
       size: 2737
     - path: spread.py
       hash: md5
-      md5: 7c8a95fe4b938585d29e0f21c979cec0
-      size: 1293
+      md5: 36ee594de3c39ab7725002e59e8295af
+      size: 915
     - path: uv.lock
       hash: md5
       md5: adf01d58afe096e3c2342cfeddb83b33
