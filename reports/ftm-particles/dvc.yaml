@@ -1,0 +1,212 @@
+# The fits and figures of chapter 5 of the methane series: `pixi run dvc repro reports/ftm-particles/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about ten minutes.
+stages:
+  fit_memory:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_memory.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gust_spread.py
+      - ../ftm-gaussian-plume/data/grass.npz
+      - ../ftm-gaussian-plume/grass.py
+      - fit_memory.py
+      - particles.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-particles.yaml:
+          - fit_memory
+          - particles
+    outs:
+      - fits/memory.json
+  fit_mixed:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_mixed.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_mixed.py
+      - particles.py
+      - pyproject.toml
+      - recipes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-particles.yaml:
+          - fit_mixed
+          - particles
+          - recipes
+    outs:
+      - fits/mixed.json
+  fit_plain:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_plain.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/data/grass.npz
+      - ../ftm-gaussian-plume/fit_ground.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_plain.py
+      - particles.py
+      - pyproject.toml
+      - recipes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_ground
+          - grass
+      - ../../configs/reports/ftm-particles.yaml:
+          - fit_plain
+          - particles
+          - recipes
+    outs:
+      - fits/plain.json
+  fit_count:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_count.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gust_spread.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_count.py
+      - particles.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-particles.yaml:
+          - fit_count
+          - particles
+    outs:
+      - fits/count.json
+  draw_eddy_memory:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_eddy_memory.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gust_spread.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_eddy_memory.py
+      - drawing.py
+      - eddy_memory.js
+      - fit_memory.py
+      - fits/memory.json
+      - gusts.js
+      - particles.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-particles.yaml:
+          - fit_memory
+          - particles
+    outs:
+      - html/eddy_memory
+      - ../../docs/apps/browser/data/methane-eddy-memory
+  draw_gusts_by_height:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_gusts_by_height.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/fit_ground.py
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_gusts_by_height.py
+      - drawing.py
+      - fit_mixed.py
+      - fit_plain.py
+      - fits/mixed.json
+      - fits/plain.json
+      - gusts.js
+      - gusts_by_height.js
+      - particles.py
+      - pyproject.toml
+      - recipes.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_ground
+          - grass
+      - ../../configs/reports/ftm-particles.yaml:
+          - fit_mixed
+          - fit_plain
+          - particles
+          - recipes
+    outs:
+      - html/gusts_by_height
+      - ../../docs/apps/browser/data/methane-gusts-by-height
+  draw_how_many_particles:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_how_many_particles.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/gust_spread.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-gaussian-plume/grass.py
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_how_many_particles.py
+      - drawing.py
+      - fit_count.py
+      - fits/count.json
+      - gusts.js
+      - how_many_particles.js
+      - particles.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-particles.yaml:
+          - fit_count
+          - particles
+    outs:
+      - html/how_many_particles
+      - ../../docs/apps/browser/data/methane-how-many-particles

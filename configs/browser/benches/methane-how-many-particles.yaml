@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how many particles are enough?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-how-many-particles
+problem: parameters-and-trends
+dataset: methane-prairie-grass
+name: "How many particles?"
+report: ftm-particles
+drawn_by: draw_how_many_particles
+hidden: "The exact gas of a plume in gusts that are the same everywhere (no data of the plain)"
+seen: "Particles that are counted in boxes, under bells and as puffs"
+rival: straight-line
+verdict: >-
+  A nose at 1 km needs 22,000 particles for an error of 10 %, a satellite's pixel 590 and a strip across the plume 3. In the best wider box 1,100 are enough, and with a puff for every particle 920. The same random numbers in two runs save a factor of 27 to 41 for the change of a pixel.
+# The figures of the page, by the name of their file: the stage `draw_how_many_particles` writes them for this page.
+figures:
+  crowd: "The same leak with few and many particles"
+  price: "The price of a small place"
+  size: "How wide should a box be?"
+  needs: "Three ways to count"
+next: >-
+  Particles that share their gusts.

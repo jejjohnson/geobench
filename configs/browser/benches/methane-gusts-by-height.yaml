@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: do particles in gusts that change with height say where real gas goes?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-gusts-by-height
+problem: parameters-and-trends
+dataset: methane-prairie-grass
+name: "Gusts that change with height"
+report: ftm-particles
+drawn_by: draw_gusts_by_height
+hidden: "The gas at 1.5 m on five arcs, and on the towers at 100 m"
+seen: "The leak, and the wind and the temperature on a mast"
+rival: straight-line
+verdict: >-
+  By day plumax's recipe says 0.46 times the measured gas, with 37 % of the samples within a factor of two, since its gusts last for two minutes from the ground up. With a memory from the mixing near the ground it is 0.88 and 93 %. At night both have 92 %. Every recipe keeps mixed air mixed, so that test doesn't see it.
+# The figures of the page, by the name of their file: the stage `draw_gusts_by_height` writes them for this page.
+figures:
+  recipes: "Three recipes for a gust"
+  mixed: "Mixed air must stay mixed"
+  plain: "Three recipes on the plain"
+  towers: "On the towers at 100 m"
+next: >-
+  A recipe for warm columns that rise fast.
