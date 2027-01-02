@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-field-year
+name: A gas field on 51 days of 2026
+what: "The ratio of the two short-wave bands that methane changes, over an oil and gas field with 925 well pads"
+# No file in configs/records/: the report keeps its cuts of the scenes.
+records: []
+unit: "the logarithm of a ratio"
+carrier: GeoMapSeries
+place: "Delaware Basin in New Mexico, 40 by 15 km"
+years: "2026, every scene with at most 25 % cloud"
+size: "51 passes of 750 by 2,000 pixels of 20 m, 46 of them usable"
+source: "Copernicus Sentinel-2 (L2A)"
+reference: {text: "Varon and others 2021, which finds leaks with these two bands", url: "https://doi.org/10.5194/amt-14-2771-2021"}
+get: {text: "Sentinel-2 on AWS by Element 84", url: "https://registry.opendata.aws/sentinel-2-l2a-cogs/"}
+used: []
+trap: >-
+  Nobody knows which pads leaked. Some of them lie beside dark ponds, whose ratio jumps from day to day and looks like a plume again and again.

@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: how often does the well leak, and how sure is a share from few looks?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-seen-k-of-n
+problem: parameters-and-trends
+dataset: methane-oil-field
+name: "Seen k times out of n"
+report: ftm-persistency
+drawn_by: draw_seen_k_of_n
+hidden: "The same sources later in the campaign, and made records with a known share"
+seen: "121 passes of Sentinel-2 over a leaking well, and 3,048 looks of an aircraft at 497 sources"
+rival: straight-line
+verdict: >-
+  84 plumes in 121 passes are 69 % (62 to 76 %). Fifteen of these passes alone say anything from 27 to 100 %. The textbook range says 90 % and holds the truth in 85 % of such short records, Wilson's and Jeffreys' in 93 %. Sources of the Permian that were seen on all of their first looks were seen on 85 % of the later ones, and the others on 34 %. Learning from the other sources lowers the squared error of such forecasts from 0.205 to 0.192.
+# The figures of the page, by the name of their file: the stage `draw_seen_k_of_n` writes them for this page.
+figures:
+  record: "A hundred and twenty-one passes, one share"
+  short: "If you only had fifteen of them"
+  range: "How sure is a share?"
+  holds: "Does the range hold the truth?"
+  sources: "The sources at the top of the list"
+next: >-
+  Looks at other hours of the day.

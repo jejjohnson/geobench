@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: how many leaks start each day, if all we have is a share of looks?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-share-to-rate
+problem: parameters-and-trends
+dataset: permian-looks
+name: "From a fraction to a rate"
+report: ftm-persistency
+drawn_by: draw_share_to_rate
+hidden: "Made sources with a known number of leaks"
+seen: "106 looks at a well, and every look at the sources of the Permian in 2024"
+rival: straight-line
+verdict: >-
+  The same sources seem to start 19 new leaks a day if you come back after nine minutes, and far fewer after days: a rate needs the length of a leak. With 3.3 hours a source seen on 3 of 13 looks leaks 2.7 times a day (0.7 to 5.8), and with one hour 7.9. On made sources the 90 % range holds as long as a leak is shorter than the gap between two looks.
+# The figures of the page, by the name of their file: the stage `draw_share_to_rate` writes them for this page.
+figures:
+  limit: "Many short looks"
+  starts: "How many leaks were there?"
+  gaps: "New leaks a day, by who is counting"
+  covered: "What thirteen looks really watch"
+  trial: "When leaks last longer than the gap"
+next: >-
+  An aircraft that stays over one source for a day.

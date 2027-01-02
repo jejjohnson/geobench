@@ -1,0 +1,24 @@
+# A page of a tutorial report. It asks: which sites leak, and which only look like it, again and again?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-fools-back
+problem: parameters-and-trends
+dataset: methane-field-year
+name: "False alarms that come back"
+report: ftm-persistency
+drawn_by: draw_fools_back
+hidden: "240 leaks of our own at 925 real well pads"
+seen: "46 looks of Sentinel-2 at a gas field in 2026"
+rival: straight-line
+verdict: >-
+  One rate of false alarms for all sites finds 195 of the 240 leaks and calls 70 of the other 685 pads a leak too. A rate for each site, with plumes turned inside out and their directions as a check, finds 133 and calls none of the others. Of the 107 leaks that it loses, 86 are on for a fifth of the time or less.
+# The figures of the page, by the name of their file: the stage `draw_fools_back` writes them for this page.
+figures:
+  again: "Three sites that fool the detector"
+  counts: "How often is a site called a plume?"
+  mirror: "Plumes, and plumes turned inside out"
+  compass: "Which way do they point?"
+  judge: "Who is a leak, and who is a fool?"
+  kinds: "Which leaks are found?"
+  honest: "Does 80 % mean 80 %?"
+next: >-
+  The same sites seen by an aircraft in the same year.

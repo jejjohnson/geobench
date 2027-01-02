@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: when will the next leak start, and what does a quiet spell tell?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-next-leak
+problem: parameters-and-trends
+dataset: permian-looks
+name: "Wait time, occurrence, survival and hazard"
+report: ftm-persistency
+drawn_by: draw_next_leak
+hidden: "The next day with looks at each source, in a part of the basin that the fit has not seen"
+seen: "928 days with looks at 336 sources of the Permian, and 106 looks at a well"
+rival: straight-line
+verdict: >-
+  2.7 leaks a day mean a wait of 9 hours, and 13 if the rate is as uncertain as it is. After none, one, two and three empty days a source is seen on 58, 29, 11 and 12 % of the next ones. A chance of its own for each source, which never changes, gains 91 nats (68 to 114) over one chance for all. Letting sources end adds 5 more (-0.5 to 10), and sources that are all alike with leaks that last for days do worse (62 nats).
+# The figures of the page, by the name of their file: the stage `draw_next_leak` writes them for this page.
+figures:
+  nothing: "Nothing yet"
+  shift: "Is it worth the drive?"
+  after: "It has been quiet for a while"
+  basin: "The chance fades with every empty day"
+  well: "How long is too quiet?"
+next: >-
+  A longer campaign, to tell a source that ended from one that is rarely on.

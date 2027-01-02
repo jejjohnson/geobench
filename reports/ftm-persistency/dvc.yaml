@@ -1,0 +1,606 @@
+# The data and the figures of chapter 26 of the methane series: `pixi run dvc repro reports/ftm-persistency/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`) and borrows modules and data of earlier reports. Each takes two minutes at most.
+# `fetch_field.py` isn't a stage: it reads Sentinel-2's archive for some minutes and writes `data/field.npz`, which `data.dvc` holds.
+stages:
+  read_well:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python read_well.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/data
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - plant.py
+      - pyproject.toml
+      - read_well.py
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - plant
+          - watch
+    outs:
+      - fits/well.npz
+  plant:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python plant.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/data
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - plant
+          - watch
+    outs:
+      - fits/torn.npz
+      - fits/planted.npy
+  read_field:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python read_field.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/data
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-site-map/sites.csv
+      - data/field.npz
+      - fits/torn.npz
+      - fits/well.npz
+      - plant.py
+      - pyproject.toml
+      - read_field.py
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - fetch_field
+          - plant
+          - read_field
+          - watch
+    outs:
+      - fits/field.npz
+      - fits/field_planted.npz
+  fit_share:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks uv run --locked python fit_share.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../xev-permian-looks/looks.py
+      - counts.py
+      - data/looked.json
+      - fit_share.py
+      - fits/well.npz
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - fit_share
+          - plant
+          - watch
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - fits/share.json
+  fit_looks:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python fit_looks.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - counts.py
+      - data/looked.json
+      - fit_looks.py
+      - fits/planted.npy
+      - fits/well.npz
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - fit_looks
+          - plant
+          - watch
+    outs:
+      - fits/looks.json
+  fit_rate:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks uv run --locked python fit_rate.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../xev-permian-looks/looks.py
+      - counts.py
+      - data/looked.json
+      - fit_rate.py
+      - fits/well.npz
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - fit_rate
+          - plant
+          - watch
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - fits/rate.json
+  fit_wait:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks uv run --locked python fit_wait.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../xev-permian-looks/looks.py
+      - counts.py
+      - data/looked.json
+      - fit_rate.py
+      - fit_wait.py
+      - fits/rate.json
+      - fits/well.npz
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - fit_rate
+          - fit_wait
+          - plant
+          - watch
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - fits/wait.json
+  fit_fools:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python fit_fools.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - counts.py
+      - fit_fools.py
+      - fits/field.npz
+      - fits/field_planted.npz
+      - fits/well.npz
+      - plant.py
+      - pyproject.toml
+      - read_field.py
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - fit_fools
+          - plant
+          - read_field
+          - watch
+    outs:
+      - fits/fools.json
+  draw_seen_k_of_n:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python draw_seen_k_of_n.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - counts.py
+      - draw_seen_k_of_n.py
+      - figuring.py
+      - fits/share.json
+      - looks.js
+      - plant.py
+      - pyproject.toml
+      - seen_k_of_n.js
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - plant
+          - watch
+    outs:
+      - html/seen_k_of_n
+      - ../../docs/apps/browser/data/methane-seen-k-of-n
+  draw_clear_looks:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python draw_clear_looks.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - clear_looks.js
+      - counts.py
+      - draw_clear_looks.py
+      - figuring.py
+      - fit_looks.py
+      - fits/looks.json
+      - fits/well.npz
+      - looks.js
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - draw_clear_looks
+          - fit_looks
+          - plant
+          - watch
+    outs:
+      - html/clear_looks
+      - ../../docs/apps/browser/data/methane-clear-looks
+  draw_share_to_rate:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks uv run --locked python draw_share_to_rate.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/looks.py
+      - ../xev-seville-hottest-day/seville.js
+      - counts.py
+      - draw_share_to_rate.py
+      - figuring.py
+      - fit_rate.py
+      - fits/rate.json
+      - looks.js
+      - plant.py
+      - pyproject.toml
+      - share_to_rate.js
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - fit_rate
+          - plant
+          - watch
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - html/share_to_rate
+      - ../../docs/apps/browser/data/methane-share-to-rate
+  draw_next_leak:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light:../xev-permian-looks uv run --locked python draw_next_leak.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-permian-looks/looks.py
+      - ../xev-seville-hottest-day/seville.js
+      - counts.py
+      - draw_next_leak.py
+      - figuring.py
+      - fit_rate.py
+      - fit_wait.py
+      - fits/wait.json
+      - looks.js
+      - next_leak.js
+      - plant.py
+      - pyproject.toml
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - fit_rate
+          - fit_wait
+          - plant
+          - watch
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - html/next_leak
+      - ../../docs/apps/browser/data/methane-next-leak
+  draw_fools_back:
+    cmd: env PYTHONPATH=../../src:../ftm-band-ratios:../ftm-full-light uv run --locked python draw_fools_back.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-band-ratios/gas.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-full-light/air.py
+      - ../ftm-full-light/continuum.py
+      - ../ftm-full-light/fit_slab_or_layers.py
+      - ../ftm-full-light/fit_sun_to_sensor.py
+      - ../ftm-matched-filter/maps.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - counts.py
+      - data/field.npz
+      - draw_fools_back.py
+      - figuring.py
+      - fit_fools.py
+      - fits/field.npz
+      - fits/fools.json
+      - fools_back.js
+      - looks.js
+      - plant.py
+      - pyproject.toml
+      - read_field.py
+      - uv.lock
+      - watch.py
+    params:
+      - ../../configs/reports/ftm-band-ratios.yaml:
+          - fetch_passes
+          - gas
+      - ../../configs/reports/ftm-full-light.yaml:
+          - air
+          - cut_tables
+          - fit_slab_or_layers
+          - fit_sun_to_sensor
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - make_plumes
+      - ../../configs/reports/ftm-persistency.yaml:
+          - counts
+          - draw_fools_back
+          - fetch_field
+          - fit_fools
+          - plant
+          - read_field
+          - watch
+    outs:
+      - html/fools_back
+      - ../../docs/apps/browser/data/methane-fools-back
