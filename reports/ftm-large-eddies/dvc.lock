@@ -9,8 +9,8 @@ stages:
       size: 1505
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: make_eddies.py
       hash: md5
       md5: a1dc9acf17caeb5d8d11d8463205363c
@@ -34,6 +34,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -87,8 +88,8 @@ stages:
       size: 1505
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: make_eddies.py
       hash: md5
       md5: a1dc9acf17caeb5d8d11d8463205363c
@@ -112,6 +113,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -165,8 +167,8 @@ stages:
       size: 1505
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: make_eddies.py
       hash: md5
       md5: a1dc9acf17caeb5d8d11d8463205363c
@@ -190,6 +192,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -247,8 +250,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fits/moment_50.npz
       hash: md5
       md5: 06c04b8efd334c5c8be906c5c312b9ea
@@ -349,6 +352,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -743,8 +747,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fit_boxes.py
       hash: md5
       md5: 9ac20c3f26ad62a7e85ac3c895db7498
@@ -861,6 +865,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -922,8 +927,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fit_eddies.py
       hash: md5
       md5: fd139f989f0518d2b920064a9824f5d0
@@ -1108,6 +1113,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -1169,12 +1175,12 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fit_models.py
       hash: md5
-      md5: 008f464dfb73d338f61c56c30b57bc5a
-      size: 11924
+      md5: 47413a6e7f70cd281cb95589dae30a7d
+      size: 12009
     - path: fits/eddies_25.npz
       hash: md5
       md5: e8604aafe085aa240a6335be3a01a0b0
@@ -1317,6 +1323,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -1364,12 +1371,12 @@ stages:
     outs:
     - path: fits/models.json
       hash: md5
-      md5: 4188eae9bfe92b3822298d9c8564eef3
-      size: 87386
+      md5: e5a47bd88c617f24601504c6008824eb
+      size: 87433
     - path: fits/models_maps.npz
       hash: md5
-      md5: f9e9b5c66b0dd0987b8c3154a72beb4e
-      size: 898086
+      md5: 75eac358678a36a21a41cbb46c60f524
+      size: 898063
   copy_values:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py values
     deps:
@@ -2408,8 +2415,8 @@ stages:
       size: 1555
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fit_boxes.py
       hash: md5
       md5: 9ac20c3f26ad62a7e85ac3c895db7498
@@ -2600,6 +2607,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -2723,8 +2731,8 @@ stages:
       size: 1555
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fit_eddies.py
       hash: md5
       md5: fd139f989f0518d2b920064a9824f5d0
@@ -2909,6 +2917,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -3040,24 +3049,24 @@ stages:
       size: 1555
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fit_models.py
       hash: md5
-      md5: 008f464dfb73d338f61c56c30b57bc5a
-      size: 11924
+      md5: 47413a6e7f70cd281cb95589dae30a7d
+      size: 12009
     - path: fits/closures.json
       hash: md5
       md5: 05592f90e505a7f0bab3e7ae6a8e68da
       size: 132590
     - path: fits/models.json
       hash: md5
-      md5: 4188eae9bfe92b3822298d9c8564eef3
-      size: 87386
+      md5: e5a47bd88c617f24601504c6008824eb
+      size: 87433
     - path: fits/models_maps.npz
       hash: md5
-      md5: f9e9b5c66b0dd0987b8c3154a72beb4e
-      size: 898086
+      md5: 75eac358678a36a21a41cbb46c60f524
+      size: 898063
     - path: five_models.js
       hash: md5
       md5: db5f9a2a2b0b3e1cf8a20739ac54dd3c
@@ -3192,6 +3201,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0
@@ -3239,13 +3249,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-five-models
       hash: md5
-      md5: 967071e406bb2247fbc2e2113b71aa17.dir
-      size: 2579375
+      md5: 50311f132b514581eb49599834caa517.dir
+      size: 2579573
       nfiles: 6
     - path: html/five_models
       hash: md5
-      md5: 967071e406bb2247fbc2e2113b71aa17.dir
-      size: 2579375
+      md5: 50311f132b514581eb49599834caa517.dir
+      size: 2579573
       nfiles: 6
   time_models:
     cmd: env PYTHONPATH=../../src uv run --locked python time_models.py
@@ -3268,8 +3278,8 @@ stages:
       size: 5245
     - path: eddies.py
       hash: md5
-      md5: 9fb434b50820f202d92170ad5246db61
-      size: 10680
+      md5: 9611cf6f1509606dd2209825c3666c55
+      size: 10777
     - path: fit_emulator.py
       hash: md5
       md5: 25bd8386a0d329e1c0cb63f322f5e8e3
@@ -3280,8 +3290,8 @@ stages:
       size: 8688
     - path: fit_models.py
       hash: md5
-      md5: 008f464dfb73d338f61c56c30b57bc5a
-      size: 11924
+      md5: 47413a6e7f70cd281cb95589dae30a7d
+      size: 12009
     - path: fits/copy_shares.eqx
       hash: md5
       md5: 50f436ecf87ec13a2cb14452f9ca1579
@@ -3300,8 +3310,8 @@ stages:
       size: 31240
     - path: fits/models.json
       hash: md5
-      md5: 4188eae9bfe92b3822298d9c8564eef3
-      size: 87386
+      md5: e5a47bd88c617f24601504c6008824eb
+      size: 87433
     - path: grid.py
       hash: md5
       md5: 9b5e8d97d86511b6f7a2601294ead813
@@ -3542,6 +3552,7 @@ stages:
             constant: 0.18
             prandtl: 0.333
             calm: 0.2
+            damped: 60.0
           lid:
             height: 1300.0
             jump: 3.0

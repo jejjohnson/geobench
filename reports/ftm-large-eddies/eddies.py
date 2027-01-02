@@ -47,6 +47,7 @@ class Air(eqx.Module):
     prandtl: float = 1 / 3
     warm: float = 300.0  # θ₀ [K]
     calm: float = eqx.field(static=True, default=0.2)  # share of the box at the top where waves are damped
+    damped: float = eqx.field(static=True, default=60.0)  # s: how fast, at the very top
 
 
 def strain(u, v, w, d):
@@ -228,7 +229,7 @@ def march(air, state, dt, steps, sources, keep):
     out, upwind of the source, and 1 elsewhere."""
     n = state[0].shape[0]
     z = (jnp.arange(n) + 0.5) / n
-    sponge = (jnp.clip((z - 1 + air.calm) / air.calm, 0, 1) ** 2 / 60)[:, None, None]
+    sponge = (jnp.clip((z - 1 + air.calm) / air.calm, 0, 1) ** 2 / air.damped)[:, None, None]
     add = lambda a, s, b, r, c: jax.tree.map(lambda p, q, r_: a * p + b * (q + c * r_), s, r[0], r[1])
 
     def fix(s):

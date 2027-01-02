@@ -74,6 +74,7 @@ def grid_maps(sky, last):
     rule = CONFIG["grid"]
     flat, tall = rule["flat"], rule["upright"]
     layers = round(sky["lid"] / tall)
+    tall = sky["lid"] / layers  # whole layers up to the lid, as the grid makes them
     z = (np.arange(layers) + 0.5) * tall
     # the law holds in the lowest tenth of the layer; above it the swirls get no faster (Troen and Mahrt 1986)
     low = np.minimum(z, 0.1 * sky["lid"])

@@ -1,7 +1,7 @@
 # The settings of reports/ftm-large-eddies, a section for each script (geobench.tutorials.settings reads them).
 
 make_eddies:  # 6.3: the air over Midland around noon, and a burst pipeline in it
-  air: {heat: 0.19, roughness: 0.05, wind: 3.6, warm: 299.0, constant: 0.18, prandtl: 0.333, calm: 0.2}  # K m/s (207 W/m2: ERA5's median at Midland, 12 to 14 o'clock, when it blows with 2.5 to 3.5 m/s), m, m/s (the mean below the lid), K, -, -, the share of the box where waves die
+  air: {heat: 0.19, roughness: 0.05, wind: 3.6, warm: 299.0, constant: 0.18, prandtl: 0.333, calm: 0.2, damped: 60.0}  # K m/s (207 W/m2: ERA5's median at Midland, 12 to 14 o'clock, when it blows with 2.5 to 3.5 m/s), m, m/s (the mean below the lid), K, -, -, the share of the box where waves die, and in how many s
   lid: {height: 1300.0, jump: 3.0, above: 0.006}  # m, K, K/m; ERA5's median depth at those hours is 1,380 m
   box: {wide: 4800.0, high: 2000.0}  # m
   start: {size: 100.0, step: 8.0, seconds: 3600.0, kick: 0.1, seed: 601}  # every run starts from this coarse one
