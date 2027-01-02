@@ -1,0 +1,19 @@
+# The settings of reports/ftm-basin-total, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_tropomi:  # every look of TROPOMI at the basin in 2024, public on AWS
+  bucket: "https://meeo-s5p.s3.eu-central-1.amazonaws.com/"
+  folder: "OFFL/L2__CH4___/{day:%Y/%m/%d}/"
+  days: ["2024-01-01", "2024-12-31"]
+  starts: [18.0, 21.25]  # hours, UTC: orbits that begin then come over the basin
+  box: [28.5, 36.0, -108.5, -98.0]  # degrees: south, north, west, east
+  least: 40  # the quality that is kept on disk
+  workers: 12
+
+fetch_winds:  # hourly winds of 2024 around the basin from ERA5, NCAR's open copy
+  store: "https://nsf-ncar-era5.s3.amazonaws.com"
+  year: 2024
+  box: [28.0, 36.5, -109.0, -97.5]  # degrees
+  surface: {u10: 128_165_10u, v10: 128_166_10v, u100: 228_246_100u, v100: 228_247_100v, depth: 128_159_blh, pressure: 128_134_sp}
+  levels: {u: 128_131_u, v: 128_132_v, height: 128_129_z}  # on some days, to learn the mean wind of the mixed layer from the others
+  some: {days: [8, 23], hours: [15, 18, 20], lowest: 600.0}  # of each month, UTC, hPa
+  workers: 8
