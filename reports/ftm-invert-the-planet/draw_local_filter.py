@@ -31,7 +31,7 @@ if __name__ == "__main__":
             sweep=[
                 thin({k: v for k, v in s.items() if k != "example"}) for s in f["sweep"]
             ],
-            sweepTop=12,
+            sweepTop=10,
             exact=thin(f["exact"]),
             lag=thin(f["lag"]),
             change=packed(
