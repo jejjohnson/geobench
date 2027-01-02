@@ -687,8 +687,8 @@ stages:
       size: 1200505
     - path: fit_axis.py
       hash: md5
-      md5: 2ceb1e66ce16702f9632aca248196734
-      size: 10840
+      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
+      size: 10984
     - path: fits/blowout.npz
       hash: md5
       md5: 03510f03ea9e43b556735669a8e3a374
@@ -860,8 +860,8 @@ stages:
     outs:
     - path: fits/axis.json
       hash: md5
-      md5: 117e413e77c5588a82b1107c24841045
-      size: 619351
+      md5: be0b4707e7ff501bd000a72020ded3e6
+      size: 619352
   fit_sources:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_sources.py
     deps:
@@ -1758,12 +1758,12 @@ stages:
       size: 1520
     - path: fit_axis.py
       hash: md5
-      md5: 2ceb1e66ce16702f9632aca248196734
-      size: 10840
+      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
+      size: 10984
     - path: fits/axis.json
       hash: md5
-      md5: 117e413e77c5588a82b1107c24841045
-      size: 619351
+      md5: be0b4707e7ff501bd000a72020ded3e6
+      size: 619352
     - path: grass.py
       hash: md5
       md5: 3059a85776530efe17f22e937af48417
@@ -1782,8 +1782,8 @@ stages:
       size: 107439
     - path: wavy_axis.js
       hash: md5
-      md5: 6ca61ab87f67505b2b8f9b8cf62bd96c
-      size: 8391
+      md5: a265e6852bf29bc13df890279e631cba
+      size: 8371
     params:
       ../../configs/reports/ftm-gaussian-plume.yaml:
         fetch_grass:
@@ -1939,13 +1939,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-wavy-axis
       hash: md5
-      md5: 1331fe8d7d6fb04d50d98b4921488733.dir
-      size: 2491783
+      md5: fa615055bafa16e1fcc07801591bae95.dir
+      size: 2491669
       nfiles: 6
     - path: html/wavy_axis
       hash: md5
-      md5: 1331fe8d7d6fb04d50d98b4921488733.dir
-      size: 2491783
+      md5: fa615055bafa16e1fcc07801591bae95.dir
+      size: 2491669
       nfiles: 6
   draw_many_sources:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_many_sources.py

@@ -136,12 +136,14 @@ def guess(s, kind, p, gone):
 
 
 def ruled(series, where):
-    """The same test for a ruler: join the two edges of a gap, and keep the last middle
-    at the far end. Nothing is learned, and there is no bar."""
+    """The same test for a ruler: join the two edges of a gap, and at the far end go on
+    beside the line of the seen part. Nothing is learned, and there is no bar."""
     miss = []
     for s in series:
         gone = hidden(s, where)
-        says = np.interp(s["x"][gone], s["x"][~gone], s["y"][~gone])
+        line = line_of(s, ~gone)  # the line of the plume, from the seen part alone
+        bend = np.interp(s["x"][gone], s["x"][~gone], (s["y"] - line)[~gone])
+        says = line[gone] + bend
         miss.append(np.sqrt(np.mean((s["y"][gone] - says) ** 2)))
     return dict(miss=quantiles(miss))
 

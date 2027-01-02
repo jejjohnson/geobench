@@ -33,9 +33,9 @@ The fits and figures of chapter 3 of the methane series in plumax (`docs/methane
 | straight line | 109 and 88 | 190 and 155 |
 | random walk | 72 and 75 | 177 and 136 |
 | Matérn prior | 84 and 81 | 185 and 153 |
-| ruler: join the edges, or keep the last middle | 72 and 75 | 165 and 133 |
+| ruler: join the edges, or go on beside the line of the seen part | 72 and 75 | 187 and 149 |
 
-The ruler learns nothing and wins. The prior adds a bar: its 80 % hold 82 to 87 % of the real middles.
+The ruler learns nothing and wins in the gap. The prior adds a bar: its 80 % hold 82 to 87 % of the real middles.
 
 - A nose 1 km from a field of 500 m reads 39 % of its leak if it takes the field for a point (letter D). 930 real plumes are 96 m wide at the pinned source in the middle case.
 
