@@ -1,0 +1,226 @@
+# The fits and figures of chapter 1 of the methane series: `pixi run dvc repro reports/ftm-once-through/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about a minute and a half.
+# `fetch_tests.py` isn't a stage: it reads a clone of somebody else's repository and writes `data/`, which `data.dvc` holds.
+stages:
+  make_ground:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_ground.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/gas.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fits/desert.npz
+      - ../ftm-matched-filter/scene.py
+      - ../ftm-matched-filter/scenes/desert.nc
+      - chain.py
+      - make_ground.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - gas
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-once-through.yaml:
+          - chain
+          - make_ground
+    outs:
+      - fits/ground.npz
+  fit_chain:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_chain.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/gas.py
+      - ../ftm-full-light/data/long_CH4.nc
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/fits/plumes.npz
+      - ../ftm-near-ground/data/airport_artesia.npz
+      - ../ftm-near-ground/data/airport_carlsbad.npz
+      - ../ftm-near-ground/data/airport_fort_stockton.npz
+      - ../ftm-near-ground/data/airport_gaines.npz
+      - ../ftm-near-ground/data/airport_hobbs.npz
+      - ../ftm-near-ground/data/airport_midland.npz
+      - ../ftm-near-ground/data/airport_odessa.npz
+      - ../ftm-near-ground/data/airport_pecos.npz
+      - ../ftm-near-ground/data/airport_roswell.npz
+      - ../ftm-near-ground/data/airport_wink.npz
+      - ../ftm-near-ground/data/era5.npz
+      - ../ftm-near-ground/data/hrrr.npz
+      - ../ftm-near-ground/fit_winds.py
+      - ../ftm-near-ground/weather.py
+      - chain.py
+      - fit_chain.py
+      - fits/ground.npz
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - gas
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_winds
+          - weather
+      - ../../configs/reports/ftm-once-through.yaml:
+          - chain
+          - fit_chain
+    outs:
+      - fits/chain.json
+  fit_teams:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_teams.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/gas.py
+      - ../ftm-mass-balance/balance.py
+      - chain.py
+      - data
+      - fit_teams.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - gas
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-once-through.yaml:
+          - chain
+          - fit_teams
+    outs:
+      - fits/teams.json
+  fit_units:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_units.py
+    deps:
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-beer-lambert/gas.py
+      - ../ftm-instrument/satellites.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-near-ground/data/era5.npz
+      - ../ftm-near-ground/fit_winds.py
+      - ../ftm-near-ground/weather.py
+      - chain.py
+      - data
+      - fit_units.py
+      - pyproject.toml
+      - units.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - gas
+      - ../../configs/reports/ftm-instrument.yaml:
+          - fit_mappers
+          - satellites
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_winds
+          - weather
+      - ../../configs/reports/ftm-once-through.yaml:
+          - chain
+          - fit_units
+          - units
+    outs:
+      - fits/units.json
+  draw_one_pass:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_one_pass.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/gas.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - chain.py
+      - draw_one_pass.py
+      - drawing.py
+      - fits/chain.json
+      - fits/teams.json
+      - one_pass.js
+      - pass.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - gas
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-once-through.yaml:
+          - chain
+    outs:
+      - html/one_pass
+      - ../../docs/apps/browser/data/methane-one-pass
+  draw_units_and_sizes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_units_and_sizes.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/groups.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/gas.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-instrument/satellites.py
+      - ../ftm-mass-balance/balance.py
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/fit_winds.py
+      - ../ftm-near-ground/weather.py
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - chain.py
+      - draw_units_and_sizes.py
+      - drawing.py
+      - fit_units.py
+      - fits/units.json
+      - pass.js
+      - pyproject.toml
+      - units.py
+      - units_and_sizes.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-beer-lambert.yaml:
+          - gas
+      - ../../configs/reports/ftm-instrument.yaml:
+          - fit_mappers
+          - satellites
+      - ../../configs/reports/ftm-mass-balance.yaml:
+          - balance
+          - make_plumes
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - fit_winds
+          - weather
+      - ../../configs/reports/ftm-once-through.yaml:
+          - chain
+          - fit_units
+          - units
+    outs:
+      - html/units_and_sizes
+      - ../../docs/apps/browser/data/methane-units-and-sizes

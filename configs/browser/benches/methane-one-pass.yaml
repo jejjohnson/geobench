@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: what is left of a known leak after the whole chain, and which link spoils it?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-pass
+problem: parameters-and-trends
+dataset: methane-controlled-releases
+name: "From a valve to kilograms an hour"
+report: ftm-once-through
+drawn_by: draw_one_pass
+hidden: "The rate of a leak that we put into a real desert, and the rate on Stanford's meter"
+seen: "Two bands of light, and a wind"
+rival: straight-line
+verdict: >-
+  A leak of 1,000 kg/h on 400 places of a real desert comes back as 0.68 to 1.63 times the truth in 8 of 10 cases, and as 0.61 to 2.45 with torn plumes and the wind of ERA5. At 5,000 kg/h the wind makes most of it: 0.76 to 1.18 without its error, 0.48 to 1.58 with it. 31 answers of five teams on 14 passes over a metered leak have a middle of 0.94, with winds that are 0.76 of the mast's. Told the wind, they go to 1.19: two errors had probably hidden each other.
+# The figures of the page, by the name of their file: the stage `draw_one_pass` writes them for this page.
+figures:
+  steps: "One leak after each step"
+  outlined: "Where do you draw the line?"
+  links: "One link at a time"
+  mistakes: "Four errors of 20 %"
+  teams: "Five teams and a meter"
+  hidden: "Two errors that hide each other"
+next: >-
+  The same test for each step of a team, one at a time.
