@@ -10,7 +10,7 @@ hidden: "The sources of a made-up world, and the flasks of 2019"
 seen: "A year of TROPOMI columns, the winds of 2019 and public maps of all sources"
 rival: straight-line
 verdict: >-
-  With TROPOMI alone, 32 worlds and a bell of 1,500 km put all 24 sources within the 90 % ranges of the closed answer. The sum is 555 Tg (530 to 580), against 573. In a made-up world the filter is typically off by 5.5 Tg a source, the closed answer by 4.8 and the maps by 6.5. Without the bell 9 of 24 truths lie outside of the ranges, with it 5. Flasks that it never saw are missed by 21 ppb, more than by the maps (16).
+  With TROPOMI alone, 32 worlds and a bell of 1,500 km put all 24 sources within the 90 % ranges of the closed answer. The sum is 555 Tg (530 to 580), against 573. In a made-up world the filter is typically off by 5.5 Tg a source, the closed answer by 4.8 and the maps by 6.5. Without the bell 9 of 24 truths lie outside of the ranges, with it 5. Flasks that it never saw are missed by 21 ppb, more than by the plain maps (17).
 # The figures of the page, by the name of their file: the stage `draw_local_filter` writes them for this page.
 figures:
   ties: "Ties that aren't there"

@@ -1,0 +1,7483 @@
+schema: '2.0'
+stages:
+  eyes:
+    cmd: env PYTHONPATH=../../src uv run --locked python eyes.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/satellite.npz
+      hash: md5
+      md5: 518f0d3ac9296093ffe15428ab2986eb
+      size: 36156678
+    - path: ../ftm-around-the-planet/data/stations.csv
+      hash: md5
+      md5: 857443ff7c88dd524c1e1dcde0da5a37
+      size: 744862
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+  run_responses_0:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 0
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+  run_responses_1:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 1
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+  run_responses_2:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 2
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+  run_responses_3:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 3
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+  run_responses_4:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 4
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+  run_responses_5:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 5
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+  run_responses_6:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 6
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+  run_responses_7:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 7
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+  run_responses_8:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 8
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+  run_responses_9:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 9
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+  run_responses_10:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 10
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+  run_responses_11:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py 11
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+  run_responses_others:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_responses.py others
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+  run_footprints:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_footprints.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_footprints.py
+      hash: md5
+      md5: e34f4b7829760c5251484ff07820b38f
+      size: 1248
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: window.py
+      hash: md5
+      md5: 64c3312ce40c901450b6308f4d2a9ac2
+      size: 3619
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_footprints:
+          flasks:
+            mhd: 8
+            mlo: 8
+            cgo: 8
+          looks:
+            sahel:
+            - 14.0
+            - 15.0
+            - 8
+        window:
+          rounds: 12
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/footprints.npz
+      hash: md5
+      md5: 0db3367db0fde19d6b29b43c21898430
+      size: 886978
+  run_window:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_window.py all known
+      satellite
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: run_window.py
+      hash: md5
+      md5: 8b3fffb280abd91e0e7c2fc00dfcfa84
+      size: 4633
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: window.py
+      hash: md5
+      md5: 64c3312ce40c901450b6308f4d2a9ac2
+      size: 3619
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        window:
+          rounds: 12
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/window_all_known_satellite.npz
+      hash: md5
+      md5: c6015454c2eafa0686c02d8454e285ab
+      size: 1466235
+  run_filter_local:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py local
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_filter.py
+      hash: md5
+      md5: 21172c7a2398ecdc33f1df43cc1141a4
+      size: 9121
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_filter:
+          seed: 333
+          usual:
+            members: 32
+            radius: 1500.0
+            lag: 4
+          runs:
+            local: {}
+            everywhere:
+              radius: 0
+            small:
+              members: 12
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/filter_local.npz
+      hash: md5
+      md5: 26687da7a2b682a6d04c7c83eec14ada
+      size: 12600551
+  run_filter_everywhere:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py 
+      everywhere
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_filter.py
+      hash: md5
+      md5: 21172c7a2398ecdc33f1df43cc1141a4
+      size: 9121
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_filter:
+          seed: 333
+          usual:
+            members: 32
+            radius: 1500.0
+            lag: 4
+          runs:
+            local: {}
+            everywhere:
+              radius: 0
+            small:
+              members: 12
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/filter_everywhere.npz
+      hash: md5
+      md5: f80471eb85aba12bfa1b09d01da22f88
+      size: 12625311
+  run_filter_small:
+    cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py small
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_filter.py
+      hash: md5
+      md5: 21172c7a2398ecdc33f1df43cc1141a4
+      size: 9121
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        run_filter:
+          seed: 333
+          usual:
+            members: 32
+            radius: 1500.0
+            lag: 4
+          runs:
+            local: {}
+            everywhere:
+              radius: 0
+            small:
+              members: 12
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/filter_small.npz
+      hash: md5
+      md5: 526afdb7092d826e691d56e1e4725fb3
+      size: 5156719
+  fit_regions:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_regions.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: data/others.npz
+      hash: md5
+      md5: 71fa4eebfdb1647df1bd7539546ffbf9
+      size: 328582
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fit_regions.py
+      hash: md5
+      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
+      size: 8361
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        fit_regions:
+          try:
+          - 1
+          - 4
+          - 10
+          - 40
+          - 160
+          - 640
+          puffs:
+          - - rest
+            - east_asia
+          - - rest
+            - europe
+          - - rest
+            - south_america
+          - - wetlands
+            - tropical_africa
+          seed: 1
+          worlds: 200
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/regions.json
+      hash: md5
+      md5: 741b6bbd6f4d4b1b77e9777f69f4fe31
+      size: 3346270
+  fit_backwards:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fit_backwards.py
+      hash: md5
+      md5: 78c827f858993c8d4a33de83c8c5b7c1
+      size: 5709
+    - path: fit_regions.py
+      hash: md5
+      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
+      size: 8361
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/footprints.npz
+      hash: md5
+      md5: 0db3367db0fde19d6b29b43c21898430
+      size: 886978
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: fits/window_all_known_satellite.npz
+      hash: md5
+      md5: c6015454c2eafa0686c02d8454e285ab
+      size: 1466235
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_footprints.py
+      hash: md5
+      md5: e34f4b7829760c5251484ff07820b38f
+      size: 1248
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: window.py
+      hash: md5
+      md5: 64c3312ce40c901450b6308f4d2a9ac2
+      size: 3619
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        fit_backwards:
+          follow:
+          - - rest
+            - east_asia
+          - - rest
+            - europe
+          - - wetlands
+            - tropical_africa
+          - - wetlands
+            - tropical_america
+        fit_regions:
+          try:
+          - 1
+          - 4
+          - 10
+          - 40
+          - 160
+          - 640
+          puffs:
+          - - rest
+            - east_asia
+          - - rest
+            - europe
+          - - rest
+            - south_america
+          - - wetlands
+            - tropical_africa
+          seed: 1
+          worlds: 200
+        run_footprints:
+          flasks:
+            mhd: 8
+            mlo: 8
+            cgo: 8
+          looks:
+            sahel:
+            - 14.0
+            - 15.0
+            - 8
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        window:
+          rounds: 12
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/backwards.json
+      hash: md5
+      md5: bf0d46513402512713778941d608b390
+      size: 3894039
+  fit_local_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_local_filter.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fit_local_filter.py
+      hash: md5
+      md5: c49fdb88eb5f1dd792c59123bedcd777
+      size: 7899
+    - path: fit_regions.py
+      hash: md5
+      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
+      size: 8361
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/filter_everywhere.npz
+      hash: md5
+      md5: f80471eb85aba12bfa1b09d01da22f88
+      size: 12625311
+    - path: fits/filter_local.npz
+      hash: md5
+      md5: 26687da7a2b682a6d04c7c83eec14ada
+      size: 12600551
+    - path: fits/filter_small.npz
+      hash: md5
+      md5: 526afdb7092d826e691d56e1e4725fb3
+      size: 5156719
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_filter.py
+      hash: md5
+      md5: 21172c7a2398ecdc33f1df43cc1141a4
+      size: 9121
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        fit_local_filter:
+          seed: 3
+          members:
+          - 8
+          - 16
+          - 32
+          - 64
+          - 128
+          radius:
+          - 500
+          - 1000
+          - 1500
+          - 3000
+          - 6000
+          - 0
+          repeats: 8
+          lags:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 6
+          - 11
+          watch:
+          - rest
+          - europe
+          month: 6
+        fit_regions:
+          try:
+          - 1
+          - 4
+          - 10
+          - 40
+          - 160
+          - 640
+          puffs:
+          - - rest
+            - east_asia
+          - - rest
+            - europe
+          - - rest
+            - south_america
+          - - wetlands
+            - tropical_africa
+          seed: 1
+          worlds: 200
+        run_filter:
+          seed: 333
+          usual:
+            members: 32
+            radius: 1500.0
+            lag: 4
+          runs:
+            local: {}
+            everywhere:
+              radius: 0
+            small:
+              members: 12
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/local_filter.json
+      hash: md5
+      md5: 62af35b7da1137ea57211249ad199ca5
+      size: 924129
+  fit_sources_and_oh:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_sources_and_oh.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/fits/whole.npz
+      hash: md5
+      md5: 4e722148b4100b67ada4103f662b6ec0
+      size: 116378206
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fit_sources_and_oh.py
+      hash: md5
+      md5: a1bcdde7bb46863c9b3f19c06a53aee6
+      size: 7922
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        fit_sources_and_oh:
+          shared: 5.0
+          own: 5.0
+          weaker: 5.0
+          tries:
+          - 0.01
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 7
+          - 10
+          - 15
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/sources_and_oh.json
+      hash: md5
+      md5: 904c8ebb8a5a9c7ccc44a9c90c565eb2
+      size: 1629883
+  fit_bright_deserts:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_bright_deserts.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: data/pixels.npz
+      hash: md5
+      md5: e596a576acc8dd69447c1c7a44c45dbe
+      size: 492733
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fit_bright_deserts.py
+      hash: md5
+      md5: 82df9ac70295aff8c5f92ad604d5b74e
+      size: 9605
+    - path: fit_regions.py
+      hash: md5
+      md5: 0ca143bbbbb3b00750ad593cd46b8a6b
+      size: 8361
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        fit_bright_deserts:
+          bright: 0.35
+          push: 10.0
+          knots:
+          - 0.02
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.55
+          learn: 10.0
+          stripe: 5.0
+          smooth: 21
+          fewest: 40
+          turns:
+          - 0
+          - 30.5
+          - 0.5
+          wide:
+          - 1
+          - 2
+          - 4
+          - 8
+          repeats: 200
+          drawn: 6000
+          seed: 5
+        fit_regions:
+          try:
+          - 1
+          - 4
+          - 10
+          - 40
+          - 160
+          - 640
+          puffs:
+          - - rest
+            - east_asia
+          - - rest
+            - europe
+          - - rest
+            - south_america
+          - - wetlands
+            - tropical_africa
+          seed: 1
+          worlds: 200
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/bright_deserts.json
+      hash: md5
+      md5: 812a456e088884096c3d2a13621c5cca
+      size: 3761421
+  fit_late_peak:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_late_peak.py
+    deps:
+    - path: ../../src/geobench/tutorials/globe.py
+      hash: md5
+      md5: 4e8eb0597cb25adeb7901a760174e114
+      size: 2907
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-around-the-planet/air.py
+      hash: md5
+      md5: f8e049049c5eac18bfe5c5a674a07fe9
+      size: 11425
+    - path: ../ftm-around-the-planet/burn.py
+      hash: md5
+      md5: 11eac74d3519e3a2b516176440a89576
+      size: 1638
+    - path: ../ftm-around-the-planet/data/maps.npz
+      hash: md5
+      md5: ecb2b974ccd9f9fbf56a856a156d71b8
+      size: 7731566
+    - path: ../ftm-around-the-planet/data/winds.npz
+      hash: md5
+      md5: 9ebf593c20d84dfb8932c1505d34cd2b
+      size: 327869227
+    - path: ../ftm-around-the-planet/planet.py
+      hash: md5
+      md5: 0e58712ef04b30d692f795353193d0e8
+      size: 2437
+    - path: beliefs.py
+      hash: md5
+      md5: 9b10ca9a6ad113d141f823bcc74bb023
+      size: 2410
+    - path: data/others.npz
+      hash: md5
+      md5: 71fa4eebfdb1647df1bd7539546ffbf9
+      size: 328582
+    - path: data/water.npz
+      hash: md5
+      md5: f13525dc57346108e85a53e91720ade0
+      size: 42530
+    - path: eyes.py
+      hash: md5
+      md5: 40832ba7798e98eb24d27e42164113a2
+      size: 3309
+    - path: fit_late_peak.py
+      hash: md5
+      md5: 4622ba8547538c3e0f02de5de129f729
+      size: 6889
+    - path: fits/eyes.npz
+      hash: md5
+      md5: 007141ba5c9994422f765562e0f75f69
+      size: 38948736
+    - path: fits/responses_0.npz
+      hash: md5
+      md5: ac8383da24bfa8a63d5b6729a8b1b5c2
+      size: 6160101
+    - path: fits/responses_1.npz
+      hash: md5
+      md5: d78aa30e799134cf94539678b5d07834
+      size: 5709511
+    - path: fits/responses_10.npz
+      hash: md5
+      md5: 5239a9ea5bef05a87703a13b964e61a0
+      size: 1145281
+    - path: fits/responses_11.npz
+      hash: md5
+      md5: 429b0053cd6cb0bb51721cef6390e1f2
+      size: 595898
+    - path: fits/responses_2.npz
+      hash: md5
+      md5: 1a90f782fde1bf9ce298262df33e1a81
+      size: 5206897
+    - path: fits/responses_3.npz
+      hash: md5
+      md5: 493a7c7feac1a6b44e26490f45af89d4
+      size: 4695013
+    - path: fits/responses_4.npz
+      hash: md5
+      md5: 0ffe27ded08e9f726c840fcab449e21f
+      size: 4180092
+    - path: fits/responses_5.npz
+      hash: md5
+      md5: 874bef2ef6d20f70c6304755e936304a
+      size: 3687009
+    - path: fits/responses_6.npz
+      hash: md5
+      md5: fc094f0d52cb8eaa11653cf2f908466e
+      size: 3217457
+    - path: fits/responses_7.npz
+      hash: md5
+      md5: 8d55e48c342f5e2bd8f55aecb684e37c
+      size: 2743562
+    - path: fits/responses_8.npz
+      hash: md5
+      md5: 6460efd6c49f6162276e6f0af879b0d2
+      size: 2242237
+    - path: fits/responses_9.npz
+      hash: md5
+      md5: e12fcd74e3eca05dc99e13048b32b8a0
+      size: 1707712
+    - path: fits/responses_others.npz
+      hash: md5
+      md5: bf47a54d5e46221da9ba844931080592
+      size: 5988045
+    - path: inverse.py
+      hash: md5
+      md5: 412b8a024bf836b455e2d0b975cc7c2d
+      size: 4633
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: run_responses.py
+      hash: md5
+      md5: 1602549e3ee33c7daa101b8ef430d733
+      size: 5520
+    - path: straight.py
+      hash: md5
+      md5: a20b6efd354ada2525f9cb35becfff26
+      size: 1814
+    - path: trust.py
+      hash: md5
+      md5: 68dff04538d3dd6a4eb3546082d90ea9
+      size: 2429
+    - path: truth.py
+      hash: md5
+      md5: 11aebd1172eb72da177c3884a974618f
+      size: 1770
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    - path: world.py
+      hash: md5
+      md5: 9ca394b9daa67bd436ee903e6b835c01
+      size: 3304
+    params:
+      ../../configs/reports/ftm-around-the-planet.yaml:
+        air:
+          gravity: 9.80665
+          radius: 6371000.0
+          steps: 48
+          belts:
+          - - 2
+            - 10
+          - - 6
+            - 3
+          stir: 50.0
+        burn:
+          rate: 2.45e-12
+          barrier: 1775.0
+        planet:
+          scale: 7600.0
+          sea: 1008.0
+      ../../configs/reports/ftm-invert-the-planet.yaml:
+        beliefs:
+          rest:
+            size: 0.5
+            km: 500
+            months: 24
+          wetlands:
+            size: 1.0
+            km: 1000
+            months: 2
+          start: 1.0
+          offset: 10.0
+          belts:
+          - -60
+          - -30
+          - 0
+          - 30
+          - 60
+          within: 60
+        eyes:
+          fewest: 20
+          top: 2
+          year: 2019
+        fit_late_peak:
+          q10:
+          - 1.0
+          - 2.0
+          - 3.0
+          - 4.0
+          seed: 7
+          draws: 4000
+          late:
+          - 0
+          - 1
+          - 2
+          warmth:
+          - 0
+          - 40
+          shift: 1
+        run_responses:
+          belts:
+          - -90
+          - -50
+          - -25
+          - 0
+          - 25
+          - 50
+          - 90
+          start: 10.0
+          fire:
+          - -90
+          - -30
+          - 0
+          - 30
+          - 90
+          weaker: 0.1
+          seasons:
+          - - 11
+            - 0
+            - 1
+          - - 2
+            - 3
+            - 4
+          - - 5
+            - 6
+            - 7
+          - - 8
+            - 9
+            - 10
+          rivals:
+            coal:
+            - - coal_gfei
+            - - coal
+            oil_gas:
+            - - oil_gfei
+              - gas_gfei
+            - - oil_gas
+            rice:
+            - - rice_grpi
+            - - rice
+            wetlands:
+            - - wetlands_lpj
+            - - wetlands
+        trust:
+          leave_out:
+          - amy
+          - tap
+          - dsi
+          - sgp
+          ground: 1.0
+          rounds: 4
+          crowd: 40.0
+          walls:
+          - 0
+          - 1
+          - 300
+          - 600
+          - 1000
+          - 1500
+          - 2000
+          months: 2.0
+        truth:
+          seed: 331
+        world:
+          regions:
+            boreal_america:
+            - - 50
+              - 90
+              - -170
+              - -12
+            north_america:
+            - - 14
+              - 50
+              - -140
+              - -50
+            tropical_america:
+            - - -20
+              - 14
+              - -100
+              - -30
+            south_america:
+            - - -60
+              - -20
+              - -100
+              - -30
+            europe:
+            - - 36
+              - 74
+              - -25
+              - 38
+            russia:
+            - - 50
+              - 90
+              - 38
+              - 180
+            - - 50
+              - 90
+              - -180
+              - -170
+            south_asia:
+            - - 4
+              - 36
+              - 62
+              - 91
+            middle_east:
+            - - 12
+              - 50
+              - 38
+              - 74
+            - - 12
+              - 36
+              - 33
+              - 38
+            north_africa:
+            - - 14
+              - 36
+              - -25
+              - 33
+            tropical_africa:
+            - - -10
+              - 14
+              - -25
+              - 55
+            southern_africa:
+            - - -40
+              - -10
+              - 0
+              - 55
+            east_asia:
+            - - 20
+              - 50
+              - 74
+              - 150
+            southeast_asia:
+            - - -12
+              - 20
+              - 91
+              - 165
+            australia:
+            - - -50
+              - -12
+              - 105
+              - 180
+          taps:
+          - cattle
+          - rice
+          - waste
+          - coal
+          - oil_gas
+          - other
+          - fires
+          - termites
+          - seeps
+          - reservoirs
+          smallest: 2.0
+    outs:
+    - path: fits/late_peak.json
+      hash: md5
+      md5: 89560001693d1ceba079f079a9527157
+      size: 943620
+  draw_regions:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_regions.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-around-the-planet/data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: ../ftm-around-the-planet/world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_regions.py
+      hash: md5
+      md5: 7c4bf351dca24fa9a5270b0b6aef1244
+      size: 1718
+    - path: drawing.py
+      hash: md5
+      md5: 2f3968eaf7df209e178053070bc0adef
+      size: 2829
+    - path: fits/regions.json
+      hash: md5
+      md5: 741b6bbd6f4d4b1b77e9777f69f4fe31
+      size: 3346270
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: regions.js
+      hash: md5
+      md5: aa2569448a30fa89feebb3e2fe5cceca
+      size: 6591
+    - path: shared.js
+      hash: md5
+      md5: 12c41b82b71a07008c9ac548f9709406
+      size: 2958
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    outs:
+    - path: ../../docs/apps/browser/data/methane-regions
+      hash: md5
+      md5: f4b64b6592cf51b7f7abbd9d076885af.dir
+      size: 3609716
+      nfiles: 7
+    - path: html/regions
+      hash: md5
+      md5: f4b64b6592cf51b7f7abbd9d076885af.dir
+      size: 3609716
+      nfiles: 7
+  draw_backwards:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_backwards.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-around-the-planet/data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: ../ftm-around-the-planet/world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: backwards.js
+      hash: md5
+      md5: bada87760fa0ef584e1fac884f0772d1
+      size: 6376
+    - path: draw_backwards.py
+      hash: md5
+      md5: 1a535e385d11f6fa4bac722810e4591d
+      size: 2405
+    - path: drawing.py
+      hash: md5
+      md5: 2f3968eaf7df209e178053070bc0adef
+      size: 2829
+    - path: fits/backwards.json
+      hash: md5
+      md5: bf0d46513402512713778941d608b390
+      size: 3894039
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: shared.js
+      hash: md5
+      md5: 12c41b82b71a07008c9ac548f9709406
+      size: 2958
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    outs:
+    - path: ../../docs/apps/browser/data/methane-backwards
+      hash: md5
+      md5: bbf6445ac38b1b14dd910d78da47dc08.dir
+      size: 4684227
+      nfiles: 7
+    - path: html/backwards
+      hash: md5
+      md5: bbf6445ac38b1b14dd910d78da47dc08.dir
+      size: 4684227
+      nfiles: 7
+  draw_local_filter:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_local_filter.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-around-the-planet/data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: ../ftm-around-the-planet/world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_local_filter.py
+      hash: md5
+      md5: fafcac66afafba0a3c1fb259db559007
+      size: 1515
+    - path: drawing.py
+      hash: md5
+      md5: 2f3968eaf7df209e178053070bc0adef
+      size: 2829
+    - path: fits/local_filter.json
+      hash: md5
+      md5: 62af35b7da1137ea57211249ad199ca5
+      size: 924129
+    - path: local_filter.js
+      hash: md5
+      md5: 1d72f321755f99d40f8ec7546b13e1cd
+      size: 5767
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: shared.js
+      hash: md5
+      md5: 12c41b82b71a07008c9ac548f9709406
+      size: 2958
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    outs:
+    - path: ../../docs/apps/browser/data/methane-local-filter
+      hash: md5
+      md5: 8b8c6b064d78f614b0e7cced8800090c.dir
+      size: 1187403
+      nfiles: 6
+    - path: html/local_filter
+      hash: md5
+      md5: 8b8c6b064d78f614b0e7cced8800090c.dir
+      size: 1187403
+      nfiles: 6
+  draw_sources_and_oh:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_sources_and_oh.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-around-the-planet/data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: ../ftm-around-the-planet/world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_sources_and_oh.py
+      hash: md5
+      md5: da93f14610ed2a223cac3950f27aefd4
+      size: 1362
+    - path: drawing.py
+      hash: md5
+      md5: 2f3968eaf7df209e178053070bc0adef
+      size: 2829
+    - path: fits/sources_and_oh.json
+      hash: md5
+      md5: 904c8ebb8a5a9c7ccc44a9c90c565eb2
+      size: 1629883
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: shared.js
+      hash: md5
+      md5: 12c41b82b71a07008c9ac548f9709406
+      size: 2958
+    - path: sources_and_oh.js
+      hash: md5
+      md5: fd1b6afef0b9673c6dff1c9d5a9ee5e7
+      size: 7119
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    outs:
+    - path: ../../docs/apps/browser/data/methane-sources-and-oh
+      hash: md5
+      md5: 07e2e0caff85153a028ed69fdf90044c.dir
+      size: 2138643
+      nfiles: 7
+    - path: html/sources_and_oh
+      hash: md5
+      md5: 07e2e0caff85153a028ed69fdf90044c.dir
+      size: 2138643
+      nfiles: 7
+  draw_bright_deserts:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_bright_deserts.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-around-the-planet/data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: ../ftm-around-the-planet/world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: bright_deserts.js
+      hash: md5
+      md5: 8fbfb211e1d5a06b23677f9e24a43595
+      size: 8886
+    - path: draw_bright_deserts.py
+      hash: md5
+      md5: 5cd0b8b5389cced790668699164814bb
+      size: 2786
+    - path: drawing.py
+      hash: md5
+      md5: 2f3968eaf7df209e178053070bc0adef
+      size: 2829
+    - path: fits/bright_deserts.json
+      hash: md5
+      md5: 812a456e088884096c3d2a13621c5cca
+      size: 3761421
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: shared.js
+      hash: md5
+      md5: 12c41b82b71a07008c9ac548f9709406
+      size: 2958
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    outs:
+    - path: ../../docs/apps/browser/data/methane-bright-deserts
+      hash: md5
+      md5: a7a1b92a5a8ea6e09502052022c9f060.dir
+      size: 6374749
+      nfiles: 7
+    - path: html/bright_deserts
+      hash: md5
+      md5: a7a1b92a5a8ea6e09502052022c9f060.dir
+      size: 6374749
+      nfiles: 7
+  draw_late_peak:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_late_peak.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-around-the-planet/data/coast.json
+      hash: md5
+      md5: dcfe680e0545c7a7d8df9f51fbe2f8bf
+      size: 66683
+    - path: ../ftm-around-the-planet/world.js
+      hash: md5
+      md5: 2cde097d9f379d3063193f259a7b42d2
+      size: 7129
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-planet-boxes/planet.js
+      hash: md5
+      md5: 3edc8a8ba7bba472f88cc823f1b3d809
+      size: 951
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_late_peak.py
+      hash: md5
+      md5: 406b21268c6aabedad7f6ef2a15f1bd0
+      size: 1444
+    - path: drawing.py
+      hash: md5
+      md5: 2f3968eaf7df209e178053070bc0adef
+      size: 2829
+    - path: fits/late_peak.json
+      hash: md5
+      md5: 89560001693d1ceba079f079a9527157
+      size: 943620
+    - path: late_peak.js
+      hash: md5
+      md5: 8694e216aea6bde65c41d3e8cb7e4418
+      size: 8154
+    - path: pyproject.toml
+      hash: md5
+      md5: e8c9286fe887c1640764a3b788f61e74
+      size: 376
+    - path: shared.js
+      hash: md5
+      md5: 12c41b82b71a07008c9ac548f9709406
+      size: 2958
+    - path: uv.lock
+      hash: md5
+      md5: 7e09ae77740b6d4b83b918bdc124cb2c
+      size: 36030
+    outs:
+    - path: ../../docs/apps/browser/data/methane-late-peak
+      hash: md5
+      md5: da00304ebd96ad7002e017893ac833e7.dir
+      size: 1522685
+      nfiles: 7
+    - path: html/late_peak
+      hash: md5
+      md5: da00304ebd96ad7002e017893ac833e7.dir
+      size: 1522685
+      nfiles: 7
