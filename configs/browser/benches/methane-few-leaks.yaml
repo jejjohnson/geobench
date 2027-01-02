@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: which law do the sizes of the leaks follow, and how much of the gas do the largest make?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-few-leaks
+problem: parameters-and-trends
+dataset: permian-laser-sites
+name: "Heavy tails: a few leaks make most of the gas"
+report: ftm-populations
+drawn_by: draw_few_leaks
+hidden: "The leaks below 100 kg/h, which the aircraft mostly misses"
+seen: "1,222 rates of the aircraft in 2024, and a laser's list of 2,727 leaking sources in the same basin, some years earlier"
+rival: straight-line
+verdict: >-
+  A log-normal fits best; a power law from 10 kg/h is 126 nats worse. Its largest 5 % of the leaks make 20 % of the gas (16 to 25). On the laser's list they make 50 %, and 38 % of the gas comes from sites below 100 kg/h, of which the aircraft's flights tell little: under the laser's list they are 58 nats less likely.
+# The figures of the page, by the name of their file: the stage `draw_few_leaks` writes them for this page.
+figures:
+  spread: "How unequal is a log-normal?"
+  laws: "Four laws, one pile of readings"
+  below: "Where the gas is"
+  ratio: "The plane over the laser"
+  top: "Who makes the gas"
+next: >-
+  Both cameras over the same sites on the same day.
