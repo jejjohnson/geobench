@@ -61,11 +61,10 @@ if __name__ == "__main__":
             near=f["near"],
             sites=f["sites"],
             **thin(
-                {
-                    k: f[k]
-                    for k in ("totals", "months", "rivals", "swamps", "parts", "shape")
-                },
+                {k: f[k] for k in ("totals", "months", "swamps", "parts", "shape")},
                 3,
             ),
+            # four digits, so that the page and the figure round alike
+            rivals=thin(f["rivals"], 4),
         ),
     )

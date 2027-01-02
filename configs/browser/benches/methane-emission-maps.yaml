@@ -10,7 +10,7 @@ hidden: "The mean of 2019 at 50 stations"
 seen: "Ten public maps of sources, a second one for four of them, and the winds of 2019"
 rival: straight-line
 verdict: >-
-  Two maps of oil and gas have 79 and 43 Tg a year, two of rice nearly the same total with 39 % of it in other places. One pixel of EDGAR 8 has 8.2 Tg of methane from cattle a year. Another map changes the pattern between 46 stations by 0.6 (rice) to 7.0 ppb (wetlands), and the model misses it by 9.6; four more stations next to big sources are missed by 63 to 81. Halving the waste or halving the coal makes nearly the same difference (18.5 and 18.9 ppb).
+  Two maps of oil and gas have 79 and 43 Tg a year, two of rice nearly the same total with 39 % of it in other places. One pixel of EDGAR 8 has 8.2 Tg of methane from cattle a year. Another map changes the pattern between 46 stations by 0.6 (rice) to 7.0 ppb (wetlands), and the model misses it by 9.6; four more stations next to big sources are missed by 63 to 81. Halving the waste or halving the coal makes nearly the same difference (18.6 and 18.9 ppb).
 # The figures of the page, by the name of their file: the stage `draw_emission_maps` writes them for this page.
 figures:
   sources: "Ten maps of methane"
