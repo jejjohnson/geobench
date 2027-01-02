@@ -1,0 +1,138 @@
+# The settings of reports/ftm-capstones, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_scenes:  # 35.1 and 35.5: two whole scenes of Tanager-1, Planet's open data (CC BY 4.0)
+  host: https://storage.googleapis.com/open-cogs/planet-stac/tanager1-release2-core-imagery/basic_radiance_hdf5
+  scenes: {midland: "20250528_180922_74_4001", casa_grande: "20241121_183741_33_4001"}
+  window: [2110.0, 2390.0]  # nm: methane's strong window, as in chapters 12 and 13
+  grey: [640.0, 660.0]  # nm: for a photo
+  step: 5.0e-4  # mW m-2 nm-1 sr-1, of the saved numbers
+
+fetch_landsat:  # 35.2: Landsat 8 above the well of chapter 11, from Google's open copy of Collection 1
+  host: https://storage.googleapis.com/gcp-public-data-landsat
+  list: https://storage.googleapis.com/storage/v1/b/gcp-public-data-landsat/o
+  tiles: ["193/038", "193/037", "194/038", "192/038"]  # path and row
+  from: "20190901"
+  to: "20200901"
+  bands: {B4: 1, B5: 1, B6: 1, B7: 1}
+  middle: [31.6585, 5.9053]  # latitude and longitude, as in ftm-band-ratios
+  half: 67  # pixels of 30 m on each side
+  at_once: 16
+
+opened:  # what 35.1 and 35.5 share: a scene that no chapter has looked at
+  darkest: 0.05  # mW m-2 nm-1 sr-1: a pixel with a darker channel isn't used
+  pressure: {midland: 0.91, casa_grande: 0.95}  # of the standard air at the ground: 870 and 430 m above the sea
+
+fetch_weather:
+  airports: https://noaa-global-hourly-pds.s3.amazonaws.com  # a file for each year and station
+  hrrr: https://storage.googleapis.com/high-resolution-rapid-refresh  # Google's open copy
+  fields: {east: "UGRD:10 m above ground", north: "VGRD:10 m above ground", east_80: "UGRD:80 m above ground", north_80: "VGRD:80 m above ground", depth: "HPBL:surface"}
+  spacing: [13, 7]  # cells of 3 km around the scene's middle that are kept: a square of so many, and the middle one
+  scenes:  # the hours of the model around each picture, and the airports near it
+    midland: {middle: [31.67, -102.25], hours: ["2025-05-28T17", "2025-05-28T18", "2025-05-28T19"], airports: {midland: "72265023023", odessa: "72264803031"}}
+    casa_grande: {middle: [32.77, -111.80], hours: ["2024-11-21T18", "2024-11-21T19"], airports: {casa_grande: "72274803914"}}
+  well:  # 35.2: ERA5 at NCAR, and the airport 27 km from the well
+    at: [31.6585, 5.9053]
+    from: "2019-09"
+    months: 12
+    store: https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc
+    variables: {east: 128_165_10u, north: 128_166_10v, east_100: 228_246_100u, north_100: 228_247_100v, depth: 128_159_blh}
+    airport: {code: "60581099999", at: [31.673, 6.1404]}
+
+chain:  # what 35.1 and 35.5 share
+  around: {step: 3, side: 15}  # the ground near a pixel: the middle of a square of 45 pixels, from every third one
+  blur: 1.0  # pixels
+  line: 4.5  # noises of the blurred map
+  least: 5  # touching pixels
+  grow: 2  # pixels around a find that don't teach the filter
+  ring: [2, 6]  # pixels: from and to, the ground that a find is compared with
+  said: [0.3, 10.0, 98]  # m/s: the winds that a weather model can say
+
+fit_scene:  # 35.1
+  seed: 351
+  when: "2025-05-28T18:09"
+  half: 45  # pixels on each side of a leak that is put in
+  away: 15  # pixels between a find and a leak that is put in
+  near: 4  # pixels: how far from the leak the brightest pixel may lie
+  length: longest  # which length goes with the mass (19.2): the longest way across
+  leaks: {count: 1600, rates: [100.0, 5000.0]}  # kg/h, as likely in each octave
+  like: 1.6  # a leak that was put in resembles the find if its mass is within this factor
+  fewest: 30  # leaks that resemble a mass, or it isn't tested
+  light: 0.05  # the gas that a ppm m stands for: HITRAN's error bars move methane by 2.7 % (7.3), a plume in layers 1 to 9 % (9.3)
+  share: 0.7  # of what is odd about a find that methane has to explain: EMIT's published line (18.3)
+  draws: 20000
+  bins: [100.0, 3200.0, 41]  # kg/h: the edges of the histograms
+  levels: [0.5, 0.8, 0.9, 0.95]
+  elsewhere: 300  # places for the same outline, for how far the ground differs from itself
+  pad: 0.25  # of the middling light: a pixel that is so much brighter than the ground around it is a pad
+  plain: 0.05
+  core: 6.0  # noises: the pixels whose light is shown
+  lines: [1.0, 8.0, 15]  # noises: from, to, how many
+  show: 20  # pixels on each side of a find in the figures
+  smallest: {rates: [50.0, 2000.0, 9], count: 120, winds: [3.0, 5.0]}  # kg/h, and m/s
+
+fetch_catalogue:  # 35.1: read after the answer
+  plumes: https://api.carbonmapper.org/api/v1/catalog/plumes/annotated
+  box: [-102.45, 31.5, -102.1, 31.8]  # west, south, east, north
+  limit: 500
+  minute: "2025-05-28T18:09"
+
+fetch_wide:  # 35.2: TROPOMI, reprocessed with version 2.4, public on AWS
+  bucket: "https://meeo-s5p.s3.eu-central-1.amazonaws.com/"
+  folder: "RPRO/L2__CH4___/"
+  days: ["2019-07-01", "2021-01-01"]
+  starts: ["1100", "1335"]  # UTC: when an orbit begins that passes the well about an hour later
+  at: [31.6585, 5.9053]
+  wide: 1.25  # degrees on each side
+  least: 50  # of 100: the quality
+  fields:
+    gas: PRODUCT/methane_mixing_ratio_bias_corrected
+    sigma: PRODUCT/methane_mixing_ratio_precision
+    albedo: PRODUCT/SUPPORT_DATA/DETAILED_RESULTS/surface_albedo_SWIR
+    pressure: PRODUCT/SUPPORT_DATA/INPUT_DATA/surface_pressure
+    east: PRODUCT/SUPPORT_DATA/INPUT_DATA/eastward_wind
+    north: PRODUCT/SUPPORT_DATA/INPUT_DATA/northward_wind
+  at_once: 8
+
+look_landsat:  # 35.2: chapter 26's detector on Landsat 8
+  pixel: 30.0  # m
+  clean: ["20190928", "20200813", "20200829"]  # clear passes before the leak and after it
+  seed: 352
+
+year:  # 35.2: the hidden chain of days
+  first: "2019-09-01"
+  last: "2020-09-01"
+  stopped: "2020-08-10"  # the leak's last day was the 9th (Varon et al. 2021); a flare was lit there later in the month
+  hour: 10  # UTC, of the passes
+  every: 4  # of the readings at empty places: the law needs no more
+  draws: 400
+  rates: [0.3, 80.0, 48]  # t/h: the grid of leaks, even in the logarithm
+  usable: 1.6  # t/h: as in ftm-persistency
+  winds: 24  # that stand for what ERA5 may have missed
+  calm: 0.5  # m/s: the least wind that a plume keeps its shape in
+  sure: 30.0  # nats: days that taught the detector the bare ground are taken as quiet
+  finest: 0.5  # of a step of the grid: the least change in a day
+  prior:  # middle and spread of a bell curve. ln t/h; ln of the spread of ln t/h; ln days three times
+    middle: [1.6, 1.0]
+    spread: [-0.7, 0.6]
+    memory: [2.3, 1.2]
+    spell: [3.4, 1.2]
+    pause: [1.6, 1.2]
+  starts: [-0.5, 0.5]
+  tails: 5
+  tries: 4000
+  rounds: 4
+  wider: 1.15
+  widest: 1.5
+
+fit_year:
+  seed: 353
+  shared: {wind: 0.093, light: 0.05, shape: 0.10}  # errors that all looks have in common, in ln of the rate: what ERA5 keeps getting wrong at one place (2.3), the gas that a signal stands for (7.3, 9.3), and our plumes against real ones (a guess)
+  line: 2.0  # times the noise: a plume, as in ftm-persistency
+  one: 0.5  # the error of one rate, as a share of it, for the formula
+  exam: 48  # made-up years
+  few: {looks: [6, 12, 24, 48, 96], times: 6}
+  levels: [0.5, 0.8, 0.9]
+
+answer_scene:  # 35.5
+  seed: 355
+  when: "2024-11-21T18:37"
