@@ -431,8 +431,8 @@ stages:
       size: 5245
     - path: fit_grid.py
       hash: md5
-      md5: abf610ea0ebdfc752a6acdcb050c1e67
-      size: 8688
+      md5: 0922d218e74f907294478040daf20a87
+      size: 8710
     - path: grid.py
       hash: md5
       md5: 9b5e8d97d86511b6f7a2601294ead813
@@ -527,6 +527,7 @@ stages:
             usual: 2.0
             one: 0.24
           seconds: 1500.0
+          step: 1.0
           every: 25.0
           changing:
             size: 25.0
@@ -2214,8 +2215,8 @@ stages:
       size: 1555
     - path: fit_grid.py
       hash: md5
-      md5: abf610ea0ebdfc752a6acdcb050c1e67
-      size: 8688
+      md5: 0922d218e74f907294478040daf20a87
+      size: 8710
     - path: fits/grid.json
       hash: md5
       md5: 6eb31e55ed22f177835b0c6a0dc08f7d
@@ -2318,6 +2319,7 @@ stages:
             usual: 2.0
             one: 0.24
           seconds: 1500.0
+          step: 1.0
           every: 25.0
           changing:
             size: 25.0
@@ -3334,8 +3336,8 @@ stages:
       size: 13400
     - path: fit_grid.py
       hash: md5
-      md5: abf610ea0ebdfc752a6acdcb050c1e67
-      size: 8688
+      md5: 0922d218e74f907294478040daf20a87
+      size: 8710
     - path: fit_models.py
       hash: md5
       md5: 47413a6e7f70cd281cb95589dae30a7d
@@ -3526,6 +3528,7 @@ stages:
             usual: 2.0
             one: 0.24
           seconds: 1500.0
+          step: 1.0
           every: 25.0
           changing:
             size: 25.0

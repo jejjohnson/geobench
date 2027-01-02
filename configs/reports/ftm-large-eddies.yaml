@@ -19,6 +19,7 @@ fit_grid:  # 6.1
   runs: {"100": [100.0, 25.0], "50": [50.0, 12.5], "25": [25.0, 10.0]}  # m: the sides of a box, flat and upright
   blobs: {usual: 2.0, one: 0.24}  # of the longer side: plumax's own choice; of the shorter side: a source that stays in its box
   seconds: 1500.0  # s: all gas of the first minutes has left
+  step: 1.0  # s: the solver's first step
   every: 25.0  # s between two looks at the budget
   changing: {size: 25.0, upright: 10.0, side: 1800.0, second: 1500.0, beyond: 500.0}  # m: a K that grows along the plume; a second leak, and how far beyond it
   at: [200.0, 500.0, 1000.0, 2000.0, 3000.0]  # m from the leak

@@ -56,7 +56,7 @@ def run(flat, upright, radius, k, side, every, field=None):
         source_radius=radius,
         uniform_wind=(WIND, 0.0, 0.0),
         eddy_diffusivity=k if field is None else field,
-        dt0=1.0,
+        dt0=CONFIG["step"],
     )
     return data
 
@@ -114,7 +114,7 @@ def front():
     wind = wind_field_from_callable(make_grid(x, y, z), flow)
     common = dict(
         domain_x=x, domain_y=y, domain_z=z, t_start=0.0, source_location=(rule["leak"], 0.0, upright / 2),
-        source_radius=radius_of("one", flat, upright), eddy_diffusivity=(rule["k"], rule["k"]), dt0=1.0,
+        source_radius=radius_of("one", flat, upright), eddy_diffusivity=(rule["k"], rule["k"]), dt0=CONFIG["step"],
     )
     even = {}
     for name, w in dict(open=wind, floored=Floored(wind)).items():
