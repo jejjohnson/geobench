@@ -16,7 +16,7 @@ function down(box, alt) {
 
 // ---- which map to share by
 function rule(box, alt) {
-  const R = Q.days, K = [["even", "the same for every square", "f4"], ["sites", "by the number of sites", "f4"], ["gas", "by the gas they make", "f4"], ["learned", "by that gas to the power 0.4", "f3"], ["found", "by the finds of the other days", "f1"], ["both", "by both", "f1"]];
+  const R = Q.days, K = [["even", "the same for every square", "f4"], ["sites", "by the number of sites", "f4"], ["gas", "by the gas they make", "f4"], ["learned", "by that gas to the power 0.4", "f3"], ["found", "by the finds of the other days", "f1"], ["both", "by both", "f1"], ["chance", "by chance alone, if that power were exactly right", "f4"]];
   rowsOf(box, alt, K.map(([n, w, c]) => ({ words: w, half: R[n][1], likely: [R[n][0], R[n][2]], colour: c })), { first: 4, x: [0, 0.55], ticks: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) => [v, off(v)]), xlab: "share of the gas in the wrong small square", tell: (r) => [big(r.words) + ": ", [`${off(r.half)} of the gas`], ` lands in the wrong small square. Other halves of the days give ${off(r.likely[0])} to ${off(r.likely[1])}.`] });
 }
 
@@ -27,7 +27,7 @@ function rests(box, alt) {
 
 // ---- ways to share, on made fields
 function ways(box, alt) {
-  const K = [["even_no_finds", "the pixel alone, spread evenly", "f4"], ["found", "the finds alone", "f4"], ["even", "finds taken out first, the rest evenly", "f3"], ["ground", "finds first, the rest by the sites", "f3"], ["cut", "the same, rests below zero set to zero", "f2"], ["calm", "the same, every rest pulled to the mean", "f1"]];
-  swap(box, ["small squares", "wide squares"], 0, (h, k) => told(h, alt, { first: 5, x: [0, k ? 1.4 : 2.9], ticks: (k ? [0, 0.5, 1] : [0, 1, 2]).map((v) => [v, off(v)]), xlab: "typical error, over the mean square", rows: K.map(([n, w, c]) => ({ words: big(w), value: E.errors[n][k], colour: c, said: off(E.errors[n][k]), n })), tell: (r) => { const b = E.mean_bias[r.n]; return [`${r.words}: `, [`${off(E.errors[r.n][k])} off`], Math.abs(b) < 1 ? ". The box keeps its total." : `. The box as a whole comes out ${num(Math.abs(b), 1)} t/h too ${b > 0 ? "high" : "low"} on average.`]; } }));
+  const K = [["even_no_finds", "the pixel alone, spread evenly", "f4"], ["found", "the finds alone", "f4"], ["even", "finds taken out first, the rest evenly", "f3"], ["ground", "finds first, the rest by the sites", "f3"], ["cut", "the same, rests below zero set to zero", "f2"], ["calm", "the same, every rest pulled to the mean", "f1"], ["box", "the finds, and the box's rest by the sites", "f4"]];
+  swap(box, ["small squares", "wide squares"], 0, (h, k) => told(h, alt, { first: 5, x: [0, k ? 1.4 : 2.9], ticks: (k ? [0, 0.5, 1] : [0, 1, 2]).map((v) => [v, off(v)]), xlab: "typical error, over the mean square", rows: K.map(([n, w, c]) => ({ words: big(w), value: E.errors[n][k], colour: c, said: off(E.errors[n][k]), n })), tell: (r) => { const b = E.mean_bias[r.n] - E.mean_bias.calm; return [`${r.words}: `, [`${off(E.errors[r.n][k])} off`], Math.abs(b) < 1 ? ". The box keeps its total." : `. The wide pixels have a sum, and the box comes out ${num(Math.abs(b), 1)} t/h ${b > 0 ? "higher" : "lower"} than that on average.`]; } }));
 }
 const FIGURES = { share, down, rule, rests, ways };

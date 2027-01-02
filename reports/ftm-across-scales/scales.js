@@ -16,4 +16,3 @@ function told(box, alt, o) {
   const go = () => { p.redraw(); say(out, ...o.tell(rows[i])); };
   hover(p.svg, (x, y) => { i = clamp(Math.floor((y - 6) / 42), 0, rows.length - 1); go(); }, () => {}); arrows(p.svg, (d) => { i = clamp(i + d, 0, rows.length - 1); go(); }); go();
 }
-const reach = (r, f) => `${f(r[0])} to ${f(r[2])}`;

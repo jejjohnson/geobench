@@ -22,5 +22,8 @@ if __name__ == "__main__":
         "methane-all-at-once",
         FIGURES,
         thin(fit("joint"))
-        | dict(box=SIZE.tolist(), factor=read_settings(HERE / "fit_joint.py")["real"]["factor"]),
+        | dict(
+            box=SIZE.tolist(),
+            factor=read_settings(HERE / "fit_joint.py")["real"]["factor"],
+        ),
     )

@@ -1,0 +1,424 @@
+# The fits and figures of chapter 30 of the methane series: `pixi run dvc repro -s` with the stages of this file
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about five minutes on four cores.
+# The `fetch_*.py` aren't stages: they read files that were downloaded by hand, and write `data/`, which `data.dvc` holds.
+stages:
+  fit_views:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python fit_views.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-basin-total/data/flights.json
+      - ../ftm-basin-total/data/ground.npz
+      - ../ftm-basin-total/data/winds.npz
+      - ../ftm-basin-total/fit_account.py
+      - ../ftm-basin-total/fits/wide.json
+      - ../ftm-basin-total/flights.py
+      - ../ftm-basin-total/spread.py
+      - ../ftm-basin-total/wide.py
+      - ../ftm-planet-plumes/data/sharp.npz
+      - ../xev-permian-looks/fits/pairs.json
+      - data/methanesat.npz
+      - field.py
+      - fit_views.py
+      - pyproject.toml
+      - uv.lock
+      - views.py
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_views
+          - views
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - fit_account
+          - flights
+          - spread
+          - wide
+    outs:
+      - fits/views.json
+  fit_up:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_up.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-basin-total/data/flights.json
+      - ../ftm-basin-total/data/ground.npz
+      - ../ftm-basin-total/data/winds.npz
+      - ../ftm-basin-total/fit_account.py
+      - ../ftm-basin-total/flights.py
+      - ../ftm-basin-total/spread.py
+      - ../ftm-basin-total/wide.py
+      - ../xev-permian-looks/fits/pairs.json
+      - field.py
+      - fit_up.py
+      - fits/views.json
+      - pyproject.toml
+      - uv.lock
+      - views.py
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_up
+          - views
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - fit_account
+          - flights
+          - spread
+          - wide
+    outs:
+      - fits/up.json
+  fit_down:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_down.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-basin-total/data/flights.json
+      - ../ftm-basin-total/data/ground.npz
+      - ../ftm-basin-total/data/winds.npz
+      - ../ftm-basin-total/fit_account.py
+      - ../ftm-basin-total/flights.py
+      - ../ftm-basin-total/spread.py
+      - ../ftm-basin-total/wide.py
+      - ../xev-permian-looks/fits/pairs.json
+      - field.py
+      - fit_down.py
+      - fits/views.json
+      - pyproject.toml
+      - uv.lock
+      - views.py
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_down
+          - views
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - fit_account
+          - flights
+          - spread
+          - wide
+    outs:
+      - fits/down.json
+  fit_joint:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python fit_joint.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-basin-total/data/flights.json
+      - ../ftm-basin-total/data/ground.npz
+      - ../ftm-basin-total/data/winds.npz
+      - ../ftm-basin-total/fit_account.py
+      - ../ftm-basin-total/fit_worlds.py
+      - ../ftm-basin-total/fits/footprints.npz
+      - ../ftm-basin-total/fits/wide.json
+      - ../ftm-basin-total/flights.py
+      - ../ftm-basin-total/spread.py
+      - ../ftm-basin-total/wide.py
+      - ../ftm-planet-plumes/data/sharp.npz
+      - ../xev-permian-looks/fits/pairs.json
+      - data/methanesat.npz
+      - field.py
+      - fit_down.py
+      - fit_joint.py
+      - fit_views.py
+      - fits/views.json
+      - pyproject.toml
+      - uv.lock
+      - views.py
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_down
+          - fit_joint
+          - fit_views
+          - views
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - fit_account
+          - fit_wide
+          - fit_worlds
+          - flights
+          - spread
+          - wide
+    outs:
+      - fits/joint.json
+  fit_nested:
+    cmd: env PYTHONPATH=../../src OMP_NUM_THREADS=1 uv run --locked python fit_nested.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-basin-total/data/winds.npz
+      - ../ftm-basin-total/wide.py
+      - field.py
+      - fit_nested.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_nested
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - wide
+    outs:
+      - fits/nested.json
+  fit_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_year.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-basin-total/wide.py
+      - ../ftm-memory/data/site.npz
+      - ../ftm-memory/site_record.py
+      - field.py
+      - fit_year.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_year
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - wide
+      - ../../configs/reports/ftm-memory.yaml:
+          - site_record
+    outs:
+      - fits/year.json
+  fit_world:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_world.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-basin-total/wide.py
+      - data/countries.csv
+      - data/flares.csv
+      - data/regions.csv
+      - field.py
+      - fit_world.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_world
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - wide
+    outs:
+      - fits/world.json
+  draw_three_eyes:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_three_eyes.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-basin-total/basin.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-once-through/pass.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_three_eyes.py
+      - drawing.py
+      - fits/views.json
+      - pyproject.toml
+      - scales.js
+      - three_eyes.js
+      - uv.lock
+    outs:
+      - html/three_eyes
+      - ../../docs/apps/browser/data/methane-three-eyes
+  draw_going_up:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_going_up.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-basin-total/basin.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-once-through/pass.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_going_up.py
+      - drawing.py
+      - fits/up.json
+      - going_up.js
+      - pyproject.toml
+      - scales.js
+      - uv.lock
+    outs:
+      - html/going_up
+      - ../../docs/apps/browser/data/methane-going-up
+  draw_going_down:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_going_down.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-basin-total/basin.js
+      - ../ftm-basin-total/wide.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-once-through/pass.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_going_down.py
+      - drawing.py
+      - field.py
+      - fits/down.json
+      - going_down.js
+      - pyproject.toml
+      - scales.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - wide
+    outs:
+      - html/going_down
+      - ../../docs/apps/browser/data/methane-going-down
+  draw_all_at_once:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_all_at_once.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-basin-total/basin.js
+      - ../ftm-basin-total/wide.py
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-once-through/pass.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - all_at_once.js
+      - draw_all_at_once.py
+      - drawing.py
+      - field.py
+      - fits/joint.json
+      - pyproject.toml
+      - scales.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - field
+          - fit_joint
+      - ../../configs/reports/ftm-basin-total.yaml:
+          - wide
+    outs:
+      - html/all_at_once
+      - ../../docs/apps/browser/data/methane-all-at-once
+  draw_plume_in_a_cell:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_plume_in_a_cell.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-basin-total/basin.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-once-through/pass.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_plume_in_a_cell.py
+      - drawing.py
+      - fits/nested.json
+      - plume_in_a_cell.js
+      - pyproject.toml
+      - scales.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - fit_nested
+    outs:
+      - html/plume_in_a_cell
+      - ../../docs/apps/browser/data/methane-plume-in-a-cell
+  draw_snapshot_to_year:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_snapshot_to_year.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-basin-total/basin.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-once-through/pass.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_snapshot_to_year.py
+      - drawing.py
+      - fits/year.json
+      - pyproject.toml
+      - scales.js
+      - snapshot_to_year.js
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-across-scales.yaml:
+          - fit_year
+    outs:
+      - html/snapshot_to_year
+      - ../../docs/apps/browser/data/methane-snapshot-to-year
+  draw_to_the_world:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_to_the_world.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-basin-total/basin.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-mass-balance/mass.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-once-through/pass.js
+      - ../ftm-particles/gusts.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_to_the_world.py
+      - drawing.py
+      - fits/world.json
+      - pyproject.toml
+      - scales.js
+      - to_the_world.js
+      - uv.lock
+    outs:
+      - html/to_the_world
+      - ../../docs/apps/browser/data/methane-to-the-world

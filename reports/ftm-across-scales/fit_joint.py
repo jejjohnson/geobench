@@ -18,11 +18,11 @@ from field import (
     make_field,
     on_squares,
     read_sites,
-    up,
     winds,
 )
 from fit_down import WIDE, gas_by_square, nats, plane
 from fit_views import tanager
+from spread import NINETY
 from views import point_map, readings
 from wide import AREA, CONFIG as MAP, LATS, LONS, Fit, slopes
 
@@ -31,26 +31,30 @@ from geobench.tutorials.settings import read_settings
 
 CONFIG = read_settings(__file__)
 SPAN = CONFIG["range"]
-NINETY = 1.645  # from a spread to half of a 90 % range
 N = ROWS * COLUMNS
 NAMES = ("point", "area", "globe")
 GIVEN = json.loads((HERE / "fits/views.json").read_text())["real"]
 
 
-def start(sites, gas, looser=None):
+def start(sites, gas, looser=None, who=None):
     """What is believed first, t/h: large leaks by what the sites make, small gas by their
     number. Each square may be off alone, and all of them together. The last entries are how
-    far each satellite is off by a factor that is its own."""
+    far each satellite is off by a factor that is its own. `who` holds the large leaks, as
+    shares of the sites, if it isn't the rule learned from the plane."""
     b = CONFIG["believe"]
-    large = b["large"] * on_squares(sites, leaky(gas))
+    large = b["large"] * on_squares(sites, leaky(gas) if who is None else who)
     small = on_squares(sites, b["site"] / 1e3)
     mean = np.r_[large, small, np.zeros(len(NAMES))]
     cov = np.zeros((len(mean), len(mean)))
     for k, (m, c) in enumerate(((large, b["large_off"]), (small, b["small_off"]))):
         part = slice(k * N, (k + 1) * N)
-        alone = (c[0] * m) ** 2 + (b["lump"] * m if k == 0 else 0) + CONFIG["least"] ** 2
+        alone = (
+            (c[0] * m) ** 2 + (b["lump"] * m if k == 0 else 0) + CONFIG["least"] ** 2
+        )
         cov[part, part] = np.diag(alone) + c[1] ** 2 * np.outer(m, m)
-    cov[2 * N :, 2 * N :] = np.diag(np.square(looser or [CONFIG["factor"]] * len(NAMES)))
+    cov[2 * N :, 2 * N :] = np.diag(
+        np.square(looser or [CONFIG["factor"]] * len(NAMES))
+    )
     return mean, cov
 
 
@@ -63,21 +67,27 @@ def named(read, speeds, looks, believed):
     seen = np.mean([chance(size, s) for s in speeds], 0)
     gas = (weight * size).sum()
     share = (weight * size * seen).sum() / gas
-    lump = (weight * size**2).sum() / gas  # the leak that an average kilogram comes from
+    lump = (
+        weight * size**2
+    ).sum() / gas  # the leak that an average kilogram comes from
     off = np.exp(np.log(FIELD["point"]["misread"]) ** 2) - 1
     chancy = (weight * size**2 * seen * (1 - seen + off)).sum() / gas
     error = believed * chancy / looks  # which looks find it, and what they read
-    error += believed * lump * CONFIG["mixed"] ** 2 * share**2  # big and small ones mixed
+    error += (
+        believed * lump * CONFIG["mixed"] ** 2 * share**2
+    )  # big and small ones mixed
     return read, share, error + CONFIG["least"] ** 2
 
 
-def together(data, prior, offsets=True):
+def together(data, prior, offsets=True, fitted=None):
     """The estimate from several satellites at once: one linear solve. `data` holds normal
     equations in the sum of both kinds of gas, or the finds of the point imager. A
     satellite's factor adds a share of the map that is believed first, not of the map that
-    is fitted: else a few big leaks are taken for a satellite that reads high. Gives the
-    middle and the covariance of everything."""
+    is fitted: the best pair of a map and a factor that multiply each other is a small map
+    and a large factor. To show that, `fitted` holds the last answer, and the factor
+    multiplies its map. Gives the middle and the covariance of everything."""
     mean, cov = prior
+    usual = mean if fitted is None else fitted
     inverse = np.linalg.inv(cov)
     normal, pull = inverse.copy(), inverse @ mean
     for k, name in enumerate(NAMES):
@@ -87,13 +97,19 @@ def together(data, prior, offsets=True):
         every = np.arange(N)
         if name == "point":
             read, share, error = data[name]
+            map_, view = usual[:N], np.diag(share * np.ones(N))
             on[every, every] = share
-            on[:, 2 * N + k] = offsets * share * mean[:N]
             weigh, pulled = np.diag(1 / error), read / error
         else:
             weigh, pulled = data[name]
+            map_, view = usual[:N] + usual[N : 2 * N], np.eye(N)
             on[every, every] = on[every, N + every] = 1
-            on[:, 2 * N + k] = offsets * (mean[:N] + mean[N : 2 * N])
+        on[:, 2 * N + k] = offsets * view @ map_
+        if (
+            fitted is not None
+        ):  # a product of two unknowns, straight around the last answer
+            on[:, : 2 * N] *= 1 + fitted[2 * N + k]
+            pulled = pulled + weigh @ on[:, 2 * N + k] * fitted[2 * N + k]
         normal += on.T @ weigh @ on
         pull += on.T @ pulled
     solid = np.linalg.inv(normal)
@@ -125,7 +141,10 @@ def look(rng, factors):
     c = CONFIG["made"]
     sites, gas = read_sites()
     field = make_field(sites, gas, rng)
-    large, small = on_squares(field["at"], field["rate"]), on_squares(sites, field["small"])
+    large, small = (
+        on_squares(field["at"], field["rate"]),
+        on_squares(sites, field["small"]),
+    )
     prior = start(sites, gas)
     maps, seen = point_map(field, c["looks"]["point"], rng)
     found = np.mean(maps, 0) * factors["point"]
@@ -134,9 +153,41 @@ def look(rng, factors):
     )
     for name, eye in eyes().items():
         a, b, _ = readings(eye, field, sites, c["looks"][name], rng)
-        a, b = a / CONFIG["fewer"], b / CONFIG["fewer"]  # a wrong wind is wrong everywhere
+        a, b = (
+            a / CONFIG["fewer"],
+            b / CONFIG["fewer"],
+        )  # a wrong wind is wrong everywhere
         data[name] = a, b * factors[name]
     return large, small, prior, data
+
+
+def drawn(k):
+    """The same with a field and readings that come from the belief itself, so that nothing
+    about them is a surprise: how far the totals are off, over the true one, if the factor
+    goes with the map believed first and with the map that is fitted."""
+    rng = np.random.default_rng([CONFIG["seed"], 2, k])
+    *_, prior, data = look(rng, dict.fromkeys(NAMES, 1.0))
+    x = rng.multivariate_normal(*prior)
+    large, both = x[:N], x[:N] + x[N : 2 * N]
+    for j, name in enumerate(NAMES):
+        own = 1 + x[2 * N + j]
+        if name == "point":
+            _, share, error = data[name]
+            data[name] = own * share * large + rng.normal(0, np.sqrt(error)), share, error
+        else:
+            a, _ = data[name]
+            values, axes = np.linalg.eigh(a)
+            noise = axes @ (np.sqrt(np.maximum(values, 0)) * rng.standard_normal(N))
+            data[name] = a, own * a @ both + noise
+    fixed = together(data, prior)
+    return [float(split(*v)[0].sum() / both.sum() - 1) for v in (fixed, chased(data, prior, fixed))]
+
+
+def chased(data, prior, answer):
+    """The estimate whose factors multiply the map that is fitted, round by round."""
+    for _ in range(CONFIG["rounds"]):
+        answer = together(data, prior, fitted=answer[0])
+    return answer
 
 
 def practise(k):
@@ -176,6 +227,7 @@ def one(job):
         answers[name] = together({name: data[name]}, prior)
     answers["firm"] = together(data, prior, offsets=False)
     answers["joint"] = together(data, prior)
+    answers["fitted"] = chased(data, prior, answers["joint"])
     answers["two_wide"] = together({n: data[n] for n in ("area", "globe")}, prior)
     for name, answer in answers.items():
         e, cov, parts = split(*answer)
@@ -187,7 +239,9 @@ def one(job):
     # three answers multiplied, each of which has used the same belief
     solids = [np.linalg.inv(split(*answers[n])[1]) for n in NAMES]
     solid = np.linalg.inv(sum(solids))
-    e = solid @ sum(s @ split(*answers[n])[0] for s, n in zip(solids, NAMES, strict=True))
+    e = solid @ sum(
+        s @ split(*answers[n])[0] for s, n in zip(solids, NAMES, strict=True)
+    )
     out["product"] = judge(e, solid, truth)
     out["offsets"] = (answers["joint"][0][2 * N :], [off[n] - 1 for n in NAMES])
     return out
@@ -198,15 +252,33 @@ def made():
     with ProcessPoolExecutor(os.cpu_count()) as pool:
         tries = list(pool.map(practise, range(CONFIG["made"]["practice"])))
         back = {n: float(np.mean([t[n] for t in tries])) for n in NAMES}
+        plain = list(pool.map(drawn, range(CONFIG["drawn"])))
         rows = list(pool.map(one, ((k, back) for k in range(CONFIG["made"]["fields"]))))
     truth = np.stack([r["truth"] for r in rows])
     table = {}
-    for name in ("before", "seen", *NAMES, "two_wide", "twice", "product", "firm", "joint"):
+    for name in (
+        "before",
+        "seen",
+        *NAMES,
+        "two_wide",
+        "twice",
+        "product",
+        "firm",
+        "fitted",
+        "joint",
+    ):
         got = [r[name] for r in rows]
         t = dict(
-            small=float(np.sqrt(np.mean([g["small"] ** 2 for g in got])) / truth.mean()),
-            wide=float(np.sqrt(np.mean([g["wide"] ** 2 for g in got])) / (truth @ BLOCK.T).mean()),
-            whole=float(np.sqrt(np.mean([g["whole"] ** 2 for g in got])) / truth.sum(1).mean()),
+            small=float(
+                np.sqrt(np.mean([g["small"] ** 2 for g in got])) / truth.mean()
+            ),
+            wide=float(
+                np.sqrt(np.mean([g["wide"] ** 2 for g in got]))
+                / (truth @ BLOCK.T).mean()
+            ),
+            whole=float(
+                np.sqrt(np.mean([g["whole"] ** 2 for g in got])) / truth.sum(1).mean()
+            ),
             lean=float(np.mean([g["whole"] for g in got]) / truth.sum(1).mean()),
         )
         if "whole_in" in got[0]:
@@ -216,13 +288,17 @@ def made():
                 bar=float(np.mean([g["whole_bar"] for g in got]) / truth.sum(1).mean()),
             )
         if "parts" in got[0]:
-            d = np.array([g["parts"] for g in got]) - np.array([r["parts"] for r in rows])
-            t["parts"] = (np.sqrt((d**2).mean(0)) / np.mean([r["parts"] for r in rows], 0)).tolist()
+            d = np.array([g["parts"] for g in got]) - np.array(
+                [r["parts"] for r in rows]
+            )
+            t["parts"] = (
+                np.sqrt((d**2).mean(0)) / np.mean([r["parts"] for r in rows], 0)
+            ).tolist()
         table[name] = t
     told = np.array([r["offsets"][0] for r in rows])
     true = np.array([r["offsets"][1] for r in rows])
     return dict(
-        back=back, back_range={n: np.quantile([t[n] for t in tries], SPAN).tolist() for n in NAMES},
+        drawn=np.mean(plain, 0).tolist(), back=back, back_range={n: np.quantile([t[n] for t in tries], SPAN).tolist() for n in NAMES},
         table=table, fields=len(rows), truth=float(truth.sum(1).mean()),
         pairs={n: [[float(r["truth"].sum()), float(r["truth"].sum() + r[n]["whole"])] for r in rows] for n in (*NAMES, "joint")},
         offsets={n: float(np.sqrt(((told - true)[:, k] ** 2).mean())) for k, n in enumerate(NAMES)},
@@ -236,7 +312,11 @@ def wide_looks():
     from fit_worlds import sources, start as before
 
     with np.load(HERE.parent / "ftm-basin-total/fits/footprints.npz") as held:
-        d = {k: held[k] for k in held.files if k not in ("half", "two", "worlds", "shape")}
+        d = {
+            k: held[k]
+            for k in held.files
+            if k not in ("half", "two", "worlds", "shape")
+        }
     fit = Fit(d, slopes(d, d["day"].astype("f4")))
     prior, loose = before(*sources())
     lat, lon = (v.ravel() for v in np.meshgrid(LATS, LONS, indexing="ij"))
@@ -254,7 +334,9 @@ def wide_looks():
 
 
 def real():
-    """The same with what the three satellites saw, and the plane to test it."""
+    """The same with what the three satellites saw, next to the plane. The belief shares the
+    large leaks by a rule that was learned from this plane, so the plane is no test of it:
+    `even` starts from a belief that gives each site the same."""
     sites, gas = read_sites()
     prior = start(sites, gas, CONFIG["real"]["factor"])
     t = tanager()
@@ -295,10 +377,21 @@ def real():
             alike=float(np.corrcoef(BLOCK @ x[:N], BLOCK @ spring)[0, 1]),
             alike_small=float(np.corrcoef(x[:N], spring)[0, 1]),
             nats=nats(large, leaks, all_squares)[0],
+            # how many times the joint map (of what it can see) each satellite reads
+            reads=[
+                1 + float(x[2 * N + j] * (prior[0][:N].sum() / parts[0] if j == 0 else prior[0].sum() / e.sum()))
+                for j in range(len(NAMES))
+            ],
         )  # fmt: skip
         if name == "joint":
             out[name]["map"] = e.tolist()
+    fair = start(sites, gas, CONFIG["real"]["factor"], np.full(len(gas), 1 / len(gas)))
+    x = together(data, fair)[0]
     return out | dict(
+        even=dict(
+            total=float(x[: 2 * N].sum()),
+            alike=[float(np.corrcoef(BLOCK @ v[:N], BLOCK @ spring)[0, 1]) for v in (fair[0], x)],
+        ),
         plane=dict(total=float(spring.sum()), wide=(BLOCK @ spring).tolist()),
         read=float(read.sum()), found=float(data["point"][1]),
     )  # fmt: skip

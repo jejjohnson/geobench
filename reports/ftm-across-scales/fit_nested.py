@@ -3,30 +3,26 @@ a coarse grid, and by puffs that hand their gas to the grid once they are wide e
 
 import json
 import os
-import time
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from field import HERE  # finds chapter 29's folder
+from field import HEAVY, HERE, WIDE, width as grown  # finds chapter 29's folder
 from scipy.special import ndtr
-from wide import _at as between, read_wind
+from wide import DEGREE, _at as between, read_wind
 
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
 SPAN = CONFIG["range"]
-DEGREE = 111.2  # km
 STEP = CONFIG["minutes"] * 60.0  # s
 CELL = 0.25 * DEGREE  # km, of a square grid
 FINE = CONFIG["pixel"]
 
 
 def width(age):
-    """Half-width (km) of a puff that is `age` seconds old: gusts with a memory spread it
-    in proportion to its age at first, and with the root of its age later (Taylor)."""
-    s, m = CONFIG["gusts"], CONFIG["memory"] * 3600
-    return np.sqrt(CONFIG["first"] ** 2 + 2 * (s * m) ** 2 * (age / m - 1 + np.exp(-age / m)) / 1e6)  # fmt: skip
+    """Half-width (km, one sigma) of a puff that is `age` seconds old."""
+    return grown(age / 3600, CONFIG["gusts"], CONFIG["memory"], CONFIG["first"])
 
 
 class Winds:
@@ -71,7 +67,9 @@ def limited(q, c, axis):
     d = np.diff(q, axis=0)
     slope = np.zeros_like(q)
     both = d[1:] * d[:-1]
-    slope[1:-1] = np.where(both > 0, 2 * both / np.where(both > 0, d[1:] + d[:-1], 1), 0)
+    slope[1:-1] = np.where(
+        both > 0, 2 * both / np.where(both > 0, d[1:] + d[:-1], 1), 0
+    )
     right = q[:-1] + 0.5 * (1 - c) * slope[:-1]
     left = q[1:] - 0.5 * (1 + c) * slope[1:]
     return np.moveaxis(np.where(c > 0, c * right, c * left), 0, axis)
@@ -104,7 +102,11 @@ def run(winds, hand, rate=1.0):
         # the grid: wind across its walls, then the gusts that it can't see
         if hand < np.inf:
             u = winds.at(t, xx.ravel(), yy.ravel())[0].reshape(xx.shape) * STEP / CELL
-            v = winds.at(t, yy.T.ravel(), xx.T.ravel())[1].reshape(xx.T.shape) * STEP / CELL
+            v = (
+                winds.at(t, yy.T.ravel(), xx.T.ravel())[1].reshape(xx.T.shape)
+                * STEP
+                / CELL
+            )
             for axis, c in ((1, u), (0, v)) if k % 2 else ((0, v), (1, u)):
                 grid = move(grid, limited(grid, c, axis), axis)
                 grid = move(grid, -spread * np.diff(grid, axis=axis), axis)
@@ -134,7 +136,7 @@ def picture(puffs, grid):
 
 def ppb(mass):
     """t of methane in a pixel as ppb of all the air above it."""
-    return mass * 1e12 / (FINE * 1e3) ** 2 / CONFIG["column"]
+    return mass * 1e3 / (FINE * 1e3) ** 2 / HEAVY
 
 
 def one(hour):
@@ -144,33 +146,40 @@ def one(hour):
     away = np.hypot(mid[None], mid[:, None])
     near, far = away < CONFIG["near"], away >= CONFIG["near"]
     winds = Winds(hour - CONFIG["hours"])
-    clock = time.perf_counter()
     puffs, grid, moves = run(winds, np.inf)
     truth, cells = ppb(picture(puffs, grid)), lay(*puffs, edges(CELL))
-    out = dict(truth=truth, seconds=[time.perf_counter() - clock], moves=[moves], rows=[])
+    out = dict(
+        truth=truth, moves=[moves], rows=[]
+    )
     noise = np.random.default_rng([CONFIG["seed"], hour]).normal(size=truth.shape)
     see = truth * CONFIG["leak_rate"] + noise * CONFIG["noise"]
     for hand in CONFIG["hand"]:
-        clock = time.perf_counter()
         puffs, grid, moves = run(winds, hand)
-        out["seconds"].append(time.perf_counter() - clock)
         out["moves"].append(moves)
         got = ppb(picture(puffs, grid))
         row = dict(mass=float(got.sum() / truth.sum()), left=len(puffs[0]), top=float(got.max() / truth.max()))  # fmt: skip
         for name, where in (("near", near), ("far", far)):
             row[name] = float(np.sqrt(((got - truth)[where] ** 2).sum() / (truth[where] ** 2).sum()))  # fmt: skip
         got_cells = grid + (lay(*puffs, edges(CELL)) if len(puffs[0]) else 0)
-        row["cells"] = float(np.sqrt(((got_cells - cells) ** 2).sum() / (cells**2).sum()))
+        row["cells"] = float(
+            np.sqrt(((got_cells - cells) ** 2).sum() / (cells**2).sum())
+        )
         row["rate"] = float((got * see)[near].sum() / (got[near] ** 2).sum())
         out["rows"].append(row)
         out[f"map_{hand}"] = got
+    # the same gas laid on the cells only now: what the cells alone do, without any smearing
+    laid = ppb(picture(((),) * 4, cells))
+    out["laid"] = dict(
+        top=float(laid.max() / truth.max()),
+        near=float(np.sqrt(((laid - truth)[near] ** 2).sum() / (truth[near] ** 2).sum())),
+    )
     out["own"] = float((truth * see)[near].sum() / (truth[near] ** 2).sum())
     return out
 
 
 if __name__ == "__main__":
     mid = 0.5 * (edges(FINE)[1:] + edges(FINE)[:-1])
-    hours = CONFIG["hour"] + 24 * np.linspace(3, 360, CONFIG["days"]).astype(int)
+    hours = CONFIG["hour"] + 24 * np.linspace(*CONFIG["span"], CONFIG["days"]).astype(int)
     with ProcessPoolExecutor(os.cpu_count()) as pool:
         runs = list(pool.map(one, hours))
     table = []
@@ -178,7 +187,6 @@ if __name__ == "__main__":
         rows = [r["rows"][k] for r in runs]
         table.append(dict(hand=hand) | {key: np.quantile([r[key] for r in rows], SPAN).tolist() for key in rows[0]})  # fmt: skip
         table[-1]["moves"] = float(np.mean([r["moves"][k + 1] for r in runs]))
-        table[-1]["seconds"] = float(np.mean([r["seconds"][k + 1] for r in runs]))
     shown = CONFIG["shown"]
     keep = np.abs(mid) < CONFIG["window"]
     maps = {str(h): runs[shown][f"map_{h}"][np.ix_(keep, keep)].round(3).tolist() for h in CONFIG["hand"]}  # fmt: skip
@@ -186,11 +194,13 @@ if __name__ == "__main__":
     ages = np.array(CONFIG["ages"])
     numbers = dict(
         table=table, days=len(runs), cell=CELL, pixel=FINE,
-        alone=dict(moves=float(np.mean([r["moves"][0] for r in runs])), seconds=float(np.mean([r["seconds"][0] for r in runs])), rate=np.quantile([r["own"] for r in runs], SPAN).tolist()),
+        alone=dict(moves=float(np.mean([r["moves"][0] for r in runs])), rate=np.quantile([r["own"] for r in runs], SPAN).tolist()),
         rates=[[r["rows"][0]["rate"], r["rows"][CONFIG["hand"].index(CONFIG["best"])]["rate"]] for r in runs],
         width=[ages.tolist(), width(ages * 3600).tolist()],
         top=np.quantile([r["truth"].max() for r in runs], SPAN).tolist(),
-        planet=float(1e12 / (CONFIG["planet"][0] * DEGREE * CONFIG["planet"][1] * DEGREE * np.cos(np.radians(32)) * 1e6) / CONFIG["column"]),
+        laid={k: np.quantile([r["laid"][k] for r in runs], SPAN).tolist() for k in ("top", "near")},
+        planet=float(1e3 / (CONFIG["planet"][0] * DEGREE * CONFIG["planet"][1] * DEGREE * np.cos(np.radians(CONFIG["leak"][0])) * 1e6) / WIDE["ppb"]),
+        other=[ages.tolist(), grown(ages, first=CONFIG["first"]).tolist()],  # with chapter 29's gusts
         maps=maps, at=mid[keep].tolist(), day=int(hours[shown]),
     )  # fmt: skip
     (HERE / "fits/nested.json").write_text(json.dumps(numbers))

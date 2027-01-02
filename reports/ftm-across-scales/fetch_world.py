@@ -4,7 +4,7 @@ were downloaded by hand into one folder. Not a stage: one file is 3.8 GB.
 
 - `ogim.gpkg`: the Oil and Gas Infrastructure Mapping database v3.1, zenodo.org/records/24505991
 - `supplementary-data-and-results.geojson`: 76 regions with what Tanager-1, TROPOMI and
-  MethaneSAT see there, Conrad and others 2026, zenodo.org/records/23984653
+  MethaneSAT see there, Conrad 2026, zenodo.org/records/23984653
 - `owid-energy-data.csv`: oil and gas output by country, Our World in Data, from the
   Energy Institute's review, github.com/owid/energy-data
 
@@ -23,10 +23,12 @@ import pandas as pd
 import shapely
 from field import HERE
 
+from geobench.tutorials.settings import read_settings
 
-YEAR = 2024  # the year of the output, as the surveyed regions have it
+
+CONFIG = read_settings(__file__)
+YEAR, SMALL = CONFIG["year"], CONFIG["small"]
 TWH = 3.6e-3  # EJ
-SMALL = 15  # barrels of oil a day, gas counted with it: a well on its last legs
 MCF_A_BARREL = 6  # thousand cubic feet of gas with the energy of a barrel of oil
 LAYERS = dict(
     compressors=("Natural_Gas_Compressor_Stations", "1"),
@@ -97,9 +99,11 @@ def main(folder):
                 row["burnt"] = inside.burnt.sum() / 1e3  # billion cubic feet
         rows.append(row)
     (HERE / "data").mkdir(exist_ok=True)
-    pd.DataFrame(rows).to_csv(HERE / "data/regions.csv", index=False, float_format="%.5g")
+    pd.DataFrame(rows).to_csv(
+        HERE / "data/regions.csv", index=False, float_format="%.5g"
+    )
     made = pd.read_csv(folder / "owid-energy-data.csv")
-    made = made[made.iso_code.notna() & (made.year <= YEAR) & (made.year > YEAR - 4)]
+    made = made[made.iso_code.notna() & (made.year <= YEAR) & (made.year >= YEAR - CONFIG["back"])]
     made = made.sort_values("year")[["country", "iso_code", "year", "gas_production", "oil_production"]]  # fmt: skip
     made = made.dropna(subset=["gas_production", "oil_production"], how="all")
     made = made.groupby("iso_code").last().reset_index().fillna(0)

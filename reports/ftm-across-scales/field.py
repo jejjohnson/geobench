@@ -16,7 +16,7 @@ CONFIG = read_settings(__file__)
 TOTAL = HERE.parent / "ftm-basin-total"
 sys.path.insert(0, str(TOTAL))  # the plane, TROPOMI and the winds of chapter 29
 
-from wide import CONFIG as WIDE, DEGREE  # noqa: E402
+from wide import CONFIG as WIDE, DEGREE, read_wind  # noqa: E402
 
 
 SOUTH, NORTH, WEST, EAST = CONFIG["box"]
@@ -109,12 +109,14 @@ def chance(rate, speed, half=None):
     return p["best"] * expit(p["slope"] * np.log(np.maximum(rate, 1e-9) * 1e3 / half))
 
 
-def width(hours):
-    """How wide a puff is (km) after some hours of gusts that remember for a while."""
+def width(hours, gust=None, memory=None, first=0.0):
+    """How wide a puff is (km, one sigma) after some hours of gusts (m/s) that remember for
+    a while (hours): chapter 29's, or others. `first` is how wide it was born."""
     g = WIDE["footprint"]
-    t, keep = np.maximum(hours, 0), g["memory"]
+    gust, keep = gust or g["gust"], memory or g["memory"]
+    t = np.maximum(hours, 0)
     late = np.maximum(t - keep * (1 - np.exp(-t / keep)), 0)
-    return g["gust"] * 3.6 * np.sqrt(2 * keep * late)
+    return np.hypot(first, gust * 3.6 * np.sqrt(2 * keep * late))
 
 
 def columns_over(places, at, speed, toward, size=0.0):
@@ -128,7 +130,13 @@ def columns_over(places, at, speed, toward, size=0.0):
     # a source of some size begins to show before its middle
     begun = expit(x / max(size, 1e-3) * 1.7)
     line = 1e3 / 3600 / speed  # kg of methane on each metre of the way
-    return begun * np.exp(-0.5 * (y / s) ** 2) / (np.sqrt(2 * np.pi) * s * 1e3) * line / HEAVY
+    return (
+        begun
+        * np.exp(-0.5 * (y / s) ** 2)
+        / (np.sqrt(2 * np.pi) * s * 1e3)
+        * line
+        / HEAVY
+    )
 
 
 class Eye:
@@ -186,12 +194,11 @@ def eyes():
 def afternoons():
     """The wind of the mixed layer over the box on each early afternoon of 2024, m/s."""
     w = CONFIG["winds"]
-    with np.load(TOTAL / "data/winds.npz") as held:
-        i = np.abs(held["lat"] - (SOUTH + NORTH) / 2).argmin()
-        j = np.abs(held["lon"] - (WEST + EAST) / 2).argmin()
-        wind = held["u100"][w["hour"] :: 24, i, j] + 1j * held["v100"][w["hour"] :: 24, i, j]
-    turn = WIDE["wind"]["factor"] * np.exp(1j * np.radians(WIDE["wind"]["turn"]))
-    return wind[np.abs(wind * turn) > w["least"]] * turn
+    wind, lat, lon = read_wind()
+    i = np.abs(lat - (SOUTH + NORTH) / 2).argmin()
+    j = np.abs(lon - (WEST + EAST) / 2).argmin()
+    wind = wind[w["hour"] :: 24, i, j]
+    return wind[np.abs(wind) > w["least"]]
 
 
 def winds(rng, many):

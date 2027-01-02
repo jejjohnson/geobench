@@ -3,9 +3,9 @@ const D = DATA, kgs = (v) => `${num(v, 2)} kg/h`, T3 = (r) => `${num(r[0], 2)} t
 
 // ---- a week by the minute and the satellite's passes
 function week(box, alt) {
-  const V = D.week, x = V.map((_, k) => k / 144), top = 3; let d = 2, f; const at = (k) => V[Math.round((k + D.overpass / 24) * 144)];
-  const p = plot(box, alt, (W) => { const H = 220; f = frame(W, H, [0, 7], [0, top], { yticks: [0, 1, 2, 3], left: 30, xticks: range(0, 6, 1).map((k) => [k + 0.5, `day ${k + 1}`]), x: "one week of the site", y: "kg/h" }); return [H, f.s + line(path(x.map(f.X), V.map((v) => f.Y(Math.min(v, top)))), "f4", 1.5) + range(0, 6, 1).map((k) => { const X = f.X(k + D.overpass / 24); return stroke(X, f.T, X, f.Y(0), k === d ? "ink" : "muted", 1, 'stroke-dasharray="3 3"') + dot(X, f.Y(Math.min(at(k), top)), "f1", k === d ? 6 : 4); }).join("")]; });
-  key(box, [["f4", "the site, by the minute"], ["f1", "a pass at half past one", "dot"]]); const out = quiet(box), mean = (k) => V.slice(k * 144, (k + 1) * 144).reduce((a, b) => a + b, 0) / 144, go = () => { p.redraw(); say(out, `Day ${d + 1}: the pass sees `, [kgs(at(d))], `. The whole day had ${kgs(mean(d))} on average.`); };
+  const V = D.week, x = V.map((_, k) => k / 144), top = Math.ceil(Math.max(...V)); let d = 2, f; const at = (k) => V[Math.round((k + D.overpass / 24) * 144)];
+  const p = plot(box, alt, (W) => { const H = 220; f = frame(W, H, [0, 7], [0, top], { yticks: range(0, top, 1), left: 30, xticks: range(0, 6, 1).map((k) => [k + 0.5, `day ${k + 1}`]), x: "one week of the site", y: "kg/h" }); return [H, f.s + line(path(x.map(f.X), V.map((v) => f.Y(Math.min(v, top)))), "f4", 1.5) + range(0, 6, 1).map((k) => { const X = f.X(k + D.overpass / 24); return stroke(X, f.T, X, f.Y(0), k === d ? "ink" : "muted", 1, 'stroke-dasharray="3 3"') + dot(X, f.Y(Math.min(at(k), top)), "f1", k === d ? 6 : 4); }).join("")]; });
+  key(box, [["f4", "the site, by the minute"], ["f1", "a pass at half past ten by the Sun", "dot"]]); const out = quiet(box), mean = (k) => V.slice(k * 144, (k + 1) * 144).reduce((a, b) => a + b, 0) / 144, go = () => { p.redraw(); say(out, `Day ${d + 1}: the pass sees `, [kgs(at(d))], `. The whole day had ${kgs(mean(d))} on average.`); };
   hover(p.svg, (X) => { d = clamp(Math.floor(f.back(X)), 0, 6); go(); }, () => {}); arrows(p.svg, (s) => { d = clamp(d + s, 0, 6); go(); }); go();
 }
 
@@ -21,15 +21,15 @@ function stretches(box, alt) {
 }
 
 // ---- a number of looks, of sites, and a year of passes
-const ends = (r) => ({ half: r[1], likely: [r[0], Math.min(r[2], 4)], r });
-const over = (ticks = 4) => ({ x: [0, 4.1], ticks: range(0, ticks, 1).map((v) => [v, v === 1 ? "1 = true" : v === 4 ? "4+" : String(v)]), xlab: "the looks' mean over the true mean" });
+const ends = (r) => ({ half: r[1], likely: [r[0], Math.min(r[2], 6)], r });
+const over = (ticks = 6) => ({ x: [0, 6.15], ticks: range(0, ticks, 1).map((v) => [v, v === 1 ? "1 = true" : v === 6 ? "6+" : String(v)]), xlab: "the looks' mean over the true mean" });
 function looks(box, alt) {
-  swap(box, ["at any minute", "at half past one"], 1, (h, k) => rowsOf(h, alt, D.looks.map((l) => ({ words: l.n > 1 ? `${l.n} looks` : "one look", ...ends(l[["any", "same"][k]]), colour: "f1" })), { ...over(), first: 4, tell: (r) => [big(r.words) + ": ", [`${T3(r.r)} times the truth`], ` in 9 of 10 cases, ${num(r.half, 2)} in the middle.`] }));
+  swap(box, ["at any minute", "at the pass"], 1, (h, k) => rowsOf(h, alt, D.looks.map((l) => ({ words: l.n > 1 ? `${l.n} looks` : "one look", ...ends(l[["any", "same"][k]]), colour: "f1" })), { ...over(), first: 4, tell: (r) => [big(r.words) + ": ", [`${T3(r.r)} times the truth`], ` in 9 of 10 cases, ${num(r.half, 2)} in the middle.`] }));
 }
 function sites(box, alt) {
-  const K = [["any", "each site on its own"], ["same", "all at half past one"], ["season", "with good and bad seasons"]]; swap(box, K.map(([, w]) => w), 0, (h, k) => rowsOf(h, alt, D.sites.map((s) => ({ words: s.n > 1 ? `one picture of ${count(s.n)} sites` : "one picture of one site", ...ends(s[K[k][0]]), colour: ["f1", "f3", "f2"][k] })), { ...over(), first: 3, tell: (r) => [big(r.words) + ": ", [`${T3(r.r)} times the truth`], ` in 9 of 10 cases, ${num(r.half, 2)} in the middle.`] }));
+  const K = [["any", "each site on its own"], ["same", "all at the same pass"], ["season", "with good and bad seasons"]]; swap(box, K.map(([, w]) => w), 0, (h, k) => rowsOf(h, alt, D.sites.map((s) => ({ words: s.n > 1 ? `one picture of ${count(s.n)} sites` : "one picture of one site", ...ends(s[K[k][0]]), colour: ["f1", "f3", "f2"][k] })), { ...over(), first: 3, tell: (r) => [big(r.words) + ": ", [`${T3(r.r)} times the truth`], ` in 9 of 10 cases, ${num(r.half, 2)} in the middle.`] }));
 }
 function year(box, alt) {
-  swap(box, ["as it is", "corrected for the hour"], 0, (h, k) => rowsOf(h, alt, D.year.rows.map((y) => ({ words: y.gap > 1 ? `a pass every ${y.gap} days` : "a pass a day", ...ends(y[["raw", "mended"][k]]), colour: k ? "f1" : "f3", y })), { ...over(), tell: (r) => [`${big(r.words)}, half of them clear: about ${num(r.y.looks, 0)} looks. The year comes out at `, [`${T3(r.r)} times the truth`], "."] }));
+  swap(box, ["as it is", "corrected for the hour", "if we knew the hour exactly"], 0, (h, k) => rowsOf(h, alt, D.year.rows.map((y) => ({ words: y.gap > 1 ? `a pass every ${y.gap} days` : "a pass a day", ...ends(y[["raw", "mended", "sure"][k]]), colour: k ? "f1" : "f3", y })), { ...over(), tell: (r) => [`${big(r.words)}, half of them clear: about ${num(r.y.looks, 0)} looks. The year comes out at `, [`${T3(r.r)} times the truth`], "."] }));
 }
 const FIGURES = { week, few, stretches, looks, sites, year };

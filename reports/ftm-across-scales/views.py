@@ -39,7 +39,9 @@ def readings(eye, field, sites, looks, rng, told=True):
     blew, says = winds(rng, looks)
     says = says if told else blew
     normal, pull, first = 0.0, 0.0, None
-    for one, other in zip(zip(*blew, strict=True), zip(*says, strict=True), strict=True):
+    for one, other in zip(
+        zip(*blew, strict=True), zip(*says, strict=True), strict=True
+    ):
         gas, seen = eye.look(field, sites, *one, rng)
         on = eye.slope(*other)
         normal = normal + on.T @ eye.keep @ on

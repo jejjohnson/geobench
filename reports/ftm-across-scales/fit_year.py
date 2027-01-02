@@ -16,6 +16,8 @@ from site_record import DAY, load
 
 CONFIG = read_settings(__file__)
 SPAN = CONFIG["range"]
+# the minute of the site's day at which the satellite comes: the Sun's time as the clock has it
+PASS = round((CONFIG["overpass"] - 12 + CONFIG["noon"]) * 60)
 
 
 def by_minute(site):
@@ -43,7 +45,7 @@ def snapshots(gas, hour, rng):
     """The mean of some looks over the true mean: at any minute, at the satellite's hour on
     days drawn at random, and on days in a row."""
     truth, out = gas.mean(), []
-    at = np.flatnonzero(np.abs(hour - CONFIG["overpass"]) < 1 / 120)
+    at = np.flatnonzero(np.abs(hour - PASS / 60) < 1 / 120)
     days = gas[at]
     for n in CONFIG["looks"]:
         any_ = gas[rng.integers(0, len(gas), (CONFIG["draws"], n))].mean(1)
@@ -58,7 +60,9 @@ def averages(gas):
     truth, out = gas.mean(), []
     for m in CONFIG["stretches"]:
         cut = gas[: len(gas) // m * m].reshape(-1, m).mean(1)
-        out.append([m / 60, float(cut.std() / truth), float(gas.std() / truth / np.sqrt(m))])
+        out.append(
+            [m / 60, float(cut.std() / truth), float(gas.std() / truth / np.sqrt(m))]
+        )
     return out
 
 
@@ -68,7 +72,7 @@ def many_sites(gas, rng):
     truth, out = gas.mean(), []
     days = len(gas) // DAY
     one_day = gas[: days * DAY].reshape(days, DAY)
-    hour = CONFIG["overpass_minute"]
+    hour = PASS
     for n in CONFIG["sites"]:
         any_ = gas[rng.integers(0, len(gas), (CONFIG["few"], n))].mean(1)
         same = one_day[rng.integers(0, days, (CONFIG["few"], n)), hour].mean(1)
@@ -84,13 +88,20 @@ def year(gas, rng):
     weeks = len(gas) - size
     n = CONFIG["days"] // CONFIG["block"]
     daily = gas[: len(gas) // DAY * DAY].reshape(-1, DAY)
-    minute = CONFIG["overpass_minute"]
-    shape = daily.mean(0).reshape(24, 60).mean(1)
-    hour = shape[minute // 60] / shape.mean()
+    minute = PASS
+
+    def rhythm(weeks):
+        """The gas in the hour of the pass over the mean, in some weeks of the record."""
+        shape = np.concatenate([daily[a : a + CONFIG["block"]] for a in weeks]).mean(0)
+        return shape.reshape(24, 60).mean(1)[minute // 60] / shape.mean()
+
+    hour = daily.mean(0).reshape(24, 60).mean(1)[minute // 60] / daily.mean()
+    many = len(daily) // CONFIG["block"]  # weeks in the record
+    others = [rhythm(rng.integers(0, len(daily) - CONFIG["block"], many)) for _ in range(CONFIG["years"])]  # fmt: skip
     out = []
     for gap in CONFIG["gaps"]:
-        told, mended = [], []
-        for _ in range(CONFIG["years"]):
+        told, mended, sure = [], [], []
+        for other in others:
             made = np.concatenate([gas[a : a + size] for a in rng.integers(0, weeks // DAY, n) * DAY])  # fmt: skip
             clear = rng.random(n * CONFIG["block"]) < CONFIG["clear"]
             days = np.arange(rng.integers(gap), n * CONFIG["block"], gap)
@@ -99,9 +110,11 @@ def year(gas, rng):
                 continue
             look = made[days * DAY + minute].mean()
             told.append(look / made.mean())
-            mended.append(look / hour / made.mean())
-        out.append(dict(gap=gap, looks=CONFIG["clear"] * n * CONFIG["block"] / gap, raw=spread(told, 1), mended=spread(mended, 1)))  # fmt: skip
-    return dict(rows=out, hour=float(hour), mass=float(gas.mean() * 8760 / 1e3))
+            # the rhythm comes from weeks like these, not from this year
+            mended.append(look / other / made.mean())
+            sure.append(look / hour / made.mean())
+        out.append(dict(gap=gap, looks=CONFIG["clear"] * n * CONFIG["block"] / gap, raw=spread(told, 1), mended=spread(mended, 1), sure=spread(sure, 1)))  # fmt: skip
+    return dict(rows=out, hour=float(hour), hour_range=np.quantile(others, SPAN).tolist(), mass=float(gas.mean() * 8760 / 1e3))
 
 
 if __name__ == "__main__":
@@ -120,7 +133,7 @@ if __name__ == "__main__":
     worst = vague[np.argmax(site["rate"][vague])]
     numbers = dict(
         vague=dict(count=len(vague), **{k: float(site[k][worst]) for k in ("rate", "low", "high")}, mass=float(site["rate"][worst] * minutes[worst] / 60), rest=float(mass.sum())),
-        leaks=len(rate), known=int(np.isfinite(site["rate"]).sum()), days=len(gas) / DAY,
+        pass_at=PASS / 60, leaks=len(rate), known=int(np.isfinite(site["rate"]).sum()), days=len(gas) / DAY,
         mean=float(gas.mean()), on=float((gas > 0).mean()), peak=float(gas.max()),
         top=[float(top[round(s * len(top)) - 1]) for s in CONFIG["shares"]],
         half=int((top < 0.5).sum() + 1), pareto=top.tolist(),

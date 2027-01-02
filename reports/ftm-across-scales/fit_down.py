@@ -79,13 +79,13 @@ def gas_by_square(leaks, days):
     return np.where(looks > CONFIG["least"], total / np.maximum(looks, 1e-9), np.nan)
 
 
-def learn(kinds, leaks, squares):
+def learn(kinds, leaks, squares, mix):
     """By which power of what stands on a small square its leaks go: the power that makes
     the finds in some wide squares most likely, if their number there is known. A find
     counts alike whatever its size."""
     looks = leaks["looks"].sum(0)
     many = np.bincount(leaks["square"], minlength=len(looks))[squares]
-    logs = np.stack([steady(kinds[k]) for k in CONFIG["mix"]], 1)[squares]
+    logs = np.stack([steady(kinds[k]) for k in mix], 1)[squares]
     with np.errstate(divide="ignore"):
         seen = np.log(looks[squares])
     groups = [WIDE[squares] == w for w in np.unique(WIDE[squares])]
@@ -93,7 +93,8 @@ def learn(kinds, leaks, squares):
     def miss(power):
         score = logs @ power + seen
         fit = sum(
-            (many[m] * (score[m] - logsumexp(score[m])))[many[m] > 0].sum() for m in groups
+            (many[m] * (score[m] - logsumexp(score[m])))[many[m] > 0].sum()
+            for m in groups
         )
         return -fit + (power**2).sum() / CONFIG["loose"] ** 2 / 2
 
@@ -144,12 +145,25 @@ def real(rng):
     days = np.arange(len(leaks["looks"]))
     truth = gas_by_square(leaks, days)
     there = np.isfinite(truth)
-    mixes, learned = [], np.zeros(ROWS * COLUMNS)
-    for side in (0, 1):
-        power = learn(kinds, leaks, np.flatnonzero(board != side))
-        mixes.append(power.tolist())
-        made = np.exp(sum(w * steady(kinds[k]) for k, w in zip(CONFIG["mix"], power, strict=True)))
-        learned[board == side] = made[board == side]
+
+
+    def crossed(mix):
+        """Powers from one half of the wide squares, and shares by them in the other."""
+        mixes, out = [], np.zeros(ROWS * COLUMNS)
+        for side in (0, 1):
+            power = learn(kinds, leaks, np.flatnonzero(board != side), mix)
+            mixes.append(power.tolist())
+            made = np.exp(
+                sum(w * steady(kinds[k]) for k, w in zip(mix, power, strict=True))
+            )
+            out[board == side] = made[board == side]
+        return mixes, out
+
+    mixes, learned = crossed(CONFIG["mix"])
+    every = np.arange(ROWS * COLUMNS)
+    rivals = {
+        "+".join(mix): nats(crossed(mix)[1], leaks, every)[0] for mix in CONFIG["rivals"]
+    }
     # the plane's own leaks of some days, for the others
     gains = []
     for _ in range(CONFIG["splits"]):
@@ -168,6 +182,18 @@ def real(rng):
         ).items():  # fmt: skip
             parts, sizes = wrong_place(share, t, both)
             row[name] = float((parts * sizes).sum() / sizes.sum())
+        # and if the learned rule were exactly right: the other days' finds thrown again
+        mine, looks, again = np.isin(leaks["day"], rest), leaks["looks"][rest].sum(0), np.zeros(len(t))  # fmt: skip
+        for w in range(WIDE.max() + 1):
+            m = np.flatnonzero((WIDE == w) & both)
+            gas = leaks["gas"][mine & np.isin(leaks["square"], m)]
+            if len(gas):
+                p = (learned * looks)[m]
+                np.add.at(again, rng.choice(m, len(gas), p=p / p.sum()), gas)
+        again = np.where(both, again / np.maximum(looks, 1e-9), 0)
+        parts, sizes = wrong_place(learned, again, both)
+        row["chance"] = float((parts * sizes).sum() / sizes.sum())
+        row["squares"] = int(both.sum())
         gains.append(row)
     shares = dict(
         even=kinds["even"], sites=kinds["sites"], gas=kinds["gas"], oil=kinds["oil"],
@@ -205,7 +231,8 @@ def real(rng):
     globe = np.maximum(np.array(GIVEN["globe"]["map"]), 0)
     down = learned / up(learned)[WIDE] * globe[WIDE]
     return dict(
-        mixes=mixes, finds=many, table=table,
+        mixes=mixes, finds=many, table=table, rivals=rivals,
+        between={k: float(np.corrcoef(up(np.nan_to_num(truth)), up(kinds[k]))[0, 1]) for k in ("gas", "sites")},
         days={k: np.quantile([g[k] for g in gains], SPAN).tolist() for k in gains[0]},
         truth=np.nan_to_num(truth).round(4).tolist(), learned=(learned / up(learned)[WIDE]).tolist(),
         down=down.tolist(), globe=globe.tolist(),
@@ -225,12 +252,18 @@ def made(rng):
     for _ in range(c["fields"]):
         field = make_field(sites, gas, rng)
         truth = whole(field, sites)
-        wide = up(truth) * (1 + rng.normal(0, c["slope"])) + rng.normal(0, c["error"], WIDE.max() + 1)
+        wide = up(truth) * (1 + rng.normal(0, c["slope"])) + rng.normal(
+            0, c["error"], WIDE.max() + 1
+        )
         found = np.mean(point_map(field, c["looks"], rng)[0], 0)
         left = wide - up(found)
         below.append(np.mean(left < 0))
         cloud.append([up(truth) - up(found), left])
-        kinds = dict(even=np.ones(len(truth)), sites=people, ground=large * c["part"] + people / people.sum() * (1 - c["part"]))
+        kinds = dict(
+            even=np.ones(len(truth)),
+            sites=people,
+            ground=large * c["part"] + people / people.sum() * (1 - c["part"]),
+        )
         ways = {}
         for name, share in kinds.items():
             part = share / up(share)[WIDE]
@@ -239,21 +272,29 @@ def made(rng):
         cut = np.maximum(left, 0)
         part = kinds["ground"] / up(kinds["ground"])[WIDE]
         ways["cut"] = found + cut[WIDE] * part
-        # pull each rest to what the whole box has left, by how sure each is
+        # pull each rest to what the whole box has left, by how sure each is: how much the
+        # true rests differ is what the rests show beyond their error
+        for name, map_ in (("calm", kinds["ground"]), ("calm_even", kinds["even"])):
+            mean = up(map_) / map_.sum() * left.sum()
+            own = max(np.var(left - mean) - c["error"] ** 2, (c["floor"] * c["error"]) ** 2)
+            calm = mean + own / (own + c["error"] ** 2) * (left - mean)
+            ways[name] = found + calm[WIDE] * (map_ / up(map_)[WIDE])
+        # the box's rest alone, as if no wide square had been read
         mean = up(kinds["ground"]) / kinds["ground"].sum() * left.sum()
-        trust = c["belief"] ** 2 / (c["belief"] ** 2 + c["error"] ** 2)
-        calm = mean + trust * (left - mean)
-        calm *= left.sum() / calm.sum()
-        ways["calm"] = found + calm[WIDE] * part
+        ways["box"] = found + mean[WIDE] * part
         ways["found"] = found
         for k, v in ways.items():
             for b in (1, BY):
-                wrong.setdefault((k, b), []).append((up(v, b) - up(truth, b), up(truth, b).mean()))
+                wrong.setdefault((k, b), []).append(
+                    (up(v, b) - up(truth, b), up(truth, b).mean())
+                )
             sums.setdefault(k, []).append(v.sum() - truth.sum())
     table = {}
     for (k, b), pairs in wrong.items():
         d = np.concatenate([p[0] for p in pairs])
-        table.setdefault(k, []).append(float(np.sqrt((d**2).mean()) / np.mean([p[1] for p in pairs])))
+        table.setdefault(k, []).append(
+            float(np.sqrt((d**2).mean()) / np.mean([p[1] for p in pairs]))
+        )
     a, b = np.concatenate(cloud, 1)
     return dict(
         errors=table, below=float(np.mean(below)), fields=c["fields"],

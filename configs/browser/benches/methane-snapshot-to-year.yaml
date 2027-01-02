@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: what does a look of a second say about a year?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-snapshot-to-year
+problem: parameters-and-trends
+dataset: methane-gas-site
+name: "A snapshot, a day, a year"
+report: ftm-across-scales
+drawn_by: draw_snapshot_to_year
+hidden: "The mean of a gas site over 71 days"
+seen: "Looks at half past one in the afternoon, or at any minute"
+rival: straight-line
+verdict: >-
+  Three of four passes see nothing. 16 looks at half past one give 0.07 to 1.77 of the mean, 128 looks 0.53 to 1.14, since that hour is a quiet one. One picture of 1,000 such sites gives 0.85 to 1.16, but 0.48 to 1.74 if all sites share good and bad seasons. The mean of a day is as unsure as six independent looks.
+# The figures of the page, by the name of their file: the stage `draw_snapshot_to_year` writes them for this page.
+figures:
+  week: "A week by the minute"
+  few: "A few leaks hold the gas"
+  stretches: "How a mean gets calm"
+  looks: "A number of looks"
+  sites: "One picture of many sites"
+  year: "A year of passes"
+next: >-
+  A record of a full year, with a winter.

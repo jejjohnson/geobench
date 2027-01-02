@@ -28,6 +28,6 @@ function map(box, alt) {
 // ---- what each satellite's own factor turned out to be
 function factors(box, alt) {
   const K = [["point", "Tanager-1"], ["area", "MethaneSAT"], ["globe", "TROPOMI"]], o = D.real.joint.offsets;
-  rowsOf(box, alt, K.map(([, w], k) => ({ words: w, half: 1 + o[k], likely: [1 - D.factor[k] * 1.645, 1 + D.factor[k] * 1.645], colour: "f1", k })), { x: [0.2, 1.8], ticks: [[0.5, "0.5"], [1, "1 = no offset"], [1.5, "1.5"]], xlab: "its own factor", tell: (r) => [`${r.words}: the joint estimate thinks that it reads `, [`${num(r.half, 2)} times`], ` what we'd expect. Before, we allowed ${num(r.likely[0], 2)} to ${num(r.likely[1], 2)}, the pale bar.`] });
+  rowsOf(box, alt, K.map(([, w], k) => ({ words: w, half: 1 + o[k], likely: [1 - D.factor[k] * 1.645, 1 + D.factor[k] * 1.645], colour: "f1", k })), { x: [0.2, 1.8], ticks: [[0.5, "0.5"], [1, "1 = no offset"], [1.5, "1.5"]], xlab: "its own part, over what we believed first", tell: (r) => [`${r.words}: an offset of `, [`${r.half > 1 ? "+" : "−"}${off(Math.abs(r.half - 1))}`], ` of what we believed first. Over the joint map, it reads ${num(D.real.joint.reads[r.k], 1)} times what is there. The pale bar is what we allowed before.`] });
 }
 const FIGURES = { ways, boxes, real, map, factors };

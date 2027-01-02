@@ -65,7 +65,9 @@ def four_ways(rate, step, side, angle, shift):
     # the flux at the middle of the pixel, as it is there or between four neighbours
     i, j = v / step[1] - 0.5, u / step[0] - 0.5
     inside = (v > 0) & (v < SIZE[1]) & (u > 0) & (u < SIZE[0])
-    near = [np.clip(np.round(k).astype(int), 0, n - 1) for k, n in ((i, rows), (j, columns))]
+    near = [
+        np.clip(np.round(k).astype(int), 0, n - 1) for k, n in ((i, rows), (j, columns))
+    ]
     middle = np.where(inside, flux[near[0], near[1]], 0) * side**2
     i, j = np.clip(i, 0, rows - 1.001), np.clip(j, 0, columns - 1.001)
     a, b = i.astype(int), j.astype(int)
@@ -200,9 +202,7 @@ def real():
     )  # fmt: skip
     plane = each + small
     return {k: v.tolist() for k, v in rows.items()} | dict(
-        alike={
-            k: float(np.corrcoef(plane, rows[k])[0, 1]) for k in ("area", "globe")
-        },
+        alike={k: float(np.corrcoef(plane, rows[k])[0, 1]) for k in ("area", "globe")},
         sums={k: float(v.sum()) for k, v in rows.items()},
         corners=[SOUTH, NORTH, WEST, EAST],
     )
@@ -226,7 +226,7 @@ def main():
     out = dict(
         grids=ranges, show=show, tilts=CONFIG["tilts"], fields=CONFIG["fields"],
         corrections=corrections(rng), real=real(), diluted=diluted(),
-        blocks=[*(np.array(CONFIG["blocks"]) * 5.56).tolist(), float(np.sqrt(SIZE.prod()))],
+        blocks=[*(np.array(CONFIG["blocks"]) * FIELD["small"] * DEGREE).tolist(), float(np.sqrt(SIZE.prod()))],
     )  # fmt: skip
     (HERE / "fits/up.json").write_text(json.dumps(out))
 

@@ -7,11 +7,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from field import HERE, COLUMNS, ROWS, km, square
+from field import COLUMNS, HERE, ROWS, km, square
 from scipy.io import netcdf_file
 
+from geobench.tutorials.settings import read_settings
 
-EMPTY = 9e4  # the file writes 99999 where there is nothing
+
+EMPTY = read_settings(__file__)["empty"]
 
 
 def picture(path):
@@ -26,7 +28,9 @@ def picture(path):
         m = (k >= 0) & (v[name] < EMPTY)
         count = np.bincount(k[m], minlength=ROWS * COLUMNS)
         total = np.bincount(k[m], v[name][m], ROWS * COLUMNS)
-        return np.where(count > 0, total / np.where(mean, np.maximum(count, 1), 1), np.nan)
+        return np.where(
+            count > 0, total / np.where(mean, np.maximum(count, 1), 1), np.nan
+        )
 
     # the file's `enhancements` are empty, so we take the readings minus the background
     v["extra"] = np.where(

@@ -35,7 +35,9 @@ def learn(n, gas, off, guess, loose, spread):
     weight = 1 / np.hypot(off, spread)
 
     def miss(x):
-        return np.r_[(np.log(gas) - np.log(n @ np.exp(x))) * weight, (x - first) / loose]
+        return np.r_[
+            (np.log(gas) - np.log(n @ np.exp(x))) * weight, (x - first) / loose
+        ]
 
     got = least_squares(miss, first)
     return got.x, np.linalg.inv(got.jac.T @ got.jac)
@@ -50,7 +52,11 @@ def evidence(n, gas, off, guess, loose):
         wide = np.hypot(off, s)
         r = (np.log(gas) - np.log(n @ np.exp(x))) / wide
         p = (x - np.log(guess)) / loose
-        fit = -0.5 * (r @ r + p @ p) - np.log(wide).sum() + 0.5 * np.linalg.slogdet(cov)[1]
+        fit = (
+            -0.5 * (r @ r + p @ p)
+            - np.log(wide).sum()
+            + 0.5 * np.linalg.slogdet(cov)[1]
+        )
         out.append(fit)
     out = np.exp(np.array(out) - max(out))
     return out / out.sum()
@@ -101,7 +107,9 @@ def study(which):
     d, n, gas, off = table(which)
     guess = np.array(list(c["guess"].values()))
     rng = np.random.default_rng(CONFIG["seed"])
-    told, kinds, spreads = carry(n, n, gas, off, guess, c["loose"], rng, CONFIG["draws"])
+    told, kinds, spreads = carry(
+        n, n, gas, off, guess, c["loose"], rng, CONFIG["draws"]
+    )
     share = (kinds[:, None] * n).sum(1)
     sets = {k: c["tests"][k] for k in c["tests"]}
     return dict(
@@ -129,24 +137,36 @@ def world():
     kinds = list(c["guess"])
     told, each, spreads = carry(new[kinds].to_numpy(float), n, gas, off, guess, c["loose"], rng, CONFIG["draws"])  # fmt: skip
     seen = np.exp(rng.normal(np.log(gas), off, (len(told), len(gas))))
-    firm = each @ new[kinds].to_numpy(float).T  # the same without a factor of their own
-    top = np.argsort(-np.median(told, 0))[: CONFIG["top"]]
-    plain = gas.sum() / n[:, :2].sum() * new[["gas", "oil"]].to_numpy().sum()
-    ten = table("basins")
     rest = new.iso_code.to_numpy() != "USA"
+    firm = each @ new.loc[rest, kinds].to_numpy(float).T  # the same without a factor of their own
+    pooled = gas.sum() / n[:, :2].sum() * new.loc[rest, ["gas", "oil"]].to_numpy().sum()
+    ten = table("basins")
     # the ten basins as seen, in place of what the United States are told to give off
-    checked = np.exp(rng.normal(np.log(ten[2]), ten[3], (len(told), len(ten[2])))).sum(1)
+    checked = np.exp(rng.normal(np.log(ten[2]), ten[3], (len(told), len(ten[2])))).sum(
+        1
+    )
+    # and what the country makes outside of them, told from the other countries
+    usa = new.loc[~rest, kinds].to_numpy(float)[0] - ten[0][kinds].sum().to_numpy(float)
+    outside = each @ np.maximum(usa, 0) * np.exp(rng.normal(0, spreads))
+    total = seen.sum(1) + told[:, rest].sum(1) + checked + outside
+    top = np.flatnonzero(rest)[np.argsort(-np.median(told[:, rest], 0))[: CONFIG["top"]]]
     return dict(
         missing=missing, seen=np.quantile(seen.sum(1), SPAN).tolist(), surveyed=len(d),
         new=np.quantile(told.sum(1), SPAN).tolist(), countries=len(new),
         firm=np.quantile(firm.sum(1), SPAN).tolist(),
         total=np.quantile(seen.sum(1) + told.sum(1), SPAN).tolist(),
         mean=float((seen.sum(1) + told.sum(1)).mean()),
-        with_usa=np.quantile(seen.sum(1) + told[:, rest].sum(1) + checked, SPAN).tolist(),
-        plain=float(gas.sum() + plain),
+        with_usa=np.quantile(total, SPAN).tolist(), with_usa_mean=float(total.mean()),
+        others=np.quantile(told[:, rest].sum(1), SPAN).tolist(),
+        usa=dict(
+            basins=np.quantile(checked, SPAN).tolist(), outside=np.quantile(outside, SPAN).tolist(),
+            told=np.quantile(told[:, ~rest], SPAN).tolist(), makes=np.maximum(usa, 0).tolist(),
+        ),
+        observed=np.quantile(seen.sum(1) + checked, SPAN).tolist(),
+        pooled=float(pooled), spread=np.quantile(spreads, SPAN).tolist(),
         energy=[float(n[:, :2].sum()), float(new[["gas", "oil"]].to_numpy().sum())],
         top=[[new.country[i], *np.quantile(told[:, i], SPAN).tolist()] for i in top],
-        density=np.histogram(np.log10((seen.sum(1) + told.sum(1)) / 1e3), 60, (1.2, 2.8))[0].tolist(),
+        density=np.histogram(np.log10(total / 1e3), 60, (1.2, 2.8))[0].tolist(),
     )  # fmt: skip
 
 

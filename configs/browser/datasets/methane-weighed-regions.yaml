@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-weighed-regions
+name: Oil and gas fields weighed from space
+what: "Oil and gas methane of ten US basins and 18 countries by TROPOMI, with their wells, stations, plants, flares, and the gas and oil that they make"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "kt a year"
+carrier: a table
+place: "The whole planet"
+years: "2019 to 2024"
+size: "28 regions, and 42 countries without a total"
+source: "Conrad, CC BY 4.0; OGIM v3.1; Our World in Data"
+reference: {text: "Conrad, Oil and gas methane super-emitters drive emission intensities (2026)", url: "https://doi.org/10.5281/zenodo.23984653"}
+get: {text: "Zenodo", url: "https://zenodo.org/records/23984653"}
+used: []
+trap: >-
+  The lists of sites have holes: no wells for Russia, Iran, Iraq and Algeria.
