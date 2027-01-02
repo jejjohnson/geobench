@@ -1,0 +1,233 @@
+"""The numbers of tutorial 6.5: three networks that copy the grid model in boxes of 200 m,
+what their gradients are worth, and what nine sites emit by each of them.
+
+`python fit_emulator.py <name>` trains one (`values`, `slopes` or `walls`) and writes
+`fits/copy_<name>.eqx`; `python fit_emulator.py score` puts all of them to new winds.
+"""
+
+import sys
+import time
+
+import equinox as eqx
+import jax
+import jax.numpy as jnp
+import numpy as np
+import optax
+from grid import HERE, save
+from transport import BOX, CONFIG as AIR, KEEP, MINUTE, M, coarse_minute, copy, down, footprints, on_boxes, swirls, truth
+
+from geobench.tutorials.settings import read_settings
+
+
+CONFIG = read_settings(__file__)
+RATE = AIR["rate"] / 3600 / BOX**2  # kg/m2/s: the whole leak in one box
+SIZE = RATE * MINUTE  # kg/m2: the gas of a minute, by which the networks count
+PRINT = 1e-2 * MINUTE  # s: how large a footprint is, about
+
+
+class Layers(eqx.Module):
+    """Layers that look at the neighbours, on a square without edges."""
+
+    layers: list
+
+    def __init__(self, into, out, *, key):
+        rule = CONFIG["net"]
+        wide = [into] + [rule["wide"]] * rule["deep"] + [out]
+        keys = jax.random.split(key, len(wide) - 1)
+        self.layers = [
+            eqx.nn.Conv2d(a, b, 3, padding=1, padding_mode="CIRCULAR", key=k)
+            for a, b, k in zip(wide[:-1], wide[1:], keys, strict=True)
+        ]
+        last = self.layers[-1]
+        self.layers[-1] = eqx.tree_at(lambda c: (c.weight, c.bias), last, (last.weight * 0.01, last.bias * 0))
+
+    def __call__(self, x):
+        for layer in self.layers[:-1]:
+            x = jax.nn.silu(layer(x))
+        return self.layers[-1](x)
+
+
+class Plain(eqx.Module):
+    """Gas, winds and leak go in, and what changes in a minute comes out."""
+
+    net: Layers
+
+    def __init__(self, *, key):
+        self.net = Layers(4, 1, key=key)
+
+    def __call__(self, c, u, v, q):
+        x = jnp.stack([c / SIZE, u / 3, v / 3, q / RATE])
+        return c + q * MINUTE + SIZE * self.net(x)[0]
+
+
+class Walls(eqx.Module):
+    """Only the winds go in. Out come weights: which share of which nearby box crosses
+    each wall. So the step is linear in the gas, and nothing gets lost."""
+
+    net: Layers
+    reach: int = eqx.field(static=True)
+
+    def __init__(self, *, key):
+        self.reach = CONFIG["net"]["reach"]
+        self.net = Layers(2, 4 * self.reach**2, key=key)
+
+    def __call__(self, c, u, v, q):
+        r, half = self.reach, self.reach // 2
+        weights = self.net(jnp.stack([u / 3, v / 3])).reshape(2, 2, r * r, M, M)
+        near = jnp.stack([jnp.roll(c, (-i, -j), (0, 1)) for i in range(-half, half + 1) for j in range(-half, half + 1)])
+        out = c + q * MINUTE
+        for axis, flow, w in ((-1, u, weights[0]), (-2, v, weights[1])):
+            s = flow * MINUTE / BOX
+            # the share of the box behind the wall is the wind's, and the weights move it
+            held = jnp.where(s > 0, c, jnp.roll(c, -1, axis)) * s
+            flux = held + (w[0] * near).sum(0) + (w[1] * jnp.roll(near, -1, axis)).sum(0)
+            out = out - (flux - down(flux, axis))
+        return out
+
+
+NETS = dict(values=Plain, slopes=Plain, walls=Walls)
+
+
+def cases(rule, leaks, fine=False):
+    """Winds on the boxes, maps of leaks, the gas after each minute, sensors and their
+    footprints: everything from the fine model. With `fine` the winds on its walls too."""
+    rng = np.random.default_rng(rule["seed"])
+    edge = AIR["rim"] + 1
+    place = lambda n: np.stack([rng.integers(edge, M - edge, n), rng.integers(edge, M - edge, n)], 1)
+    out = []
+    for _ in range(rule["winds"]):
+        u, v = swirls(rng, rule["steps"])
+        q = np.zeros((M, M), "float32")
+        for a, b in place(leaks):
+            q[a, b] += RATE * rng.uniform(0.3, 1.5)
+        where = place(rule["sensors"])
+        eye = np.zeros((len(where), M, M), "float32")
+        eye[np.arange(len(where)), where[:, 0], where[:, 1]] = 1
+        out.append((*on_boxes(u, v), q, truth(u, v, q), eye, footprints(u, v, eye), *((u, v) if fine else ())))
+    return [jnp.asarray(np.stack([np.asarray(o[i]) for o in out])) for i in range(len(out[0]))]
+
+
+def prints(step, winds, q, eye):
+    """The footprints of a copy, around the leaks q."""
+    _, pull = jax.vjp(lambda q: copy(step, winds, q)[-1], q)
+    return jax.vmap(lambda w: pull(w)[0])(eye)
+
+
+def train(name):
+    rule, data = CONFIG["fit"], cases(CONFIG["train"], CONFIG["train"]["leaks"])
+    net = NETS[name](key=jax.random.PRNGKey(rule["seed"]))
+    plan = optax.adam(optax.cosine_decay_schedule(rule["rate"], rule["rounds"], 0.02))
+    chain = optax.chain(optax.clip_by_global_norm(1.0), plan)
+    state = chain.init(eqx.filter(net, eqx.is_array))
+    weight = CONFIG["slope"] if name == "slopes" else 0.0
+    gas, seen = (data[3] ** 2).mean(), (data[5] ** 2).mean()
+
+    def loss_of(net, batch):
+        def one(u, v, q, c, eye, foot):
+            value = ((copy(net, (u, v), q) - c) ** 2).mean() / gas
+            slope = ((prints(net, (u, v), q, eye) - foot) ** 2).mean() / seen if weight else 0.0
+            return value + weight * slope
+
+        return jax.vmap(one)(*batch).mean()
+
+    @eqx.filter_jit
+    def better(net, state, batch):
+        loss, grads = eqx.filter_value_and_grad(loss_of)(net, batch)
+        move, state = chain.update(grads, state)
+        return eqx.apply_updates(net, move), state, loss
+
+    rng, kept, began = np.random.default_rng(rule["seed"]), [], time.time()
+    for i in range(rule["rounds"]):
+        pick = rng.integers(0, len(data[0]), rule["batch"])
+        net, state, loss = better(net, state, [d[pick] for d in data])
+        kept.append(float(loss))
+        if i % 100 == 99:
+            print(name, i + 1, round(float(np.mean(kept[-100:])), 4), round(time.time() - began), "s", flush=True)
+    eqx.tree_serialise_leaves(HERE / f"fits/copy_{name}.eqx", net)
+
+
+def models(k=0.0):
+    """Every copy, and the same scheme as the teacher's on boxes."""
+    out = dict(plain=lambda c, u, v, q: coarse_minute(k, c, u, v, q))
+    for name, kind in NETS.items():
+        net = kind(key=jax.random.PRNGKey(0))
+        out[name] = eqx.tree_deserialise_leaves(HERE / f"fits/copy_{name}.eqx", net)
+    return out
+
+
+def miss(a, b, axes=None):
+    """|a − b| / |b| over the axes."""
+    return np.sqrt(((a - b) ** 2).sum(axes) / (b**2).sum(axes))
+
+
+def nine(data, teacher, step):
+    """The rates of nine sites from twelve sensors, by Gauss and Newton's steps with the
+    gradients of one model. Rates are in units of the station's, with a prior around 1."""
+    rule, edge = CONFIG["sites"], AIR["rim"] + 1
+    side, apart = round(rule["count"] ** 0.5), rule["apart"]
+    spots = [(M // 2 + apart * (i - side // 2), edge + 1 + apart * j) for i in range(side) for j in range(side)]
+    rng, at = np.random.default_rng(rule["seed"]), jnp.asarray(rule["minutes"]) - 1
+    rows, columns = np.array(spots).T
+    spread = lambda s: jnp.zeros((M, M)).at[rows, columns].set(s * RATE)
+    found, real = [], []
+    for u, v, fine, eye in zip(data["u"], data["v"], data["fine"], data["eye"], strict=True):
+        rates = np.exp(rng.normal(size=len(spots)) * rule["spread"])
+        seen = np.einsum("tyx,syx->ts", np.asarray(truth(*fine, spread(rates)))[np.asarray(at)], eye).ravel() / SIZE
+        typical = np.sqrt((seen**2).mean())
+        seen = seen + rng.normal(size=seen.shape) * rule["noise"] * typical
+        if teacher:
+            say = lambda s, w=fine: jnp.einsum("tyx,syx->ts", truth(*w, spread(s))[at], eye).ravel() / SIZE
+        else:
+            say = lambda s, w=(u, v): jnp.einsum("tyx,syx->ts", copy(step, w, spread(s))[at], eye).ravel() / SIZE
+        guess, weight = jnp.ones(len(spots)), 1 / (rule["noise"] * typical) ** 2
+
+        @jax.jit
+        def newton(s, say=say, seen=seen, weight=weight):
+            slope = jax.jacrev(say)(s)
+            left = weight * slope.T @ slope + jnp.eye(len(s))
+            return s + jnp.linalg.solve(left, weight * slope.T @ (seen - say(s)) - (s - 1))
+
+        for _ in range(CONFIG["steps"]):
+            guess = newton(guess)
+        found.append(np.asarray(guess))
+        real.append(rates)
+    found, real = np.array(found), np.array(real)
+    return dict(found=found, real=real, off=float(np.sqrt(((found - real) ** 2).mean())), total=float(np.median(np.abs(found.sum(1) / real.sum(1) - 1))), rows=rows, columns=columns)
+
+
+def score():
+    rule = CONFIG["test"]
+    worlds = {}
+    for name, gust in dict(usual=1.0, hard=CONFIG["hard"]).items():
+        AIR["wind"]["gust"] *= gust
+        u, v, q, c, eye, foot, *fine = (np.asarray(a) for a in cases(rule, 1, True))
+        AIR["wind"]["gust"] /= gust
+        worlds[name] = dict(u=u, v=v, q=q, c=c, eye=eye, foot=foot, fine=list(zip(*fine, strict=True)))
+    run = lambda step: jax.jit(jax.vmap(lambda u, v, q: copy(step, (u, v), q)))
+    w = worlds["usual"]
+    best = min(CONFIG["rival"], key=lambda k: float(miss(run(models(k)["plain"])(w["u"], w["v"], w["q"]), w["c"])))
+    out, maps = dict(best=best, names=list(NETS)), dict(c=w["c"][:, -1], q=w["q"], foot=w["foot"], eye=w["eye"])
+    for name, step in models(best).items():
+        row = {}
+        for world, d in worlds.items():
+            say = np.asarray(run(step)(d["u"], d["v"], d["q"]))
+            feet = np.asarray(jax.jit(jax.vmap(lambda u, v, q, e, step=step: prints(step, (u, v), q, e)))(d["u"], d["v"], d["q"], d["eye"]))
+            row[world] = dict(gas=miss(say, d["c"], (0, 2, 3)), slopes=float(miss(feet, d["foot"])), each=miss(feet, d["foot"], (1, 2, 3)), one=miss(say[:, -1], d["c"][:, -1], (1, 2)))
+            row[world]["kept"] = (say.sum((2, 3)) / d["c"].sum((2, 3))).mean(0)
+            if world == "usual":
+                maps[f"c_{name}"], maps[f"foot_{name}"] = say[:, -1], feet
+        # twice the leak must be twice the gas
+        twice = np.asarray(run(step)(w["u"], w["v"], 2 * w["q"]))[:, -1]
+        row["twice"] = float(miss(twice, 2 * maps[f"c_{name}"]))
+        row["sites"] = nine(w, False, step)
+        out[name] = row
+        print(name, "gas", row["usual"]["gas"][[0, 9, 29]].round(3), "slopes", round(row["usual"]["slopes"], 3), "hard", row["hard"]["gas"][-1].round(3), round(row["hard"]["slopes"], 3), "twice", round(row["twice"], 3), "sites", round(row["sites"]["off"], 2), round(row["sites"]["total"], 2), flush=True)
+    out["teacher"] = dict(sites=nine(w, True, None))
+    print("teacher sites", round(out["teacher"]["sites"]["off"], 2), round(out["teacher"]["sites"]["total"], 2))
+    save("emulator", out)
+    np.savez_compressed(HERE / "fits/emulator_maps.npz", **{k: np.asarray(v, "float32") for k, v in maps.items()})
+
+
+if __name__ == "__main__":
+    (HERE / "fits").mkdir(exist_ok=True)
+    score() if sys.argv[1] == "score" else train(sys.argv[1])

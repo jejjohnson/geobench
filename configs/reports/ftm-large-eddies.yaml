@@ -1,0 +1,104 @@
+# The settings of reports/ftm-large-eddies, a section for each script (geobench.tutorials.settings reads them).
+
+make_eddies:  # 6.3: the air over Midland around noon, and a burst pipeline in it
+  air: {heat: 0.19, roughness: 0.05, wind: 3.6, warm: 299.0, constant: 0.18, prandtl: 0.333, calm: 0.2}  # K m/s (207 W/m2: ERA5's median at Midland, 12 to 14 o'clock, when it blows with 2.5 to 3.5 m/s), m, m/s (the mean below the lid), K, -, -, the share of the box where waves die
+  lid: {height: 1300.0, jump: 3.0, above: 0.006}  # m, K, K/m; ERA5's median depth at those hours is 1,380 m
+  box: {wide: 4800.0, high: 2000.0}  # m
+  start: {size: 100.0, step: 8.0, seconds: 3600.0, kick: 0.1, seed: 601}  # every run starts from this coarse one
+  settle: 1500.0  # s on the run's own cubes before the gas is let go
+  runs: {"100": 8.0, "50": 5.0, "25": 2.5}  # m: the side of a cube, and s: the step
+  gas: {rate: 10000.0, sources: [[0.1, 0.1], [0.35, 0.6], [0.6, 0.35], [0.85, 0.85]], fill: 1500.0, last: 6000.0, every: 60.0, taken: [200.0, 500.0]}  # kg/h; shares of the box; s until the plume is long; s of pictures; s between two; m upwind of a source where gas is taken out
+
+grid:  # what the pages share
+  station: {rate: 1500.0, wind: 3.0, letter: D}  # kg/h, m/s: the compressor station of the series, on a cloudy day
+  ppm: 1503759.0  # ppm m of methane in a kg/m2, and ppm in a kg/m3, at 0.665 kg/m3
+
+fit_grid:  # 6.1
+  calibrated: 1000.0  # m: where the constant K gives Briggs' widths
+  box: {west: -300.0, east: 3000.0, side: 1200.0, high: 300.0}  # m from the leak
+  runs: {"100": [100.0, 25.0], "50": [50.0, 12.5], "25": [25.0, 10.0]}  # m: the sides of a box, flat and upright
+  blobs: {usual: 2.0, one: 0.24}  # of the longer side: plumax's own choice, and a source that stays in its box
+  seconds: 1500.0  # s: all gas of the first minutes has left
+  every: 25.0  # s between two looks at the budget
+  changing: {size: 25.0, upright: 10.0, side: 1800.0, second: 1500.0, beyond: 500.0}  # m: a K that grows along the plume; a second leak, and how far beyond it
+  at: [200.0, 500.0, 1000.0, 2000.0, 3000.0]  # m from the leak
+  front: {wide: 2000.0, side: 600.0, high: 1000.0, flat: 50.0, upright: 25.0, west: 3.0, east: -2.0, thick: 500.0, leak: -1000.0, k: 10.0, seconds: 7200.0, every: 600.0, even: 600.0}  # m, m, m, m, m, m/s at the ground on both sides, m, m from the front, m2/s, s, s, s of the test with even air
+
+fit_closures:  # 6.2
+  source: 0.46  # m: how high the gas was let go at Prairie Grass
+  sampler: 1.5  # m
+  kappa: 0.4
+  heights: [0.02, 600.0, 90]  # m, m, count: the layers that the gas is marched in
+  steps: [0.2, 220]  # m, count: the first distance and how many, up to the last arc
+  calmest: 0.05  # m/s: the slowest wind in the lowest layer
+  constant: 200.0  # m: where the constant K gives the letter's plume (plumax's default)
+  smagorinsky: {share: 0.2, boxes: [5.0, 20.0, 100.0]}  # c_s, and m
+  stretch: [0.5, 2.5, 41]  # factors on K that are tried
+  loss: [0.0, 0.03, 13]  # m/s: how fast the ground takes the gas
+  folds: 7
+  seed: 621
+  shown: ["day", "windy", "night"]  # a release of each kind: the one with the middle 1/L of its third
+
+fit_boxes:  # 6.2: what boxes of 50 to 800 m don't see of the finest run
+  cube: "25"
+  boxes: [50, 100, 200, 400, 800]  # m: the side of a box
+  high: 50.0  # m: the height of a box
+  below: 1200.0  # m: boxes under the lid
+  moments: 8
+  apart: 300.0  # s: the run goes on from its last moment
+
+transport:  # 6.5: the grid model that is copied, seen from above
+  fine: {cells: 96, size: 50.0, step: 6.0, k: 10.0}  # -, m, s, m2/s
+  coarse: {times: 4, steps: 10}  # fine cells in a box, fine steps in a step of the copy: 200 m and a minute
+  wind: {mean: [2.0, 5.0], turn: 30.0, gust: 1.0, waves: [1, 9], turns: 2400.0}  # m/s, degrees to both sides, m/s, waves in the box, s for the swirls to change
+  rim: 3  # boxes at the edge where gas is taken out
+  rate: 1500.0  # kg/h
+
+fit_emulator:  # 6.5
+  train: {winds: 256, steps: 12, sensors: 4, leaks: 2, seed: 651}
+  test: {winds: 24, steps: 30, sensors: 12, seed: 652}
+  net: {wide: 16, deep: 3, reach: 3}  # channels, hidden layers, cells of a stencil
+  fit: {rounds: 2000, batch: 8, rate: 0.003, seed: 653}
+  slope: 1.0  # weight of the gradients' loss
+  hard: 2.0  # gusts of the test with stronger swirls, times those of the training
+  sites: {count: 9, apart: 3, spread: 0.8, minutes: [10, 20, 30], noise: 0.05, seed: 654}  # boxes between two sites; σ of ln(rate); noise as a share of a typical reading
+  rival: [0.0, 5.0, 10.0, 20.0, 40.0]  # m2/s: K of the plain model on boxes that are tried
+  steps: 8  # Gauss and Newton's
+
+fit_eddies:  # 6.3
+  cubes: ["100", "50", "25"]
+  at: [300.0, 500.0, 1000.0, 2000.0, 3000.0]  # m from the burst pipeline
+  letters: [A, B]  # what a sunny day with this wind would be given
+  lenschow: [1.8, 0.8]  # w'w'/w*² = a x^(2/3) (1 − b x)², with x the share of the depth
+  shown: 30  # pictures in the figure, one a minute
+  rows: [-1200.0, 1200.0]  # m across the wind
+  real: {speed: [2.0, 6.0], least: 20}  # m/s: landfill plumes in a wind like this one; fewest plumes at a distance
+  few: [1, 2, 4, 8, 16, 32]  # pictures in a mean, ten minutes apart
+  apart: 10  # looks
+
+make_station:  # 6.4: a leak that stops, on the same afternoon
+  cube: "50"
+  places: [4, 3]  # stations along and across the box, each with a gas of its own
+  leak: 1800.0  # s: how long it lasts
+  last: 5400.0  # s
+  every: 60.0  # s
+  mast: 10.0  # m: the height that the wind is brought down to, by the law of the wall
+
+fit_models:  # 6.4
+  cube: "25"  # m: the run whose pictures give the mean
+  cell: 50.0  # m: every map is compared on these
+  band: [200.0, 3500.0]  # m downwind: where maps are compared
+  line: 2000.0  # m: where the gas of the leak that stops is counted
+  at: [300.0, 500.0, 1000.0, 2000.0, 3000.0]  # m
+  steady: [24, 30]  # minutes after the start: the pictures that the models are asked for
+  puffs: 10.0  # s between two
+  settled: 2400  # s: by then the slowest particles have left
+  particles: {count: 10000, step: 2.0, seed: 641, tall: 20.0}  # -, s, -, m: the lowest boxes in which they're counted
+  grid: {flat: 50.0, upright: 40.0, side: 3000.0, west: -500.0, east: 4300.0, blob: 0.24, step: 1.2}  # m, m, m, m, m, sides of a box, s
+  blur: 200.0  # m: the second look at a picture
+
+
+time_models:  # 6.1, 6.3 and 6.4: what an answer costs on this machine; run it alone
+  repeats: 3
+  steps: 20  # steps of the large-eddy run that are timed
+  gases: 1
