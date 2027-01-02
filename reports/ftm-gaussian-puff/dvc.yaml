@@ -61,7 +61,9 @@ stages:
   fit_paths:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_paths.py
     deps:
+      - ../../src/geobench/tutorials/prefixes.py
       - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/puffs_on_grid.py
       - ../ftm-gaussian-plume/data/landfills.npz
       - ../ftm-gaussian-plume/fit_axis.py
       - ../ftm-gaussian-plume/fits/blowout.npz
@@ -171,7 +173,9 @@ stages:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/prefixes.py
       - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/puffs_on_grid.py
       - ../ftm-advanced-filters/figures.py
       - ../ftm-advanced-filters/kit.js
       - ../ftm-beer-lambert/light.js

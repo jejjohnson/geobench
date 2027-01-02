@@ -677,6 +677,10 @@ stages:
   fit_axis:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_axis.py
     deps:
+    - path: ../../src/geobench/tutorials/prefixes.py
+      hash: md5
+      md5: dd31fd3ab854c738762eb78cbd09bbc3
+      size: 1586
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -687,8 +691,8 @@ stages:
       size: 1200505
     - path: fit_axis.py
       hash: md5
-      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
-      size: 10984
+      md5: acda22dd03a7f4819c48859db3e1505c
+      size: 10540
     - path: fits/blowout.npz
       hash: md5
       md5: 03510f03ea9e43b556735669a8e3a374
@@ -1704,6 +1708,10 @@ stages:
       hash: md5
       md5: f54403b528d628be18533429e11d2309
       size: 1692
+    - path: ../../src/geobench/tutorials/prefixes.py
+      hash: md5
+      md5: dd31fd3ab854c738762eb78cbd09bbc3
+      size: 1586
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
@@ -1758,8 +1766,8 @@ stages:
       size: 1520
     - path: fit_axis.py
       hash: md5
-      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
-      size: 10984
+      md5: acda22dd03a7f4819c48859db3e1505c
+      size: 10540
     - path: fits/axis.json
       hash: md5
       md5: be0b4707e7ff501bd000a72020ded3e6

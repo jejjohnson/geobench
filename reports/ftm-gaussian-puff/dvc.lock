@@ -479,18 +479,26 @@ stages:
   fit_paths:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_paths.py
     deps:
+    - path: ../../src/geobench/tutorials/prefixes.py
+      hash: md5
+      md5: dd31fd3ab854c738762eb78cbd09bbc3
+      size: 1586
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
       size: 1505
+    - path: ../../src/geobench/worlds/referees/puffs_on_grid.py
+      hash: md5
+      md5: ff040e4388ad34ef82cb57de93df5f99
+      size: 1814
     - path: ../ftm-gaussian-plume/data/landfills.npz
       hash: md5
       md5: 7adfcf27de17b9566f38903335a2c20c
       size: 1200505
     - path: ../ftm-gaussian-plume/fit_axis.py
       hash: md5
-      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
-      size: 10984
+      md5: acda22dd03a7f4819c48859db3e1505c
+      size: 10540
     - path: ../ftm-gaussian-plume/fits/blowout.npz
       hash: md5
       md5: 03510f03ea9e43b556735669a8e3a374
@@ -505,8 +513,8 @@ stages:
       size: 1003063
     - path: fit_paths.py
       hash: md5
-      md5: 1cd16e09f8e07bdf3773e8109c9bae30
-      size: 16122
+      md5: 3acb7886a164a7f9b5914f1b74e6f036
+      size: 15596
     - path: puffs.py
       hash: md5
       md5: aacef02ed9ef3bfccd0960206498bb40
@@ -757,8 +765,8 @@ stages:
     outs:
     - path: fits/paths.json
       hash: md5
-      md5: 23cb582c271d54a9f686941dfa1523db
-      size: 32187
+      md5: 85cef24aef26a2b45907dfd434f8ac5b
+      size: 32180
     - path: fits/pictures.npz
       hash: md5
       md5: 29b19ef182a091caa59f3b7e29298bcd
@@ -1392,10 +1400,18 @@ stages:
       hash: md5
       md5: f54403b528d628be18533429e11d2309
       size: 1692
+    - path: ../../src/geobench/tutorials/prefixes.py
+      hash: md5
+      md5: dd31fd3ab854c738762eb78cbd09bbc3
+      size: 1586
     - path: ../../src/geobench/tutorials/settings.py
       hash: md5
       md5: c718061a4bf5f8b644c5425223b72e01
       size: 1505
+    - path: ../../src/geobench/worlds/referees/puffs_on_grid.py
+      hash: md5
+      md5: ff040e4388ad34ef82cb57de93df5f99
+      size: 1814
     - path: ../ftm-advanced-filters/figures.py
       hash: md5
       md5: ad91cbc96171570d20a440176c86c6c3
@@ -1410,8 +1426,8 @@ stages:
       size: 2562
     - path: ../ftm-gaussian-plume/fit_axis.py
       hash: md5
-      md5: 01de6ac5fb7fcb9e6a260def17d74bd6
-      size: 10984
+      md5: acda22dd03a7f4819c48859db3e1505c
+      size: 10540
     - path: ../ftm-gaussian-plume/grass.py
       hash: md5
       md5: 3059a85776530efe17f22e937af48417
@@ -1458,12 +1474,12 @@ stages:
       size: 1555
     - path: fit_paths.py
       hash: md5
-      md5: 1cd16e09f8e07bdf3773e8109c9bae30
-      size: 16122
+      md5: 3acb7886a164a7f9b5914f1b74e6f036
+      size: 15596
     - path: fits/paths.json
       hash: md5
-      md5: 23cb582c271d54a9f686941dfa1523db
-      size: 32187
+      md5: 85cef24aef26a2b45907dfd434f8ac5b
+      size: 32180
     - path: fits/pictures.npz
       hash: md5
       md5: 29b19ef182a091caa59f3b7e29298bcd

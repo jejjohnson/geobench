@@ -4,12 +4,12 @@ and which of them waves as real plumes do."""
 import numpy as np
 from puffs import HERE, PLUME, quantiles, save
 from plumax.gauss_puff import OUTurbulence, sample_ou_offsets
-from scipy.linalg import solve_triangular
 from scipy.optimize import curve_fit, minimize
-from scipy.special import ndtr
 
 import fit_axis as chapter3
+from geobench.tutorials.prefixes import prefix_surprise
 from geobench.tutorials.settings import read_settings
+from geobench.worlds.referees.puffs_on_grid import puffs_on_grid
 
 
 CONFIG = read_settings(__file__)
@@ -107,16 +107,10 @@ def covariance(x, kind, p):
 
 
 def surprise(series, kind, p):
-    """−log p of every plume, in nats: the factor of the longest one holds all others."""
+    """−log p of every plume, in nats."""
     far = max(series, key=lambda s: len(s["x"]))["x"]
-    low = np.linalg.cholesky(covariance(far, kind, p) + CONFIG["jitter"] * np.eye(len(far)))
-    count = np.array([len(s["x"]) for s in series])
-    there = np.arange(len(far)) < count[:, None]
-    y = np.zeros(there.shape)
-    y[there] = np.concatenate([s["y"] for s in series])
-    half = solve_triangular(low, y.T, lower=True).T * there
-    size = (np.log(np.diag(low)) * there).sum(1)
-    return 0.5 * (half**2).sum(1) + size + count / 2 * np.log(2 * np.pi)
+    jitter = CONFIG["jitter"] * np.eye(len(far))
+    return prefix_surprise(covariance(far, kind, p) + jitter, [s["y"] for s in series])
 
 
 def learn(series, kind):
@@ -180,18 +174,11 @@ def made(kind, gust, keeps, width, count, rng):
         moved = np.zeros_like(rush)
     far, aside = wind * age + moved[:, 0], moved[:, 1]
     wide = width(np.maximum(wind * age, size / 2))
-    gas = np.empty((count, *cells))
-    mass = BURST["rate"] / 3600 * every / size**2
-    for k in range(count):
-        inside = lambda at, n, zero: np.diff(
-            ndtr(((np.arange(n + 1) - zero) * size - at[:, None]) / wide[:, None]), axis=1
-        )
-        across, along = (
-            inside(aside[k], cells[0], BURST["source"][0]),
-            inside(far[k], cells[1], BURST["source"][1]),
-        )
-        gas[k] = mass * across.T @ along
-    return gas
+    mass = BURST["rate"] / 3600 * every
+    rows, columns = (
+        (np.arange(n + 1) - zero) * size for n, zero in zip(cells, BURST["source"], strict=True)
+    )
+    return np.array([puffs_on_grid(mass, far[k], aside[k], wide, columns, rows) for k in range(count)])
 
 
 def told(gas, x):
