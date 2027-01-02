@@ -1184,8 +1184,8 @@ stages:
       size: 8869
     - path: fit_nested.py
       hash: md5
-      md5: f036acb7219256e40a857135dd56614b
-      size: 9138
+      md5: 065a9afde889bb658df217b8b33c5ccf
+      size: 9148
     - path: pyproject.toml
       hash: md5
       md5: c25f589565fa9121ba2dda9da24929e7
@@ -1256,6 +1256,7 @@ stages:
           gusts: 0.8
           memory: 1.0
           half: 1100
+          cell: 0.25
           pixel: 6.95
           hand:
           - 0
@@ -2551,6 +2552,7 @@ stages:
           gusts: 0.8
           memory: 1.0
           half: 1100
+          cell: 0.25
           pixel: 6.95
           hand:
           - 0

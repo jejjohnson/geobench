@@ -16,7 +16,7 @@ from geobench.tutorials.settings import read_settings
 CONFIG = read_settings(__file__)
 SPAN = CONFIG["range"]
 STEP = CONFIG["minutes"] * 60.0  # s
-CELL = 0.25 * DEGREE  # km, of a square grid
+CELL = CONFIG["cell"] * DEGREE  # km, of a square grid
 FINE = CONFIG["pixel"]
 
 

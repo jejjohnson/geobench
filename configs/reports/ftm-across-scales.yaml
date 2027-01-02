@@ -131,6 +131,7 @@ fit_nested:
   gusts: 0.8  # m/s: wind that the hourly quarter degree wind doesn't have, one direction
   memory: 1.0  # hours that such a gust lasts
   half: 1100  # km from the leak to the rim of the map
+  cell: 0.25  # degrees: a cell of the coarse grid
   pixel: 6.95  # km: a quarter of a grid cell, about a TROPOMI pixel
   hand: [0, 0.125, 0.25, 0.5, 1.0]  # width of a puff in cells when the grid takes it
   best: 0.5
