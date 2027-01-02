@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-basin-total
+name: Every count of one basin
+what: "For New Mexico's part of the Permian: six campaigns of a plane with its strips and plumes, the sites of wells with the gas they make, an estimate for each site by ground teams, the EPA's list on a map and published weekly fits of TROPOMI"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "t/h"
+carrier: tables and maps
+place: "New Mexico, 32.0 to 32.96 N, 103.16 to 104.39 W"
+years: "2018 to 2024"
+size: "1,326 plumes in 272 strips in spring 2024, five older campaigns, 20,238 sites"
+source: "Carbon Mapper; Cusworth and others; Williams and others; OGIM v3.1; EPA"
+reference: {text: "Cusworth and others, Duration of super-emitting oil and gas methane sources (2026)", url: "https://doi.org/10.1038/s41467-026-68804-7"}
+get: {text: "Zenodo", url: "https://zenodo.org/records/17862304"}
+used: []
+trap: >-
+  The strips of the older campaigns are drawn again from their bounds, 3 km wide. 3 % of the plumes fall outside the strip they came from.

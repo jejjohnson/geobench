@@ -1,0 +1,24 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: can a satellite that sees no single leak weigh a whole basin?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-wide-pixels
+problem: parameters-and-trends
+dataset: methane-tropomi-permian
+name: "A basin from wide pixels"
+report: ftm-basin-total
+drawn_by: draw_wide_pixels
+hidden: "The emission of 1,200 basins that we made, seen through a wrong wind"
+seen: "163 looks of TROPOMI at the Permian in 2024 and the winds of ERA5"
+rival: straight-line
+verdict: >-
+  A quick formula gives 340 t/h for the Permian. A fit of a map gives 326 (302 to 355 by chance alone), but on made basins it returns only 0.87 of the truth, since its winds are wrong and it loses a tenth even with the right ones. Corrected, it is 362 t/h (287 to 473), and 53 (40 to 69) for New Mexico's part, of whose haze only 3.1 of 7.6 ppb is its own. New Mexico's part has 64 t/h in the first half of the year and 33 in the second; no random split of the looks is that far apart.
+# The figures of the page, by the name of their file: the stage `draw_wide_pixels` writes them for this page.
+figures:
+  air: "One look and a year"
+  quick: "The quick formula"
+  answer: "Where the gas comes from"
+  alone: "Each look on its own"
+  worlds: "Basins with a known answer"
+  choices: "What if we had chosen otherwise?"
+  season: "Through the year"
+next: >-
+  Winds from balloons, and a model of the whole air for the background.
