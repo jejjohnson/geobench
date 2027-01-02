@@ -1,0 +1,7 @@
+/html
+/.venv
+/data
+__pycache__/
+!/uv.lock
+/raw
+/nets

@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-sharp-looks
+name: Looks and plumes of sharp satellites
+what: "Every plume of methane in the catalogue of Carbon Mapper, from planes, Tanager-1 and EMIT, and every look of the two satellites, with or without a plume"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "t/h"
+carrier: a table
+place: "The whole planet, where somebody pointed them"
+years: "2016 to 2026"
+size: "42,099 plumes and 55,324 looks, as of 2 January 2027"
+source: "Carbon Mapper"
+reference: {text: "Duren and others, The Carbon Mapper emissions monitoring system (2025)", url: "https://doi.org/10.5194/amt-18-6933-2025"}
+get: {text: "Carbon Mapper data portal", url: "https://data.carbonmapper.org"}
+used: []
+trap: >-
+  People chose where to look. The count of plumes that the catalogue gives for a look holds those of CO2 too.
