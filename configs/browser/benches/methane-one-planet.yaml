@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how much methane came out in 2019, if each choice of the inversion may be made differently?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-planet
+problem: parameters-and-trends
+dataset: methane-planet-air-2019
+name: "One planet, one year, and its budget by region"
+report: ftm-capstones
+drawn_by: draw_one_planet
+hidden: "The yearly means at 49 stations, each hidden once"
+seen: "A year of TROPOMI columns, the other stations, the winds of 2019, and two sets of maps of the sources"
+rival: straight-line
+verdict: >-
+  One version says 580 Tg (573 to 588), all 108 versions 547 (464 to 587), and the 65 whose OH methyl chloroform allows 570 (533 to 589); the 29 of them where OH may move say 551 (526 to 576). Between versions the sum moves by 41 Tg, inside a version by 9. The 90 % ranges of one version hold 55 % of the hidden stations, those of all versions 71 %. OH moves the world most, the maps move the wetlands most.
+# The figures of the page, by the name of their file: the stage `draw_one_planet` writes them for this page.
+figures:
+  versions: "One year, 108 answers"
+  choose: "Make your own budget"
+  regions: "The budget by region"
+  stations: "Stations that nobody has seen"
+  blame: "Which choice moves which region?"
+next: >-
+  A second transport model.

@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: what do a few days say about a whole year?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-annual-totals
+problem: parameters-and-trends
+dataset: methane-basin-total
+name: "Annual totals from snapshots"
+report: ftm-basin-total
+drawn_by: draw_annual_totals
+hidden: "The days on which nobody flew"
+seen: "Six campaigns of one plane over the same 1,700 km2 from 2019 to 2024"
+rival: straight-line
+verdict: >-
+  Of surveys with 200 sites, 68 % come out too low (0.51 to 1.89 of the truth), with 200 leaks that the plane can see 0.90 to 1.11. The six campaigns say 12 to 29 t/h. In five of them the days that were flown give the widest error bar. Beyond it they differ by a spread of 0.38 in the logarithm (0.2 to 0.7), some of it perhaps from strips that were drawn again, so a year is 0.45 to 2.23 times what one snapshot says, and 0.75 to 1.33 times the mean of eight.
+# The figures of the page, by the name of their file: the stage `draw_annual_totals` writes them for this page.
+figures:
+  six: "Six looks at one square"
+  days: "Day by day"
+  means: "How often is a survey too low?"
+  year: "From a snapshot to a year"
+next: >-
+  Campaigns in winter.

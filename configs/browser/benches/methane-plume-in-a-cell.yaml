@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: when should a puff become part of the grid?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-plume-in-a-cell
+problem: parameters-and-trends
+dataset: methane-tropomi-permian
+name: "A plume inside a grid cell"
+report: ftm-across-scales
+drawn_by: draw_plume_in_a_cell
+hidden: "The same gas carried as puffs all the way, on 30 afternoons of 2024"
+seen: "The winds of ERA5 and a grid with cells of 28 km"
+rival: straight-line
+verdict: >-
+  With all gas in the grid at once, pixels within 100 km are 81 % off and the strongest has 0.21 of its gas. Puffs that are handed over when they are as wide as a cell (half-width 14 km) leave no error there and 26 % in the cells of the whole region. No gas is lost. The rate of a 20 t/h leak from one picture spreads over 14 to 31 t/h with the grid, and 15 to 24 with the handover. The truth is made of puffs, so this tests the handover and not the puffs.
+# The figures of the page, by the name of their file: the stage `draw_plume_in_a_cell` writes them for this page.
+figures:
+  afternoon: "One afternoon, three ways"
+  handing: "When to hand over"
+  widths: "How wide is a puff?"
+  rates: "The rate from one picture"
+next: >-
+  Puffs with a height, and wind that turns within a puff.

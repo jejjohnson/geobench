@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how much gas did a well let go in a year, from 122 looks?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-year
+problem: parameters-and-trends
+dataset: methane-oil-field
+name: "One facility, one year, four satellites"
+report: ftm-capstones
+drawn_by: draw_one_year
+hidden: "The looks of one satellite, foretold by the other two, and 48 made-up years"
+seen: "122 clear looks of Sentinel-2A, Sentinel-2B and Landsat 8 from September 2019 to August 2020, the winds of ERA5, and TROPOMI"
+rival: straight-line
+verdict: >-
+  41 thousand tonnes, with a 90 % range of 32 to 53. The looks alone say 38 to 43, and errors that all looks share make up the rest. Sums by hand give 46 (the plumes' mean all year), 32 (zeros for empty looks) and 36 (each plume over its chance to be seen); the chain says 34 if it takes the wind of ERA5 as exact. The 90 % forecasts of a hidden satellite hold 93 to 100 % of its readings. TROPOMI sees 13 t/h more during the leak, and as much as 12 less at places around it.
+# The figures of the page, by the name of their file: the stage `draw_one_year` writes them for this page.
+figures:
+  looks: "A year of looks at one well"
+  chain: "The gas of every day"
+  total: "One year, added up in different ways"
+  forecast: "Hide one satellite"
+  few: "How many looks are enough?"
+  wide: "The fourth satellite sees the whole field"
+next: >-
+  A well whose gas goes through a meter for a year.

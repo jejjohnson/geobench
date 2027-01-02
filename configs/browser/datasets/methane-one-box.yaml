@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-one-box
+name: One box of the Permian by four instruments
+what: "The plumes and looks of Tanager-1 and of a plane, six maps of MethaneSAT without the large plumes, a year of TROPOMI with its footprints, and the sites with the gas that they make"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "t/h"
+carrier: tables and maps
+place: "New Mexico, 32.0 to 32.75 N, 103.25 to 104.25 W"
+years: "2024 to 2026"
+size: "300 small squares in 12 wide ones, 9,757 sites"
+source: "Carbon Mapper; Bushey and others, CC BY 4.0; Copernicus Sentinel-5P, processed by SRON (modified Copernicus data); OGIM v3.1"
+reference: {text: "Bushey and others, Quantifying total methane emissions in the Permian Basin using MFIM (2026)", url: "https://doi.org/10.5194/egusphere-2026-4693"}
+get: {text: "Zenodo", url: "https://zenodo.org/records/21792549"}
+used: []
+trap: >-
+  The instruments came in different seasons, and MethaneSAT's maps leave the large plumes out.
