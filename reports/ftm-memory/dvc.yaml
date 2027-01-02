@@ -1,5 +1,5 @@
 # The data and the figures of chapter 27 of the methane series: `pixi run dvc repro reports/ftm-memory/dvc.yaml`
-# Every stage runs in the environment of this folder (`uv.lock`) and takes some minutes at most, but `fit_drift` takes a quarter of an hour on four cores.
+# Every stage runs in the environment of this folder (`uv.lock`) and takes some minutes at most, but `fit_drift` takes half an hour on four cores.
 # `fetch_data.py` isn't a stage: it reads two open archives and writes `data/`, which `data.dvc` holds.
 stages:
   fit_hour:

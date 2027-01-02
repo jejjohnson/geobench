@@ -90,17 +90,47 @@ def forward(at, count, tries, last, keep=()):
 
 
 def explore(c, last):
-    """The log chance of each tenth of the record for all drifting tries, or for all the
-    ones with a constant usual rate if there is no `last`."""
+    """For all drifting tries, or for all the ones with a constant usual rate if there is
+    no `last`: the log chance of each tenth of the record given the days before it, and that
+    of the other nine tenths without it."""
     tries = tried(c, last is not None)
-    if last is None:
-        at, count = chances(*c, tries, np.zeros(1))
-        total = np.hstack([at(t) for t in range(count)])
-    else:
-        at, count = chances(*c, tries)
-        total = forward(at, count, tries, last)[0]
+    still = last is None
+    at, count = chances(*c, tries, np.zeros(1) if still else STATES)
     block = np.arange(count) * CONFIG["blocks"] // count
-    return np.stack([total[:, block == b].sum(1) for b in range(CONFIG["blocks"])], -1)
+    edges = np.searchsorted(block, np.arange(CONFIG["blocks"] + 1))
+    each = lambda total: np.stack(
+        [total[:, a:b].sum(1) for a, b in zip(edges[:-1], edges[1:], strict=True)], -1
+    )
+    if still:
+        its = each(np.hstack([at(t) for t in range(count)]))
+        return its, its.sum(1, keepdims=True) - its
+    total, beliefs = forward(at, count, tries, last, edges - 1)
+    beliefs[-1] = np.tile(START, (len(tries), 1))  # before the first hour
+    later, move = backward(at, count, tries, last, edges), steps(last)
+    its, rest = each(total), np.empty((len(tries), CONFIG["blocks"]))
+    for b, (start, stop) in enumerate(zip(edges[:-1], edges[1:], strict=True)):
+        # the curve goes on through the hidden tenth, and nobody looks
+        belief = beliefs[start - 1] @ np.linalg.matrix_power(move, stop - start)
+        log, back = later[stop]
+        rest[:, b] = its[:, :b].sum(1) + log + np.log((belief * back).sum(1))
+    return its, rest
+
+
+def backward(at, count, tries, last, keep):
+    """The chance of all the hours from the ones in `keep` on, by the state of the curve in
+    the hour before: its largest logarithm, and the rest."""
+    move, back = steps(last), np.ones((len(tries), len(STATES)))
+    log, out = np.zeros(len(tries)), {count: (np.zeros(len(tries)), back)}
+    for t in range(count - 1, -1, -1):
+        here = at(t)
+        top = here.max(1, keepdims=True)
+        back = (np.exp(here - top) * back) @ move.T
+        high = back.max(1, keepdims=True)
+        back = back / high
+        log = log + top[:, 0] + np.log(high[:, 0])
+        if t in keep:
+            out[t] = log, back
+    return out
 
 
 def tried(c, drifts):
@@ -139,14 +169,15 @@ def without(seed, open_, level):
 
 def compared(steady, drifting, c):
     """For each model its best fit, its ranges, and its gain over a constant rate on each
-    tenth of the record when its numbers come from the other nine. `steady` holds the log
-    chances of (1, tries, tenths), `drifting` those for each time that a curve remembers."""
+    tenth of the record when its numbers come from the other nine. `steady` and `drifting`
+    hold what `explore` says, for each time that a curve remembers."""
     out, hidden = {}, {}
     for name in MODELS:
         drifts = name in ("drift", "both")
         tries = tried(c, drifts)
         mine = (tries[:, 2] > 0) == (name in ("after", "both"))
-        its, mine = (drifting if drifts else steady)[:, mine], tries[mine]
+        its, rest = (v[:, mine] for v in (drifting if drifts else steady))
+        mine = tries[mine]
         total = its.sum(2)
         law = law_of(total)
         i, j = np.unravel_index(total.argmax(), total.shape)
@@ -168,7 +199,7 @@ def compared(steady, drifting, c):
             out[name]["by_last"] = law.sum(1)
         hidden[name] = np.array(
             [
-                np.log((law_of(total - its[:, :, b]) * np.exp(its[:, :, b])).sum())
+                np.log((law_of(rest[:, :, b]) * np.exp(its[:, :, b])).sum())
                 for b in range(CONFIG["blocks"])
             ]
         )
@@ -244,8 +275,9 @@ def made(open_, law, seed, contest):
 
 def ahead(c):
     """The chance of a leak in the next day, from the days before only: by all the drifts
-    that we try, each as likely as it made what we saw, at the mean rate of the last days,
-    and at that of all days so far."""
+    that we try, each as likely as it made what we saw, by the count of the last days, and
+    by that of all days so far. Nobody knows yet when a leak could be noticed in the next
+    day, so the drift takes the mean of the last days."""
     tries = every_pair(c[0], c[2], CONFIG["drifting"], SPREADS, echoes=False)
     at, count = chances(*c, tries)
     begun, open_ = (v[: count * PER].reshape(-1, PER).sum(1) for v in (c[0], c[2]))
@@ -258,16 +290,15 @@ def ahead(c):
         move = steps(last)
         for d, t in enumerate(days):
             free = np.ones_like(rate)
-            for h in open_[t : t + width][::-1]:
-                free = (np.exp(-rate * h) * free) @ move.T
+            usual = np.exp(-rate * open_[t - back * width : t].mean())
+            for _ in range(width):
+                free = (usual * free) @ move.T
             chance[i, :, d] = total[:, :t].sum(1)
             none[i, :, d] = (beliefs[t - 1] * free).sum(1)
     rows = []
     for d, t in enumerate(days):
-        hours = open_[t : t + width].sum()
-        flat = begun[:t].sum() / open_[:t].sum() * hours
-        past = slice(t - back * width, t)
-        week = (begun[past].sum() + CONFIG["ahead"]["more"]) / open_[past].sum() * hours
+        flat = begun[:t].sum() / t * width
+        week = (begun[t - back * width : t].sum() + CONFIG["ahead"]["more"]) / back
         rows.append(
             dict(
                 day=t / width,
@@ -330,7 +361,11 @@ if __name__ == "__main__":
                 dict(
                     name=name,
                     leaks=every[k][0].sum(),
-                    fits=compared(steady[None], np.array(drifting), every[k]),
+                    fits=compared(
+                        [v[None] for v in steady],
+                        [np.array(v) for v in zip(*drifting, strict=True)],
+                        every[k],
+                    ),
                     uneven=uneven(every[k][0], every[k][2]),
                 )
             )

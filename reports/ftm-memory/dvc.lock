@@ -21,8 +21,8 @@ stages:
       size: 10358
     - path: fit_drift.py
       hash: md5
-      md5: 53a6a61a67c1f3e610927836a5963ddc
-      size: 14720
+      md5: 23b930fe600fab85f74fbe90973adda9
+      size: 16407
     - path: fit_memory.py
       hash: md5
       md5: b95445239a177ef26237644fa08c629e
@@ -192,8 +192,8 @@ stages:
     outs:
     - path: fits/drift.json
       hash: md5
-      md5: 69eefe6bcc676a380848eb3d4f0371c8
-      size: 69182
+      md5: 4da12fbdbbf06d4794f690360a038e39
+      size: 69157
   fit_after:
     cmd: env PYTHONPATH=../../src:. uv run --locked python fit_after.py
     deps:
@@ -1074,8 +1074,8 @@ stages:
       size: 2729
     - path: recharge.js
       hash: md5
-      md5: ead4f36bc00e1340a3d06eaadff61149
-      size: 6259
+      md5: ff330d57208b387ae88bbc2b29419ebf
+      size: 6263
     - path: site_record.py
       hash: md5
       md5: cf8fac9f9bd169ffb857d73312e00a25
@@ -1140,13 +1140,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-recharge
       hash: md5
-      md5: bceddff0511ff0e8fb68b8515b898bdc.dir
-      size: 202367
+      md5: 7b28b79c3e7fb55c6d245cfc615d7121.dir
+      size: 202391
       nfiles: 6
     - path: html/recharge
       hash: md5
-      md5: bceddff0511ff0e8fb68b8515b898bdc.dir
-      size: 202367
+      md5: 7b28b79c3e7fb55c6d245cfc615d7121.dir
+      size: 202391
       nfiles: 6
   draw_on_and_off:
     cmd: env PYTHONPATH=../../src:. uv run --locked python draw_on_and_off.py
@@ -1412,8 +1412,8 @@ stages:
       size: 1297
     - path: fits/drift.json
       hash: md5
-      md5: 69eefe6bcc676a380848eb3d4f0371c8
-      size: 69182
+      md5: 4da12fbdbbf06d4794f690360a038e39
+      size: 69157
     - path: pyproject.toml
       hash: md5
       md5: e0f761a4aaf6e0011c9616c1edb86cdf
@@ -1425,13 +1425,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-drifting-rate
       hash: md5
-      md5: 840d2c4025d67156f8b33a97aa6595ac.dir
-      size: 337760
+      md5: 6f4c0f6e67a403116572faf66ed3d3e1.dir
+      size: 337788
       nfiles: 7
     - path: html/drifting_rate
       hash: md5
-      md5: 840d2c4025d67156f8b33a97aa6595ac.dir
-      size: 337760
+      md5: 6f4c0f6e67a403116572faf66ed3d3e1.dir
+      size: 337788
       nfiles: 7
   draw_between_passes:
     cmd: env PYTHONPATH=../../src:. uv run --locked python 
