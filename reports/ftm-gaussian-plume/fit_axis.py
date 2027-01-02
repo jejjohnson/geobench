@@ -4,9 +4,9 @@ prior on the middle of a plume that is learned from pictures of satellites."""
 import numpy as np
 from grass import HERE, quantiles, save
 from plumax.gauss_plume import CentrelinePrior
-from scipy.linalg import solve_triangular
 from scipy.optimize import minimize
 
+from geobench.tutorials.prefixes import prefix_surprise
 from geobench.tutorials.settings import read_settings
 
 
@@ -92,17 +92,9 @@ def covariance(x, kind, p):
 
 
 def surprise(series, kind, p):
-    """−log p(y) of every plume, in nats. The factor of the first n steps is the corner of
-    the factor of all of them, so one plume's is every plume's."""
+    """−log p(y) of every plume, in nats."""
     far = max(series, key=lambda s: len(s["x"]))["x"]
-    low = np.linalg.cholesky(covariance(far, kind, p))
-    count = np.array([len(s["x"]) for s in series])
-    there = np.arange(len(far)) < count[:, None]
-    y = np.zeros(there.shape)
-    y[there] = np.concatenate([s["y"] for s in series])
-    half = solve_triangular(low, y.T, lower=True).T * there
-    size = (np.log(np.diag(low)) * there).sum(1)
-    return 0.5 * (half**2).sum(1) + size + count / 2 * np.log(2 * np.pi)
+    return prefix_surprise(covariance(far, kind, p), [s["y"] for s in series])
 
 
 def learn(series, kind):

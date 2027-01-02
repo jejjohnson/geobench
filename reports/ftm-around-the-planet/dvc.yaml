@@ -17,6 +17,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/heavy.npz
@@ -36,6 +37,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/heavy_no_storms.npz
@@ -55,6 +57,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/heavy_no_stirring.npz
@@ -74,6 +77,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/clock.npz
@@ -93,6 +97,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/whole.npz
@@ -112,6 +117,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/calm.npz
@@ -131,6 +137,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/sectors.npz
@@ -150,6 +157,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - burn
+          - planet
           - run_gases
     outs:
       - fits/rivals.npz
@@ -168,6 +176,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - fit_globe
+          - planet
     outs:
       - fits/globe.json
   fit_up:
@@ -191,6 +200,7 @@ stages:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
           - fit_up
+          - planet
     outs:
       - fits/up.json
   fit_burn:
@@ -214,6 +224,7 @@ stages:
           - air
           - burn
           - fit_burn
+          - planet
     outs:
       - fits/burn.json
   fit_emission_maps:
@@ -239,6 +250,7 @@ stages:
           - air
           - burn
           - fit_emission_maps
+          - planet
     outs:
       - fits/emission_maps.json
   fit_seen:
@@ -262,6 +274,7 @@ stages:
           - air
           - burn
           - fit_seen
+          - planet
     outs:
       - fits/seen.json
   draw_globe:
@@ -321,6 +334,7 @@ stages:
     params:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
+          - planet
     outs:
       - html/up_and_over
       - ../../docs/apps/browser/data/methane-up-and-over
@@ -408,6 +422,7 @@ stages:
     params:
       - ../../configs/reports/ftm-around-the-planet.yaml:
           - air
+          - planet
     outs:
       - html/what_it_sees
       - ../../docs/apps/browser/data/methane-what-it-sees

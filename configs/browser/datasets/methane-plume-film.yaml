@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-plume-film
+name: "AVIRIS-3: three pictures of one metered leak"
+what: "Methane over a pipe that let out 150 kg/h, three times within 29 s, with the wind on a mast and a lidar every 5 s"
+# No file in configs/records/: the report keeps its own cut of the published pictures.
+records: []
+unit: "ppm·m and m/s"
+carrier: GeoMultiTimeSeries
+place: "Casa Grande, Arizona"
+years: "26 January 2025"
+size: "3 pictures of 400 by 190 cells of 5 m; ten minutes of wind at 2, 10, 11, 40, 50 and 100 m"
+source: "Eastwood and others (2025), PNAS 122(36), e2507350122"
+reference: {text: "The pictures, CC BY 4.0", url: "https://zenodo.org/records/15185461"}
+get: {text: "Zenodo", url: "https://zenodo.org/records/15185461"}
+used: []
+trap: >-
+  The meter's record starts 44 s before the first picture, so the leak of the older gas isn't known. A metre of height shifts the gas by 0.54 m to the east between the first and the last picture.

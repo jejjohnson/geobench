@@ -73,6 +73,7 @@ stages:
   fit_axis:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_axis.py
     deps:
+      - ../../src/geobench/tutorials/prefixes.py
       - ../../src/geobench/tutorials/settings.py
       - data/landfills.npz
       - fit_axis.py
@@ -210,6 +211,7 @@ stages:
       - ../../src/geobench/tutorials/digits.py
       - ../../src/geobench/tutorials/figures.py
       - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/prefixes.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-advanced-filters/figures.py
       - ../ftm-advanced-filters/kit.js

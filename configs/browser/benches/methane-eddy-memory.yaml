@@ -1,0 +1,21 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: does gas toss a coin at each step, or ride a gust with a memory?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-eddy-memory
+problem: parameters-and-trends
+dataset: methane-prairie-grass
+name: "Random walk or a gust with a memory"
+report: ftm-particles
+drawn_by: draw_eddy_memory
+hidden: "The width of the plume in one release"
+seen: "The vane, and the widths in all other releases"
+rival: straight-line
+verdict: >-
+  With a vane and a gust that lasts for 172 m of wind by day and 47 m at night, the width of a release that was left out is right to a typical factor of 1.21 by day and 1.32 at night. A walk with the same vane has 1.48 and 1.41, and the curves by the letter 1.60 and 1.67.
+# The figures of the page, by the name of their file: the stage `draw_eddy_memory` writes them for this page.
+figures:
+  paths: "Twelve particles"
+  early: "Early and late"
+  vane: "How long does a real gust last?"
+  judged: "Which rule knows the width?"
+next: >-
+  Gusts that change with height.
