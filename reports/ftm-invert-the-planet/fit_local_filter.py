@@ -195,7 +195,7 @@ def main():
             },
         ),
         real=dict(
-            maps=score(p, np.concatenate([0 * q[:size], q[size:]])), exact=score(p, q)
+            maps=score(p, 0 * q), exact=score(p, q)
         ),
     )
     save("local_filter", out)
