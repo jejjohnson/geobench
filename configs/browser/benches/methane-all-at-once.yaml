@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: what do three satellites say together, if each kilogram counts once?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-all-at-once
+problem: parameters-and-trends
+dataset: methane-one-box
+name: "All at once"
+report: ftm-across-scales
+drawn_by: draw_all_at_once
+hidden: "The emission of 60 made fields, seen by three satellites that are each off by a factor of their own"
+seen: "The readings of all three, and a belief about the field"
+rival: straight-line
+verdict: >-
+  One fit with an offset for each satellite gives the total to 14 %, each satellite alone to 18 to 23 %. Its 90 % range holds the truth in 87 % of the fields, without the offsets in 65 %. Finds added on top of the global map are 29 % too high. If the offset multiplies the map that is being fitted, the total comes out 33 % too low. The real box has 52 t/h (27 to 77), and the satellites only fit together if Tanager-1 reads 1.5 times the joint map's large leaks and MethaneSAT 0.31 times its gas.
+# The figures of the page, by the name of their file: the stage `draw_all_at_once` writes them for this page.
+figures:
+  ways: "Nine ways to get a total"
+  boxes: "Made boxes"
+  real: "The real box"
+  map: "Where the gas is"
+  factors: "Who reads high, who reads low?"
+next: >-
+  One offset for each satellite, learned from many boxes.

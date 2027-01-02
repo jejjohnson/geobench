@@ -1,0 +1,163 @@
+# The settings of reports/ftm-across-scales, a section for each script (geobench.tutorials.settings reads them).
+
+field:  # the box of the chapter, and what we make up in it
+  box: [32.0, 32.75, -104.25, -103.25]  # degrees: south, north, west, east
+  small: 0.05  # degrees: a small square, as on MethaneSAT's map
+  large: 0.25  # degrees: a wide one, as on TROPOMI's map of chapter 29
+  air: 0.89  # the column of air over the box, over the one at sea level
+  made:  # a made moment
+    leaks: 300  # large leaks that are on, on average
+    busy: 0.2  # spread (logarithm) of that number from field to field
+    middle: 170.0  # kg/h, chapter 28
+    spread: 0.72  # logarithm, chapter 28: a mean of 220 kg/h
+    power: 0.43  # of the gas that a site makes: the chance to hold a large leak goes with it, the middle of what tutorial 30.3 learns from the plane
+    floor: 0.01  # of the mean gas: sites without gas may leak too
+    lumps: 1.0  # spread (logarithm) of a square's share around that
+    site: 2.4  # kg/h: what a site leaks unseen on average, chapter 29
+    site_spread: 1.5
+    drips: 0.3  # spread (logarithm) of that mean from field to field
+  point: {half: 177.0, wind: 3.0, power: 1.3, slope: 2.6, best: 0.9, misread: 1.5}  # Tanager-1 over an average desert, chapter 25; the wind's power of chapter 28; the other three are our guesses
+  area: {pixel: 2.0, noise: 5.0, alike: 8.0}  # km, ppb, km: MethaneSAT's map, from what its fits leave over
+  globe: {pixel: 6.5, noise: 9.0, alike: 15.0}  # TROPOMI
+  winds: {hour: 20, least: 1.5, scatter: 1.2}  # UTC; m/s: calmer looks are left out; each part of the wind model's error, chapter 2
+
+views:
+  opinion: {mean: 0.3, apart: 1.0, shared: 0.6}  # t/h in a small square before any look; how far each may be off alone, and all together (shares)
+
+fit_views:
+  seed: 301
+  fields: 40  # made fields
+  blocks: [1, 2, 3, 5]  # small squares on a side
+  looks: {point: 17, area: 7, globe: 100}  # Tanager-1 over the box until the end of 2026, MethaneSAT's pictures of it, a year of TROPOMI
+  low: 0.5  # a first guess that is too low by this factor, to see what the guess does
+  range: [0.05, 0.5, 0.95]
+  cut: 100.0  # kg/h: the plane's leaks from here on
+  covered: 0.5  # a picture of MethaneSAT has to see this share of the box
+  step: 0.01  # degrees: the grid on which Tanager-1's looks are counted
+  sizes: [0, 50, 100, 200, 500, 1000]  # kg/h
+  named: 1300.0  # kg/h: MethaneSAT names a leak of its own from here on (Bushey 2026)
+
+fit_up:
+  seed: 302
+  range: [0.05, 0.5, 0.95]
+  fine: 0.01  # degrees: the map of leaks that goes up
+  pixels: [7.0, 25.0]  # km
+  tilt: 14.0  # degrees, of the pixels in the picture
+  tilts: 60  # made fields, each under pixels with another tilt
+  fields: 100  # made fields to correct
+  looks: [1, 17]
+  blocks: [1, 2, 3, 5]  # small squares on a side
+  cut: 100.0  # kg/h: finds below it aren't used
+  wind: 4.0  # m/s
+  sides: [0.03, 0.4, 2.0, 7.0, 28.0, 400.0]  # km
+
+fit_down:
+  seed: 303
+  range: [0.05, 0.5, 0.95]
+  cut: 100.0  # kg/h
+  least: 0.5  # looks: a small square needs as many
+  mix: [gas]  # what says where the leaks are
+  rivals: [[gas, oil], [gas, sites], [gas, stations]]  # the same with one more
+  loose: 0.7  # how far a power may be from 0
+  floor: 0.1  # share of the box that is spread evenly, so that no find is impossible
+  again: 50  # times that finds are thrown again by a rule
+  splits: 200  # random halves of the plane's days
+  trust: 0.5  # share of what was found on the first days, the rest goes by the ground: our guess
+  made: {fields: 300, slope: 0.1, error: 4.0, looks: 17, part: 0.7, floor: 0.1}  # t/h: the error of a wide square's total; the least that the true rests may differ, over that error
+
+fit_joint:
+  seed: 304
+  range: [0.05, 0.5, 0.95]
+  believe:  # before any look: our guesses. The made fields are drawn with other totals, but with the same power of the sites' gas, sizes, chances and spread of the factors
+    large: 50.0  # t/h of large leaks in the box
+    lump: 0.3  # t/h: large gas comes in leaks of about this size, so a square with one leak is no surprise
+    large_off: [1.0, 0.6]  # how far a small square may be off alone, and all of them together (shares)
+    site: 3.0  # kg/h of small gas from a site
+    small_off: [0.4, 0.5]
+  factor: 0.2  # each satellite is off by a factor that is its own: how far
+  least: 0.01  # t/h: nothing is known better than this
+  mixed: 0.5  # how much the share that is found differs from square to square, with the sizes that are there
+  rounds: 6  # of the fit whose factors multiply the map that is fitted
+  fewer: 2.0  # readings count for fewer, since a wrong wind is wrong for a whole picture
+  made: {practice: 24, fields: 60, looks: {point: 17, area: 7, globe: 100}}
+  real:
+    factor: [0.4, 0.4, 0.35]  # point, area, globe: their own factor, and a box that leaks more in one year than in the next (chapter 29: 0.38)
+    back: {point: 1.0, area: 1.0, globe: 0.84}  # chapter 29's fit gives back 0.81 to 0.87 of a made basin
+  picture: 1.0  # the error of a wide square in one of MethaneSAT's pictures, over the mean
+  drawn: 20  # fields drawn from the belief itself, to see what the product of a map and a factor does
+  afternoons: 200  # winds to average the chance to see a leak over
+
+fetch_maps:
+  empty: 9.0e+4  # the file writes 99999 where there is nothing
+
+fetch_world:
+  year: 2024  # of the output, as the surveyed regions have it
+  back: 3  # years: an older number will do if that year has none
+  small: 15  # barrels of oil a day, gas counted with it: a well on its last legs
+
+fit_world:
+  seed: 307
+  range: [0.05, 0.5, 0.95]
+  draws: 20000
+  spreads: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.3, 1.5, 1.75, 2.0]  # of the logarithm of the factor that is a region's own
+  top: 8
+  basins:  # United States, where every well, station and plant is on a list
+    regions: U.S. Basin
+    without: []
+    loose: 1.0  # how far a guess may be off, as a spread of the logarithm
+    guess: {small: 0.006, wells: 0.03, compressors: 0.5, plants: 2.0}  # Gg a year of one: 0.7, 3.4, 57 and 230 kg/h
+    rivals: {gas: 60.0, oil: 60.0}
+    tests: {sites: null, wells: [small, wells], output: [gas, oil], gas: [gas]}
+  countries:  # where the lists have holes: what every country reports or a satellite sees
+    regions: Country
+    without: []
+    loose: 1.0
+    guess: {gas: 60.0, oil: 60.0, burnt: 0.5}  # Gg a year for an EJ of gas or oil, and for a billion cubic feet burnt (19 kt of gas: 8 % unburnt is 1.5, 2 % is 0.4)
+    rivals: {}
+    tests: {all: null, output: [gas, oil], gas: [gas], flares: [burnt]}
+  names: {UNITED STATES: UNITED STATES OF AMERICA, RUSSIA: RUSSIAN FEDERATION, BRUNEI: BRUNEI DARUSSALAM}
+
+fit_nested:
+  seed: 305
+  range: [0.05, 0.5, 0.95]
+  leak: [32.4, -103.8]  # latitude and longitude of the made leak
+  hours: 24  # of leaking before the satellite comes
+  hour: 20  # UTC of the look: early afternoon
+  days: 30  # from the first to the last day of `span`
+  span: [3, 360]  # days of 2024
+  shown: 11
+  minutes: 5  # a step, and a puff
+  first: 0.1  # km: half-width of a new puff
+  gusts: 0.8  # m/s: wind that the hourly quarter degree wind doesn't have, one direction
+  memory: 1.0  # hours that such a gust lasts
+  half: 1100  # km from the leak to the rim of the map
+  cell: 0.25  # degrees: a cell of the coarse grid
+  pixel: 6.95  # km: a quarter of a grid cell, about a TROPOMI pixel
+  hand: [0, 0.125, 0.25, 0.5, 1.0]  # width of a puff in cells when the grid takes it
+  best: 0.5
+  near: 100  # km
+  leak_rate: 20.0  # t/h, for the rate that a satellite would tell
+  noise: 9.0  # ppb in a pixel
+  planet: [4, 5]  # degrees of a cell of a global model
+  ages: [0.1, 0.25, 0.5, 1, 2, 3, 6, 12, 24]
+  window: 250  # km, of the map that is shown
+
+fit_year:
+  seed: 306
+  vague: 1000.0  # a rate whose range spans more than this factor isn't known
+  range: [0.05, 0.5, 0.95]
+  draws: 20000
+  few: 1000
+  overpass: 10.5  # hour by the Sun at which a satellite passes: Tanager-1, Sentinel-2 and Landsat come at about this time
+  noon: 13.33  # the site's clock (summer time) when the Sun is highest: 80 degrees west
+  looks: [1, 2, 4, 8, 16, 32, 64, 128]
+  stretches: [1, 10, 60, 360, 1440, 4320, 10080]  # minutes
+  shares: [0.01, 0.05, 0.1, 0.5]  # of the leaks, largest first
+  sites: [1, 10, 100, 1000]
+  season: 0.38  # a basin's own factor from one campaign to the next (chapter 29), a spread of the logarithm
+  days: 364
+  block: 7  # days of the record that stay together in a made year
+  years: 2000
+  gaps: [1, 2, 7, 16, 30, 91]  # days between two passes
+  clear: 0.5  # share of passes without clouds
+  shown: 20  # first day of the week that is shown
