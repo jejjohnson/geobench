@@ -1,0 +1,369 @@
+# The data and the figures of chapter 27 of the methane series: `pixi run dvc repro reports/ftm-memory/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`) and takes some minutes at most, but `fit_drift` takes a quarter of an hour on four cores.
+# `fetch_data.py` isn't a stage: it reads two open archives and writes `data/`, which `data.dvc` holds.
+stages:
+  fit_hour:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_hour.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/landfills.csv
+      - data/site.npz
+      - fit_hour.py
+      - landfills.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_hour
+          - site_record
+    outs:
+      - fits/hour.json
+  fit_memory:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_memory.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/site.npz
+      - fit_memory.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_memory
+          - site_record
+    outs:
+      - fits/memory.json
+  fit_switch:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_switch.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/site.npz
+      - fit_switch.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_switch
+          - site_record
+    outs:
+      - fits/switch.json
+  fit_after:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_after.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - data/site.npz
+      - fit_after.py
+      - fit_memory.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_after
+          - fit_memory
+          - site_record
+    outs:
+      - fits/after.json
+  fit_drift:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_drift.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - data/site.npz
+      - fit_after.py
+      - fit_drift.py
+      - fit_memory.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_after
+          - fit_drift
+          - fit_memory
+          - site_record
+    outs:
+      - fits/drift.json
+  fit_between:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_between.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/landfills.csv
+      - fit_between.py
+      - landfills.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_between
+          - site_record
+    outs:
+      - fits/between.json
+  fit_found:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks uv run --locked python fit_found.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - data/site.npz
+      - fit_found.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_found
+          - site_record
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - fits/found.json
+  fit_many:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks uv run --locked python fit_many.py
+    deps:
+      - ../../data/raw/permian_looks/plume_download_1.csv
+      - ../../data/raw/permian_looks/plume_download_2.csv
+      - ../../data/raw/permian_looks/sources_2024_perm.json
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/observers/looks.py
+      - ../xev-permian-looks/looks.py
+      - fit_many.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_many
+          - site_record
+      - ../../configs/reports/xev-permian-looks.yaml:
+          - looks
+    outs:
+      - fits/many.json
+  draw_same_hour:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_same_hour.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_same_hour.py
+      - figuring.py
+      - fits/hour.json
+      - pyproject.toml
+      - same_hour.js
+      - uv.lock
+    outs:
+      - html/same_hour
+      - ../../docs/apps/browser/data/methane-same-hour
+  draw_recharge:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_recharge.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_recharge.py
+      - figuring.py
+      - fit_memory.py
+      - fits/after.json
+      - fits/memory.json
+      - pyproject.toml
+      - recharge.js
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_memory
+          - site_record
+    outs:
+      - html/recharge
+      - ../../docs/apps/browser/data/methane-recharge
+  draw_on_and_off:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_on_and_off.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_on_and_off.py
+      - figuring.py
+      - fits/switch.json
+      - on_and_off.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/on_and_off
+      - ../../docs/apps/browser/data/methane-on-and-off
+  draw_one_sets_off:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_one_sets_off.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_one_sets_off.py
+      - figuring.py
+      - fits/after.json
+      - one_sets_off.js
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - site_record
+    outs:
+      - html/one_sets_off
+      - ../../docs/apps/browser/data/methane-one-sets-off
+  draw_drifting_rate:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_drifting_rate.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_drifting_rate.py
+      - drifting_rate.js
+      - figuring.py
+      - fits/drift.json
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/drifting_rate
+      - ../../docs/apps/browser/data/methane-drifting-rate
+  draw_between_passes:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_between_passes.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - between_passes.js
+      - draw_between_passes.py
+      - figuring.py
+      - fit_between.py
+      - fits/between.json
+      - landfills.py
+      - pyproject.toml
+      - site_record.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-memory.yaml:
+          - fit_between
+          - site_record
+    outs:
+      - html/between_passes
+      - ../../docs/apps/browser/data/methane-between-passes
+  draw_found_leaking:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_found_leaking.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_found_leaking.py
+      - figuring.py
+      - fits/found.json
+      - found_leaking.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/found_leaking
+      - ../../docs/apps/browser/data/methane-found-leaking
+  draw_many_sites:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_many_sites.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-persistency/looks.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_many_sites.py
+      - figuring.py
+      - fits/many.json
+      - many_sites.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/many_sites
+      - ../../docs/apps/browser/data/methane-many-sites

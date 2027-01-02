@@ -1,0 +1,21 @@
+# A page of a tutorial report. It asks: how many looks are twenty looks at the same site worth?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-on-and-off
+problem: parameters-and-trends
+dataset: methane-gas-site
+name: "On and off: episodes that last hours to days"
+report: ftm-memory
+drawn_by: draw_on_and_off
+hidden: "The share of the time over the whole record"
+seen: "200 records of twenty looks for each of three flight plans"
+rival: straight-line
+verdict: >-
+  A site that is on is on again after an hour in 68 % of the cases, against 39 % of all time. Twenty looks a quarter of an hour apart are worth two. With four looks within half an hour, a 90 % range from counting holds the true share in 43 % of the records, and one from a model with a hidden switch in 86 %. With one look a day both hold it in 77 to 79 %.
+# The figures of the page, by the name of their file: the stage `draw_on_and_off` writes them for this page.
+figures:
+  again: "On now, on again later?"
+  worth: "What twenty looks are worth"
+  plans: "Three ways to spend twenty looks"
+  holds: "Does the range hold the truth?"
+next: >-
+  A model with a fast and a slow switch.

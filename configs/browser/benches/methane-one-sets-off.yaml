@@ -1,0 +1,21 @@
+# A page of a tutorial report. It asks: does one leak set off the next?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-one-sets-off
+problem: parameters-and-trends
+dataset: methane-gas-site
+name: "Leaks that trigger leaks: Hawkes"
+report: ftm-memory
+drawn_by: draw_one_sets_off
+hidden: "Tenths of the record, and 80 made sites with a known echo"
+seen: "307 leaks as listed, and 257 after joining those that the wind had cut"
+rival: straight-line
+verdict: >-
+  After joining, one leak brings 0.46 others (0.32 to 0.79), and that gains 21 nats on hidden days, most of it at the tanks. The list as it comes says 0.67 and 61 nats, but it also finds an echo of 0.81 at made sites that have none: one leak that the wind cuts in two looks like a leak and its aftershock.
+# The figures of the page, by the name of their file: the stage `draw_one_sets_off` writes them for this page.
+figures:
+  echo: "A leak and its echoes"
+  after: "After a leak, more leaks?"
+  fake: "An echo that the wind made"
+  blocks: "On days it has not seen"
+next: >-
+  The same test at a site where the operator logs each leak.

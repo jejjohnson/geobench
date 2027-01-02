@@ -1,0 +1,21 @@
+# A page of a tutorial report. It asks: what does a landfill emit on the days between two passes?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-between-passes
+problem: parameters-and-trends
+dataset: methane-landfill-looks
+name: "The emission between overpasses: an OU process"
+report: ftm-memory
+drawn_by: draw_between_passes
+hidden: "The next look, and made years with a known mean"
+seen: "67 looks at a landfill near Buenos Aires, and 472 plumes at 23 others"
+rival: straight-line
+verdict: >-
+  The emission moves by a factor of 1.5 and one look is off by 1.7, and it remembers for 45 days (6 to 512). A filter that knows this forecasts the next look better than the mean so far by 7 nats over 57 looks, and better than the last look by 13. If 48 looks fall in two months, the usual error of a yearly mean holds the truth in 37 % of the made years, and one that knows the memory in 89 %.
+# The figures of the page, by the name of their file: the stage `draw_between_passes` writes them for this page.
+figures:
+  curve: "A landfill between its passes"
+  ahead: "How fast a look gets old"
+  memory: "How long does it remember?"
+  few: "A year from a few passes"
+next: >-
+  A series of a compressor or a mine vent with as many looks.
