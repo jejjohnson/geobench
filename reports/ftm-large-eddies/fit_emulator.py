@@ -1,7 +1,7 @@
-"""The numbers of tutorial 6.5: three networks that copy the grid model in boxes of 200 m,
+"""The numbers of tutorial 6.5: four networks that copy the grid model in boxes of 200 m,
 what their gradients are worth, and what nine sites emit by each of them.
 
-`python fit_emulator.py <name>` trains one (`values`, `slopes` or `walls`) and writes
+`python fit_emulator.py <name>` trains one (`values`, `slopes`, `walls` or `shares`) and writes
 `fits/copy_<name>.eqx`; `python fit_emulator.py score` puts all of them to new winds.
 """
 
@@ -61,31 +61,52 @@ class Plain(eqx.Module):
 
 
 class Walls(eqx.Module):
-    """Only the winds go in. Out come weights: which share of which nearby box crosses
-    each wall. So the step is linear in the gas, and nothing gets lost."""
+    """Only the winds go in. Out come weights: which part of which nearby box crosses each
+    wall. So the step is linear in the gas, and nothing gets lost. But a box may give more
+    than it has."""
 
     net: Layers
-    reach: int = eqx.field(static=True)
 
     def __init__(self, *, key):
-        self.reach = CONFIG["net"]["reach"]
-        self.net = Layers(2, 4 * self.reach**2, key=key)
+        self.net = Layers(2, 18, key=key)
 
     def __call__(self, c, u, v, q):
-        r, half = self.reach, self.reach // 2
-        weights = self.net(jnp.stack([u / 3, v / 3])).reshape(2, 2, r * r, M, M)
-        near = jnp.stack([jnp.roll(c, (-i, -j), (0, 1)) for i in range(-half, half + 1) for j in range(-half, half + 1)])
-        out = c + q * MINUTE
+        weights = self.net(jnp.stack([u / 3, v / 3])).reshape(2, 9, M, M)
+        c = c + q * MINUTE / 2  # half of the new gas moves for the whole minute, half not at all
         for axis, flow, w in ((-1, u, weights[0]), (-2, v, weights[1])):
             s = flow * MINUTE / BOX
-            # the share of the box behind the wall is the wind's, and the weights move it
-            held = jnp.where(s > 0, c, jnp.roll(c, -1, axis)) * s
-            flux = held + (w[0] * near).sum(0) + (w[1] * jnp.roll(near, -1, axis)).sum(0)
-            out = out - (flux - down(flux, axis))
-        return out
+            # what the mean wind sweeps through the wall: the last box, and the ones behind it
+            swept = [jnp.where(s > 0, jnp.roll(c, k, axis), jnp.roll(c, -1 - k, axis)) * jnp.clip(jnp.abs(s) - k, 0, 1) for k in range(CONFIG["net"]["reach"])]
+            near = jnp.stack([jnp.roll(c, (-i, -j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)])
+            near = jnp.where(s > 0, near, jnp.roll(near, -1, axis))  # the boxes around the one behind the wall
+            flux = jnp.sign(s) * sum(swept) + (w * near).sum(0)
+            c = c - (flux - down(flux, axis))
+        return c + q * MINUTE / 2
 
 
-NETS = dict(values=Plain, slopes=Plain, walls=Walls)
+class Shares(eqx.Module):
+    """Only the winds go in. Out come shares: how much of the gas of a box ends up in each
+    box around it. They're all positive and add up to one, so gas is never lost, never
+    less than none, and the step is linear in it."""
+
+    net: Layers
+
+    def __init__(self, *, key):
+        self.net = Layers(2, (2 * CONFIG["net"]["reach"] + 1) ** 2, key=key)
+
+    def __call__(self, c, u, v, q):
+        r = CONFIG["net"]["reach"]
+        dy, dx = (d.reshape(-1, 1, 1) for d in np.mgrid[-r : r + 1, -r : r + 1])
+        east, north = ((f + down(f, axis)) / 2 * MINUTE / BOX for f, axis in ((u, -1), (v, -2)))
+        # without the network: a round cloud, one mean wind away. The network moves it about.
+        cloud = -((dx - east) ** 2 + (dy - north) ** 2) / (2 * CONFIG["net"]["cloud"] ** 2)
+        share = jax.nn.softmax(cloud + self.net(jnp.stack([u / 3, v / 3])), 0)
+        out = share * (c + q * MINUTE / 2)  # half of the new gas moves for the whole minute, half not at all
+        y, x = np.mgrid[:M, :M]
+        return out[np.arange(len(dy))[:, None, None], (y - dy) % M, (x - dx) % M].sum(0) + q * MINUTE / 2
+
+
+NETS = dict(values=Plain, slopes=Plain, walls=Walls, shares=Shares)
 
 
 def cases(rule, leaks, fine=False):
@@ -114,8 +135,11 @@ def prints(step, winds, q, eye):
 
 
 def train(name):
-    rule, data = CONFIG["fit"], cases(CONFIG["train"], CONFIG["train"]["leaks"])
+    rule, data = dict(CONFIG["fit"]), cases(CONFIG["train"], CONFIG["train"]["leaks"])
     net = NETS[name](key=jax.random.PRNGKey(rule["seed"]))
+    if name == "slopes":  # it goes on from the copy of the gas: a round with slopes takes five times as long
+        rule |= CONFIG["more"]
+        net = eqx.tree_deserialise_leaves(HERE / "fits/copy_values.eqx", net)
     plan = optax.adam(optax.cosine_decay_schedule(rule["rate"], rule["rounds"], 0.02))
     chain = optax.chain(optax.clip_by_global_norm(1.0), plan)
     state = chain.init(eqx.filter(net, eqx.is_array))
@@ -160,35 +184,35 @@ def miss(a, b, axes=None):
     return np.sqrt(((a - b) ** 2).sum(axes) / (b**2).sum(axes))
 
 
-def nine(data, teacher, step):
+def nine(data, teacher, step, wrong):
     """The rates of nine sites from twelve sensors, by Gauss and Newton's steps with the
-    gradients of one model. Rates are in units of the station's, with a prior around 1."""
+    gradients of one model. Rates are in units of the station's, with a prior around 1. The
+    fit is told how `wrong` the model's gas usually is, and trusts the sensors that much less."""
     rule, edge = CONFIG["sites"], AIR["rim"] + 1
     side, apart = round(rule["count"] ** 0.5), rule["apart"]
     spots = [(M // 2 + apart * (i - side // 2), edge + 1 + apart * j) for i in range(side) for j in range(side)]
     rng, at = np.random.default_rng(rule["seed"]), jnp.asarray(rule["minutes"]) - 1
     rows, columns = np.array(spots).T
     spread = lambda s: jnp.zeros((M, M)).at[rows, columns].set(s * RATE)
+    run = truth if teacher else lambda u, v, q: copy(step, (u, v), q)
+    say = lambda s, u, v, eye: jnp.einsum("tyx,syx->ts", run(u, v, spread(s))[at], eye).ravel() / SIZE
+
+    @jax.jit
+    def newton(s, u, v, eye, seen, weight):
+        now, push = jax.vjp(lambda s: say(s, u, v, eye), s)
+        slope = jax.vmap(lambda w: push(w)[0])(jnp.eye(len(now)))
+        left = weight * slope.T @ slope + jnp.eye(len(s))
+        return s + jnp.linalg.solve(left, weight * slope.T @ (seen - now) - (s - 1))
+
     found, real = [], []
     for u, v, fine, eye in zip(data["u"], data["v"], data["fine"], data["eye"], strict=True):
         rates = np.exp(rng.normal(size=len(spots)) * rule["spread"])
         seen = np.einsum("tyx,syx->ts", np.asarray(truth(*fine, spread(rates)))[np.asarray(at)], eye).ravel() / SIZE
         typical = np.sqrt((seen**2).mean())
         seen = seen + rng.normal(size=seen.shape) * rule["noise"] * typical
-        if teacher:
-            say = lambda s, w=fine: jnp.einsum("tyx,syx->ts", truth(*w, spread(s))[at], eye).ravel() / SIZE
-        else:
-            say = lambda s, w=(u, v): jnp.einsum("tyx,syx->ts", copy(step, w, spread(s))[at], eye).ravel() / SIZE
-        guess, weight = jnp.ones(len(spots)), 1 / (rule["noise"] * typical) ** 2
-
-        @jax.jit
-        def newton(s, say=say, seen=seen, weight=weight):
-            slope = jax.jacrev(say)(s)
-            left = weight * slope.T @ slope + jnp.eye(len(s))
-            return s + jnp.linalg.solve(left, weight * slope.T @ (seen - say(s)) - (s - 1))
-
+        guess, weight = jnp.ones(len(spots)), 1 / ((rule["noise"] ** 2 + wrong**2) * typical**2)
         for _ in range(CONFIG["steps"]):
-            guess = newton(guess)
+            guess = newton(guess, *(fine if teacher else (u, v)), eye, seen, weight)
         found.append(np.asarray(guess))
         real.append(rates)
     found, real = np.array(found), np.array(real)
@@ -219,10 +243,10 @@ def score():
         # twice the leak must be twice the gas
         twice = np.asarray(run(step)(w["u"], w["v"], 2 * w["q"]))[:, -1]
         row["twice"] = float(miss(twice, 2 * maps[f"c_{name}"]))
-        row["sites"] = nine(w, False, step)
+        row["sites"] = nine(w, False, step, float(np.median(row["usual"]["one"])))
         out[name] = row
         print(name, "gas", row["usual"]["gas"][[0, 9, 29]].round(3), "slopes", round(row["usual"]["slopes"], 3), "hard", row["hard"]["gas"][-1].round(3), round(row["hard"]["slopes"], 3), "twice", round(row["twice"], 3), "sites", round(row["sites"]["off"], 2), round(row["sites"]["total"], 2), flush=True)
-    out["teacher"] = dict(sites=nine(w, True, None))
+    out["teacher"] = dict(sites=nine(w, True, None, 0.0))
     print("teacher sites", round(out["teacher"]["sites"]["off"], 2), round(out["teacher"]["sites"]["total"], 2))
     save("emulator", out)
     np.savez_compressed(HERE / "fits/emulator_maps.npz", **{k: np.asarray(v, "float32") for k, v in maps.items()})

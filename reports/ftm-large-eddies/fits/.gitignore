@@ -3,6 +3,7 @@
 /copy_slopes.eqx
 /copy_values.eqx
 /copy_walls.eqx
+/copy_shares.eqx
 /eddies.json
 /eddies_100.npz
 /eddies_25.npz

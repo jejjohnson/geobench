@@ -17,7 +17,7 @@ fit_grid:  # 6.1
   calibrated: 1000.0  # m: where the constant K gives Briggs' widths
   box: {west: -300.0, east: 3000.0, side: 1200.0, high: 300.0}  # m from the leak
   runs: {"100": [100.0, 25.0], "50": [50.0, 12.5], "25": [25.0, 10.0]}  # m: the sides of a box, flat and upright
-  blobs: {usual: 2.0, one: 0.24}  # of the longer side: plumax's own choice, and a source that stays in its box
+  blobs: {usual: 2.0, one: 0.24}  # of the longer side: plumax's own choice; of the shorter side: a source that stays in its box
   seconds: 1500.0  # s: all gas of the first minutes has left
   every: 25.0  # s between two looks at the budget
   changing: {size: 25.0, upright: 10.0, side: 1800.0, second: 1500.0, beyond: 500.0}  # m: a K that grows along the plume; a second leak, and how far beyond it
@@ -57,8 +57,9 @@ transport:  # 6.5: the grid model that is copied, seen from above
 fit_emulator:  # 6.5
   train: {winds: 256, steps: 12, sensors: 4, leaks: 2, seed: 651}
   test: {winds: 24, steps: 30, sensors: 12, seed: 652}
-  net: {wide: 16, deep: 3, reach: 3}  # channels, hidden layers, cells of a stencil
+  net: {wide: 16, deep: 3, reach: 3, cloud: 0.5}  # channels, hidden layers, how many boxes the gas may go in a minute, and σ of the cloud that the shares start from, in boxes
   fit: {rounds: 2000, batch: 8, rate: 0.003, seed: 653}
+  more: {rounds: 600, rate: 0.001}  # the copy of gas and slopes starts from the copy of the gas
   slope: 1.0  # weight of the gradients' loss
   hard: 2.0  # gusts of the test with stronger swirls, times those of the training
   sites: {count: 9, apart: 3, spread: 0.8, minutes: [10, 20, 30], noise: 0.05, seed: 654}  # boxes between two sites; σ of ln(rate); noise as a share of a typical reading
@@ -86,6 +87,7 @@ make_station:  # 6.4: a leak that stops, on the same afternoon
 
 fit_models:  # 6.4
   cube: "25"  # m: the run whose pictures give the mean
+  second: "50"  # m: another run, to see how sharp the judge is
   cell: 50.0  # m: every map is compared on these
   band: [200.0, 3500.0]  # m downwind: where maps are compared
   line: 2000.0  # m: where the gas of the leak that stops is counted
@@ -98,7 +100,7 @@ fit_models:  # 6.4
   blur: 200.0  # m: the second look at a picture
 
 
-time_models:  # 6.1, 6.3 and 6.4: what an answer costs on this machine; run it alone
+time_models:  # 6.1 and 6.3 to 6.5: what an answer costs on this machine; run it alone
   repeats: 3
   steps: 20  # steps of the large-eddy run that are timed
   gases: 1

@@ -1,5 +1,7 @@
 """The figures of tutorial 6.4, from the saved numbers. Nothing is computed here."""
 
+import json
+
 import numpy as np
 from drawing import HERE, draw, fit, reading
 from fit_models import CONFIG as MODELS
@@ -27,7 +29,11 @@ if __name__ == "__main__":
     see = lambda m: reading(m[row] * ppm)
     ahead = (x > 0) & (x <= MODELS["band"][1])
     line = f["line"]
-    closures, particles = fit("closures")["scores"], fit("particles")["scores"]
+    closures = fit("closures")["scores"]
+    # chapter 5 sent plumax's particles over the same meadow
+    groups = json.loads((HERE / "../ftm-particles/fits/plain.json").read_text())["groups"]
+    meadow = {n: {k: thin(closures[c][k]["middle"]) for k in ("day", "night")} for n, c in dict(plume="briggs", grid="similar").items()}
+    meadow["particles"] = {k: thin(groups[k]["plumax"]["by_arc"]) for k in ("day", "night")}
     draw(
         "five_models",
         "methane-five-models",
@@ -43,6 +49,6 @@ if __name__ == "__main__":
             eddies=[see(m) for m in maps["eddies"]],
             line={n: thin(line[n]) for n in ("minutes", "plume", "puffs", "particles", "grid", "eddies")},
             at=MODELS["line"],
-            meadow={n: {k: thin(v[k]["middle"]) for k in ("day", "night")} | dict(twofold=thin(v["all"]["twofold"])) for n, v in dict(plume=closures["briggs"], grid=closures["similar"], particles=particles).items()},
+            meadow=meadow,
         ),
     )

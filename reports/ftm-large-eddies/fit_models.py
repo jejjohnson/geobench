@@ -135,12 +135,16 @@ if __name__ == "__main__":
         return mean[: len(y), : len(x)]
     real, floor = coarse(d["column"].astype(float)), coarse(d["ground"].astype(float))
 
+    with np.load(HERE / f"fits/eddies_{CONFIG['second']}.npz") as file:
+        other = file["column"].astype(float)
+    other = other.reshape(-1, *other.shape[2:]).mean(0)[: len(y), : len(x)] / per
+
     says, ground = {}, {}
     says["plume"] = bell_map(sky, x, y)
-    # the masts stand in slower air than the plume's: one factor for all of them
+    # the masts stand in slower air than the plume's: the difference of the means goes to all of them
     wind = np.moveaxis(masts, 1, 2)  # [minute, station, 2]
-    up = sky["wind"] / wind[..., 0].mean()
-    puffs = np.array([puff_maps(sky, edges, wind[:, s] * up, SECONDS) for s in range(wind.shape[1])])  # [station, minute, y, x]
+    up = np.array([sky["wind"] - wind[..., 0].mean(), 0.0])
+    puffs = np.array([puff_maps(sky, edges, wind[:, s] + up, SECONDS) for s in range(wind.shape[1])])  # [station, minute, y, x]
     # after `settled` the last particle has left the map, and nothing changes
     asked = np.arange(1, round(CONFIG["settled"] / 300) + 1) * 300
     steady = [particle_map(sky, edges, float(t)) for t in asked]
@@ -161,15 +165,16 @@ if __name__ == "__main__":
     for name, m in dict(says, eddies=real).items():
         g = floor if name == "eddies" else ground[name]
         out["mean"][name] = dict(off=float(miss(m[:, band], real[:, band])), wide=width(m.T, y), line=m.sum(0) * CELL, axis=m[axis], ground=g.sum(0) * CELL)
-        print("mean", name, "off", round(out["mean"][name]["off"], 2), "wide", np.interp(at, x, out["mean"][name]["wide"]).round(), "axis", np.round(np.interp(at, x, m[axis]) / np.interp(at, x, real[axis]), 2), "ground", np.round(np.interp(at, x, out["mean"][name]["ground"]) / np.interp(at, x, floor.sum(0) * CELL), 2))
+        out["mean"][name]["other"] = float(miss(m[:, band], other[:, band]))  # the same with the other run as the judge
+        print("mean", name, "off", round(out["mean"][name]["other"], 2), "or", round(out["mean"][name]["off"], 2), "wide", np.interp(at, x, out["mean"][name]["wide"]).round(), "axis", np.round(np.interp(at, x, m[axis]) / np.interp(at, x, real[axis]), 2), "ground", np.round(np.interp(at, x, out["mean"][name]["ground"]) / np.interp(at, x, floor.sum(0) * CELL), 2))
 
     # 2. single pictures, 24 to 30 minutes after the start, at twelve stations
     a, b = CONFIG["steady"]
     looks = slice(a - 1, b)
     see = np.moveaxis(pulse[looks], 1, 0)  # [station, look, y, x]
     guess = {n: np.broadcast_to(says[n], see.shape) for n in says} | dict(puffs=puffs[:, looks])
-    # the mean of the other stations at that time, which no cheap model can beat without luck
-    guess["mean"] = np.broadcast_to(real, see.shape)
+    # the mean of the other eleven stations, which no model of the mean should beat
+    guess["mean"] = np.broadcast_to((see.mean(1).sum(0) - see.mean(1))[:, None] / (len(see) - 1), see.shape)
     times = round(CONFIG["blur"] / CELL)
     blur = lambda m: m[..., : rows // times * times, band][..., : band.sum() // times * times].reshape(*m.shape[:-2], rows // times, times, -1, times).mean((-3, -1))
     out["picture"] = {}

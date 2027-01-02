@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: which is the cheapest model that answers a question?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-five-models
+problem: parameters-and-trends
+dataset: methane-warm-afternoon
+name: "One leak, five models"
+report: ftm-large-eddies
+drawn_by: draw_five_models
+hidden: "The mean, the pictures and the gas over a line of the large-eddy run"
+seen: "Mean wind, friction velocity, Obukhov length and depth of the layer"
+rival: straight-line
+verdict: >-
+  For the mean from above the grid is 21 % off, particles 30 % and the plume 41 %; against a second run it is 27, 13 and 24 %, and the two runs are 19 % apart. For one picture they are 76 to 79 % off and so is the mean of the other pictures. The distance over the wind gives the times of a leak that stops to within two minutes. At the ground all say three to four times as much as the large eddies at 2 km. On the real gas of Prairie Grass the grid's recipe has 90 % within a factor of two, the plume 85 % and plumax's particles 66 %.
+# The figures of the page, by the name of their file: the stage `draw_five_models` writes them for this page.
+figures:
+  means: "The mean plume, by five models"
+  along: "The mean plume along the wind"
+  one: "One picture, and what a model says"
+  stops: "A leak that stops"
+  meadow: "Real gas over a meadow"
+next: >-
+  A network that learns the expensive one.

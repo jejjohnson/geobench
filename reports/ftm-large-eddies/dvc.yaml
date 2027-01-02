@@ -1,6 +1,6 @@
 # The fits and figures of chapter 6 of the methane series: `pixi run dvc repro reports/ftm-large-eddies/dvc.yaml`
 # Every stage runs in the environment of this folder (`uv.lock`). The finest large-eddy run takes about an hour and a half on four cores,
-# the other runs and the three networks another hour together, and the rest a few minutes.
+# the other runs and the four networks another hour together, and the rest a few minutes.
 stages:
   make_eddies_100:
     cmd: env PYTHONPATH=../../src uv run --locked python make_eddies.py 100
@@ -166,6 +166,7 @@ stages:
       - eddies.py
       - fit_models.py
       - fits/eddies_25.npz
+      - fits/eddies_50.npz
       - fits/station.npz
       - grid.py
       - make_eddies.py
@@ -184,31 +185,6 @@ stages:
     outs:
       - fits/models.json
       - fits/models_maps.npz
-  fit_particles:
-    cmd: env PYTHONPATH=../../src uv run --locked python fit_particles.py
-    deps:
-      - ../../src/geobench/tutorials/settings.py
-      - ../ftm-gaussian-plume/data/grass.npz
-      - ../ftm-gaussian-plume/fit_ground.py
-      - ../ftm-gaussian-plume/fits/ground.json
-      - ../ftm-gaussian-plume/grass.py
-      - fit_closures.py
-      - fit_particles.py
-      - fits/closures.json
-      - grid.py
-      - pyproject.toml
-      - uv.lock
-    params:
-      - ../../configs/reports/ftm-gaussian-plume.yaml:
-          - fetch_grass
-          - fit_ground
-          - grass
-      - ../../configs/reports/ftm-large-eddies.yaml:
-          - fit_closures
-          - fit_particles
-          - grid
-    outs:
-      - fits/particles.json
   copy_values:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py values
     deps:
@@ -235,6 +211,7 @@ stages:
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-gaussian-plume/grass.py
       - fit_emulator.py
+      - fits/copy_values.eqx
       - grid.py
       - pyproject.toml
       - transport.py
@@ -269,12 +246,33 @@ stages:
           - transport
     outs:
       - fits/copy_walls.eqx
+  copy_shares:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py shares
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-gaussian-plume/grass.py
+      - fit_emulator.py
+      - grid.py
+      - pyproject.toml
+      - transport.py
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+      - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
+          - grid
+          - transport
+    outs:
+      - fits/copy_shares.eqx
   fit_emulator:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_emulator.py score
     deps:
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-gaussian-plume/grass.py
       - fit_emulator.py
+      - fits/copy_shares.eqx
       - fits/copy_slopes.eqx
       - fits/copy_values.eqx
       - fits/copy_walls.eqx
@@ -300,26 +298,34 @@ stages:
       - ../../src/geobench/worlds/referees/puffs_on_grid.py
       - ../ftm-gaussian-plume/grass.py
       - eddies.py
+      - fit_emulator.py
       - fit_grid.py
       - fit_models.py
+      - fits/copy_shares.eqx
+      - fits/copy_slopes.eqx
+      - fits/copy_values.eqx
+      - fits/copy_walls.eqx
       - fits/models.json
       - grid.py
       - make_eddies.py
       - make_station.py
       - pyproject.toml
       - time_models.py
+      - transport.py
       - uv.lock
     params:
       - ../../configs/reports/ftm-gaussian-plume.yaml:
           - fetch_grass
           - grass
       - ../../configs/reports/ftm-large-eddies.yaml:
+          - fit_emulator
           - fit_grid
           - fit_models
           - grid
           - make_eddies
           - make_station
           - time_models
+          - transport
     outs:
       - fits/times.json
   draw_boxes:
@@ -461,6 +467,7 @@ stages:
       - ../ftm-gaussian-plume/plume.js
       - ../ftm-matched-filter/maps.js
       - ../ftm-near-ground/air.js
+      - ../ftm-particles/fits/plain.json
       - ../gp-four-forms/start.css
       - ../gp-four-forms/start.js
       - ../gp-many-functions/many.js
@@ -473,7 +480,6 @@ stages:
       - fits/closures.json
       - fits/models.json
       - fits/models_maps.npz
-      - fits/particles.json
       - five_models.js
       - grid.py
       - make_eddies.py

@@ -31,7 +31,14 @@ def spread(k, x):
     return np.sqrt(2 * k * np.maximum(x, 1.0) / WIND)
 
 
-def run(flat, upright, blob, k, side, every, field=None):
+def radius_of(blob, flat, upright):
+    """σ of the ball in which the leak starts, in m. It's round, and boxes are flat: a source
+    that should stay in its box has to fit its height."""
+    sides = (flat, upright)
+    return CONFIG["blobs"][blob] * (max(sides) if blob == "usual" else min(sides))
+
+
+def run(flat, upright, radius, k, side, every, field=None):
     """plumax's grid, the leak in the middle of a box on the ground."""
     box = CONFIG["box"]
     far = lambda a, b, d: (a, b, round((b - a) / d))
@@ -46,7 +53,7 @@ def run(flat, upright, blob, k, side, every, field=None):
         save_interval=every,
         emission_rate=RATE,
         source_location=(0.0, 0.0, upright / 2),
-        source_radius=blob * max(flat, upright),
+        source_radius=radius,
         uniform_wind=(WIND, 0.0, 0.0),
         eddy_diffusivity=k if field is None else field,
         dt0=1.0,
@@ -107,7 +114,7 @@ def front():
     wind = wind_field_from_callable(make_grid(x, y, z), flow)
     common = dict(
         domain_x=x, domain_y=y, domain_z=z, t_start=0.0, source_location=(rule["leak"], 0.0, upright / 2),
-        source_radius=CONFIG["blobs"]["one"] * max(flat, upright), eddy_diffusivity=(rule["k"], rule["k"]), dt0=1.0,
+        source_radius=radius_of("one", flat, upright), eddy_diffusivity=(rule["k"], rule["k"]), dt0=1.0,
     )
     even = {}
     for name, w in dict(open=wind, floored=Floored(wind)).items():
@@ -135,8 +142,8 @@ if __name__ == "__main__":
     k = constant()
     out, maps = dict(k=k), {}
     for name, (flat, upright) in CONFIG["runs"].items():
-        for blob, size in CONFIG["blobs"].items():
-            data = run(flat, upright, size, k, CONFIG["box"]["side"], CONFIG["every"])
+        for blob in CONFIG["blobs"]:
+            data = run(flat, upright, radius_of(blob, flat, upright), k, CONFIG["box"]["side"], CONFIG["every"])
             row = along(data, upright)
             maps[f"{blob}_{name}"] = row.pop("map")
             # the formula with the same K, and its mean over each box
@@ -151,12 +158,12 @@ if __name__ == "__main__":
             print("   budget", [round(float(b[q][-1]), 1) for q in ("let_go", "there", "left")], "off by", float(np.abs(b["let_go"] - b["there"] - b["left"]).max().round(2)), flush=True)
     rule = CONFIG["changing"]
     flat, upright, side = rule["size"], rule["upright"], rule["side"]
-    probe = run(flat, upright, CONFIG["blobs"]["one"], k, side, CONFIG["seconds"])
+    probe = run(flat, upright, radius_of("one", flat, upright), k, side, CONFIG["seconds"])
     x = np.maximum(probe.x.values.astype(float), 1.0)
     grow = lambda c: np.array([(widths(LETTER, q + 0.5)[c] ** 2 - widths(LETTER, q - 0.5)[c] ** 2) * WIND / 2 for q in x])
     shape = (probe.z.size, probe.y.size, probe.x.size)
     field = EddyDiffusivity(*(jnp.broadcast_to(jnp.asarray(grow(c), "float32"), shape) for c in (0, 1)))
-    row = along(run(flat, upright, CONFIG["blobs"]["one"], k, side, CONFIG["seconds"], field), upright)
+    row = along(run(flat, upright, radius_of("one", flat, upright), k, side, CONFIG["seconds"], field), upright)
     row.pop("map")
     wide, tall = widths(LETTER, x)
     row |= dict(briggs=wide, says=plume(x, 0, upright / 2, wide, tall), k=grow(0))

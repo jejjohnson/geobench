@@ -45,6 +45,7 @@ if __name__ == "__main__":
             scores={n: {k: thin(v[k]) for k in ("day", "night")} | dict(twofold=thin(v["all"]["twofold"])) for n, v in f["scores"].items()},
             valley=dict(factors=thin(f["factors"]), losses=thin(f["losses"]), miss=thin(f["valley"])),
             inside=dict(boxes=b["boxes"], need=thin(b["need_all"]), says=thin(b["says_all"]), low=thin(np.quantile(side, 0.1, axis=1)), high=thin(np.quantile(side, 0.9, axis=1)), alike=thin(np.median(np.array(b["alike"]), (0, 2)))),
-            uphill={k: thin(v, 6) for k, v in b["uphill"].items()} | dict(below=BOXES["below"]),
+            # the lowest wall is left out: there the gas step's own smoothing carries a share that isn't in `heat`
+            uphill={k: thin(v[1:] if k in ("top", "heat") else v, 8) for k, v in b["uphill"].items()} | dict(below=BOXES["below"]),
         ),
     )
