@@ -1,0 +1,277 @@
+# The fits and figures of chapter 3 of the methane series: `pixi run dvc repro reports/ftm-gaussian-plume/dvc.yaml`
+# Every stage runs in the environment of this folder (`uv.lock`). Together they take about six minutes, most of it for the pictures of the burst pipeline and the priors.
+stages:
+  make_blowout:
+    cmd: env PYTHONPATH=../../src uv run --locked python make_blowout.py
+    deps:
+      - ../../src/geobench/tutorials/runs.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../../src/geobench/worlds/referees/eddy_plume.py
+      - grass.py
+      - make_blowout.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - grass
+          - make_blowout
+    outs:
+      - fits/blowout.npz
+  fit_formula:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_formula.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/grass.npz
+      - fit_formula.py
+      - grass.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_formula
+          - grass
+    outs:
+      - fits/formula.json
+  fit_ground:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_ground.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/grass.npz
+      - fit_ground.py
+      - grass.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_ground
+          - grass
+    outs:
+      - fits/ground.json
+  fit_rise:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_rise.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-near-ground/data/era5.npz
+      - ../ftm-near-ground/weather.py
+      - fit_rise.py
+      - grass.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_rise
+          - grass
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - weather
+    outs:
+      - fits/rise.json
+  fit_axis:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_axis.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/landfills.npz
+      - fit_axis.py
+      - fits/blowout.npz
+      - grass.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - fit_axis
+          - grass
+          - make_blowout
+    outs:
+      - fits/axis.json
+  fit_sources:
+    cmd: env PYTHONPATH=../../src uv run --locked python fit_sources.py
+    deps:
+      - ../../src/geobench/tutorials/settings.py
+      - data/landfills.npz
+      - fit_sources.py
+      - grass.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - fit_sources
+          - grass
+    outs:
+      - fits/sources.json
+  draw_plume_formula:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_plume_formula.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_plume_formula.py
+      - drawing.py
+      - fit_formula.py
+      - fits/formula.json
+      - grass.py
+      - plume.js
+      - plume_formula.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_formula
+          - grass
+    outs:
+      - html/plume_formula
+      - ../../docs/apps/browser/data/methane-plume-formula
+  draw_ground_and_lid:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_ground_and_lid.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_ground_and_lid.py
+      - drawing.py
+      - fits/ground.json
+      - ground_and_lid.js
+      - plume.js
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - html/ground_and_lid
+      - ../../docs/apps/browser/data/methane-ground-and-lid
+  draw_hot_gas:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_hot_gas.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../ftm-near-ground/weather.py
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_hot_gas.py
+      - drawing.py
+      - fit_rise.py
+      - fits/rise.json
+      - grass.py
+      - hot_gas.js
+      - plume.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fit_rise
+          - grass
+      - ../../configs/reports/ftm-near-ground.yaml:
+          - fetch_weather
+          - weather
+    outs:
+      - html/hot_gas
+      - ../../docs/apps/browser/data/methane-hot-gas
+  draw_wavy_axis:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_wavy_axis.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_wavy_axis.py
+      - drawing.py
+      - fit_axis.py
+      - fits/axis.json
+      - grass.py
+      - plume.js
+      - pyproject.toml
+      - uv.lock
+      - wavy_axis.js
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - fit_axis
+          - grass
+          - make_blowout
+    outs:
+      - html/wavy_axis
+      - ../../docs/apps/browser/data/methane-wavy-axis
+  draw_many_sources:
+    cmd: env PYTHONPATH=../../src uv run --locked python draw_many_sources.py
+    deps:
+      - ../../src/geobench/tutorials/digits.py
+      - ../../src/geobench/tutorials/figures.py
+      - ../../src/geobench/tutorials/pages.py
+      - ../../src/geobench/tutorials/settings.py
+      - ../ftm-advanced-filters/figures.py
+      - ../ftm-advanced-filters/kit.js
+      - ../ftm-beer-lambert/light.js
+      - ../ftm-matched-filter/maps.js
+      - ../ftm-near-ground/air.js
+      - ../gp-four-forms/start.css
+      - ../gp-four-forms/start.js
+      - ../gp-many-functions/many.js
+      - ../gp-red-tide/zoo.js
+      - ../xev-seville-hottest-day/seville.js
+      - draw_many_sources.py
+      - drawing.py
+      - fit_sources.py
+      - fits/sources.json
+      - grass.py
+      - many_sources.js
+      - plume.js
+      - pyproject.toml
+      - uv.lock
+    params:
+      - ../../configs/reports/ftm-gaussian-plume.yaml:
+          - fetch_grass
+          - fetch_landfills
+          - fit_sources
+          - grass
+    outs:
+      - html/many_sources
+      - ../../docs/apps/browser/data/methane-many-sources

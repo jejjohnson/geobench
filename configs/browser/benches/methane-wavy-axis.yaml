@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how do plumes wave, and does a prior that knows it fill a gap?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-wavy-axis
+problem: parameters-and-trends
+dataset: methane-landfill-plumes
+name: "A meandering centreline"
+report: ftm-gaussian-plume
+drawn_by: draw_wavy_axis
+hidden: "A covered part of each plume, over landfills of the other half"
+seen: "The rest of the plume, and the plumes of one half of the landfills"
+rival: straight-line
+verdict: >-
+  In a covered gap the Matérn prior is 81 to 84 m off in the middle plume, a straight line 88 to 109, and a ruler from edge to edge 72 to 75. What the prior adds is a bar that holds: 82 to 87 % for 80.
+# The figures of the page, by the name of their file: the stage `draw_wavy_axis` writes them for this page.
+figures:
+  pictures: "One leak, picture after picture"
+  adding: "Two widths make the third"
+  draws: "Middles that the prior finds likely"
+  covered: "Cover a part of a real plume"
+  priors: "Three priors and a ruler, on new plumes"
+next: >-
+  A prior whose swing grows with the distance.

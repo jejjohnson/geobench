@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: is the plume a bell, does it open as simple mixing says, and does the gas add up?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-plume-formula
+problem: parameters-and-trends
+dataset: methane-prairie-grass
+name: "From carrying and mixing to the plume"
+report: ftm-gaussian-plume
+drawn_by: draw_plume_formula
+hidden: "The samplers of an arc, and the gas that was let out"
+seen: "The wind, and the height of the pipe"
+rival: straight-line
+verdict: >-
+  Of 315 arcs 3.6 % of the gas is misplaced against a bell. By day the plume opens as the distance to the power 0.84, where one mixing everywhere says 0.5. A wall of samplers finds 1.02 times the gas that was let out, and 0.91 to 1.14 in 8 of 10 releases.
+# The figures of the page, by the name of their file: the stage `draw_plume_formula` writes them for this page.
+figures:
+  mixing: "Carried and mixed, with one mixing"
+  arcs: "Five arcs of samplers"
+  shape: "Is it a bell?"
+  growth: "How the plume opens"
+  wall: "Does the gas add up?"
+  above: "One plume, for a nose and for a satellite"
+next: >-
+  The same field test with methane and a fast sensor.

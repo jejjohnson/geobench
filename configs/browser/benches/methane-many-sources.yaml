@@ -1,0 +1,23 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: when may a field pass for a point, and how wide do real plumes start?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-many-sources
+problem: parameters-and-trends
+dataset: methane-landfill-plumes
+name: "Several sources, lines and areas"
+report: ftm-gaussian-plume
+drawn_by: draw_many_sources
+hidden: "Nothing: the widths are measured, and the rest is a calculation"
+seen: "Pictures of plumes, with the source that a person pinned"
+rival: straight-line
+verdict: >-
+  A field of 500 m reads as 39 % of its leak from 1 km away if it is taken for a point, and it takes ten field sizes to be within 10 %. In 930 pictures the middle plume is 96 m wide at the pinned source.
+# The figures of the page, by the name of their file: the stage `draw_many_sources` writes them for this page.
+figures:
+  sum: "Two leaks add up"
+  strip: "A line, and points on a line"
+  far: "When will a point do?"
+  real: "How wide real plumes start"
+  camera: "A field, for a camera"
+  ship: "A source that moves"
+next: >-
+  Maps of where a landfill leaks.

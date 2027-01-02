@@ -1,0 +1,102 @@
+# The settings of reports/ftm-gaussian-plume, a section for each script (geobench.tutorials.settings reads them).
+
+fetch_grass:  # Project Prairie Grass, O'Neill, Nebraska, July and August 1956: 68 releases of ten minutes
+  from: https://github.com/anderzzz/prairie-grass-ocr  # the two volumes of Barad (1958), read from the scans; the data are CC0
+  commit: b77df0d64a3cfcf8cdc9e18cff466b3a11e9263d
+  arcs: [50, 100, 200, 400, 800]  # m from the source
+  tower_heights: [0.5, 1.0, 1.5, 2.5, 4.5, 7.5, 10.5, 13.5, 17.5]  # m
+  mast_heights: [0.12, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]  # m
+
+grass:  # what every page reads the same way
+  steps: [2, 2, 2, 2, 1]  # degrees between two samplers of each arc
+  sampler: 1.5  # m: the height of the samplers on the arcs
+  source: 0.46  # m: the height of the pipe that the gas came out of
+  low: 2.0  # m: the height of the wind that the report prints for the ten minutes
+  day: [7, 18]  # a release that starts from 7 to 18 o'clock is a day's
+  towers: {fewest: 45, faint: 0.05}  # readings that a release needs, and the share of the strongest gas that a tower may have where one of its ends is lost
+  likely: [0.1, 0.9]  # eight of ten
+  edge: 0.01  # of the peak: a plume with more than this at the end of an arc is cut off
+  mast: {from: 0.5, to: 8.0, lapse: 0.0098, gravity: 9.81, kappa: 0.4, inverse: [-1.0, 1.0, 4001]}  # m, m, K/m, m/s2, -, 1/m: the levels of the mast that are read, and the inverse Obukhov lengths that are tried
+
+fit_formula:  # 3.1
+  shown: {20: windy afternoon, 25: sunny and light wind, 45: near sunset, 58: cold evening}  # releases, in the figure of the arcs
+  shape: {to: 4.0, points: 81}  # widths either side of the middle
+  wall: {arc: 100, from: 0.12, points: 800, over: 0.05, near: 0.15}  # m, m, heights; a plume with so much of its strongest gas at the top of the towers goes over them; agreement
+  narrow: [0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5]  # width over distance
+
+fit_ground:  # 3.2
+  windy: 6.0  # m/s at 2 m: the releases that say how rough the ground is
+  roughness: [0.001, 0.05, 79]  # m: from, to, how many are tried
+  felt: {to: 4.0, points: 400}  # heights of the plume, steps: the mean wind over a plume
+  tall: [0.5, 2000.0, 800]  # m: from, to, how many heights of a plume are tried
+  high: 10.0  # m: where weather stations have their wind
+  vertical: {to: 3.0, points: 61, over: 0.05, start: [1.0, 4.0, 1.5]}  # heights of the plume, and the share of gas at the top of the towers that leaves a release out; where the fit starts (the top, m, the power)
+  far: 400.0  # m: where a letter more or less is tried
+  curve: [30.0, 10000.0, 60]  # m downwind, in the figures
+  lid: {height: 500.0, from: 100.0, far: 30000.0, points: 60, mirrors: 20, letters: [B, C, D]}  # m; pairs of images
+
+fit_rise:  # 3.3
+  air: {temperature: 290.0, pressure: 1.0e+5, mole: 0.02897, methane: 0.01604, gas_constant: 8.314, gravity: 9.80665, heat: 1005.0, density: 0.665}  # K, Pa, kg/mol, J/mol/K, m/s2, J/kg/K, and kg of methane in a cubic metre
+  final: 2.6  # of Briggs' rule in layered air, as plumax has it, for the figure
+  spread: 3.5  # a plume that has climbed by Δh is Δh / 3.5 wider and taller, by the usual rule
+  entrainment: 0.6  # β: the radius of a bent plume over its height (Briggs)
+  stack: {temperature: 400.0, diameter: 50.0}  # K, m: a wide, slow stack that stands for a given push
+  rate: 1000.0  # kg/h of methane that reaches the air
+  wind: 3.0  # m/s
+  far: 2000.0  # m downwind
+  flare: {energy: 5.0e+7, shone: 0.55, height: 10.0}  # J in a kg of methane, the share of it that is lost as light and not as warm air (EPA's screening value), m
+  gases:
+    exhaust: {megawatts: 2.0}  # the warm exhaust of a compressor's engine
+    flare: {burnt: 10000.0}  # kg/h: with 1,000 kg/h that slip through, 91 % is burnt
+  burns: [100, 1000, 10000]  # kg/h of gas
+  curve: [10.0, 10000.0, 61]  # m downwind
+  letters: [B, D, E]
+  nose: 1.5  # m
+  year: {place: midland, roughness: 0.1, least: 0.5, far: 5000.0, hours: [17, 18, 19, 20], top: 200.0, points: 300}  # m, m/s, m, UTC (10 to 13 by the Sun), m above which the wind is taken as constant, hours in the figure
+
+fetch_landfills:  # plumes over landfills seen by GHGSat's satellites: Dogniaux et al., 1,519 looks at 151 sites
+  from: https://zenodo.org/api/records/16641834/files
+  table: 0e3ba8fae21d6f888413148a76edc5de
+  pictures: 73dfac1de3e17b8e1eab7cc7f3ce6cf7
+  steps: [-500.0, 5001.0, 50.0]  # m along the way: from, to, step
+  fewest: 3  # pixels in a step
+
+make_blowout:  # a burst pipeline, in the worlds of eddies of ftm-mass-balance
+  rate: 10000.0  # kg/h
+  wind: 3.0  # m/s at 10 m
+  depth: 1200.0  # m
+  strength: 0.6  # m/s
+  size: 30.0  # m: a pixel
+  cells: [120, 200]
+  source: [59.5, 10.0]
+  count: 400
+  seed: 301
+  rule: {step: 4.0, puffs: 12, roughness: 0.01, surface_share: 0.05, mixing: 1.0, start: 8.0, longer: 1.3, waves: 96, smallest: 16, flat: [0.5, 2.0], turns: 1.0}
+
+fit_axis:  # 3.4
+  ppm_m: 1503759.0  # ppm m of methane in a kg/m2, at 0.665 kg/m3
+  mean: {pictures: [1, 4, 16, 64], tries: 200, at: [500.0, 1000.0, 2000.0, 4000.0], seed: 302}  # m
+  burst: {every: 2, shown: 6, rows: [20, 100], means: [4, 16, 400]}  # columns; pictures and rows in the figures; how many pictures are in a mean
+  full: 3000.0  # ppm m: full colour in the maps
+  told: [3, 20, 57, 90]  # plumes in the figure
+  real: {least: 1000.0}  # m: a plume that we can follow so far
+  kinds: [straight, random_walk, matern32]
+  turn: 0.3  # the prior slope of the line
+  start: [50.0, 30.0, 100.0, 1000.0]  # m: the pin's error, a step's, the wave's height and its length
+  search: {maxiter: 300, xatol: 0.005, fatol: 0.0005}
+  hide: {end: [0.6, 1.0], gap: [0.35, 0.65], bar: 1.2816}  # the covered part, in shares of the plume's length, and the half-width of an 80 % bar
+
+fit_sources:  # 3.5
+  letters: [B, D, F]
+  letter: D
+  strips: 64  # Gauss's points along the wind, for a square
+  dense: 801  # places across the wind where a sum of points is compared with the line
+  sizes: [100, 500, 1000]  # m: the side of a square field
+  far: [0.6, 100.0, 80]  # sizes of the field, from its middle
+  near: 0.1  # a point will do when it is so close
+  line: 500.0  # m across the wind
+  line_at: [300.0, 1000.0, 3000.0]  # m downwind
+  counts: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32]
+  curve: [30.0, 10000.0, 60]  # m downwind
+  camera: {pixel: 30.0, from: -1500.0, to: 6000.0, side: 1500.0, strips: 24, wind: 3.0, least: 1.3e-4, rates: [500, 1000, 2000, 4000, 8000, 16000], sizes: [100, 300, 500, 1000]}  # m, m, m, m, points along the wind, m/s, kg/m2 that the camera needs (200 ppm m), kg/h, m
+  real: {from: -300.0, to: 1500.0, start: [100.0, 0.08]}  # m from the pin; where the fit starts (m, m per m)

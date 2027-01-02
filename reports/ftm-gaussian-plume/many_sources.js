@@ -1,0 +1,50 @@
+// ---- tutorial 3.5: several sources, lines, areas, and a source that moves
+const D = DATA, erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), v = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -v : v; };
+const upTo = (v) => 0.5 * (1 + erf(v / Math.SQRT2));
+
+// ---- two leaks and a field next to each other
+function sum(box, alt) {
+  const tools = make("div", box, "tools"), host = make("div", box), X = slider(tools, "distance downwind", 200, 8000, 100, 1000, (v) => `${num(v, 0)} m`), A = slider(tools, "metres between the two leaks", 50, 1000, 50, 400, (v) => num(v, 0)), y = range(-1200, 1200, 8), Q = 500 * KG / 3;
+  const one = (v, c) => Q * bellOf(v - c, wideOf("D", X.value)) * PPMM, go = curves(host, alt, { x: y, first: 150, ticks: [-1000, 0, 1000].map((v) => [v, num(v, 0)]), xlab: "metres across the wind", ylab: "methane above the ground, share of the most", y: [0, 1.06], rows: [0, 0.5, 1].map((v) => [v, pc(v, 0)]), lines: () => { const a = y.map((v) => one(v, -A.value / 2)), b = y.map((v) => one(v, A.value / 2)), s = a.map((v, i) => v + b[i]), top = Math.max(...s); return [{ y: a.map((v) => v / top), colour: "f4", dash: true }, { y: b.map((v) => v / top), colour: "f3", dash: true }, { y: s.map((v) => v / top), colour: "f1" }]; }, keys: [["f4", "one leak"], ["f3", "the other"], ["f1", "both together"]], tell: () => { const w = wideOf("D", X.value), two = A.value > 2 * w; return [`The plumes are ${num(w, 0)} m wide (σ) here. The leaks are ${num(A.value / w, 1)} widths apart, and you see `, [two ? "two peaks" : "one peak"], two ? "." : ". Two equal bells melt into one when they are closer than two widths."]; } });
+  [X, A].forEach((q) => q.input.addEventListener("input", () => { q.put(); go(); }));
+}
+
+// ---- a line, in closed form and with points
+function strip(box, alt) {
+  const R = D.points, xs = Object.keys(R.rows), size = D.line;
+  views(box, ["the plume", "how many points"], 0, [(h) => { const tools = make("div", h, "tools"), host = make("div", h); let at = "300"; const N = slider(tools, "points on the line", 1, 24, 1, 6, (v) => `${v}`), y = range(-700, 700, 5), W = () => R.rows[at].wide, exact = (v) => (upTo((v + size / 2) / W()) - upTo((v - size / 2) / W())) / size, said = (v) => { let s = 0; for (let k = 0; k < N.value; k++) s += bellOf(v - ((k + 0.5) / N.value - 0.5) * size, W()) / N.value; return s; };
+    const go = curves(host, alt, { x: y, first: 140, ticks: [-500, 0, 500].map((v) => [v, num(v, 0)]), xlab: "metres across the wind", ylab: "gas, share of the line's most", y: [0, 2.5], rows: [0, 1, 2].map((v) => [v, pc(v, 0)]), lines: () => { const top = exact(0); return [{ y: y.map((v) => said(v) / top), colour: "f4" }, { y: y.map((v) => exact(v) / top), colour: "f1", dash: true }]; }, keys: [["f1", `a line of ${num(size, 0)} m`], ["f4", "the same gas from points"]], tell: () => { const worst = Math.max(...y.map((v) => Math.abs(said(v) - exact(v)))) / exact(0); return [`The points are ${num(size / N.value, 0)} m apart and each plume is ${num(W(), 0)} m wide (σ). The sum is off by `, [pc(worst, worst < 0.1 ? 1 : 0)], " at its worst place."]; } });
+    N.input.addEventListener("input", () => { N.put(); go(); }); pick(tools, xs.map((v) => `${num(+v, 0)} m downwind`), 0, (k) => { at = xs[k]; go(); }); },
+    (h) => { const c = R.counts, tint = ["f1", "f3", "f4"]; let rule = "equal"; const tools = make("div", h, "tools"), host = make("div", h), go = curves(host, "The largest error of a sum of points against the number of points, for three distances. The further away, the fewer points are needed", { x: c, log: true, ticks: [[1], [3], [10], [30]], first: 5, xlab: "points on the line", ylab: "largest error, share of the line's most", y: [-4, 1], rows: [[-4, "0.01 %"], [-3, "0.1 %"], [-2, "1 %"], [-1, "10 %"], [0, "100 %"]], left: 52, lines: () => xs.map((x, k) => ({ y: R.rows[x][rule].map((v) => lg(Math.max(v, 1e-6))), colour: tint[k], dots: true })), keys: xs.map((x, k) => [tint[k], `${num(+x, 0)} m downwind`]), tell: (i) => [`With ${c[i]} points the worst error is `, [xs.map((x) => { const v = R.rows[x][rule][i]; return v < 0.0005 ? "under 0.1 %" : pc(v, v < 0.1 ? 1 : 0); }).join(", ")], ` at ${xs.map((v) => num(+v, 0)).join(", ")} m.`] }); pick(tools, ["equal pieces", "Gauss's points"], 0, (k) => { rule = ["equal", "gauss"][k]; go(); }); }]);
+}
+
+// ---- when will a point do?
+function far(box, alt) {
+  const P = D.point, tint = { B: "f1", D: "f3", F: "f4" }, words = { B: "sunny (B)", D: "windy or cloudy (D)", F: "cold night (F)" }, sizes = ["100", "500", "1000"];
+  views(box, sizes.map((s) => `field of ${num(+s, 0)} m`), 1, sizes.map((s) => (h) => curves(h, alt, { x: P.far, log: true, ticks: [[1], [3], [10], [30], [100]], first: nearest(P.far, 2), xlab: "distance from the middle, in sizes of the field", ylab: "leak read as a point, over the real leak", y: [0, 1.15], rows: shareRows, lines: () => Object.keys(tint).map((m) => ({ y: P[m][s], colour: tint[m] })), keys: Object.keys(tint).map((m) => [tint[m], words[m]]), tell: (i) => [`${num(P.far[i], 1)} field sizes away (${about(P.far[i] * s)} m) you'd read `, [Object.keys(tint).map((m) => `${pc(P[m][s][i], 0)} (${m})`).join(", ")], " of the leak."] })));
+}
+
+// ---- how wide real plumes start
+function real(box, alt) {
+  const R = D.real, at = nearest(R.x, 0), F = R.fit, says = R.x.map((v) => (v > 0 ? F.says[nearest(F.x, v)] : null));
+  views(box, ["width over distance", "how far apart two sources are"], 0, [(h) => curves(h, alt, { x: R.x, first: at, ticks: [0, 500, 1000, 1500].map((v) => [v, num(v, 0)]), xlab: "metres from the pinned source, downwind", ylab: "width σ of the plume, m", y: [0, 420], rows: [0, 100, 200, 300, 400].map((v) => [v, num(v, 0)]), lines: () => [{ y: R.wide[1], lo: R.wide[0], hi: R.wide[2], colour: "f1" }, { y: says, colour: "f4", dash: true }], keys: [["f1", `the middle one of ${num(R.followed, 0)} plumes, and 8 of 10 of them`], ["f4", "a source with a width, and a plume that opens"]], tell: (i) => [`${num(R.x[i], 0)} m from the pin the plume is `, [`${num(R.wide[1][i], 0)} m wide`], `, and 8 of 10 are between ${num(R.wide[0][i], 0)} and ${num(R.wide[2][i], 0)} m.`] }),
+    (h) => { const g = R.gaps, n = g.length; curves(h, "The share of landfills with two sources against the distance between the two. Half are less than 410 m apart", { x: range(50, 2000, 25), log: true, ticks: [[50], [100], [200], [500], [1000], [2000]], first: 14, xlab: "metres between the two sources", ylab: "share of the plumes with two sources", y: [0, 1.04], rows: shareRows, lines: () => [{ y: range(50, 2000, 25).map((v) => g.filter((q) => q <= v).length / n), colour: "f1" }], tell: (i) => { const v = 50 + 25 * i; return [`In `, [pc(g.filter((q) => q <= v).length / n, 0)], ` of the ${n} plumes with two sources, the two are less than ${num(v, 0)} m apart.`]; } }); }]);
+}
+
+// ---- what a camera makes of a field
+function camera(box, alt) {
+  const C = D.camera, tint = { 100: "f3", 300: "f4", 500: "f1", 1000: "ink" }, sizes = Object.keys(tint), good = (s) => C[s].map((v) => (v > 0 ? v : null));
+  curves(box, alt, { x: C.rates, log: true, ticks: [[500], [1000], [2000], [4000], [8000], [16000]], first: 2, xlab: "leak, kg/h", ylab: "rate from the picture, over the real rate", y: [0.5, 1.06], rows: [0.5, 0.75, 1].map((v) => [v, pc(v, 0)]), lines: () => sizes.map((s) => ({ y: good(s), colour: tint[s], dots: true })), keys: sizes.map((s) => [tint[s], `a field of ${num(+s, 0)} m`]), tell: (i) => [`A field that leaks ${num(C.rates[i], 0)} kg/h is read as `, [sizes.map((s) => (C[s][i] > 0 ? pc(C[s][i], 0) : "nothing")).join(", ")], ` of that, for sizes of ${sizes.map((s) => num(+s, 0)).join(", ")} m.`] });
+}
+
+// ---- a source that moves
+function ship(box, alt) {
+  const tools = make("div", box, "tools"), host = make("div", box); const V = slider(tools, "speed of the ship", 0, 12, 0.5, 6, (v) => `${num(v, 1)} m/s`), U = slider(tools, "wind", 1, 12, 0.5, 6, (v) => `${num(v, 1)} m/s`), T = slider(tools, "course of the ship, from the wind's way", 0, 180, 5, 90, (v) => `${v}°`);
+  const p = plot(host, alt, (W) => { const H = 270, cx = W / 2, cy = H / 2, r = 105, a = (T.value * Math.PI) / 180, v = [V.value * Math.cos(a), -V.value * Math.sin(a)], u = [U.value, 0], rel = [u[0] - v[0], u[1] - v[1]], speed = Math.hypot(...rel), e = speed > 0.2 ? rel.map((q) => q / speed) : [0, 0], n = [-e[1], e[0]], long = 190, dots = []; for (let k = 1; k <= 40; k++) { const s = (k / 40) * long, w = 2 + 0.085 * s; dots.push(`<circle cx="${(cx + e[0] * s).toFixed(1)}" cy="${(cy + e[1] * s).toFixed(1)}" r="${w.toFixed(1)}" fill="var(--f1)" opacity="${(0.16 * Math.min(2, 6 / Math.max(speed, 1))).toFixed(3)}"/>`); }
+    const arrow = (q, c, words) => { const s = 9, x = cx + q[0] * s, y = cy + q[1] * s, l = Math.hypot(...q); if (l < 0.3) return ""; const d = q.map((z) => z / l), m = [-d[1], d[0]]; return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--${c})" stroke-width="2.6"/><path d="M${x + d[0] * 7},${y + d[1] * 7}L${x + m[0] * 5},${y + m[1] * 5}L${x - m[0] * 5},${y - m[1] * 5}Z" fill="var(--${c})"/>` + text(clamp(x + d[0] * 27, 30, W - 30), clamp(y + d[1] * 18 + 4, 12, H - 4), words, "middle", c); };
+    return [H, `<g clip-path="inset(0)">${dots.join("")}</g>` + arrow(u, "f4", "wind") + arrow(v, "ink", "ship") + dot(cx, cy, "ink", 5)]; });
+  const out = quiet(host), go = () => { p.redraw(); const a = (T.value * Math.PI) / 180, x = U.value - V.value * Math.cos(a), y = V.value * Math.sin(a), s = Math.hypot(x, y); say(out, s < 0.5 ? "The ship goes with the wind: its gas stays over it and piles up." : "On the deck the wind blows at ", ...(s < 0.5 ? [] : [[`${num(s, 1)} m/s`], `, ${num((Math.atan2(y, x) * 180) / Math.PI, 0)}° off the real wind. The plume holds `, [`${num(U.value / s, 2)} times`], " the gas per metre that it would have from a ship at anchor."])); };
+  [V, U, T].forEach((q) => q.input.addEventListener("input", () => { q.put(); go(); })); go();
+}
+
+const FIGURES = { sum, strip, far, real, camera, ship };
