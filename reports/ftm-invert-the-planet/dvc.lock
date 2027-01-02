@@ -3564,6 +3564,10 @@ stages:
   run_filter_local:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py local
     deps:
+    - path: ../../src/geobench/tutorials/ensembles.py
+      hash: md5
+      md5: 0eb1c6d58d67cb8321943edefabf2740
+      size: 1488
     - path: ../../src/geobench/tutorials/globe.py
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
@@ -3674,8 +3678,8 @@ stages:
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: e9e6575d8b3f55db55de696ca24c03f6
-      size: 9126
+      md5: 75987ec4fe2aa34e29937854d3d26b3f
+      size: 8623
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733
@@ -3918,6 +3922,10 @@ stages:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py 
       everywhere
     deps:
+    - path: ../../src/geobench/tutorials/ensembles.py
+      hash: md5
+      md5: 0eb1c6d58d67cb8321943edefabf2740
+      size: 1488
     - path: ../../src/geobench/tutorials/globe.py
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
@@ -4028,8 +4036,8 @@ stages:
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: e9e6575d8b3f55db55de696ca24c03f6
-      size: 9126
+      md5: 75987ec4fe2aa34e29937854d3d26b3f
+      size: 8623
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733
@@ -4271,6 +4279,10 @@ stages:
   run_filter_small:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py small
     deps:
+    - path: ../../src/geobench/tutorials/ensembles.py
+      hash: md5
+      md5: 0eb1c6d58d67cb8321943edefabf2740
+      size: 1488
     - path: ../../src/geobench/tutorials/globe.py
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
@@ -4381,8 +4393,8 @@ stages:
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: e9e6575d8b3f55db55de696ca24c03f6
-      size: 9126
+      md5: 75987ec4fe2aa34e29937854d3d26b3f
+      size: 8623
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733
@@ -5382,6 +5394,10 @@ stages:
   fit_local_filter:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_local_filter.py
     deps:
+    - path: ../../src/geobench/tutorials/ensembles.py
+      hash: md5
+      md5: 0eb1c6d58d67cb8321943edefabf2740
+      size: 1488
     - path: ../../src/geobench/tutorials/globe.py
       hash: md5
       md5: 4e8eb0597cb25adeb7901a760174e114
@@ -5424,8 +5440,8 @@ stages:
       size: 3309
     - path: fit_local_filter.py
       hash: md5
-      md5: 0483a9d35a62831eac017b824bb285ef
-      size: 7944
+      md5: 7b418ba78cdef8182d15a1f77188b6fe
+      size: 7998
     - path: fit_regions.py
       hash: md5
       md5: 38993053a5d2ff29441ac0c60742c757
@@ -5508,8 +5524,8 @@ stages:
       size: 376
     - path: run_filter.py
       hash: md5
-      md5: e9e6575d8b3f55db55de696ca24c03f6
-      size: 9126
+      md5: 75987ec4fe2aa34e29937854d3d26b3f
+      size: 8623
     - path: run_responses.py
       hash: md5
       md5: 1602549e3ee33c7daa101b8ef430d733

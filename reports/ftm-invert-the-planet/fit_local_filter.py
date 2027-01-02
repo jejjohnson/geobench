@@ -7,11 +7,12 @@ import numpy as np
 from beliefs import far
 from fit_regions import score, table
 from inverse import ends, invert, prior, responses, unknowns, yearly
-from run_filter import CONFIG as RUN, taper, weights
+from run_filter import CONFIG as RUN, taper
 from trust import real
 from truth import known_world
 from world import COLUMNS, HERE, REGIONS, ROWS, regions, save, sources
 
+from geobench.tutorials.ensembles import member_weights
 from geobench.tutorials.globe import on_globe
 from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
@@ -52,7 +53,7 @@ def crowd_answer(rng, p, root, count, reach):
     found, spread = np.zeros(size), np.zeros((count, size))
     for n, r in enumerate(reach):
         some, here = r > 1e-3, slice(n * 12, n * 12 + 12)
-        mix, turn = weights(shared[:, some], p.y[None, some], r[some] / p.r[some])
+        mix, turn = member_weights(shared[:, some], p.y[None, some], r[some] / p.r[some])
         found[here] = mix[:, 0] @ members[:, here]
         spread[:, here] = turn @ members[:, here]
     return found, spread

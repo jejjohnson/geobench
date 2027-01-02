@@ -33,6 +33,7 @@ from world import (
     weather,
 )
 
+from geobench.tutorials.ensembles import member_weights
 from geobench.tutorials.settings import read_settings
 
 
@@ -58,18 +59,6 @@ def taper(far):
             - 2 / (3 * far)
         )
     return np.where(far < 1, near, np.where(far < 2, away, 0))
-
-
-def weights(members, gap, trust):
-    """The local answer in the space of the members: how to mix them for the mean of
-    each story, and for the new members. `members` (member, look) hold departures from
-    their mean, `gap` (story, look) what was measured less each story's forecast."""
-    count = len(members)
-    side = members * trust
-    value, vector = np.linalg.eigh(side @ members.T + (count - 1) * np.eye(count))
-    cov = (vector / value) @ vector.T
-    root = (vector * np.sqrt((count - 1) / value)) @ vector.T
-    return cov @ (side @ gap.T), root
 
 
 class Crowd:
@@ -131,7 +120,7 @@ def update(members, stories, shared, gap, trust, reach):
         some = reach[b] > 1e-3
         if not some.any():
             continue
-        mix, root = weights(shared[:, some], gap[:, some], trust * reach[b, some])
+        mix, root = member_weights(shared[:, some], gap[:, some], trust * reach[b, some])
         old = members[:, :, b].copy()
         stories[:, :, b] += mix.T @ old
         members[:, :, b] = root @ old
