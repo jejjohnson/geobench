@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-gas-site
+name: A gas site watched every minute
+what: "The methane at seven sensors around five machines, and the 307 leaks that the owners of the data found in it, with begin, end, machine and mostly a rate"
+# No file in configs/records/: the report keeps its copy of the record.
+records: []
+unit: ppm, and kg/h for the rates
+carrier: Table
+place: "Appalachian Basin, United States"
+years: "21 August to 31 October 2023"
+size: "102,460 minutes, and 307 leaks"
+source: "Continuous monitoring sensors at a working oil and gas site"
+reference: {text: "Daniels, Jia and Hammerling 2024, Environmental Science & Technology Letters", url: "https://doi.org/10.1021/acs.estlett.4c00687"}
+get: {text: "CMS-durations on GitHub", url: "https://github.com/wsdaniels/CMS-durations"}
+used: []
+trap: >-
+  The sensors see a leak only when the wind brings it. One long leak can stand in the list as several short ones, and that looks like a memory.

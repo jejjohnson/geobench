@@ -1,0 +1,1778 @@
+schema: '2.0'
+stages:
+  fit_drift:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_drift.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/site.npz
+      hash: md5
+      md5: 7a00193b1e1e9166a918a26562546c3b
+      size: 331883
+    - path: fit_after.py
+      hash: md5
+      md5: cad74fb78eeb54d9324d96cad79f75d8
+      size: 10358
+    - path: fit_drift.py
+      hash: md5
+      md5: 23b930fe600fab85f74fbe90973adda9
+      size: 16407
+    - path: fit_memory.py
+      hash: md5
+      md5: b95445239a177ef26237644fa08c629e
+      size: 6635
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_after:
+          seed: 274
+          step: 10
+          fades:
+          - 0.25
+          - 120.0
+          - 25
+          effects:
+          - 0.01
+          - 10.0
+          - 61
+          begin: 0.3
+          rounds:
+            free: 300
+            fixed: 40
+          blocks: 10
+          made:
+            sites: 40
+            busier: 2.0
+            fewest: 4
+            effects:
+            - 0.0
+            - 0.5
+            fade: 3.0
+            spell: 5.0
+          after:
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+        fit_drift:
+          seed: 275
+          step: 60
+          states:
+            reach: 3.5
+            points: 101
+          lasts:
+          - 0.125
+          - 32.0
+          - 9
+          spreads:
+          - 0.25
+          - 4.0
+          - 9
+          drifting:
+            levels:
+            - -5.0
+            - 0.6
+            - 0.25
+            effects:
+              low: 0.25
+              high: 3.0
+              many: 6
+            fades:
+            - 1.0
+            - 3.0
+            - 9.0
+            - 27.0
+            - 81.0
+          steady:
+            levels:
+            - -3.0
+            - 0.55
+            - 0.1
+            effects:
+              low: 0.05
+              high: 3.0
+              many: 20
+            fades:
+              low: 0.5
+              high: 120.0
+              many: 14
+          blocks: 10
+          windows:
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 7.0
+          - 14.0
+          ahead:
+            hours: 24
+            back: 7
+            more: 0.5
+          drawn: 6
+          made: 200
+          fewest: 10
+          alike:
+          - 0.6
+          - 1.6
+          contests: 40
+          without: 40
+        fit_memory:
+          seed: 272
+          draws: 400
+          ages:
+          - 0.0
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+          blocks: 10
+          shapes:
+          - 0.2
+          - 6.0
+          least: 0.0167
+          quiet:
+          - 0.0
+          - 1.0
+          - 6.0
+          - 24.0
+          - 72.0
+          shift: 8.0
+          fewest: 3
+          points: 60
+          looks:
+            shapes:
+            - 0.5
+            - 1.0
+            - 3.0
+            pause: 20.0
+            spell: 4.0
+            gaps:
+            - 1.0
+            - 2.0
+            - 4.0
+            - 8.0
+            - 16.0
+            - 24.0
+            - 48.0
+            - 120.0
+            step: 0.05
+            cycles: 20000
+            sure: 20
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: fits/drift.json
+      hash: md5
+      md5: 4da12fbdbbf06d4794f690360a038e39
+      size: 69157
+  fit_after:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_after.py
+    deps:
+    - path: ../../src/geobench/tutorials/runs.py
+      hash: md5
+      md5: 91be0c488ddb35dc0d31c9fdddc62382
+      size: 3668
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/site.npz
+      hash: md5
+      md5: 7a00193b1e1e9166a918a26562546c3b
+      size: 331883
+    - path: fit_after.py
+      hash: md5
+      md5: cad74fb78eeb54d9324d96cad79f75d8
+      size: 10358
+    - path: fit_memory.py
+      hash: md5
+      md5: b95445239a177ef26237644fa08c629e
+      size: 6635
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_after:
+          seed: 274
+          step: 10
+          fades:
+          - 0.25
+          - 120.0
+          - 25
+          effects:
+          - 0.01
+          - 10.0
+          - 61
+          begin: 0.3
+          rounds:
+            free: 300
+            fixed: 40
+          blocks: 10
+          made:
+            sites: 40
+            busier: 2.0
+            fewest: 4
+            effects:
+            - 0.0
+            - 0.5
+            fade: 3.0
+            spell: 5.0
+          after:
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+        fit_memory:
+          seed: 272
+          draws: 400
+          ages:
+          - 0.0
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+          blocks: 10
+          shapes:
+          - 0.2
+          - 6.0
+          least: 0.0167
+          quiet:
+          - 0.0
+          - 1.0
+          - 6.0
+          - 24.0
+          - 72.0
+          shift: 8.0
+          fewest: 3
+          points: 60
+          looks:
+            shapes:
+            - 0.5
+            - 1.0
+            - 3.0
+            pause: 20.0
+            spell: 4.0
+            gaps:
+            - 1.0
+            - 2.0
+            - 4.0
+            - 8.0
+            - 16.0
+            - 24.0
+            - 48.0
+            - 120.0
+            step: 0.05
+            cycles: 20000
+            sure: 20
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: fits/after.json
+      hash: md5
+      md5: fce76dc95844eaa5efbcf44a3bc92a7d
+      size: 51330
+  fit_hour:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_hour.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/landfills.csv
+      hash: md5
+      md5: b6508e6637caa6b3981feb4ffc5e90ad
+      size: 125764
+    - path: data/site.npz
+      hash: md5
+      md5: 7a00193b1e1e9166a918a26562546c3b
+      size: 331883
+    - path: fit_hour.py
+      hash: md5
+      md5: b0c7dce604c96bf20263709194e86271
+      size: 8443
+    - path: landfills.py
+      hash: md5
+      md5: 303dfec8278dcdf32bbee390c60b0123
+      size: 1285
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_hour:
+          seed: 271
+          draws: 2000
+          bins: 24
+          strong:
+          - 0.0
+          - 0.1
+          - 0.3
+          - 1.0
+          shown: 0.3
+          morning:
+          - 8
+          - 10
+          passes:
+            one:
+            - 10.5
+            two:
+            - 10.5
+            - 13.5
+            half_a_day:
+            - 10.5
+            - 22.5
+          sun: 10.5
+          near: 0.5
+          east: -80.0
+          halves:
+            night:
+            - 0
+            - 6
+            afternoon:
+            - 12
+            - 18
+          amplitudes: 99
+          landfills:
+            noon: 11.5
+            tropics: 23.5
+            hemisphere: 0.5
+            wind: 3.0
+            months: 12
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: fits/hour.json
+      hash: md5
+      md5: 4ad0e0f821298d8bef9dd5080afa9e59
+      size: 24107
+  fit_memory:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_memory.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/site.npz
+      hash: md5
+      md5: 7a00193b1e1e9166a918a26562546c3b
+      size: 331883
+    - path: fit_memory.py
+      hash: md5
+      md5: b95445239a177ef26237644fa08c629e
+      size: 6635
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_memory:
+          seed: 272
+          draws: 400
+          ages:
+          - 0.0
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+          blocks: 10
+          shapes:
+          - 0.2
+          - 6.0
+          least: 0.0167
+          quiet:
+          - 0.0
+          - 1.0
+          - 6.0
+          - 24.0
+          - 72.0
+          shift: 8.0
+          fewest: 3
+          points: 60
+          looks:
+            shapes:
+            - 0.5
+            - 1.0
+            - 3.0
+            pause: 20.0
+            spell: 4.0
+            gaps:
+            - 1.0
+            - 2.0
+            - 4.0
+            - 8.0
+            - 16.0
+            - 24.0
+            - 48.0
+            - 120.0
+            step: 0.05
+            cycles: 20000
+            sure: 20
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: fits/memory.json
+      hash: md5
+      md5: f181684241ee1d48162964c2e91df747
+      size: 9746
+  fit_switch:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_switch.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/site.npz
+      hash: md5
+      md5: 7a00193b1e1e9166a918a26562546c3b
+      size: 331883
+    - path: fit_switch.py
+      hash: md5
+      md5: 65faf16abcd54006a5320df3d05344bb
+      size: 5890
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_switch:
+          seed: 273
+          lags:
+          - 0.0167
+          - 0.25
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 6.0
+          - 8.0
+          - 12.0
+          - 18.0
+          - 24.0
+          - 36.0
+          - 48.0
+          - 72.0
+          blocks: 2.0
+          draws: 1000
+          begin: 0.37
+          day: 25.0
+          plans:
+            once:
+            - 20
+            - 1
+            - 0.0
+            four:
+            - 5
+            - 4
+            - 2.0
+            crowd:
+            - 5
+            - 4
+            - 0.15
+          records: 200
+          fit:
+            warmup: 300
+            samples: 300
+            begins: 2.5
+            stops: 4.0
+            wide: 1.4
+            sure: 0.999
+          effective:
+            looks: 20
+            gaps:
+            - 0.1
+            - 0.25
+            - 0.5
+            - 1.0
+            - 2.0
+            - 4.0
+            - 8.0
+            - 16.0
+            - 24.0
+            - 48.0
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: fits/switch.json
+      hash: md5
+      md5: df2b01f26a99b5707e23c90e9ff42508
+      size: 32115
+  fit_between:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python fit_between.py
+    deps:
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: data/landfills.csv
+      hash: md5
+      md5: b6508e6637caa6b3981feb4ffc5e90ad
+      size: 125764
+    - path: fit_between.py
+      hash: md5
+      md5: 1e7aa0c8bfe125594a97de173d5e4061
+      size: 10090
+    - path: landfills.py
+      hash: md5
+      md5: 303dfec8278dcdf32bbee390c60b0123
+      size: 1285
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_between:
+          seed: 276
+          site: 4
+          lasts:
+          - 0.5
+          - 512.0
+          - 21
+          spreads:
+          - 0.05
+          - 1.6
+          - 21
+          faults:
+          - 0.5
+          - 2.0
+          - 13
+          others:
+            plumes: 10
+            seen: 0.8
+          ahead:
+          - 0.5
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 14
+          - 21
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          draws: 1000
+          step: 1.0
+          shown: 3
+          few:
+            passes:
+            - 6
+            - 12
+            - 24
+            - 48
+            years: 400
+            span: 365
+            bunch: 60
+            draws: 200
+          loose: 10000.0
+          still: 1e-06
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: fits/between.json
+      hash: md5
+      md5: 255ce7a6a342f2649cc7fba0f90f0179
+      size: 116476
+  fit_many:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks uv run --locked python 
+      fit_many.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: fit_many.py
+      hash: md5
+      md5: 551cfb9d965f00e84a1938741a112834
+      size: 10719
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_many:
+          seed: 278
+          cut: 8
+          apart: 0.0417
+          usual:
+          - 0.02
+          - 0.9
+          - 89
+          alike:
+          - 0.3
+          - 3000.0
+          - 96
+          spreads:
+          - 0.05
+          - 2.0
+          - 79
+          top: 20
+          draws: 2000
+          made:
+            sources: 300
+            visits: 3
+            repeats: 300
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/many.json
+      hash: md5
+      md5: 33485310b4a8bb08ba388829d6ae6dc2
+      size: 73602
+  fit_found:
+    cmd: env PYTHONPATH=../../src:../xev-permian-looks uv run --locked python 
+      fit_found.py
+    deps:
+    - path: ../../data/raw/permian_looks/plume_download_1.csv
+      hash: md5
+      md5: 519c07c78badcd3c3172e50dbf54fa68
+      size: 1718692
+    - path: ../../data/raw/permian_looks/plume_download_2.csv
+      hash: md5
+      md5: 7a33699e3d1e738887c26adfc8751692
+      size: 723167
+    - path: ../../data/raw/permian_looks/sources_2024_perm.json
+      hash: md5
+      md5: 844fca802d61a153b59ce9d508628f3c
+      size: 1346016
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../../src/geobench/worlds/observers/looks.py
+      hash: md5
+      md5: e59d3bce84d44138357007e64c98d2b1
+      size: 4111
+    - path: ../xev-permian-looks/looks.py
+      hash: md5
+      md5: 7408f3c40e66e6e5de15e63deeb80bad
+      size: 5094
+    - path: data/site.npz
+      hash: md5
+      md5: 7a00193b1e1e9166a918a26562546c3b
+      size: 331883
+    - path: fit_found.py
+      hash: md5
+      md5: b5cf1bf9eae9deed4928be16b8e8bbe6
+      size: 6554
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_found:
+          seed: 277
+          sites: 200000
+          looks: 10
+          share: 0.1
+          counts:
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 15
+          - 20
+          - 30
+          - 50
+          - 70
+          - 100
+          mixed:
+          - 0.5
+          - 4.5
+          likelihood:
+            sites: 4000
+            shares:
+            - 0.02
+            - 0.3
+            - 141
+            fast: 50.0
+          gas_site:
+            gap: 25.0
+            lags:
+            - 0.25
+            - 0.5
+            - 1
+            - 2
+            - 4
+            - 8
+            - 12
+            - 24
+            - 48
+            - 72
+            - 120
+            - 168
+            - 240
+          permian:
+            cuts:
+            - 5
+            - 8
+            - 11
+            lags:
+            - 0.0
+            - 0.05
+            - 1.5
+            - 5.0
+            - 10.0
+            - 18.0
+          draws: 1000
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+      ../../configs/reports/xev-permian-looks.yaml:
+        looks:
+          kept:
+          - publish_ready
+          - valid
+          grouped_within_m: 250
+          reference_wind: 3.0
+          minutes_apart: 36
+          parts: 4
+          range:
+          - 0.05
+          - 0.5
+          - 0.95
+    outs:
+    - path: fits/found.json
+      hash: md5
+      md5: 6850c461fe273c51e5b4a419b27a2403
+      size: 5155
+  draw_same_hour:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_same_hour.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_same_hour.py
+      hash: md5
+      md5: 3f530282993143ae3034f7762227c3c2
+      size: 493
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fits/hour.json
+      hash: md5
+      md5: 4ad0e0f821298d8bef9dd5080afa9e59
+      size: 24107
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: same_hour.js
+      hash: md5
+      md5: 05862efa974d0ca3347201e70a5f13e5
+      size: 5468
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    outs:
+    - path: ../../docs/apps/browser/data/methane-same-hour
+      hash: md5
+      md5: d7f4eef36baa6dcd7c796136275e8574.dir
+      size: 221325
+      nfiles: 6
+    - path: html/same_hour
+      hash: md5
+      md5: d7f4eef36baa6dcd7c796136275e8574.dir
+      size: 221325
+      nfiles: 6
+  draw_recharge:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_recharge.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_recharge.py
+      hash: md5
+      md5: edab09904cdb93f97d52c63eaef783f7
+      size: 827
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fit_memory.py
+      hash: md5
+      md5: b95445239a177ef26237644fa08c629e
+      size: 6635
+    - path: fits/after.json
+      hash: md5
+      md5: fce76dc95844eaa5efbcf44a3bc92a7d
+      size: 51330
+    - path: fits/memory.json
+      hash: md5
+      md5: f181684241ee1d48162964c2e91df747
+      size: 9746
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: recharge.js
+      hash: md5
+      md5: ff330d57208b387ae88bbc2b29419ebf
+      size: 6263
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_memory:
+          seed: 272
+          draws: 400
+          ages:
+          - 0.0
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          - 16.0
+          - 32.0
+          - 64.0
+          blocks: 10
+          shapes:
+          - 0.2
+          - 6.0
+          least: 0.0167
+          quiet:
+          - 0.0
+          - 1.0
+          - 6.0
+          - 24.0
+          - 72.0
+          shift: 8.0
+          fewest: 3
+          points: 60
+          looks:
+            shapes:
+            - 0.5
+            - 1.0
+            - 3.0
+            pause: 20.0
+            spell: 4.0
+            gaps:
+            - 1.0
+            - 2.0
+            - 4.0
+            - 8.0
+            - 16.0
+            - 24.0
+            - 48.0
+            - 120.0
+            step: 0.05
+            cycles: 20000
+            sure: 20
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: ../../docs/apps/browser/data/methane-recharge
+      hash: md5
+      md5: 7b28b79c3e7fb55c6d245cfc615d7121.dir
+      size: 202391
+      nfiles: 6
+    - path: html/recharge
+      hash: md5
+      md5: 7b28b79c3e7fb55c6d245cfc615d7121.dir
+      size: 202391
+      nfiles: 6
+  draw_on_and_off:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_on_and_off.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_on_and_off.py
+      hash: md5
+      md5: 55fc39a3270d3ecc9a25b4d6b791e6ed
+      size: 552
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fits/switch.json
+      hash: md5
+      md5: df2b01f26a99b5707e23c90e9ff42508
+      size: 32115
+    - path: on_and_off.js
+      hash: md5
+      md5: 7b7752c9ad4874dd39ee30a5f0a2eb21
+      size: 4640
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    outs:
+    - path: ../../docs/apps/browser/data/methane-on-and-off
+      hash: md5
+      md5: d73f5cf3c251664a805e2d85417a58ca.dir
+      size: 157389
+      nfiles: 5
+    - path: html/on_and_off
+      hash: md5
+      md5: d73f5cf3c251664a805e2d85417a58ca.dir
+      size: 157389
+      nfiles: 5
+  draw_one_sets_off:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_one_sets_off.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_one_sets_off.py
+      hash: md5
+      md5: cceb33f48de7687e41df8d5b2ce744a7
+      size: 958
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fits/after.json
+      hash: md5
+      md5: fce76dc95844eaa5efbcf44a3bc92a7d
+      size: 51330
+    - path: one_sets_off.js
+      hash: md5
+      md5: 86e407e4a38d06cce46a5b7041827e57
+      size: 5261
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: ../../docs/apps/browser/data/methane-one-sets-off
+      hash: md5
+      md5: 7abeae2048131ea8bb3f304ddcfe20ba.dir
+      size: 154737
+      nfiles: 5
+    - path: html/one_sets_off
+      hash: md5
+      md5: 7abeae2048131ea8bb3f304ddcfe20ba.dir
+      size: 154737
+      nfiles: 5
+  draw_drifting_rate:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_drifting_rate.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_drifting_rate.py
+      hash: md5
+      md5: efccd04cf578e2c16802ee9f65a47aa1
+      size: 887
+    - path: drifting_rate.js
+      hash: md5
+      md5: 6378d7d3420087388f966389221769ff
+      size: 7430
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fits/drift.json
+      hash: md5
+      md5: 4da12fbdbbf06d4794f690360a038e39
+      size: 69157
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    outs:
+    - path: ../../docs/apps/browser/data/methane-drifting-rate
+      hash: md5
+      md5: 6f4c0f6e67a403116572faf66ed3d3e1.dir
+      size: 337788
+      nfiles: 7
+    - path: html/drifting_rate
+      hash: md5
+      md5: 6f4c0f6e67a403116572faf66ed3d3e1.dir
+      size: 337788
+      nfiles: 7
+  draw_between_passes:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python 
+      draw_between_passes.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../../src/geobench/tutorials/settings.py
+      hash: md5
+      md5: c718061a4bf5f8b644c5425223b72e01
+      size: 1505
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: between_passes.js
+      hash: md5
+      md5: 26bbc1f38a3cf05c19333e3ef3362803
+      size: 4453
+    - path: draw_between_passes.py
+      hash: md5
+      md5: 60e33f97b3ecd4f0b593677d9f741b66
+      size: 655
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fit_between.py
+      hash: md5
+      md5: 1e7aa0c8bfe125594a97de173d5e4061
+      size: 10090
+    - path: fits/between.json
+      hash: md5
+      md5: 255ce7a6a342f2649cc7fba0f90f0179
+      size: 116476
+    - path: landfills.py
+      hash: md5
+      md5: 303dfec8278dcdf32bbee390c60b0123
+      size: 1285
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: site_record.py
+      hash: md5
+      md5: cf8fac9f9bd169ffb857d73312e00a25
+      size: 2824
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    params:
+      ../../configs/reports/ftm-memory.yaml:
+        fit_between:
+          seed: 276
+          site: 4
+          lasts:
+          - 0.5
+          - 512.0
+          - 21
+          spreads:
+          - 0.05
+          - 1.6
+          - 21
+          faults:
+          - 0.5
+          - 2.0
+          - 13
+          others:
+            plumes: 10
+            seen: 0.8
+          ahead:
+          - 0.5
+          - 1
+          - 2
+          - 3
+          - 5
+          - 7
+          - 10
+          - 14
+          - 21
+          - 30
+          - 45
+          - 60
+          - 90
+          - 120
+          - 180
+          draws: 1000
+          step: 1.0
+          shown: 3
+          few:
+            passes:
+            - 6
+            - 12
+            - 24
+            - 48
+            years: 400
+            span: 365
+            bunch: 60
+            draws: 200
+          loose: 10000.0
+          still: 1e-06
+        site_record:
+          behind: 4
+          hidden: 5
+          rest: 30
+          level: 0.9
+    outs:
+    - path: ../../docs/apps/browser/data/methane-between-passes
+      hash: md5
+      md5: 4d5274e1600dc87c9893bf6cba16ad9d.dir
+      size: 199671
+      nfiles: 5
+    - path: html/between_passes
+      hash: md5
+      md5: 4d5274e1600dc87c9893bf6cba16ad9d.dir
+      size: 199671
+      nfiles: 5
+  draw_found_leaking:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_found_leaking.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_found_leaking.py
+      hash: md5
+      md5: 30b3c2aa9d0bf344482b81797fdf3c6b
+      size: 409
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fits/found.json
+      hash: md5
+      md5: 6850c461fe273c51e5b4a419b27a2403
+      size: 5155
+    - path: found_leaking.js
+      hash: md5
+      md5: f5c2b4315acfba8f5f987d60daebb6a3
+      size: 4190
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    outs:
+    - path: ../../docs/apps/browser/data/methane-found-leaking
+      hash: md5
+      md5: c9e65052bf53a2dd0c53fa789cf9bd8b.dir
+      size: 150072
+      nfiles: 5
+    - path: html/found_leaking
+      hash: md5
+      md5: c9e65052bf53a2dd0c53fa789cf9bd8b.dir
+      size: 150072
+      nfiles: 5
+  draw_many_sites:
+    cmd: env PYTHONPATH=../../src:. uv run --locked python draw_many_sites.py
+    deps:
+    - path: ../../src/geobench/tutorials/digits.py
+      hash: md5
+      md5: 5fe6a56fc03f676de6cf6b61b9747479
+      size: 799
+    - path: ../../src/geobench/tutorials/figures.py
+      hash: md5
+      md5: 114ed18332c50315718a2e22e12ad78a
+      size: 6811
+    - path: ../../src/geobench/tutorials/pages.py
+      hash: md5
+      md5: f54403b528d628be18533429e11d2309
+      size: 1692
+    - path: ../ftm-advanced-filters/figures.py
+      hash: md5
+      md5: ad91cbc96171570d20a440176c86c6c3
+      size: 2236
+    - path: ../ftm-advanced-filters/kit.js
+      hash: md5
+      md5: eb9ee7948be0058e1d98badaf8c3ac36
+      size: 6028
+    - path: ../ftm-beer-lambert/light.js
+      hash: md5
+      md5: 95d9d1c6fa00d110359d326ce943db33
+      size: 2562
+    - path: ../ftm-matched-filter/maps.js
+      hash: md5
+      md5: c718a7decf4dcd00fb3ccde710cf33d6
+      size: 1976
+    - path: ../ftm-persistency/looks.js
+      hash: md5
+      md5: 13b9bbc4d7caf5acf51123454c4f303b
+      size: 2576
+    - path: ../gp-four-forms/start.css
+      hash: md5
+      md5: da978f8626170ce8976f7eb42b0ed086
+      size: 2904
+    - path: ../gp-four-forms/start.js
+      hash: md5
+      md5: 3268aa84dfc12d4384eda134f5cddd8f
+      size: 42605
+    - path: ../gp-many-functions/many.js
+      hash: md5
+      md5: 5c7e8658740d14d25d0fe0312801bab7
+      size: 30780
+    - path: ../gp-red-tide/zoo.js
+      hash: md5
+      md5: 050675c4421c28db86a51a797b41cf00
+      size: 23852
+    - path: ../xev-seville-hottest-day/seville.js
+      hash: md5
+      md5: 5d23fe4f703998a45af6e9d07e19b3db
+      size: 15234
+    - path: draw_many_sites.py
+      hash: md5
+      md5: d65bb604ca31500bbef1279d206d3fed
+      size: 418
+    - path: figuring.py
+      hash: md5
+      md5: ebe1d011d4b91fec6e6c216a9ffebf8d
+      size: 1297
+    - path: fits/many.json
+      hash: md5
+      md5: 33485310b4a8bb08ba388829d6ae6dc2
+      size: 73602
+    - path: many_sites.js
+      hash: md5
+      md5: 6dbde46fc48a9980941c2334aba3f5c7
+      size: 6103
+    - path: pyproject.toml
+      hash: md5
+      md5: e0f761a4aaf6e0011c9616c1edb86cdf
+      size: 2729
+    - path: uv.lock
+      hash: md5
+      md5: 932451d997bace682bce32609b9ced8a
+      size: 92932
+    outs:
+    - path: ../../docs/apps/browser/data/methane-many-sites
+      hash: md5
+      md5: 434436fc98076bae021f6cd99e26cd66.dir
+      size: 267465
+      nfiles: 5
+    - path: html/many_sites
+      hash: md5
+      md5: 434436fc98076bae021f6cd99e26cd66.dir
+      size: 267465
+      nfiles: 5

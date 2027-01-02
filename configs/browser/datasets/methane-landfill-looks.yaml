@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-landfill-looks
+name: Satellite looks at 151 landfills
+what: "The methane rate of each plume with its error and wind, and the looks that saw nothing"
+# No file in configs/records/: the report keeps its copy of the table.
+records: []
+unit: t/h
+carrier: Table
+place: "151 landfills on six continents"
+years: "2021 and 2022"
+size: "1,447 looks, 70 % of them with a plume"
+source: "The GHGSat satellites"
+reference: {text: "Dogniaux et al. 2025, Nature", url: "https://doi.org/10.1038/s41586-025-09683-8"}
+get: {text: "The table on Zenodo, CC BY-NC-SA 4.0", url: "https://zenodo.org/records/16641834"}
+used: []
+trap: >-
+  Each satellite of the fleet passes at its own hour, so a difference between morning and noon can also be one between two instruments.

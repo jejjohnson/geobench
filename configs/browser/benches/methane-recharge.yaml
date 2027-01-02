@@ -1,0 +1,22 @@
+# A page of a tutorial report. It asks: does the time since the last leak say when the next one comes?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-recharge
+problem: parameters-and-trends
+dataset: methane-gas-site
+name: "Leaks with memory: Weibull renewal"
+report: ftm-memory
+drawn_by: draw_recharge
+hidden: "Tenths of the record, and made leaks without a memory"
+seen: "The pauses between 257 leaks at five machines"
+rival: straight-line
+verdict: >-
+  Right after a leak the tanks leak again within eight hours with a chance of 64 %, and after three quiet days with 23 %: the shape of their pauses is 0.61 (0.55 to 0.71), where 1 is no memory. It gains 24 nats on hidden days, and at the other four machines 4 or less. Made leaks without a memory give 1.0 (0.8 to 1.2). No machine fills up like a geyser.
+# The figures of the page, by the name of their file: the stage `draw_recharge` writes them for this page.
+figures:
+  shapes: "Three kinds of memory"
+  hazard: "The tanks forget, slowly"
+  machines: "Five machines"
+  quiet: "After a quiet spell"
+  looks: "What a satellite can tell"
+next: >-
+  The pressure in a tank beside its leaks.
