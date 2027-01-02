@@ -11,7 +11,8 @@ from geobench.tutorials.settings import read_settings
 
 sys.path.append(str(REPORTS / "ftm-planet-plumes"))
 
-import stack
+import stack  # isort: skip
+from stack import CONFIG as STACK  # isort: skip
 
 
 CONFIG = read_settings(__file__)
@@ -29,11 +30,11 @@ def passes(north, east):
     orbit, out = d["minute"] // CONFIG["orbit"], []
     for o in np.unique(orbit):
         m = orbit == o
-        near = np.hypot(*x[m].T) < stack.CONFIG["near"]
-        if near.sum() < stack.CONFIG["least"]:
+        near = np.hypot(*x[m].T) < STACK["near"]
+        if near.sum() < STACK["least"]:
             continue
         wind = np.array([d[n][m][near].mean() for n in ("east", "north")])
-        if np.hypot(*wind) < stack.CONFIG["calm"]:
+        if np.hypot(*wind) < STACK["calm"]:
             continue
         gas, minute = d["gas"][m], np.datetime64(int(d["minute"][m][0]), "m")
         day = str(minute.astype("datetime64[D]"))

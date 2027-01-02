@@ -21,8 +21,8 @@ stages:
       size: 7024309
     - path: fit_wide.py
       hash: md5
-      md5: 9f38c3b1ea1f9d0170302358eeb1f99a
-      size: 3225
+      md5: b3471ee62d42bd5096844cfcd630085f
+      size: 3268
     - path: pyproject.toml
       hash: md5
       md5: 3c1066aa046e21c94bd5b808db14a36d
