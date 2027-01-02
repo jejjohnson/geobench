@@ -39,10 +39,7 @@ if __name__ == "__main__":
             real=thin(f["real"]),
             knob=[thin(k) for k in f["knob"]],
             directions=thin(
-                {
-                    k: f["directions"][k]
-                    for k in ("after", "before", "moves")
-                },
+                {k: f["directions"][k] for k in ("after", "before", "moves")},
                 3,
             ),
         ),

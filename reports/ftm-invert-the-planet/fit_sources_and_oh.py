@@ -5,8 +5,7 @@ from dataclasses import replace
 from itertools import pairwise
 
 import numpy as np
-from fit_regions import rms
-from inverse import invert, prior, responses, unknowns, yearly
+from inverse import invert, prior, responses, seen, unknowns, yearly
 from run_responses import CONFIG as RUNS
 from trust import real
 from truth import known_world
@@ -25,6 +24,7 @@ from world import (
     weather,
 )
 
+from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
 
 
@@ -62,14 +62,6 @@ def with_oh(runs, p, shared=None):
     return replace(p, h=np.hstack([p.h, add]), b=b)
 
 
-def seen(runs, p):
-    """Which of all readings are in the problem."""
-    keys = runs["keys"] % 3312 // 72
-    sat = np.isin(keys, np.unique(p.site[p.sat].astype(int) // 72)) & p.sat.any()
-    flasks = np.isin(np.load(HERE / "fits/eyes.npz")["flask_site"], p.site[~p.sat])
-    return np.concatenate([sat, flasks])
-
-
 def two(p, q, cov, share):
     """The sum of all sources [Tg] and the strength of OH [% weaker, weighted with what
     it takes]: their values and covariance."""
@@ -91,7 +83,7 @@ def main():
     out["prior"] = base
     wide = with_oh(runs, p)
     weak = np.zeros(wide.h.shape[1])
-    weak[-16:] = CONFIG["weaker"]
+    weak[-taken.size :] = CONFIG["weaker"]
     signal = wide.h @ weak
 
     # the same readings from sources alone
@@ -100,7 +92,8 @@ def main():
     left = signal - p.h @ tq
     plain = p.h[:, :n] @ tq[:n]
     which = [k for k, name in enumerate(runs["names"]) if name.startswith("oh")]
-    column = runs["others_column"][which].sum(0) * CONFIG["weaker"] / 10
+    part = CONFIG["weaker"] / (100 * RUNS["weaker"])  # of what the runs have
+    column = runs["others_column"][which].sum(0) * part
     other = np.einsum("u,umrc->mrc", tq[:n], runs["column"])
     size = column.shape[1:]
     zonal = lambda f: f.mean(-1)
@@ -116,7 +109,7 @@ def main():
         sources=other,
         belts=dict(oh=zonal(column), sources=zonal(other), lat=ROWS),
         burden=dict(
-            oh=runs["others_burden"][which].sum(0) * CONFIG["weaker"] / 10,
+            oh=runs["others_burden"][which].sum(0) * part,
             sources=tq[:n] @ runs["burden"],
         ),
         size=size,
@@ -168,8 +161,8 @@ def main():
         fixed_sd=sd(a, fcov),
         free=before + aw @ free,
         free_sd=sd(aw, cov),
-        oh=free[-16:].reshape(4, 4),
-        oh_sd=np.sqrt(np.diag(cov))[-16:].reshape(4, 4),
+        oh=free[-taken.size :].reshape(taken.shape),
+        oh_sd=np.sqrt(np.diag(cov))[-taken.size :].reshape(taken.shape),
         misses=dict(
             fixed=dict(
                 sat=rms((p.y - p.h @ fixed)[p.sat]),
@@ -217,7 +210,7 @@ def main():
     )
     _, cov = invert(wide)
     add = np.zeros((1, len(cov)))
-    add[0, -16:] = share * taken.sum() / 100
+    add[0, -taken.size :] = share * taken.sum() / 100
     a2 = np.vstack([aw, add])  # the sources of the year, and what OH leaves   [Tg]
     after, vector = np.linalg.eigh(a2 @ cov @ a2.T)
     vector = vector[:, ::-1] * np.sign(vector[-1, ::-1])  # the widest first

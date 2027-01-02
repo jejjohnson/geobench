@@ -22,11 +22,13 @@ CONFIG = read_settings(__file__)
 
 
 def onto_boxes(lat, lon, field):
-    """Sums of `field` (..., lat, lon) over our boxes   (..., 46, 72)."""
+    """Sums of `field` (..., lat, lon) over our boxes   (..., 46, 72). Each cell counts
+    as two halves, west and east, since our walls cut cells of one degree in two."""
     row = np.searchsorted(LAT, lat, "right") - 1
-    column = np.floor((lon + 182.5) / 5).astype(int) % 72
+    lon = lon[:, None] + (lon[1] - lon[0]) * np.array([-0.25, 0.25])
+    column = np.floor((lon.ravel() + 182.5) / 5).astype(int) % 72
     key = (row[:, None] * 72 + column).ravel()
-    flat = field.reshape(-1, key.size)
+    flat = np.repeat(field / 2, 2, -1).reshape(-1, key.size)
     return np.stack([np.bincount(key, f, 3312) for f in flat]).reshape(
         *field.shape[:-2], 46, 72
     )

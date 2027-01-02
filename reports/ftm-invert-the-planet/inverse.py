@@ -88,6 +88,14 @@ def problem(runs, product="blended", sees="low", offsets=True):
     )
 
 
+def seen(runs, p):
+    """Which of all readings are in the problem."""
+    rows = runs["keys"] % 3312 // 72
+    sat = np.isin(rows, np.unique(p.site[p.sat].astype(int) // 72))
+    flasks = np.isin(np.load(HERE / "fits/eyes.npz")["flask_site"], p.site[~p.sat])
+    return np.concatenate([sat, flasks])
+
+
 def invert(p):
     """The closed answer: the departures, their covariance, and the gain's two parts."""
     weighted = p.h.T / p.r
@@ -119,6 +127,7 @@ __all__ = [
     "prior",
     "problem",
     "responses",
+    "seen",
     "unknowns",
     "yearly",
 ]

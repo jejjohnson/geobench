@@ -7,16 +7,13 @@ import numpy as np
 from inverse import ends, invert, prior, responses, yearly
 from trust import CONFIG as TRUST, alike, real, settled
 from truth import known_world
-from world import HERE, REGIONS, TG, field, month_sum, regions, save, unknowns
+from world import HERE, REGIONS, TG, field, month_sum, regions, save, sources, unknowns
 
+from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
-
-
-def rms(v, r=1.0):
-    return float(np.sqrt(np.mean(v**2 / r)))
 
 
 def score(p, q):
@@ -111,7 +108,7 @@ def main():
         whole_truth=prior().sum() + w["q"].sum(),
     )
     # worlds drawn from the beliefs: how often does a 90 % range hold the truth?
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(CONFIG["seed"])
     root, a = np.linalg.cholesky(p.b + 1e-12 * np.eye(len(q))), yearly(p)
     sd, held = out["known"]["sd"], []
     gain = cov @ (p.h.T / p.r)
@@ -198,6 +195,8 @@ def main():
         out["lumped"][name]["real_misses"] = score(p, side @ fq)
     # another group's year, from flasks alone, soils and all
     theirs = np.load(HERE / "data/others.npz")["every"].sum(0) / TG
+    usual = sum(v.sum(0) for v in sources().values())
+    small = usual.sum() - prior().sum()  # what no region has a knob for
     soils = month_sum(field("soils")).sum(0)
     inside = [regions() == i for i in range(len(REGIONS))]
     mine = lambda v: [
@@ -212,7 +211,8 @@ def main():
         prior=mine(out["real"]["prior"]),
         sd=np.sqrt(np.diag(net @ cov @ net.T)),
         prior_sd=np.sqrt(np.diag(net @ p.b @ net.T)),
-        whole=[theirs.sum(), out["real"]["whole"]["found"] - soils.sum()],
+        whole=[theirs.sum(), out["real"]["whole"]["found"] + small - soils.sum()],
+        small=small,
     )
     for name in ("found", "prior"):
         gap = np.subtract(out["others"][name], out["others"]["theirs"])

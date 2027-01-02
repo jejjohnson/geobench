@@ -4,13 +4,16 @@
 from dataclasses import replace
 
 import numpy as np
-from fit_regions import rms, score, table
-from inverse import invert, prior, responses, unknowns, yearly
+from beliefs import far
+from fit_regions import score, table
+from inverse import ends, invert, prior, responses, unknowns, yearly
 from run_filter import CONFIG as RUN, taper, weights
 from trust import real
 from truth import known_world
 from world import COLUMNS, HERE, REGIONS, ROWS, regions, save, sources
 
+from geobench.tutorials.globe import on_globe
+from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
 
 
@@ -19,8 +22,7 @@ CONFIG = read_settings(__file__)
 
 def middles():
     """The middle of each unknown source, weighted with what comes out   (source, 2)."""
-    lat, lon = np.meshgrid(np.deg2rad(ROWS), np.deg2rad(COLUMNS), indexing="ij")
-    xyz = np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
+    xyz = np.moveaxis(on_globe(*np.meshgrid(ROWS, COLUMNS, indexing="ij")), -1, 0)
     out = []
     for kind, i in unknowns():
         v = (xyz * sources()[kind].sum(0) * (regions() == i)).sum((1, 2))
@@ -40,19 +42,12 @@ def places(p):
     return np.stack([p.lat, lon], 1)
 
 
-def far(a, b):
-    """Kilometres between places [deg]   (len(a), len(b))."""
-    (la, lo), (lb, lp) = np.deg2rad(a).T[:, :, None], np.deg2rad(b).T[:, None]
-    c = np.sin(la) * np.sin(lb) + np.cos(la) * np.cos(lb) * np.cos(lo - lp)
-    return 6371 * np.arccos(np.clip(c, -1, 1))
-
-
 def crowd_answer(rng, p, root, count, reach):
     """All readings at once, source by source: each source looks at the readings around
     it. The first air and the offsets are taken as settled."""
     size = len(reach) * 12
     members = rng.standard_normal((count, size)) @ root.T
-    members = (members - members.mean(0)) * np.sqrt(count / (count - 1))
+    members -= members.mean(0)
     shared = members @ p.h[:, :size].T
     found, spread = np.zeros(size), np.zeros((count, size))
     for n, r in enumerate(reach):
@@ -146,14 +141,17 @@ def main():
     there = np.stack([lat.ravel(), lon.ravel()], 1)
     out["ties"] = dict(maps=ties, apart=far(middles()[watch : watch + 1], there)[0])
 
-    # the long runs
-    a = yearly(p)
-    q, cov = invert(p)
-    known = replace(p, y=w["y"])
-    kq, kcov = invert(known)
-    out["real"] = table(p, q, cov)
-    out["real_sat"] = table(p, *invert(p.take(p.sat)))
-    out["known"] = dict(**table(known, kq, kcov), truth=prior().sum(1) + truth)
+    # the long runs, which see the satellite alone: so does the closed answer. In the
+    # known world they know the offsets, and the first air is that of the maps
+    a, few = yearly(p), p.take(p.sat)
+    q, cov = invert(few)
+    known = replace(p, y=w["y"] - p.h[:, size:] @ w["some"])
+    sure = few.b.copy()
+    belts = ends(p)[1]
+    sure[belts, belts] = 1e-12 * np.eye(belts.stop - belts.start)
+    kq, kcov = invert(replace(few, y=known.y[p.sat], b=sure))
+    out["real"] = table(few, q, cov)
+    out["known"] = dict(**table(few, kq, kcov), truth=prior().sum(1) + truth)
     out["runs"] = {}
     usual = prior()
     for name in RUN["runs"]:
@@ -185,6 +183,7 @@ def main():
                 misfit=f["misfit"][:, n],
             )
         runs_out["sd"] = members.sum(-1).std(0, ddof=1)
+        runs_out["sum_sd"] = float(members.sum((1, 2)).std(ddof=1))
         out["runs"][name] = runs_out
     out["misses"] = dict(
         known=dict(

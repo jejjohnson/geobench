@@ -10,7 +10,7 @@ hidden: "The corrected product of TROPOMI"
 seen: "The older product, and how bright the ground is"
 rival: straight-line
 verdict: >-
-  10 ppb too much over North Africa and the Middle East make 9 Tg of false sources and 10 Tg of false sinks downwind. The older product is 17 ppb lower than usual over the brightest ground, and an inversion with six knobs for brightness finds 16 without seeing the corrected data. It moves 40 Tg between the sources, 30 with these knobs. Stripes of 5.5 ppb in strips of 5 km fall to 1.7 at 160 km.
+  10 ppb too much over North Africa and the Middle East make 9 Tg of false sources and 10 Tg of false sinks downwind. The older product is 17 ppb lower than over land on average where the ground is brightest, and an inversion with six knobs for brightness finds 16 without seeing the corrected data. The older product changes the sources by 40 Tg in all, ups and downs together, and by 30 with these knobs. Stripes of 5.5 ppb in strips of 5 km are still 3.0 in strips of 40 km, where noise would be at 1.7.
 # The figures of the page, by the name of their file: the stage `draw_bright_deserts` writes them for this page.
 figures:
   bias: "A map of the ground in the gas"

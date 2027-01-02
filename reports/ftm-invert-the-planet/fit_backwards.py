@@ -3,13 +3,14 @@
 from dataclasses import replace
 
 import numpy as np
-from fit_regions import rms, score, table
+from fit_regions import score, table
 from inverse import ends, invert, prior, responses, unknowns, yearly
 from run_footprints import CONFIG as FEET
 from trust import real
 from truth import added, known_world
 from world import HERE, REGIONS, pattern, regions, save, sources
 
+from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
 
 
@@ -108,7 +109,7 @@ def main():
         out["rounds"][case] = dict(
             data=costs[:, 0, n],
             prior=costs[:, 1, n],
-            whole=before.sum() + path[:, n].sum((1, 2, 3)),
+            whole=[before.sum() + by_source(v[:, None]).sum() for v in path[:, n]],
         )
         mine = by_source(flux[n])
         row = table(t, answer, c)
@@ -120,7 +121,7 @@ def main():
             regions=row["found"],
             sd=row["sd"],
             prior_sd=row["prior_sd"],
-            whole=[float(before.sum() + flux[n].sum()), float(row["found"].sum())],
+            whole=[float((before + mine).sum()), float(row["found"].sum())],
             change=flux[n].sum((0, 1)),
             sat=rms(left[p.sat]),
             flasks=rms(left[~p.sat]),
@@ -128,6 +129,9 @@ def main():
             some=window["some"][n],
             some_regions=answer[len(jobs) * 12 :],
         )
+    # by source, how far the last two rounds still moved the answer
+    late = [by_source(path[k, 0][:, None]) for k in (-3, -1)]
+    out["moved"] = np.abs(late[1] - late[0])
     # the change after a few rounds, in Tg a year
     out["path"] = path[:, 0].sum(1)
     true = sum(more.values())

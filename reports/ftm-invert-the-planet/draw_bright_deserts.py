@@ -81,7 +81,7 @@ if __name__ == "__main__":
                 )
                 for s in f["stripes"]
             ],
-            wide=[5 * n for n in (1, 2, 4, 8, 16, 32, 64)],
+            wide=f["wide"],
             words=list(WORDS.values()),
         ),
         f["sources"],

@@ -92,8 +92,8 @@ class Crowd:
         return self.centred(np.stack(out, 1))
 
     def centred(self, v):
-        """Less the mean, with the spread that this costs put back."""
-        return (v - v.mean(0)) * np.sqrt(self.count / (self.count - 1))
+        """Less the mean."""
+        return v - v.mean(0)
 
     def ahead(self, flux):
         """The next half month: a part of each error stays, the rest is new."""
@@ -123,7 +123,7 @@ def usual_taps():
     return every["rest"] + every["wetlands"] - month_sum(field("soils"))
 
 
-def update(members, stories, shared, gap, trust, reach, spread):
+def update(members, stories, shared, gap, trust, reach):
     """Pull every box towards the looks around it. `members` (member, number, box) have
     mean zero, `stories` (story, number, box) are the means. `shared` (member, look) is
     what each member adds to the readings; `reach` (box, look) fades with distance."""
@@ -134,15 +134,13 @@ def update(members, stories, shared, gap, trust, reach, spread):
         mix, root = weights(shared[:, some], gap[:, some], trust * reach[b, some])
         old = members[:, :, b].copy()
         stories[:, :, b] += mix.T @ old
-        new = root @ old
-        before, after = old.std(0), new.std(0)
-        grow = 1 + spread * (before / np.maximum(after, 1e-30) - 1)
-        members[:, :, b] = new * np.where(before > 0, grow, 1)
+        members[:, :, b] = root @ old
 
 
 def main(name):
     job = {**CONFIG["usual"], **CONFIG["runs"][name]}
-    rng = np.random.default_rng(CONFIG["seed"])
+    # the crowd's own luck, and the errors of the known world, the same for every run
+    rng, errors = (np.random.default_rng([CONFIG["seed"], k]) for k in (0, 1))
     runs = responses()
     p = real(runs)
     winds, (warm, below) = load(), weather()
@@ -150,7 +148,9 @@ def main(name):
     e = np.load(HERE / "fits/eyes.npz")
     near = np.abs(air.ROWS[e["sat_box"] // 72]) <= BELIEFS["within"]
     day, box, sees = e["sat_day"][near], e["sat_box"][near], e["sat_sees_low"][near]
-    offset = tents(air.ROWS[box // 72]) @ settled(runs, p)["offsets"]
+    offset = (
+        tents(air.ROWS[box // 72]) @ settled(runs, p.take(p.sat))["offsets"]
+    )  # no flasks
     said = (e["sat_blended"] - e["sat_fixed_low"])[near] - offset
     trust = 1 / (2 * p.r[p.sat][0])  # a half month is trusted half as much as a month
     count, back = job["members"], job["lag"]
@@ -191,7 +191,7 @@ def main(name):
             value = np.einsum("glo,ol->go", part, sees[here]) * share[mine]
             np.add.at(seen.T, at[mine], value.T)
             np.add.at(told, at[mine], said[here] * share[mine])
-        noise = rng.standard_normal(len(boxes)) / np.sqrt(trust)
+        noise = errors.standard_normal(len(boxes)) / np.sqrt(trust)
         truth = np.stack([told - seen[last], seen[last + 1] + noise])
         gap = truth - seen[count:last]
         # one long vector for each box: its air, its flux now, and its flux before
@@ -201,9 +201,7 @@ def main(name):
         ).astype(float)
         members = pile(x[:count], flux, past_members[-back:] if back else [])
         stories = pile(x[count:last], mean, past_means[-back:] if back else [])
-        update(
-            members, stories, seen[:count], gap, trust, reach[:, boxes], job["spread"]
-        )
+        update(members, stories, seen[:count], gap, trust, reach[:, boxes])
         x[:count] = members[:, :29].reshape(count, 29, 46, 72)
         x[count:last] = stories[:, :29].reshape(-1, 29, 46, 72)
         x = jnp.asarray(x)

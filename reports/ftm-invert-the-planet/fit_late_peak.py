@@ -4,12 +4,12 @@
 from dataclasses import replace
 
 import numpy as np
-from fit_regions import rms
 from inverse import invert, prior, responses, unknowns
 from trust import real
 from truth import known_world
 from world import HERE, REGIONS, TG, field, month_sum, regions, save, sources, weather
 
+from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
 
 
@@ -67,9 +67,9 @@ def main():
         rest=[n for n in wet if REGIONS[jobs[n][1]] not in NORTH],
         world=wet,
     )
-    rng = np.random.default_rng(7)
-    draws = rng.multivariate_normal(q[:size], cov[:size, :size], 4000)
-    first = rng.multivariate_normal(np.zeros(size), p.b[:size, :size], 4000)
+    rng = np.random.default_rng(CONFIG["seed"])
+    draws = rng.multivariate_normal(q[:size], cov[:size, :size], CONFIG["draws"])
+    first = rng.multivariate_normal(np.zeros(size), p.b[:size, :size], CONFIG["draws"])
     out["groups"] = {}
     theirs = np.load(HERE / "data/others.npz")["ground"] / TG
     soils = month_sum(field("soils"))  # which they count with the wetlands
@@ -105,7 +105,7 @@ def main():
             warm=(warm * area)[:, box].sum(1) / area[:, box].sum(1) - 273.15,
             simple={
                 f"{k}:{late}": shape(breathe(area, warm, k, late)[:, box].sum(1), base)
-                for k in (1.0, 2.0, 3.0, 4.0)
+                for k in CONFIG["q10"]
                 for late in CONFIG["late"]
             },
         )

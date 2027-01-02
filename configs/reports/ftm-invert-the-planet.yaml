@@ -56,7 +56,7 @@ truth:
 
 run_filter:  # 33.3
   seed: 333
-  usual: {members: 32, radius: 1500.0, lag: 4, spread: 0.0}  # km at which the bell is down to a fifth; half months; share of the lost spread that is put back
+  usual: {members: 32, radius: 1500.0, lag: 4}  # km at which the bell is down to a fifth; half months
   runs:
     local: {}
     everywhere: {radius: 0}  # no bell
@@ -90,6 +90,7 @@ trust:  # of the measurements
 fit_regions:  # 33.1
   try: [1, 4, 10, 40, 160, 640]  # other values of `crowd`
   puffs: [[rest, east_asia], [rest, europe], [rest, south_america], [wetlands, tropical_africa]]  # a Tg of January, on the map
+  seed: 1
   worlds: 200  # drawn from the beliefs, to see how often a range holds the truth
 
 fit_sources_and_oh:  # 33.4
@@ -107,10 +108,15 @@ fit_bright_deserts:  # 33.5
   smooth: 21  # strips of the running median that is taken off
   fewest: 40  # pixels in a strip
   turns: [0, 30.5, 0.5]  # degrees at which the flight is looked for
-  wide: [1, 2, 4, 8, 16, 32, 64]  # strips that are put together
+  wide: [1, 2, 4, 8]  # strips that are put together; the running median has taken anything wider
+  repeats: 200  # of noise, for what luck does
+  drawn: 6000  # pixels on the page
+  seed: 5
 
 fit_late_peak:  # 33.6
-  q10: 2.0  # how much more gas at ten degrees more
+  q10: [1.0, 2.0, 3.0, 4.0]  # how much more gas at ten degrees more
+  seed: 7
+  draws: 4000  # of the answer, for the range of the peak
   late: [0, 1, 2]  # months by which the soil is behind the air
   warmth: [0, 40]  # degrees Celsius, in steps of one
   shift: 1  # month, the delay that we ask the satellite about

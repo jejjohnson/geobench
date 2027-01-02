@@ -2,8 +2,9 @@
 wetlands, other first air, a satellite with an offset, and noise."""
 
 import numpy as np
+from inverse import seen
 from run_responses import CONFIG as RUNS
-from world import HERE, REGIONS, field, month_sum, regions, unknowns
+from world import REGIONS, field, month_sum, regions, unknowns
 
 from geobench.tutorials.settings import read_settings
 
@@ -30,14 +31,8 @@ def known_world(runs, p, seed=None, noise=True):
     our maps for `unknowns()`   (unknown, month)."""
     rng = np.random.default_rng(CONFIG["seed"] if seed is None else seed)
     which = [n for n, name in enumerate(runs["names"]) if name.startswith("rival")]
-    sat = np.isin(runs["keys"] % 3312 // 72, np.unique(p.site[p.sat].astype(int) // 72))
-    flasks = np.isin(np.load(HERE / "fits/eyes.npz")["flask_site"], p.site[~p.sat])
-    clean = np.concatenate(
-        [
-            runs["others_low"][which].sum(0)[sat],
-            runs["others_flasks"][which].sum(0)[flasks],
-        ]
-    )
+    clean = [runs[f"others_{k}"][which].sum(0) for k in ("low", "flasks")]
+    clean = np.concatenate(clean)[seen(runs, p)]
     size = len(unknowns()) * 12
     some = rng.standard_normal(p.h.shape[1] - size) * np.sqrt(np.diag(p.b)[size:])
     y = clean + p.h[:, size:] @ some

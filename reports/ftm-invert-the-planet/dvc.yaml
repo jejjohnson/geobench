@@ -411,6 +411,7 @@ stages:
   run_window:
     cmd: env PYTHONPATH=../../src uv run --locked python run_window.py all known satellite
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -461,6 +462,7 @@ stages:
   run_filter_local:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py local
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -511,6 +513,7 @@ stages:
   run_filter_everywhere:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py everywhere
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -561,6 +564,7 @@ stages:
   run_filter_small:
     cmd: env PYTHONPATH=../../src uv run --locked python run_filter.py small
     deps:
+      - ../../src/geobench/tutorials/globe.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -611,6 +615,8 @@ stages:
   fit_regions:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_regions.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -660,6 +666,8 @@ stages:
   fit_backwards:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_backwards.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -716,6 +724,8 @@ stages:
   fit_local_filter:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_local_filter.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -771,6 +781,8 @@ stages:
   fit_sources_and_oh:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_sources_and_oh.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -780,7 +792,6 @@ stages:
       - ../ftm-around-the-planet/planet.py
       - beliefs.py
       - eyes.py
-      - fit_regions.py
       - fit_sources_and_oh.py
       - fits/eyes.npz
       - fits/responses_0.npz
@@ -812,7 +823,6 @@ stages:
       - ../../configs/reports/ftm-invert-the-planet.yaml:
           - beliefs
           - eyes
-          - fit_regions
           - fit_sources_and_oh
           - run_responses
           - trust
@@ -823,6 +833,8 @@ stages:
   fit_bright_deserts:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_bright_deserts.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -874,6 +886,8 @@ stages:
   fit_late_peak:
     cmd: env PYTHONPATH=../../src uv run --locked python fit_late_peak.py
     deps:
+      - ../../src/geobench/tutorials/globe.py
+      - ../../src/geobench/tutorials/runs.py
       - ../../src/geobench/tutorials/settings.py
       - ../ftm-around-the-planet/air.py
       - ../ftm-around-the-planet/burn.py
@@ -885,7 +899,6 @@ stages:
       - data/water.npz
       - eyes.py
       - fit_late_peak.py
-      - fit_regions.py
       - fits/eyes.npz
       - fits/responses_0.npz
       - fits/responses_1.npz
@@ -917,7 +930,6 @@ stages:
           - beliefs
           - eyes
           - fit_late_peak
-          - fit_regions
           - run_responses
           - trust
           - truth

@@ -4,12 +4,14 @@
 from dataclasses import replace
 
 import numpy as np
+from beliefs import tents
 from eyes import means
-from fit_regions import rms, whole
-from inverse import ends, invert, prior, problem, responses, unknowns, yearly
+from fit_regions import whole
+from inverse import ends, invert, prior, problem, responses, seen, unknowns, yearly
 from trust import real
 from world import HERE, REGIONS, ROWS, regions, save
 
+from geobench.tutorials.runs import rms
 from geobench.tutorials.settings import read_settings
 
 
@@ -20,14 +22,7 @@ def bright(p, runs):
     """How much light the ground throws back, for each of the satellite's readings."""
     e = np.load(HERE / "fits/eyes.npz")
     _, _, shine = means(e["sat_day"], e["sat_box"], e["sat_albedo"])
-    near = np.isin(
-        runs["keys"] % 3312 // 72, np.unique(p.site[p.sat].astype(int) // 72)
-    )
-    return shine[near]
-
-
-def tents(x, knots):
-    return np.stack([np.interp(x, knots, row) for row in np.eye(len(knots))], 1)
+    return shine[seen(runs, p)[: len(shine)]]
 
 
 def learning(p, shine):
@@ -49,9 +44,28 @@ def yearmean(p, v):
         return (np.bincount(box, v, 3312) / count).reshape(46, 72)
 
 
+def calm(v):
+    """A running median, which skips what is missing."""
+    half = CONFIG["smooth"] // 2
+    return np.array(
+        [np.nanmedian(v[max(0, i - half) : i + half + 1]) for i in range(len(v))]
+    )
+
+
+def wider(v):
+    """The typical height of what is left when neighbouring strips are put together."""
+    out = []
+    for n in CONFIG["wide"]:
+        some = v[: len(v) // n * n].reshape(-1, n).mean(1)
+        if np.isfinite(some).sum() > 1:
+            out.append(rms(some[np.isfinite(some)]))
+    return out
+
+
 def stripes():
     """Strips along the flight: what's left of each after the smooth part is gone."""
     file, out = np.load(HERE / "data/pixels.npz"), []
+    rng = np.random.default_rng(CONFIG["seed"])
     for day in file.files:
         lat, lon, *both = file[day].astype(float)
         x = (lon - lon.mean()) * 111.2 * np.cos(np.deg2rad(lat))
@@ -68,34 +82,23 @@ def stripes():
                 count = np.bincount(strip)
                 mean = np.bincount(strip, v) / np.maximum(count, 1)
                 mean[count < CONFIG["fewest"]] = np.nan
-                half = CONFIG["smooth"] // 2
-                calm = np.array(
-                    [
-                        np.nanmedian(mean[max(0, i - half) : i + half + 1])
-                        for i in range(len(mean))
-                    ]
-                )
-                left = mean - calm
+                left = mean - calm(mean)
                 if np.nanstd(left) > best[0]:
                     best = (
                         np.nanstd(left),
                         dict(turn=float(turn), strips=left, strip=strip),
                     )
             found[name] = best[1]
-        wide = {}
-        for name in found:
-            s = found[name]["strips"]
-            s = s[np.isfinite(s)]
-            wide[name] = [
-                rms(s[: len(s) // n * n].reshape(-1, n).mean(1))
-                for n in CONFIG["wide"]
-                if len(s) // n >= 2
-            ]
-            # what strips that don't know of each other would do
-            wide[name + "_chance"] = [rms(s) / np.sqrt(n) for n in CONFIG["wide"]][
-                : len(wide[name])
-            ]
-        keep = np.argsort(np.random.default_rng(5).random(len(lat)))[:6000]
+        wide = {name: wider(f["strips"]) for name, f in found.items()}
+        # what strips that don't know of each other would do, on the same way
+        holes = np.where(np.isfinite(found["operational"]["strips"]), 0, np.nan)
+        noise = [
+            (v := rng.standard_normal(len(holes)) + holes) - calm(v)
+            for _ in range(CONFIG["repeats"])
+        ]
+        luck = np.sqrt(np.mean([np.square(wider(v)) for v in noise], 0))
+        wide |= {f"{k}_chance": wide[k][0] * luck / luck[0] for k in found}
+        keep = np.argsort(rng.random(len(lat)))[: CONFIG["drawn"]]
         out.append(
             dict(
                 day=day,
@@ -248,6 +251,7 @@ def main():
         low=q[ends(p)[1]], full=full_q[ends(p)[1]], sd=np.sqrt(np.diag(cov))[ends(p)[1]]
     )
     out["stripes"] = stripes()
+    out["wide"] = [CONFIG["stripe"] * n for n in CONFIG["wide"]]  # km
     out["size"] = size
     save("bright_deserts", out)
     return out

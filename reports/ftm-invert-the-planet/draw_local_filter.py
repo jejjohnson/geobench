@@ -41,7 +41,7 @@ if __name__ == "__main__":
                 k: dict(real=part(v["real"]), known=part(v["known"]), sd=thin(v["sd"]))
                 for k, v in runs.items()
             },
-            real=thin(f["real_sat"]),
+            real=thin(f["real"]),
             known=thin(f["known"]),
         ),
         f["sources"],

@@ -11,8 +11,8 @@ import sys
 import time
 
 import numpy as np
-from beliefs import CONFIG as BELIEFS, in_space, in_time, sizes, tents
-from inverse import responses
+from beliefs import CONFIG as BELIEFS, in_space, in_time, sizes
+from inverse import ends, responses
 from trust import real  # the variances of 33.1
 from truth import known_world
 from window import CONFIG, Year
@@ -127,8 +127,7 @@ def main(cases):
 
 def root_diag(p):
     """One sigma of the first air and of the offsets."""
-    k = len(tents(np.zeros(1))[0]) + 7
-    return np.sqrt(np.diag(p.b)[-k:])
+    return np.sqrt(np.diag(p.b)[ends(p)[0].stop :])
 
 
 if __name__ == "__main__":

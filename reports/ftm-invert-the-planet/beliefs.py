@@ -6,20 +6,25 @@ from functools import lru_cache
 import numpy as np
 from world import COLUMNS, ROWS, field, maps, month_sum, regions, sources, unknowns
 
+from geobench.tutorials.globe import on_globe
 from geobench.tutorials.settings import read_settings
 
 
 CONFIG = read_settings(__file__)
 
 
+def far(a, b):
+    """How far places [degrees north, east] are from each other   [km], (a, b)."""
+    a, b = (on_globe(v[:, 0], v[:, 1]) for v in (a, b))
+    return 6371 * np.arccos(np.clip(a @ b.T, -1, 1))
+
+
 @lru_cache
 def apart():
-    """How far the boxes are from each other   [km], (3312, 3312)."""
-    lat, lon = (
-        np.deg2rad(v).ravel() for v in np.meshgrid(ROWS, COLUMNS, indexing="ij")
-    )
-    at = np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
-    return 6371 * np.arccos(np.clip(at.T @ at, -1, 1))
+    """The same for all pairs of boxes   (3312, 3312)."""
+    lat, lon = np.meshgrid(ROWS, COLUMNS, indexing="ij")
+    at = np.stack([lat.ravel(), lon.ravel()], 1)
+    return far(at, at)
 
 
 def sizes(kind):
@@ -54,10 +59,19 @@ def of_regions():
     return out.reshape(len(jobs) * 12, -1)
 
 
-def tents(lat):
-    """What an offset at each belt does to a column at `lat`   (len(lat), belts)."""
-    belts = CONFIG["belts"]
-    return np.stack([np.interp(lat, belts, row) for row in np.eye(len(belts))], 1)
+def tents(x, knots=CONFIG["belts"]):
+    """What one at each knot, with straight lines between them, does at `x`
+    (len(x), knots). The satellite's offsets have knots in latitude."""
+    return np.stack([np.interp(x, knots, row) for row in np.eye(len(knots))], 1)
 
 
-__all__ = ["CONFIG", "apart", "field", "maps", "month_sum", "of_regions", "tents"]
+__all__ = [
+    "CONFIG",
+    "apart",
+    "far",
+    "field",
+    "maps",
+    "month_sum",
+    "of_regions",
+    "tents",
+]

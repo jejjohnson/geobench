@@ -35,7 +35,7 @@ def settled(runs, p):
     """The closed answer for the first air and the satellite's offsets."""
     q, _ = invert(p)
     belts = ends(p)[1]
-    return dict(offsets=q[belts], start=q[belts.start - 7 : belts.start])
+    return dict(offsets=q[belts], start=q[ends(p)[0].stop : belts.start])
 
 
 def alike(p, left):

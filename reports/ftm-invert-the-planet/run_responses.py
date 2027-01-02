@@ -14,6 +14,7 @@ import numpy as np
 from eyes import means
 from straight import air, forward
 from world import (
+    CONFIG as WORLD,
     DAYS,
     HERE,
     MONTHS,
@@ -103,8 +104,7 @@ def others(loss_oh, below):
     starts.append(CONFIG["start"] * (1 - below[0]))
     names.append("start:above")
     ground = lambda f: PPB * f
-    every = ["wetlands", "cattle", "rice", "waste", "coal", "oil_gas", "other"]
-    every += ["fires", "termites", "seeps", "reservoirs"]
+    every = ["wetlands", *WORLD["taps"]]
     taps = [ground(sum(field(n) for n in every) - field("soils"))]
     taps += [np.zeros((12, 46, 72))] * (len(starts) - 1)
     for name, (more, less) in CONFIG["rivals"].items():
