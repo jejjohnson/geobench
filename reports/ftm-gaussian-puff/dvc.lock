@@ -715,10 +715,10 @@ stages:
           - 1200.0
           - 2400.0
           marks:
-          - 500.0
-          - 1000.0
-          - 2000.0
-          - 4000.0
+          - 495.0
+          - 1005.0
+          - 1995.0
+          - 4005.0
           made:
             count: 400
             seed: 402
@@ -757,8 +757,8 @@ stages:
     outs:
     - path: fits/paths.json
       hash: md5
-      md5: 8bdff4c33f658aa6a78d0fa5cab2f579
-      size: 32191
+      md5: 23cb582c271d54a9f686941dfa1523db
+      size: 32187
     - path: fits/pictures.npz
       hash: md5
       md5: 29b19ef182a091caa59f3b7e29298bcd
@@ -1462,8 +1462,8 @@ stages:
       size: 16122
     - path: fits/paths.json
       hash: md5
-      md5: 8bdff4c33f658aa6a78d0fa5cab2f579
-      size: 32191
+      md5: 23cb582c271d54a9f686941dfa1523db
+      size: 32187
     - path: fits/pictures.npz
       hash: md5
       md5: 29b19ef182a091caa59f3b7e29298bcd
@@ -1680,10 +1680,10 @@ stages:
           - 1200.0
           - 2400.0
           marks:
-          - 500.0
-          - 1000.0
-          - 2000.0
-          - 4000.0
+          - 495.0
+          - 1005.0
+          - 1995.0
+          - 4005.0
           made:
             count: 400
             seed: 402

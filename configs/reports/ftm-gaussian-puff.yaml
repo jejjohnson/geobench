@@ -69,7 +69,7 @@ fit_paths:  # 4.3
   memories: [50.0, 100.0, 200.0, 400.0]  # m: shared gusts with a memory that is given
   again: {minutes: [2, 5, 10, 15, 30], every: 0.05}  # minutes between two pictures; minutes, a step of the integral
   cuts: [1200.0, 2400.0]  # m: the simulated plumes, followed only so far
-  marks: [500.0, 1000.0, 2000.0, 4000.0]  # m: the swings in the table
+  marks: [495.0, 1005.0, 1995.0, 4005.0]  # m: the swings in the table, at the middles of pixels as in chapter 3
   made:  # our own pictures of the burst pipeline
     count: 400
     seed: 402
