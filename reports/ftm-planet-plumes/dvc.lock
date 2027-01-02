@@ -1244,8 +1244,8 @@ stages:
       size: 1583337
     - path: fit_cue.py
       hash: md5
-      md5: b52181bb84b7b5baa6a573e348d2224f
-      size: 7565
+      md5: d28dc616fcbd495a0adcbc3a45f1ff09
+      size: 7996
     - path: orbits.py
       hash: md5
       md5: 82a2f8d60e3fa922a712d702409c4d4d
@@ -1309,8 +1309,8 @@ stages:
     outs:
     - path: fits/cue.json
       hash: md5
-      md5: 5c9395423624d66123752f724cc90db1
-      size: 10143
+      md5: 62033e680307928d2823248b7da68f53
+      size: 10139
   draw_tip_and_cue:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_tip_and_cue.py
     deps:
@@ -1384,12 +1384,12 @@ stages:
       size: 1357
     - path: fit_cue.py
       hash: md5
-      md5: b52181bb84b7b5baa6a573e348d2224f
-      size: 7565
+      md5: d28dc616fcbd495a0adcbc3a45f1ff09
+      size: 7996
     - path: fits/cue.json
       hash: md5
-      md5: 5c9395423624d66123752f724cc90db1
-      size: 10143
+      md5: 62033e680307928d2823248b7da68f53
+      size: 10139
     - path: orbits.py
       hash: md5
       md5: 82a2f8d60e3fa922a712d702409c4d4d
@@ -1461,13 +1461,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-tip-and-cue
       hash: md5
-      md5: e744e0363c8017c57aec4e915c86f152.dir
-      size: 131714
+      md5: 73e8139b7f29ac584aa01307041c48ce.dir
+      size: 131726
       nfiles: 4
     - path: html/tip_and_cue
       hash: md5
-      md5: e744e0363c8017c57aec4e915c86f152.dir
-      size: 131714
+      md5: 73e8139b7f29ac584aa01307041c48ce.dir
+      size: 131726
       nfiles: 4
   draw_global_statistics:
     cmd: env PYTHONPATH=../../src uv run --locked python 

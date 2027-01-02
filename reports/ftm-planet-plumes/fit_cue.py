@@ -105,6 +105,16 @@ def hunt(t, rule, rng):
     return found
 
 
+def split(part, in_class, budget):
+    """How many of `budget` looks each class gets: a few each, and then always one more
+    where it takes most from the error of the total, as long as the class has places."""
+    few = CONFIG["few"]
+    of = np.repeat(np.arange(len(part)), in_class - few)
+    n = np.concatenate([np.arange(few, top) for top in in_class])
+    best = np.argsort(-part[of] / np.sqrt(n * (n + 1.0)))[: budget - few * len(part)]
+    return few + np.bincount(of[best], minlength=len(part))
+
+
 def census(t, rng):
     """The total of all places from one look at some of them, over the true total, for
     three ways to choose the places."""
@@ -128,8 +138,7 @@ def census(t, rng):
             weight = spread if name == "doubt" else np.ones(places)
             part = np.bincount(classes, weight, KINDS)
             total = 0.0
-            for c, share in enumerate(part / part.sum()):
-                n = int(np.clip(round(share * budget), CONFIG["few"], in_class[c]))
+            for c, n in enumerate(split(part, in_class, budget)):
                 pick = rng.permutation(np.flatnonzero(classes == c))[:n]
                 total += one[pick].mean() * in_class[c]
             row.append(total)
