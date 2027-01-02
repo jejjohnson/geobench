@@ -1,0 +1,68 @@
+# The settings of reports/ftm-particles, a section for each script (geobench.tutorials.settings reads them).
+
+particles:  # what every page reads the same way
+  station: {rate: 1500.0, wind: 3.0, height: 5.0}  # kg/h, m/s, m: the compressor station of the series, and the middle of its vents
+  ppm: 1503759.0  # parts per million of methane in a kg/m3, at 0.665 kg/m3
+
+fit_memory:  # 5.1
+  calm: 2.0  # m/s at 2 m: releases with less wind are shown apart
+  search: [1.0, 1.0e+5]  # m or s: the memories that are tried
+  redraws: {count: 2000, seed: 501, memory: 400, range: [0.05, 0.95]}  # of releases; the first 400 are fitted again for the memory
+  roughness: 0.008  # m: of the plain, for the letters
+  tuned: 400.0  # m: where somebody has tuned a walk, and asks it about the other arcs
+  steps: {size: 0.5, memory: 50.0, until: 600.0, tried: [10.0, 1.0, 0.1], count: 4000, seed: 502}  # m/s, s, s, s: three ways to take a step
+
+recipes:  # the gusts of the plain, and how a particle takes its steps
+  roughness: 0.008  # m
+  ground: 0.05  # m: where particles are turned back
+  day: 1000.0  # m: the top of the mixed air on a day, which nobody measured for the ten minutes
+  night: {share: 0.4, coriolis: 1.0e-4, least: 20.0}  # h = share √(u* L / f)   [m]
+  flexpart: {least: 30.0}  # s: the shortest memory up and down that FLEXPART allows
+  law: {kappa: 0.4, top: 0.02}  # the least share (1 − z/h) of the mixing that is left near the top
+  steady: 1.0e-5  # 1/m: 1/L of air that is neither warmed nor cooled from below
+  late: 0.01  # the share of particles that needn't come to the last arc
+  step: {share: 0.1, least: 0.05, most: 2.0, hop: 0.2}  # of the memory, s, s, and of the height (a walk)
+
+fit_mixed:  # 5.2, air that is mixed and must stay so
+  air: {star: 0.4, inverse: -0.05, height: 500.0}  # m/s, 1/m, m: a sunny day
+  schmidt: 0.64
+  count: 20000
+  times: [0.0, 300.0, 600.0, 1200.0]  # s
+  workers: 4
+  edges: [0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]  # of the height
+  seed: 511
+
+fit_plain:  # 5.2, the plain of 1956
+  count: 3000
+  most: 10000  # steps
+  window: [0.5, 0.75, 1.5, 1.5, 1.5]  # m: to each side of the samplers' height, for each arc
+  schmidt: [1.0, 0.64, 0.5]  # tried: the mixing of wind over the mixing of gas
+  shown: 0.64  # of these, in the figures and with other tops
+  walked: [1.0, 0.64]  # the same, for walks
+  tops: [500.0, 2000.0]  # m: other tops of the day's air
+  towers: {arc: 100.0, edges: [0.05, 1.0, 2.0, 3.0, 4.5, 6.0, 9.0, 12.0, 15.0, 20.0, 30.0], shown: ["20", "25", "58"]}  # m
+  workers: 4
+  seed: 512
+
+fit_count:  # 5.3
+  gusts: {size: [0.5, 0.5, 0.3], memory: [50.0, 50.0, 20.0]}  # m/s, s: along the wind, across it, upwards
+  step: 1.0  # s
+  until: 560.0  # s
+  pool: 160000  # particles, each followed alone
+  batch: 20000
+  at: [100.0, 300.0, 1000.0]  # m downwind
+  nose: {height: 2.0, size: [10.0, 10.0, 4.0]}  # m: a box on the ground with a nose in its middle
+  film: 660.0  # s: how long the leak has run in the live picture
+  pixel: 30.0  # m: of a satellite, all heights
+  sizes: [0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0]  # of the nose's box: wider and narrower boxes, and bells as wide as them
+  counts: [1000, 3000, 10000, 30000, 100000]
+  usual: 5000  # particles: plumax's default
+  wanted: [0.3, 0.1, 0.03]  # errors
+  tenth: 0.1  # the error that three ways to count are compared at
+  puff: 1.0  # memories: a particle becomes a puff that is so old
+  steps: [0.5, 2.0, 5.0, 10.0]  # s: other steps
+  other: 0.55  # m/s: gusts across the wind in the second run of a pair
+  integral: {points: 6000, far: 8.0}  # steps of the exact sum, and how many widths it goes past a box
+  few: 4  # batches, for the pair of runs and the other steps
+  check: 40  # groups that are counted for real
+  seed: 521
