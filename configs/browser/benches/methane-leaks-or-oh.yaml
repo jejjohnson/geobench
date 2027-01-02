@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: did the taps open, or did the drain clog?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-leaks-or-oh
+problem: parameters-and-trends
+dataset: methane-planet-years
+name: "More leaks or less OH? Why the growth is ambiguous"
+report: ftm-planet-boxes
+drawn_by: draw_leaks_or_oh
+hidden: "Nothing: the two stories can't be told apart from the level"
+seen: "The level, its carbon and methyl chloroform, 2000 to 2025"
+rival: straight-line
+verdict: >-
+  The level alone fits both stories equally well. With all three records a story with only OH is 32 nats behind, and the taps rose by 47 to 128 Tg while OH changed by −5 to +11 %.
+# The figures of the page, by the name of their file: the stage `draw_leaks_or_oh` writes them for this page.
+figures:
+  twins: "Two worlds, one curve"
+  told: "The record, told three ways"
+  cloud: "The ridge"
+  fading: "The gas that watched OH"
+  score: "Which story fits better"
+next: >-
+  A gas that replaces methyl chloroform, or satellites over the sea that see the glow of methane.
