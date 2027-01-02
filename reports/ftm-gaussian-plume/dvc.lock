@@ -1398,8 +1398,8 @@ stages:
       size: 5245
     - path: hot_gas.js
       hash: md5
-      md5: 9fd6736c1bccb27d9687928be173a64f
-      size: 6797
+      md5: 6928117dcc93e764e4a1c89953b823ae
+      size: 6799
     - path: plume.js
       hash: md5
       md5: a4f5d876d100589ad35a0ac650e8966e
@@ -1681,13 +1681,13 @@ stages:
     outs:
     - path: ../../docs/apps/browser/data/methane-hot-gas
       hash: md5
-      md5: 071e9c68e147b7e6c4019a6968d86c53.dir
-      size: 337742
+      md5: 2d46e77c80fb1d47be9f52fd6b413eef.dir
+      size: 337754
       nfiles: 6
     - path: html/hot_gas
       hash: md5
-      md5: 071e9c68e147b7e6c4019a6968d86c53.dir
-      size: 337742
+      md5: 2d46e77c80fb1d47be9f52fd6b413eef.dir
+      size: 337754
       nfiles: 6
   draw_wavy_axis:
     cmd: env PYTHONPATH=../../src uv run --locked python draw_wavy_axis.py
