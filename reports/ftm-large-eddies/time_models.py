@@ -3,7 +3,6 @@ when the machine does nothing else."""
 
 import json
 import os
-import time
 
 import jax
 import jax.numpy as jnp
@@ -16,6 +15,7 @@ from grid import HERE, save
 from make_eddies import BOX, CONFIG as RUN, air_of, begin, finer
 from transport import M, N, boxes, copy, fine_minute, on_boxes, swirls, truth
 
+from geobench.core.timing import best_seconds
 from geobench.tutorials.settings import read_settings
 
 
@@ -25,12 +25,7 @@ CONFIG = read_settings(__file__)
 def best(act):
     """The shortest of a few tries, after one that isn't counted."""
     act()
-    took = []
-    for _ in range(CONFIG["repeats"]):
-        began = time.perf_counter()
-        act()
-        took.append(time.perf_counter() - began)
-    return min(took)
+    return best_seconds(act, CONFIG["repeats"])
 
 
 def copies():

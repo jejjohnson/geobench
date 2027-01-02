@@ -76,11 +76,11 @@ if __name__ == "__main__":
         out[name]["rate"] = dict(mean=(mass * AIR["wind"] / rate).mean(0)[ahead], likely=np.quantile(mass * AIR["wind"] / rate, [0.1, 0.9], axis=0)[:, ahead])
         # a mean of a few pictures against the mean of all: the error along the axis and around it
         every = d["column"][:: CONFIG["apart"]].reshape(-1, rows, columns)
-        rng, whole = np.random.default_rng(0), gas.mean(0)
-        zone = slice(None), (along >= 300) & (along <= 3000)
+        rng, whole = np.random.default_rng(CONFIG["seed"]), gas.mean(0)
+        zone = slice(None), (along >= CONFIG["zone"][0]) & (along <= CONFIG["zone"][1])
         near = {}
         for n in CONFIG["few"]:
-            near[str(n)] = float(np.mean([np.sqrt(((every[rng.choice(len(every), n, replace=False)].mean(0) - whole)[zone] ** 2).sum() / (whole[zone] ** 2).sum()) for _ in range(50)]))
+            near[str(n)] = float(np.mean([np.sqrt(((every[rng.choice(len(every), n, replace=False)].mean(0) - whole)[zone] ** 2).sum() / (whole[zone] ** 2).sum()) for _ in range(CONFIG["draws"])]))
         out[name]["few"] = near
         print(name, "lid", lid, "w*", round(star, 2), "u*", round(out[name]["friction"], 3))
         q = [np.argmin(abs(x - v)) for v in (0.1, 0.3, 0.5, 0.7, 0.9)]

@@ -19,6 +19,11 @@ RATE, WIND, LETTER = CONFIG["station"]["rate"] / 3600, CONFIG["station"]["wind"]
 PPM = CONFIG["ppm"]
 
 
+def miss(a, b, axes=None):
+    """|a − b| / |b| over the axes."""
+    return np.sqrt(((a - b) ** 2).sum(axes) / (b**2).sum(axes))
+
+
 def save(name, values):
     (HERE / "fits").mkdir(exist_ok=True)
     text = json.dumps(values, default=lambda v: v.tolist(), allow_nan=False)

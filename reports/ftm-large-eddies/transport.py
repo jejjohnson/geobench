@@ -40,7 +40,7 @@ def swirls(rng, steps):
     a, b = WIND["waves"]
     k = np.fft.fftfreq(N, 1 / N)
     size = np.hypot(k[:, None], k[None])
-    shape = np.where((size >= a) & (size <= b), np.maximum(size, 1.0) ** -2.3, 0)  # gusts of k^-5/3
+    shape = np.where((size >= a) & (size <= b), np.maximum(size, 1.0) ** WIND["slope"], 0)
     draw = lambda: np.fft.ifft2(np.fft.fft2(rng.normal(size=(N, N))) * shape).real
     one, two = draw(), draw()
     t = np.arange(steps) * MINUTE / WIND["turns"] * 2 * np.pi
@@ -61,16 +61,15 @@ def on_boxes(u, v):
     return a, b
 
 
-def fine_step(c, u, v):
-    """One step on the fine grid, x and then y. The gas on a wall is a straight line
+def step(c, u, v, dt, d, k):
+    """One step of dt on cells of side d, x and then y. The gas on a wall is a straight line
     through the two cells beside the upwind one (Fromm), so the step is linear in c."""
-    dt, d = FINE["step"], FINE["size"]
     for axis, flow in ((-1, u), (-2, v)):
         s = flow * dt / d
         n, b = up(c, axis), down(c, axis)
         ahead = c + (1 - jnp.abs(s)) * (n - b) / 4
         back = n - (1 - jnp.abs(s)) * (up(n, axis) - c) / 4
-        flux = s * jnp.where(s > 0, ahead, back) - FINE["k"] * dt / d**2 * (n - c)
+        flux = s * jnp.where(s > 0, ahead, back) - k * dt / d**2 * (n - c)
         c = c - (flux - down(flux, axis))
     return c
 
@@ -78,7 +77,7 @@ def fine_step(c, u, v):
 def fine_minute(c, u, v, q):
     """A minute on the fine grid, with a leak q [kg/m²/s] in boxes; then the rim."""
     source = cells(q) * FINE["step"]
-    c, _ = jax.lax.scan(lambda a, _: (fine_step(a, u, v) + source, None), c, None, length=COARSE["steps"])
+    c, _ = jax.lax.scan(lambda a, _: (step(a, u, v, FINE["step"], FINE["size"], FINE["k"]) + source, None), c, None, length=COARSE["steps"])
     return c * cells(KEEP)
 
 
@@ -113,13 +112,6 @@ def copy(step, winds, q):
 def coarse_minute(k, c, u, v, q):
     """The rival: the same scheme on the boxes, with a K for what they don't see. Two half
     steps, or the wind would cross a box in one."""
-    dt, d = MINUTE / 2, BOX
     for _ in range(2):
-        for axis, flow in ((-1, u), (-2, v)):
-            s = flow * dt / d
-            n, b = up(c, axis), down(c, axis)
-            ahead, back = c + (1 - jnp.abs(s)) * (n - b) / 4, n - (1 - jnp.abs(s)) * (up(n, axis) - c) / 4
-            flux = s * jnp.where(s > 0, ahead, back) - k * dt / d**2 * (n - c)
-            c = c - (flux - down(flux, axis))
-        c = c + q * dt
+        c = step(c, u, v, MINUTE / 2, BOX, k) + q * MINUTE / 2
     return c

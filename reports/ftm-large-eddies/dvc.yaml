@@ -149,7 +149,9 @@ stages:
     params:
       - ../../configs/reports/ftm-gaussian-plume.yaml:
           - fetch_grass
+          - fetch_landfills
           - grass
+          - make_blowout
       - ../../configs/reports/ftm-large-eddies.yaml:
           - fit_eddies
           - grid
@@ -294,6 +296,7 @@ stages:
   time_models:
     cmd: env PYTHONPATH=../../src uv run --locked python time_models.py
     deps:
+      - ../../src/geobench/core/timing.py
       - ../../src/geobench/tutorials/settings.py
       - ../../src/geobench/worlds/referees/puffs_on_grid.py
       - ../ftm-gaussian-plume/grass.py
@@ -377,6 +380,7 @@ stages:
       - ../ftm-advanced-filters/kit.js
       - ../ftm-beer-lambert/light.js
       - ../ftm-gaussian-plume/fit_ground.py
+      - ../ftm-gaussian-plume/fits/ground.json
       - ../ftm-gaussian-plume/grass.py
       - ../ftm-gaussian-plume/plume.js
       - ../ftm-matched-filter/maps.js
@@ -444,7 +448,9 @@ stages:
     params:
       - ../../configs/reports/ftm-gaussian-plume.yaml:
           - fetch_grass
+          - fetch_landfills
           - grass
+          - make_blowout
       - ../../configs/reports/ftm-large-eddies.yaml:
           - fit_eddies
           - grid

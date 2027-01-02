@@ -50,15 +50,17 @@ fit_boxes:  # 6.2: what boxes of 50 to 800 m don't see of the finest run
 transport:  # 6.5: the grid model that is copied, seen from above
   fine: {cells: 96, size: 50.0, step: 6.0, k: 10.0}  # -, m, s, m2/s
   coarse: {times: 4, steps: 10}  # fine cells in a box, fine steps in a step of the copy: 200 m and a minute
-  wind: {mean: [2.0, 5.0], turn: 30.0, gust: 1.0, waves: [1, 9], turns: 2400.0}  # m/s, degrees to both sides, m/s, waves in the box, s for the swirls to change
+  wind: {mean: [2.0, 5.0], turn: 30.0, gust: 1.0, waves: [1, 9], turns: 2400.0, slope: -2.3}  # m/s, degrees to both sides, m/s, waves in the box, s for the swirls to change, and how the waves of the stream function fall with their number: gusts of k^(-5/3)
   rim: 3  # boxes at the edge where gas is taken out
   rate: 1500.0  # kg/h
 
 fit_emulator:  # 6.5
   train: {winds: 256, steps: 12, sensors: 4, leaks: 2, seed: 651}
+  tune: {winds: 12, steps: 30, sensors: 1, seed: 655}  # winds on which the old scheme's K is picked, and how wrong each model usually is
+  leak: [0.3, 1.5]  # a leak's rate, as a share of the station's
   test: {winds: 24, steps: 30, sensors: 12, seed: 652}
   net: {wide: 16, deep: 3, reach: 3, cloud: 0.5}  # channels, hidden layers, how many boxes the gas may go in a minute, and σ of the cloud that the shares start from, in boxes
-  fit: {rounds: 2000, batch: 8, rate: 0.003, seed: 653}
+  fit: {rounds: 2000, batch: 8, rate: 0.003, last: 0.02, clip: 1.0, seed: 653}  # last: the final rate as a share of the first; clip: the longest gradient
   more: {rounds: 600, rate: 0.001}  # the copy of gas and slopes starts from the copy of the gas
   slope: 1.0  # weight of the gradients' loss
   hard: 2.0  # gusts of the test with stronger swirls, times those of the training
@@ -76,6 +78,9 @@ fit_eddies:  # 6.3
   real: {speed: [2.0, 6.0], least: 20}  # m/s: landfill plumes in a wind like this one; fewest plumes at a distance
   few: [1, 2, 4, 8, 16, 32]  # pictures in a mean, ten minutes apart
   apart: 10  # looks
+  draws: 50  # sets of pictures for each number of them
+  zone: [300.0, 3000.0]  # m downwind: where they're compared
+  seed: 0
 
 make_station:  # 6.4: a leak that stops, on the same afternoon
   cube: "50"
@@ -94,6 +99,7 @@ fit_models:  # 6.4
   at: [300.0, 500.0, 1000.0, 2000.0, 3000.0]  # m
   steady: [24, 30]  # minutes after the start: the pictures that the models are asked for
   puffs: 10.0  # s between two
+  looks: 300  # s between two looks at the particles
   settled: 2400  # s: by then the slowest particles have left
   particles: {count: 10000, step: 2.0, seed: 641, tall: 20.0}  # -, s, -, m: the lowest boxes in which they're counted
   grid: {flat: 50.0, upright: 40.0, side: 3000.0, west: -500.0, east: 4300.0, blob: 0.24, step: 1.2}  # m, m, m, m, m, sides of a box, s

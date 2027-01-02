@@ -40,7 +40,7 @@ if __name__ == "__main__":
                 gas=thin(f[n]["usual"]["gas"], 3), one=thin(f[n]["usual"]["one"], 3), each=thin(f[n]["usual"]["each"], 3), slopes=thin(f[n]["usual"]["slopes"]), kept=thin(f[n]["usual"]["kept"]),
                 hard=thin([f[n]["hard"]["gas"][-1], f[n]["hard"]["slopes"]]), twice=thin(f[n]["twice"]),
             ) for n in NAMES},
-            nine={n: dict(found=thin(f[n]["sites"]["found"][:SHOWN], 3), half=thin(float(np.median(np.abs(np.subtract(f[n]["sites"]["found"], f[n]["sites"]["real"])))))) for n in (*NAMES, "teacher")},
+            nine={n: dict(found=thin(f[n]["sites"]["found"][:SHOWN], 3), half=thin(f[n]["half"][0])) for n in (*NAMES, "teacher")},
             real=thin(f["teacher"]["sites"]["real"][:SHOWN], 3),
         ),
     )

@@ -3,7 +3,7 @@ and are asked what the large-eddy run shows: its mean, one picture, and a leak t
 
 import jax.numpy as jnp
 import numpy as np
-from grid import HERE, RATE, save, widths
+from grid import HERE, RATE, miss, save, widths
 from make_eddies import CONFIG as RUN, GAS
 from make_station import CONFIG as STATION
 from plumax.gauss_plume import golder_stability_class
@@ -98,10 +98,6 @@ def grid_maps(sky, last):
     return gas.sum(1) * tall, gas[:, 0], data.x.values, data.y.values, k_h
 
 
-def miss(a, b, axes=None):
-    return np.sqrt(((a - b) ** 2).sum(axes) / (b**2).sum(axes))
-
-
 def middle(gas, y):
     return (gas * y).sum(-1) / np.maximum(gas.sum(-1), 1e-30)
 
@@ -146,7 +142,7 @@ if __name__ == "__main__":
     up = np.array([sky["wind"] - wind[..., 0].mean(), 0.0])
     puffs = np.array([puff_maps(sky, edges, wind[:, s] + up, SECONDS) for s in range(wind.shape[1])])  # [station, minute, y, x]
     # after `settled` the last particle has left the map, and nothing changes
-    asked = np.arange(1, round(CONFIG["settled"] / 300) + 1) * 300
+    asked = np.arange(1, round(CONFIG["settled"] / CONFIG["looks"]) + 1) * CONFIG["looks"]
     steady = [particle_map(sky, edges, float(t)) for t in asked]
     says["particles"], ground["particles"] = steady[-1]
     gas, low, gx, gy, k_h = grid_maps(sky, STATION["last"])

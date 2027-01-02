@@ -13,7 +13,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import optax
-from grid import HERE, save
+from grid import HERE, miss, save
 from transport import BOX, CONFIG as AIR, KEEP, MINUTE, M, coarse_minute, copy, down, footprints, on_boxes, swirls, truth
 
 from geobench.tutorials.settings import read_settings
@@ -120,7 +120,7 @@ def cases(rule, leaks, fine=False):
         u, v = swirls(rng, rule["steps"])
         q = np.zeros((M, M), "float32")
         for a, b in place(leaks):
-            q[a, b] += RATE * rng.uniform(0.3, 1.5)
+            q[a, b] += RATE * rng.uniform(*CONFIG["leak"])
         where = place(rule["sensors"])
         eye = np.zeros((len(where), M, M), "float32")
         eye[np.arange(len(where)), where[:, 0], where[:, 1]] = 1
@@ -140,8 +140,8 @@ def train(name):
     if name == "slopes":  # it goes on from the copy of the gas: a round with slopes takes five times as long
         rule |= CONFIG["more"]
         net = eqx.tree_deserialise_leaves(HERE / "fits/copy_values.eqx", net)
-    plan = optax.adam(optax.cosine_decay_schedule(rule["rate"], rule["rounds"], 0.02))
-    chain = optax.chain(optax.clip_by_global_norm(1.0), plan)
+    plan = optax.adam(optax.cosine_decay_schedule(rule["rate"], rule["rounds"], rule["last"]))
+    chain = optax.chain(optax.clip_by_global_norm(rule["clip"]), plan)
     state = chain.init(eqx.filter(net, eqx.is_array))
     weight = CONFIG["slope"] if name == "slopes" else 0.0
     gas, seen = (data[3] ** 2).mean(), (data[5] ** 2).mean()
@@ -177,11 +177,6 @@ def models(k=0.0):
         net = kind(key=jax.random.PRNGKey(0))
         out[name] = eqx.tree_deserialise_leaves(HERE / f"fits/copy_{name}.eqx", net)
     return out
-
-
-def miss(a, b, axes=None):
-    """|a − b| / |b| over the axes."""
-    return np.sqrt(((a - b) ** 2).sum(axes) / (b**2).sum(axes))
 
 
 def nine(data, teacher, step, wrong):
@@ -229,7 +224,10 @@ def score():
         worlds[name] = dict(u=u, v=v, q=q, c=c, eye=eye, foot=foot, fine=list(zip(*fine, strict=True)))
     run = lambda step: jax.jit(jax.vmap(lambda u, v, q: copy(step, (u, v), q)))
     w = worlds["usual"]
-    best = min(CONFIG["rival"], key=lambda k: float(miss(run(models(k)["plain"])(w["u"], w["v"], w["q"]), w["c"])))
+    # the old scheme's K, and how wrong each model usually is, come from winds of their own
+    tu, tv, tq, tc, *_ = (np.asarray(a) for a in cases(CONFIG["tune"], 1))
+    tuned = lambda step: float(np.median(miss(np.asarray(run(step)(tu, tv, tq))[:, -1], tc[:, -1], (1, 2))))
+    best = min(CONFIG["rival"], key=lambda k: tuned(models(k)["plain"]))
     out, maps = dict(best=best, names=list(NETS)), dict(c=w["c"][:, -1], q=w["q"], foot=w["foot"], eye=w["eye"])
     for name, step in models(best).items():
         row = {}
@@ -243,10 +241,15 @@ def score():
         # twice the leak must be twice the gas
         twice = np.asarray(run(step)(w["u"], w["v"], 2 * w["q"]))[:, -1]
         row["twice"] = float(miss(twice, 2 * maps[f"c_{name}"]))
-        row["sites"] = nine(w, False, step, float(np.median(row["usual"]["one"])))
+        row["sites"] = nine(w, False, step, tuned(step))
+        row["sites"]["wrong"] = tuned(step)
         out[name] = row
         print(name, "gas", row["usual"]["gas"][[0, 9, 29]].round(3), "slopes", round(row["usual"]["slopes"], 3), "hard", row["hard"]["gas"][-1].round(3), round(row["hard"]["slopes"], 3), "twice", round(row["twice"], 3), "sites", round(row["sites"]["off"], 2), round(row["sites"]["total"], 2), flush=True)
     out["teacher"] = dict(sites=nine(w, True, None, 0.0))
+    for name in (*models(best), "teacher"):  # medians: a site, all nine, and both if every site is said to let go what the station does
+        found, real = out[name]["sites"]["found"], out[name]["sites"]["real"]
+        out[name]["half"] = [float(np.median(np.abs(f - real))) for f in (found, np.ones_like(real))] + [float(np.median(np.abs(f.sum(1) / real.sum(1) - 1))) for f in (found, np.ones_like(real))]
+        print(name, "half", np.round(out[name]["half"], 2), "below zero", int((found < 0).sum()), "rms", [round(float(np.sqrt(((f - real) ** 2).mean())), 2) for f in (found, np.ones_like(real))])
     print("teacher sites", round(out["teacher"]["sites"]["off"], 2), round(out["teacher"]["sites"]["total"], 2))
     save("emulator", out)
     np.savez_compressed(HERE / "fits/emulator_maps.npz", **{k: np.asarray(v, "float32") for k, v in maps.items()})
