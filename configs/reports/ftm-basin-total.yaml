@@ -17,3 +17,108 @@ fetch_winds:  # hourly winds of 2024 around the basin from ERA5, NCAR's open cop
   levels: {u: 128_131_u, v: 128_132_v, height: 128_129_z}  # on some days, to learn the mean wind of the mixed layer from the others
   some: {days: [8, 23], hours: [15, 18, 20], lowest: 600.0}  # of each month, UTC, hPa
   workers: 8
+
+wide:  # a year of TROPOMI in cells, and where each cell's air came from
+  grid: {box: [29.0, 36.0, -108.0, -98.5], step: 0.25}  # degrees
+  regions:
+    new_mexico: [32.0, 32.96, -104.39, -103.16]  # the box that the plane flew
+    permian: [30.5, 34.0, -105.0, -100.5]
+  cells: {readings: 1500, least: 3, rows: 15, near: 7}  # of a look, of a cell, of a detector column, columns on each side
+  looks: {box: [30.0, 35.0, -106.5, -99.5], core: [31.0, 34.0, -105.0, -101.0], highest: 1900.0, least: 70}  # metres; cells over the core
+  wind: {deep: 500.0, factor: 1.18, turn: -4.3}  # a mixed layer deeper than this (m) moves with the wind at 100 m times this, turned by this (degrees)
+  error: {hours: 9.0, degrees: 3.0}  # how long and how far a model's wind is wrong in the same way
+  footprint: {particles: 24, step: 0.33333333, gust: 1.0, memory: 3.0}  # hours, m/s, hours
+  noise: {cell: 6.0, reading: 12.0, alike: 6.0}  # ppb of a cell, of a reading; how many neighbours count as one
+  ppb: 5.72e-6  # kg/m2 of methane that is 1 ppb of a whole column of air at sea level
+
+fetch_ground:  # what stands on the ground, and what others say it gives off; files downloaded by hand
+  cut: [30.2, 34.3, -105.2, -100.2]  # degrees: the wells of the basin
+  apart: 50.0  # metres: wells closer than this share a site
+  plants: {compressor: Natural_Gas_Compressor_Stations, plant: Gathering_and_Processing}
+  sizes: [0.0, 1.0, 3.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0]  # kg/h: edges for the sites of the ground teams
+  lists: {2018: Gridded_GHGI_Methane_v2_2018.nc, 2020: Express_Extension_Gridded_GHGI_Methane_v2_2020.nc}
+  kinds:  # parts of the names in the EPA's file
+    oil_gas: [1B2]
+    cows: [3A_, 3B_]
+    waste: [5A1, 5B1, 5D]
+    other: [1A_, 1B1a, 2B8, 2C2, 3C_, 3F_]
+  weeks: {22: "2024-04-25", 23: "2024-05-02", 24: "2024-05-09", 25: "2024-05-16"}
+
+fit_worlds:  # worlds whose emission is known, seen through a wrong wind
+  seed: 29
+  winds: 12  # wrong winds, a process each
+  each: 100  # worlds under each
+  scatter: [1.0, 2.0]  # m/s, each part of the wind's error that stays alike for hours: our guess, chapter 2 has 1.4 and more at one place
+  scale: 0.08  # the whole year's wind may be off by this share
+  new_mexico: [20.0, 250.0]  # t/h, even in the logarithm
+  rest: [80.0, 700.0]
+  other: [0.5, 2.0]  # times the EPA's list outside the basin
+  lumps: 0.7  # spread (logarithm) of a cell's share around the map it was drawn from
+
+fit_wide:
+  seed: 30
+  prior: {total: 300.0, floor: 1.0}  # t/h over the basin on a map of gas, oil and wells; every cell may be off by its own size and this
+  redraws: 150
+  splits: 40  # random halves of the looks
+  near: 0.15  # worlds whose answer is this close to ours (share) say what the truth may be
+  totals: [150.0, 600.0]  # other sizes of the map it starts from
+  weeks: [115, 143]  # days of 2024 of the published weekly fits
+  ring: 1.5  # degrees around the basin that the quick formula compares with
+  quick: 2.0  # the quick formula's constant: gas at the far edge of an area over the mean above it
+
+fetch_flights:  # the plane of the Global Airborne Observatory over the New Mexico box, from Carbon Mapper's open catalogue
+  api: "https://api.carbonmapper.org/api/v1"
+  box: [32.0, 32.96, -104.39, -103.16]  # degrees: south, north, west, east
+  instrument: GAO
+  page: 1000
+  wait: 1.0  # seconds between two questions
+  campaigns:  # the months of each
+    "October 2019": [2019-10, 2019-11]
+    "July 2020": [2020-07]
+    "July 2021": [2021-07, 2021-08]
+    "October 2021": [2021-10]
+    "August 2023": [2023-08]
+    "May 2024": [2024-04, 2024-05]
+  swath: 3.0  # km: how wide a strip is, to draw the older ones again from their bounds
+
+flights:  # what the plane's strips cover and how likely it sees a leak
+  step: 0.01  # degrees: the grid on which looks are counted
+  wind: 3.0  # m/s, at which the chance curve of chapter 25 has its half-point
+  line: [half, power, blur, ceiling]  # the order of the curve's numbers in its file
+  cut: 100.0  # kg/h: the plane counts leaks from here on
+
+fit_snapshots:
+  seed: 292
+  redraws: 1000
+  numbers: [3, 10, 30, 100, 200, 300, 1000, 3000]  # leaks, or sites, in a survey of the game
+  top: 0.05  # the largest share of them
+  bins: 30
+  games: 20000
+  example: "May 2024"
+  worst: 1000.0  # kg/h: a big leak
+  least: 0.1  # share of the square that a day has to cover to be shown
+  spreads: [0.0, 1.0, 201]  # grid for how much the emission itself moves between campaigns (logarithm)
+  more: [1, 2, 4, 8]  # snapshots in a year
+
+fit_account:
+  seed: 291
+  draws: 4000
+  shared_wind: 0.1  # the wind model may be off by this share over the whole campaign: our guess
+  day_wind: 0.2  # and by this on each day: chapter 2 has 0.26 for one place and hour, and a day's strips average some of it
+  largest: 2.0e+4  # kg/h: the largest leak in the integral of `total_emission`
+  nodes: 401
+  simple: {leaks: 300, reading: 1.8, games: 200, mean: 5.0, spread: 0.9, looks: 3}  # a made field: readings off by a factor, seen by the leak and not by its reading
+
+fit_compare:
+  seed: 294
+  draws: 20000
+  gas: {state_2022: 2.74, state_2020: 1.97, state_2024: 3.60}  # Tcf a year: the wells' database for 2022 in the box, EIA for New Mexico
+  methane: {weight: 0.0192, share: 0.8}  # kg in a cubic foot at 60 F; the share of methane in the gas: our guess
+  list_spread: 0.6  # the EPA's map, logarithm: 60 to 80 % for oil and gas (Maasakkers 2023)
+  flown: {rate: 74.2, low: 64.0, high: 84.5}  # Cusworth 2026: 0.65 +- 0.06 Tg a year seen by the plane, as t/h
+  fitted: {rate: 146.0, error: 35.0}  # the same paper's fit of TROPOMI, 1.28 +- 0.31 Tg a year
+  others:  # the whole Permian, t/h: the rate, and its range where one is given
+    "Estrada and others, 2019 to 2024": [308, 240, 388]
+    "Varon and others, 2019 to 2023": [457, 331, 582]
+    "MethaneSAT, 2024 to 2025": [440, null, null]
+  methanesat_west: 0.17  # New Mexico's share of MethaneSAT's total

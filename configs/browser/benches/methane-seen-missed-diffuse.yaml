@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: how much methane does a whole gas field let go, with what nobody saw?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-seen-missed-diffuse
+problem: parameters-and-trends
+dataset: methane-basin-total
+name: "Seen, missed and diffuse"
+report: ftm-basin-total
+drawn_by: draw_seen_missed_diffuse
+hidden: "The leaks that the plane missed and the small sites, which no list has"
+seen: "1,326 plumes of 13 days in spring 2024, the outlines of the flights, a curve of the chance to see a leak, and a ground teams' estimate for each site"
+rival: straight-line
+verdict: >-
+  New Mexico's part of the Permian lets go 151 t/h (123 to 192): 81 that the plane saw above 100 kg/h, 20 that it missed, 49 from smaller sites and 1.3 from cows and landfills. The wind that all plumes share moves the total most (129 to 177 alone), the error of each reading hardly (146 to 154). With all sites of the ground teams added to the plane, large leaks count twice: 168. On made fields with readings off by a factor of 1.8 the sum gives 0.97 of the truth.
+# The figures of the page, by the name of their file: the stage `draw_seen_missed_diffuse` writes them for this page.
+figures:
+  ground: "What the plane saw"
+  sizes: "Seen and missed, by size"
+  account: "Three lines and a total"
+  overlap: "Count it once"
+  errors: "Which error moves the total?"
+next: >-
+  A share of the small sites that is measured here.

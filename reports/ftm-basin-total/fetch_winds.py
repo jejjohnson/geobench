@@ -79,10 +79,11 @@ def month(job):
         block = _block(url, info, chunk, shuffled)[: hours - t]
         i = (rows >= r) & (rows < r + h)
         j = (columns >= c) & (columns < c + w)
-        out[t : t + chunk[0], np.flatnonzero(i)[0] : np.flatnonzero(i)[-1] + 1,
-            np.flatnonzero(j)[0] : np.flatnonzero(j)[-1] + 1] = block[
-            :, rows[i] - r
-        ][:, :, columns[j] - c]
+        out[
+            t : t + chunk[0],
+            np.flatnonzero(i)[0] : np.flatnonzero(i)[-1] + 1,
+            np.flatnonzero(j)[0] : np.flatnonzero(j)[-1] + 1,
+        ] = block[:, rows[i] - r][:, :, columns[j] - c]
     return out
 
 
@@ -119,13 +120,17 @@ if __name__ == "__main__":
         HERE / "data/winds.npz",
         **place,
         **{
-            n: np.concatenate([got[n, m] for m in range(1, 13)]).astype("f2" if n != "pressure" else "f4")
+            n: np.concatenate([got[n, m] for m in range(1, 13)]).astype(
+                "f2" if n != "pressure" else "f4"
+            )
             for n in CONFIG["surface"]
         },
     )
     print("near the ground: done", flush=True)
     some = CONFIG["some"]
-    times = [(m, d, h) for m in range(1, 13) for d in some["days"] for h in some["hours"]]
+    times = [
+        (m, d, h) for m in range(1, 13) for d in some["days"] for h in some["hours"]
+    ]
     jobs = [(n, *t) for n in CONFIG["levels"] for t in times]
     with ProcessPoolExecutor(CONFIG["workers"]) as pool:
         got = dict(zip(jobs, pool.map(moment, jobs), strict=True))
@@ -133,6 +138,11 @@ if __name__ == "__main__":
         HERE / "data/layers.npz",
         **place,
         level=got[jobs[0]][0],
-        time=np.array([np.datetime64(f"{YEAR}-{m:02d}-{d:02d}T{h:02d}") for m, d, h in times]),
-        **{n: np.stack([got[n, *t][1] for t in times]).astype("f4") for n in CONFIG["levels"]},
+        time=np.array(
+            [np.datetime64(f"{YEAR}-{m:02d}-{d:02d}T{h:02d}") for m, d, h in times]
+        ),
+        **{
+            n: np.stack([got[n, *t][1] for t in times]).astype("f4")
+            for n in CONFIG["levels"]
+        },
     )

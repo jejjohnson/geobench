@@ -1,0 +1,22 @@
+# A page of a tutorial report that ranks nothing on a benchmark's hidden part. It asks: a list of machines and the sky disagree: which error bar has to be wrong?
+# So it has no parts and no results, and its page shows the figures of the page.
+id: methane-bottom-up-top-down
+problem: parameters-and-trends
+dataset: methane-basin-total
+name: "Bottom-up and top-down"
+report: ftm-basin-total
+drawn_by: draw_bottom_up_top_down
+hidden: "The true total, which nobody knows"
+seen: "The EPA's list on a map, the plane's account, two fits of TROPOMI, ground teams and MethaneSAT"
+rival: straight-line
+verdict: >-
+  The list has 22 t/h for 2020 and 39 with the gas output of 2024. The plane's account (151) is 2.3 of their common errors away, and the leaks it saw are already twice the list. But the plane and the published fit of TROPOMI (87) are 2.0 apart too. Together the numbers from the sky say 128 t/h (106 to 153) if every error bar is believed, and 117 (62 to 200) with an error that nobody told.
+# The figures of the page, by the name of their file: the stage `draw_bottom_up_top_down` writes them for this page.
+figures:
+  totals: "Every total we have"
+  steps: "From the list to the sky"
+  whatif: "Which error bar is wrong?"
+  loss: "How much of the gas is lost?"
+  together: "One number from several"
+next: >-
+  The same table for a basin with a tower network.

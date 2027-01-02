@@ -1,0 +1,18 @@
+# A dataset of the browser: described in numbers, with its carrier, its reference, where to get
+# it, and the papers that used it (`used`, empty when none is noted).
+id: methane-tropomi-permian
+name: A year of TROPOMI over the Permian
+what: "Every reading of methane of 2024 within some 400 km of the basin, with the ground, its height and pressure and the kernel; hourly winds of ERA5 and, for 24 days, the winds of all layers"
+# No file in configs/records/: the report's own scripts fetch them.
+records: []
+unit: "ppb of dry air"
+carrier: a picture for each orbit
+place: "West Texas and New Mexico, 28.5 to 36 N, 98 to 108.5 W"
+years: "2024"
+size: "462 looks, 163 of them clear enough"
+source: "Copernicus Sentinel-5P, processed by SRON (modified Copernicus data); ERA5 by way of NCAR"
+reference: {text: "Lorente and others, Methane retrieved from TROPOMI (2021)", url: "https://doi.org/10.5194/amt-14-665-2021"}
+get: {text: "Sentinel-5P on AWS", url: "https://registry.opendata.aws/sentinel5p/"}
+used: []
+trap: >-
+  A weather model's wind at 100 m is too slow for a mixed layer of a kilometre and a half. The mean wind of the layer is 1.18 times as strong.

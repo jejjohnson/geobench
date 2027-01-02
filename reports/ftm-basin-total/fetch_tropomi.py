@@ -44,11 +44,7 @@ def files(day):
     out = {}
     for key in sorted(re.findall(r"<Key>([^<]+\.nc)</Key>", page)):
         _, hour, minute, orbit = NAME.search(key).groups()
-        if (
-            CONFIG["starts"][0]
-            <= int(hour) + int(minute) / 60
-            <= CONFIG["starts"][1]
-        ):
+        if CONFIG["starts"][0] <= int(hour) + int(minute) / 60 <= CONFIG["starts"][1]:
             out[orbit] = key
     return list(out.items())
 
@@ -97,6 +93,7 @@ if __name__ == "__main__":
     with futures.ProcessPoolExecutor(CONFIG["workers"]) as pool:
         got = [g for g in pool.map(cut, jobs) if g]
     np.savez_compressed(
-        HERE / "data/tropomi.npz", **{k: np.concatenate([g[k] for g in got]) for k in got[0]}
+        HERE / "data/tropomi.npz",
+        **{k: np.concatenate([g[k] for g in got]) for k in got[0]},
     )
     print(len(got), "looks with readings,", sum(len(g["x"]) for g in got), "readings")
